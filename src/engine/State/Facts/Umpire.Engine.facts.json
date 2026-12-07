@@ -31152,43 +31152,8 @@
           "kind": "Expose",
           "target": "System.Boolean, netstandard",
           "args": [],
-          "access": "Internal",
-          "member": "IsOutput(System.String)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Boolean, netstandard",
-          "args": [],
-          "access": "Public",
-          "member": "IsInOutput(System.String)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Boolean, netstandard",
-          "args": [],
           "access": "Public",
           "member": "IsUnder(System.String,System.String)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Char, netstandard",
-          "args": [],
-          "access": "Internal",
-          "member": "Separators"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.String, netstandard",
-          "args": [],
-          "access": "Internal",
-          "member": "IsOutput(System.String)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.String, netstandard",
-          "args": [],
-          "access": "Internal",
-          "member": "OutputFolders"
         },
         {
           "kind": "Expose",
@@ -31216,13 +31181,6 @@
           "target": "System.String, netstandard",
           "args": [],
           "access": "Public",
-          "member": "IsInOutput(System.String)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.String, netstandard",
-          "args": [],
-          "access": "Public",
           "member": "IsUnder(System.String,System.String)"
         },
         {
@@ -31234,22 +31192,7 @@
         },
         {
           "kind": "Use",
-          "target": "System.Array, netstandard",
-          "args": []
-        },
-        {
-          "kind": "Use",
           "target": "System.IO.Path, netstandard",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.Linq.Enumerable, netstandard",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.StringComparer, netstandard",
           "args": []
         },
         {
