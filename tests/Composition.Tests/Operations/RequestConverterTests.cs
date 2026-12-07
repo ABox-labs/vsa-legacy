@@ -1,5 +1,6 @@
 namespace Composition.Tests.Operations.Shop;
 
+using System.Text.Json.Nodes;
 using Microsoft.Extensions.DependencyInjection;
 using Umpire.Kernels;
 using Umpire.Messages.Contracts;
@@ -11,7 +12,7 @@ public sealed class RequestConverterTests {
     static readonly RequestCatalog Catalog = RequestCatalog.Of(new AppTypes(new FixedModules(new ShopModule())));
 
     [Test]
-    public void The_full_name_binds_each_value_to_the_request() {
+    public void The_full_name_binds_each_text_value_to_the_request() {
         var item = Guid.NewGuid();
 
         var result = Bind("shop/buy", ("item", item.ToString()), ("count", "3"), ("colors", "red, blue"), ("size", "Large"));
@@ -47,12 +48,12 @@ public sealed class RequestConverterTests {
     [TestCase("colors", "green")]
     [TestCase("item", "not-a-guid")]
     public void A_value_that_does_not_convert_is_not_valid(string key, string text) {
-        var values = new Dictionary<string, string?> { ["item"] = Guid.Empty.ToString(), ["colors"] = "red", [key] = text };
+        var values = new JsonObject { ["item"] = Guid.Empty.ToString(), ["colors"] = "red", [key] = text };
 
         var result = Catalog.Bind("shop/buy", values);
 
         Assert.That(result.Error?.Code, Is.EqualTo("request.not_valid"));
-        Assert.That(result.Error?.Message, Does.Contain($"'{key}'").IgnoreCase);
+        Assert.That(result.Error?.Message, Does.Contain($"$.{key}").IgnoreCase);
     }
 
     [Test]
@@ -60,15 +61,62 @@ public sealed class RequestConverterTests {
         var result = Bind("shop/buy", ("item", null), ("colors", "red"));
 
         Assert.That(result.Error?.Code, Is.EqualTo("request.not_valid"));
-        Assert.That(result.Error?.Message, Does.Contain("must not be null"));
+        Assert.That(result.Error?.Message, Does.Contain("$.item"));
+    }
+
+    // The console host gives each option as a string node.
+    [Test]
+    public void Console_text_values_bind_to_a_number_a_string_a_bool_an_enum_and_a_nullable() {
+        var result = Bind("shop/task", ("title", "123"), ("priority", "2"), ("done", "true"), ("size", "small"), ("due", "2026-12-07"));
+
+        Assert.That(result.Value, Is.EqualTo(new TaskRequest("123", 2, true, Size.Small, new DateTime(2026, 12, 7))));
     }
 
     [Test]
-    public void A_value_with_no_text_form_is_not_valid() {
+    public void Console_text_values_keep_the_defaults_of_missing_values() {
+        var result = Bind("shop/task", ("title", "Write"));
+
+        Assert.That(result.Value, Is.EqualTo(new TaskRequest("Write")));
+    }
+
+    [Test]
+    public void A_missing_required_console_value_is_not_valid() {
+        var result = Bind("shop/task", ("priority", "2"));
+
+        Assert.That(result.Error?.Message, Is.EqualTo("TaskRequest needs the value 'Title'."));
+    }
+
+    // This is why the console host does not parse a JSON literal first: "123" would become a number, and a number is not a string.
+    [Test]
+    public void A_number_node_for_a_string_value_is_not_valid() {
+        var result = Catalog.Bind("shop/task", new JsonObject { ["title"] = 123 });
+
+        Assert.That(result.Error?.Code, Is.EqualTo("request.not_valid"));
+    }
+
+    [Test]
+    public void A_web_body_binds_json_values_a_list_and_a_nested_object() {
+        var body = JsonNode.Parse("""
+            { "title": "Ship", "done": true, "priority": 3,
+              "address": { "city": "Lisbon", "zip": 1000 }, "tags": ["a", "b"] }
+            """)!.AsObject();
+
+        var result = Catalog.Bind("shop/order", body);
+
+        var order = (OrderRequest)result.Value;
+        Assert.That(order.Address, Is.EqualTo(new Address("Lisbon", 1000)));
+        Assert.That(order.Tags, Is.EqualTo(new[] { "a", "b" }));
+        Assert.That(order.Title, Is.EqualTo("Ship"));
+        Assert.That(order.Done, Is.True);
+        Assert.That(order.Priority, Is.EqualTo(3));
+    }
+
+    [Test]
+    public void A_list_as_text_is_not_valid() {
         var result = Bind("shop/tag", ("tags", "[\"a\",\"b\"]"));
 
         Assert.That(result.Error?.Code, Is.EqualTo("request.not_valid"));
-        Assert.That(result.Error?.Message, Does.Contain("has no conversion from text"));
+        Assert.That(result.Error?.Message, Does.Contain("$.tags"));
     }
 
     [Test]
@@ -105,13 +153,18 @@ public sealed class RequestConverterTests {
     public async Task An_operation_with_no_converter_gives_an_error() {
         using var services = new ServiceCollection().BuildServiceProvider();
 
-        var result = await services.SendAsync("shop/buy", new Dictionary<string, string?>());
+        var result = await services.SendAsync("shop/buy", []);
 
         Assert.That(result.Error?.Code, Is.EqualTo(RequestCatalogServiceCollectionExtensions.NoCatalogCode));
     }
 
-    static Result<object> Bind(string name, params (string Key, string? Value)[] values) =>
-        Catalog.Bind(name, values.ToDictionary(v => v.Key, v => v.Value));
+    static Result<object> Bind(string name, params (string Key, string? Value)[] values) {
+        var json = new JsonObject();
+        foreach (var value in values) {
+            json[value.Key] = value.Value is null ? null : JsonValue.Create(value.Value);
+        }
+        return Catalog.Bind(name, json);
+    }
 
     public sealed class ShopModule : Module;
 
@@ -132,6 +185,27 @@ public sealed class RequestConverterTests {
     }
 
     public sealed record BuyResponse(bool Done) : IResponse;
+
+    public sealed record TaskRequest(string Title, int Priority = 1, bool Done = false, Size? Size = null, DateTime? Due = null)
+        : IRequest<BuyResponse> {
+        public static string Group => "shop";
+    }
+
+    public sealed class TaskHandler : RequestHandler<TaskRequest, BuyResponse> {
+        public override Task<Result<BuyResponse>> HandleAsync(IEnvelope<TaskRequest> envelope) =>
+            Task.FromResult<Result<BuyResponse>>(new BuyResponse(true));
+    }
+
+    public sealed record Address(string City, int Zip);
+
+    public sealed record OrderRequest(string Title, bool Done, int Priority, Address Address, IReadOnlyList<string> Tags) : IRequest<BuyResponse> {
+        public static string Group => "shop";
+    }
+
+    public sealed class OrderHandler : RequestHandler<OrderRequest, BuyResponse> {
+        public override Task<Result<BuyResponse>> HandleAsync(IEnvelope<OrderRequest> envelope) =>
+            Task.FromResult<Result<BuyResponse>>(new BuyResponse(true));
+    }
 
     public sealed record TagRequest(IReadOnlyList<string> Tags) : IRequest<BuyResponse>;
 

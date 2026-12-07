@@ -1,5 +1,6 @@
 namespace CheckModel.Tests;
 
+using System.Text.Json.Nodes;
 using Engine.Tests;
 using Jobs.Infrastructure;
 using Microsoft.Extensions.DependencyInjection;
@@ -49,7 +50,7 @@ public sealed class NewCheckTests {
     static async Task<JobReport> Run(string block, string? findings) {
         using var host = new EngineTestApp([.. RunEngineTests.EngineModules(), new ProbeModule()]).Build();
         await using var scope = host.Services.CreateAsyncScope();
-        var values = new Dictionary<string, string?> { ["project"] = block, ["bin"] = block, ["block"] = block, ["model"] = "true" };
+        var values = new JsonObject { ["project"] = block, ["bin"] = block, ["block"] = block, ["model"] = "true" };
         if (findings is not null) {
             values["findings"] = findings;
         }

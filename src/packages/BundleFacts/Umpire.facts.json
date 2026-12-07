@@ -37,6 +37,13 @@
       ]
     },
     {
+      "ref": "System.Boolean, netstandard",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
+    },
+    {
       "ref": "System.Collections.Generic.IEqualityComparer`1, netstandard",
       "local": false,
       "paths": [],
@@ -159,6 +166,45 @@
         {
           "kind": "Base",
           "target": "System.Exception, netstandard",
+          "args": []
+        }
+      ]
+    },
+    {
+      "ref": "System.Text.Json.Serialization.JsonConverter, System.Text.Json",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "System.Object, netstandard",
+          "args": []
+        }
+      ]
+    },
+    {
+      "ref": "System.Text.Json.Serialization.JsonConverterFactory, System.Text.Json",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "System.Text.Json.Serialization.JsonConverter, System.Text.Json",
+          "args": []
+        }
+      ]
+    },
+    {
+      "ref": "System.Text.Json.Serialization.JsonConverter`1, System.Text.Json",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "System.Text.Json.Serialization.JsonConverter, System.Text.Json",
           "args": []
         }
       ]
@@ -1270,25 +1316,6 @@
       ]
     },
     {
-      "ref": "Umpire.Kernels.RequestBinder, Umpire",
-      "local": true,
-      "paths": [
-        "/_/framework/Kernel/Requests/RequestBinder.cs"
-      ],
-      "tags": [
-        "kind:class",
-        "visibility:internal",
-        "sealed"
-      ],
-      "relations": [
-        {
-          "kind": "Base",
-          "target": "System.Object, netstandard",
-          "args": []
-        }
-      ]
-    },
-    {
       "ref": "Umpire.Kernels.RequestCatalog, Umpire",
       "local": true,
       "paths": [
@@ -1322,6 +1349,89 @@
         {
           "kind": "Base",
           "target": "System.Object, netstandard",
+          "args": []
+        }
+      ]
+    },
+    {
+      "ref": "Umpire.Kernels.RequestJson, Umpire",
+      "local": true,
+      "paths": [
+        "/_/framework/Kernel/Requests/RequestJson.cs"
+      ],
+      "tags": [
+        "kind:class",
+        "visibility:public",
+        "static"
+      ],
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "System.Object, netstandard",
+          "args": []
+        }
+      ]
+    },
+    {
+      "ref": "Umpire.Kernels.RequestJson+NameEnumConverter, Umpire",
+      "local": true,
+      "paths": [
+        "/_/framework/Kernel/Requests/RequestJson.cs"
+      ],
+      "tags": [
+        "kind:class",
+        "visibility:private",
+        "sealed"
+      ],
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "System.Text.Json.Serialization.JsonConverterFactory, System.Text.Json",
+          "args": []
+        }
+      ]
+    },
+    {
+      "ref": "Umpire.Kernels.RequestJson+NameEnumConverter+Single`1, Umpire",
+      "local": true,
+      "paths": [
+        "/_/framework/Kernel/Requests/RequestJson.cs"
+      ],
+      "tags": [
+        "kind:class",
+        "visibility:private",
+        "sealed"
+      ],
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "System.Text.Json.Serialization.JsonConverter`1, System.Text.Json",
+          "args": []
+        }
+      ]
+    },
+    {
+      "ref": "Umpire.Kernels.RequestJson+TextBoolConverter, Umpire",
+      "local": true,
+      "paths": [
+        "/_/framework/Kernel/Requests/RequestJson.cs"
+      ],
+      "tags": [
+        "kind:class",
+        "visibility:private",
+        "sealed"
+      ],
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "System.Text.Json.Serialization.JsonConverter`1, System.Text.Json",
+          "args": [
+            "System.Boolean, netstandard"
+          ]
+        },
+        {
+          "kind": "Use",
+          "target": "System.Boolean, netstandard",
           "args": []
         }
       ]

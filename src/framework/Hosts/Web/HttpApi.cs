@@ -1,5 +1,6 @@
 namespace Umpire.Hosts.Web;
 
+using System.Text.Json.Nodes;
 using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Http;
 using Umpire.Kernels;
@@ -15,7 +16,7 @@ static class HttpApi {
 
     static async Task<IResult> Handle(HttpContext http) {
         var name = http.Request.RouteValues.TryGetValue(NameKey, out var route) ? route?.ToString() ?? "" : "";
-        IReadOnlyDictionary<string, string?> values;
+        JsonObject values;
         try {
             values = await HttpValues.Read(http.Request, http.RequestAborted);
         } catch (Exception e) when (HttpValues.IsReadError(e)) {

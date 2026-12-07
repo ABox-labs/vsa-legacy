@@ -1,3 +1,4 @@
+using System.Text.Json.Nodes;
 using Jobs.Slices.BuildJob;
 using Microsoft.Extensions.DependencyInjection;
 using Operations.Contracts.Requests;
@@ -76,7 +77,7 @@ public sealed class JobTests {
             using var scope = services.CreateScope();
 
             var result = await scope.ServiceProvider.SendAsync(
-                "jobs/build", new Dictionary<string, string?> { ["project"] = root, ["bin"] = root, ["mode"] = mode.ToString() });
+                "jobs/build", new JsonObject { ["project"] = root, ["bin"] = root, ["mode"] = mode.ToString() });
 
             Assert.That(result.Value, Is.InstanceOf<BuildJobReport>());
             Assert.That(ConsoleReport.Of((JobReport)result.Value!).ExitCode, Is.EqualTo(exitCode));

@@ -5,15 +5,13 @@ using System.Text.Json.Nodes;
 using Microsoft.AspNetCore.Http;
 
 static class HttpValues {
-    internal static async Task<IReadOnlyDictionary<string, string?>> Read(HttpRequest request, CancellationToken ct) {
-        var values = new Dictionary<string, string?>(StringComparer.OrdinalIgnoreCase);
-        if (await Body(request, ct) is { } body) {
-            foreach (var (key, node) in body) {
-                values[key] = node is null ? null : node is JsonValue value && value.TryGetValue<string>(out var text) ? text : node.ToJsonString();
-            }
-        }
+    // The body object goes to the catalog as it is. A query value is a string node, and only when the body has no such key.
+    internal static async Task<JsonObject> Read(HttpRequest request, CancellationToken ct) {
+        var values = await Body(request, ct) ?? [];
         foreach (var (key, query) in request.Query) {
-            values.TryAdd(key, query.ToString());
+            if (!values.Any(pair => string.Equals(pair.Key, key, StringComparison.OrdinalIgnoreCase))) {
+                values[key] = JsonValue.Create(query.ToString());
+            }
         }
         return values;
     }

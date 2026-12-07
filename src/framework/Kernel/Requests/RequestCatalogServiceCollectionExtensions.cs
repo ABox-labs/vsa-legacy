@@ -1,5 +1,6 @@
 namespace Umpire.Kernels;
 
+using System.Text.Json.Nodes;
 using Microsoft.Extensions.DependencyInjection;
 using Umpire.Messages.Contracts;
 using Umpire.Messages.Handlers;
@@ -10,9 +11,9 @@ public static class RequestCatalogServiceCollectionExtensions {
     public static IServiceCollection AddRequestCatalog(this IServiceCollection services, AppTypes types) =>
         services.AddSingleton(RequestCatalog.Of(types));
 
-    // Binds a name and text values to a request of the catalog, and sends the request on the bus of the scope.
+    // Binds a name and a JSON object to a request of the catalog, and sends the request on the bus of the scope.
     public static async Task<IMessageResult> SendAsync(this IServiceProvider scope, string name,
-        IReadOnlyDictionary<string, string?> values, CancellationToken ct = default) {
+        JsonObject values, CancellationToken ct = default) {
         if (scope.GetService<RequestCatalog>() is not { } catalog) {
             return (Result<Unit>)new Error(NoCatalogCode,
                 $"The app has no request catalog, so '{name}' has no request. Its kernel registers one.");

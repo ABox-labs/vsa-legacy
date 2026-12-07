@@ -1,3 +1,4 @@
+using System.Text.Json.Nodes;
 using Blocks;
 using Build;
 using Changes;
@@ -310,8 +311,13 @@ public sealed class RunEngineTests {
         }
     }
 
-    static Dictionary<string, string?> Values(HostArguments arguments) =>
-        arguments.All.ToDictionary(pair => pair.Key, pair => (string?)pair.Value, StringComparer.OrdinalIgnoreCase);
+    static JsonObject Values(HostArguments arguments) {
+        var values = new JsonObject();
+        foreach (var pair in arguments.All) {
+            values[pair.Key] = pair.Value;
+        }
+        return values;
+    }
     internal static Module[] EngineModules() => [
         new OperationsPlugin(), new FactsPlugin(), new JobsModule(), new BuildModule(), new ChangesModule(), new BlocksModule(),
         new VersionsModule(), new LoadAppModule(), new ModelModule(), new CodeCheckModule(), new PdbSourcesModule(),
