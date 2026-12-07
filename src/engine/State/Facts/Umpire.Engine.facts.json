@@ -2751,10 +2751,10 @@
       ]
     },
     {
-      "ref": "Build.Infrastructure.BuildOutput, Umpire.Engine",
+      "ref": "Build.Infrastructure.BuildLog, Umpire.Engine",
       "local": true,
       "paths": [
-        "App/Features/Build/Infrastructure/BuildOutput.cs"
+        "App/Features/Build/Infrastructure/BuildLog.cs"
       ],
       "tags": [
         "kind:class",
@@ -2772,7 +2772,7 @@
           "kind": "Implements",
           "target": "System.IEquatable`1, netstandard",
           "args": [
-            "Build.Infrastructure.BuildOutput, Umpire.Engine"
+            "Build.Infrastructure.BuildLog, Umpire.Engine"
           ]
         },
         {
@@ -2819,7 +2819,7 @@
         },
         {
           "kind": "Use",
-          "target": "Build.Infrastructure.BuildOutput, Umpire.Engine",
+          "target": "Build.Infrastructure.BuildLog, Umpire.Engine",
           "args": []
         }
       ]
@@ -2843,7 +2843,7 @@
         },
         {
           "kind": "Expose",
-          "target": "Build.Infrastructure.BuildOutput, Umpire.Engine",
+          "target": "Build.Infrastructure.BuildLog, Umpire.Engine",
           "args": [],
           "access": "Public",
           "member": "RunAsync(System.String,System.String,System.Threading.CancellationToken)"
@@ -3144,7 +3144,7 @@
         },
         {
           "kind": "Use",
-          "target": "Build.Infrastructure.BuildOutput, Umpire.Engine",
+          "target": "Build.Infrastructure.BuildLog, Umpire.Engine",
           "args": []
         },
         {
