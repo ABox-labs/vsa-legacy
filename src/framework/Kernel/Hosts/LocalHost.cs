@@ -8,7 +8,6 @@ public class LocalHost : AppHost {
     readonly object gate = new();
     readonly ManualResetEventSlim noSends = new(initialState: true);
     IServiceScope? scope;
-    IOperationConverter? converter;
     int sends;
 
     // The provider of the one app scope: the scope that SendAsync and the events use. Null before Start and after
@@ -26,7 +25,6 @@ public class LocalHost : AppHost {
         lock (gate) {
             ended = scope;
             scope = null;
-            converter = null;
         }
         ended?.ServiceProvider.GetService<Bus>()?.CancelPosts();
         if (!HostWork.IsCurrent) {
@@ -66,7 +64,6 @@ public class LocalHost : AppHost {
         }
         started.ServiceProvider.JoinRouter();
         lock (gate) {
-            converter = services.GetService<IOperationConverter>();
             scope = started;
         }
     }
@@ -74,16 +71,19 @@ public class LocalHost : AppHost {
     IServiceProvider Begin(Type? message) {
         lock (gate) {
             var provider = scope?.ServiceProvider ?? throw LocalHostApps.NotRunning(GetType().Name);
-            if (message is not null && converter?.Accepts(message) != true) {
+            if (message is not null && !IsRequest(message)) {
                 throw new InvalidOperationException(
                     $"{GetType().Name} does not expose {message.FullName}. A host exposes only requests: "
-                    + "send a request that has a request handler in a module of the app.");
+                    + "send a message that implements IRequest<TResponse>.");
             }
             sends++;
             noSends.Reset();
             return provider;
         }
     }
+
+    static bool IsRequest(Type message) =>
+        message.GetInterfaces().Any(i => i.IsGenericType && i.GetGenericTypeDefinition() == typeof(IRequest<>));
 
     void End() {
         lock (gate) {
