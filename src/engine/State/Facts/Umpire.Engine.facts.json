@@ -2850,34 +2850,6 @@
         },
         {
           "kind": "Expose",
-          "target": "System.Boolean, netstandard",
-          "args": [],
-          "access": "Internal",
-          "member": "IsMSBuildValue(System.String)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.String, netstandard",
-          "args": [],
-          "access": "Internal",
-          "member": "HostPath"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.String, netstandard",
-          "args": [],
-          "access": "Internal",
-          "member": "IsMSBuildValue(System.String)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.String, netstandard",
-          "args": [],
-          "access": "Internal",
-          "member": "MSBuildPrefix"
-        },
-        {
-          "kind": "Expose",
           "target": "System.String, netstandard",
           "args": [],
           "access": "Public",
@@ -2899,12 +2871,7 @@
         },
         {
           "kind": "Use",
-          "target": "Polyfills.Polyfill, Umpire.Engine",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.Collections.Generic.IDictionary`2, netstandard",
+          "target": "System.Collections.Generic.IEnumerable`1, netstandard",
           "args": []
         },
         {
@@ -2914,27 +2881,7 @@
         },
         {
           "kind": "Use",
-          "target": "System.Diagnostics.Process, netstandard",
-          "args": []
-        },
-        {
-          "kind": "Use",
           "target": "System.Diagnostics.ProcessStartInfo, netstandard",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.Environment, netstandard",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.IO.StreamReader, netstandard",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.InvalidOperationException, netstandard",
           "args": []
         },
         {
@@ -2944,17 +2891,12 @@
         },
         {
           "kind": "Use",
-          "target": "System.StringComparison, netstandard",
+          "target": "Umpire.IO.ProcessResult, Umpire.Files",
           "args": []
         },
         {
           "kind": "Use",
-          "target": "System.Threading.Tasks.Task, netstandard",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "Umpire.Engine.Polyfills.PlatformPolyfills, Umpire.Engine",
+          "target": "Umpire.IO.ProcessRunner, Umpire.Files",
           "args": []
         }
       ]
@@ -27124,13 +27066,6 @@
       "relations": []
     },
     {
-      "ref": "System.Collections.Generic.IDictionary`2, netstandard",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
       "ref": "System.Collections.Generic.IEnumerable`1, netstandard",
       "local": false,
       "paths": [],
@@ -27230,13 +27165,6 @@
     },
     {
       "ref": "System.DateTime, netstandard",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
-      "ref": "System.Diagnostics.Process, netstandard",
       "local": false,
       "paths": [],
       "tags": [],
@@ -27460,13 +27388,6 @@
     },
     {
       "ref": "System.IO.Stream, netstandard",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
-      "ref": "System.IO.StreamReader, netstandard",
       "local": false,
       "paths": [],
       "tags": [],
@@ -28192,13 +28113,6 @@
     },
     {
       "ref": "System.Text.RegularExpressions.RegexOptions, netstandard",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
-      "ref": "System.Text.StringBuilder, netstandard",
       "local": false,
       "paths": [],
       "tags": [],
@@ -50391,31 +50305,10 @@
         },
         {
           "kind": "Expose",
-          "target": "System.Collections.Generic.IEnumerable`1, netstandard",
-          "args": [],
-          "access": "Public",
-          "member": "CommandLine(System.Collections.Generic.IEnumerable`1<System.String>)"
-        },
-        {
-          "kind": "Expose",
           "target": "System.IO.Stream, netstandard",
           "args": [],
           "access": "Public",
           "member": "Sha256Hex(System.IO.Stream)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.String, netstandard",
-          "args": [],
-          "access": "Internal",
-          "member": "Quoted(System.String)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.String, netstandard",
-          "args": [],
-          "access": "Public",
-          "member": "CommandLine(System.Collections.Generic.IEnumerable`1<System.String>)"
         },
         {
           "kind": "Expose",
@@ -50443,32 +50336,12 @@
         },
         {
           "kind": "Use",
-          "target": "System.Char, netstandard",
-          "args": []
-        },
-        {
-          "kind": "Use",
           "target": "System.Convert, netstandard",
           "args": []
         },
         {
           "kind": "Use",
-          "target": "System.Int32, netstandard",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.Linq.Enumerable, netstandard",
-          "args": []
-        },
-        {
-          "kind": "Use",
           "target": "System.Security.Cryptography.SHA256, netstandard",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.Text.StringBuilder, netstandard",
           "args": []
         }
       ]
@@ -50538,6 +50411,20 @@
     },
     {
       "ref": "Umpire.IO.PathText, Umpire.Kernels.Definition",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
+    },
+    {
+      "ref": "Umpire.IO.ProcessResult, Umpire.Files",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
+    },
+    {
+      "ref": "Umpire.IO.ProcessRunner, Umpire.Files",
       "local": false,
       "paths": [],
       "tags": [],
