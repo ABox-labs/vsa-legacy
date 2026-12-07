@@ -8024,6 +8024,11 @@
         },
         {
           "kind": "Use",
+          "target": "Umpire.Config.RootConfig, Umpire.Kernels.Definition",
+          "args": []
+        },
+        {
+          "kind": "Use",
           "target": "Umpire.IO.IgnoredFolders, Umpire.Kernels.Definition",
           "args": []
         }
@@ -13857,13 +13862,6 @@
           "target": "System.String, netstandard",
           "args": [],
           "access": "Internal",
-          "member": "CarriageReturn"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.String, netstandard",
-          "args": [],
-          "access": "Internal",
           "member": "FlagOf(System.Collections.Generic.IEnumerable`1<System.Reflection.CustomAttributeData>,System.String)"
         },
         {
@@ -14172,6 +14170,11 @@
         {
           "kind": "Use",
           "target": "Umpire.Architecture.ITag, Umpire.Architecture",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "Umpire.Files.TextFile, Umpire.Files",
           "args": []
         },
         {
@@ -45269,6 +45272,11 @@
           "kind": "Use",
           "target": "System.UnauthorizedAccessException, netstandard",
           "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "Umpire.Files.TextFile, Umpire.Files",
+          "args": []
         }
       ]
     },
@@ -46249,13 +46257,6 @@
           "target": "System.String, netstandard",
           "args": [],
           "access": "Internal",
-          "member": "CarriageReturn"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.String, netstandard",
-          "args": [],
-          "access": "Internal",
           "member": "Definition(System.String)"
         },
         {
@@ -46271,13 +46272,6 @@
           "args": [],
           "access": "Internal",
           "member": "InnerConfigs()"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.String, netstandard",
-          "args": [],
-          "access": "Internal",
-          "member": "LineFeed"
         },
         {
           "kind": "Expose",
@@ -46526,6 +46520,11 @@
         {
           "kind": "Use",
           "target": "Umpire.Engine.Polyfills.PlatformPolyfills, Umpire.Engine",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "Umpire.Files.TextFile, Umpire.Files",
           "args": []
         },
         {
@@ -50504,6 +50503,13 @@
     },
     {
       "ref": "Umpire.Engine.Versions.VersionSlots, Umpire.Engine.Versions",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
+    },
+    {
+      "ref": "Umpire.Files.TextFile, Umpire.Files",
       "local": false,
       "paths": [],
       "tags": [],
