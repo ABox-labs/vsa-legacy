@@ -461,7 +461,7 @@
         },
         {
           "kind": "Implements",
-          "target": "Umpire.Vsa.Contracts.Requests.IRequest`1, Umpire.Vsa.Contracts.Requests",
+          "target": "Umpire.Messages.Contracts.IRequest`1, Umpire.Messages.Contracts",
           "args": [
             "SampleApp.Features.SampleModule.Slices.GetStatus.GetStatusResponse, SampleApp"
           ]
@@ -651,7 +651,7 @@
         },
         {
           "kind": "Implements",
-          "target": "Umpire.Vsa.Contracts.Requests.IRequest`1, Umpire.Vsa.Contracts.Requests",
+          "target": "Umpire.Messages.Contracts.IRequest`1, Umpire.Messages.Contracts",
           "args": [
             "SampleApp.Features.SampleModule.Slices.SampleAction.SampleActionResponse, SampleApp"
           ]
@@ -1512,6 +1512,13 @@
       "relations": []
     },
     {
+      "ref": "Umpire.Messages.Contracts.IRequest`1, Umpire.Messages.Contracts",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
+    },
+    {
       "ref": "Umpire.Messages.Contracts.Result`1, Umpire.Messages.Contracts",
       "local": false,
       "paths": [],
@@ -1540,13 +1547,6 @@
     },
     {
       "ref": "Umpire.Vsa.Contracts.Commands.ICommand`1, Umpire.Vsa.Contracts.Commands",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
-      "ref": "Umpire.Vsa.Contracts.Requests.IRequest`1, Umpire.Vsa.Contracts.Requests",
       "local": false,
       "paths": [],
       "tags": [],

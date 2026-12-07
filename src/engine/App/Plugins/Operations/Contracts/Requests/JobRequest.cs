@@ -1,5 +1,6 @@
 namespace Operations.Contracts.Requests;
 
+using Umpire.Messages.Contracts;
 using Operations.Domain.Shared;
 using Umpire.Vsa.Contracts.Requests;
 

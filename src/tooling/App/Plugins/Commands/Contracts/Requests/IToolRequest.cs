@@ -1,5 +1,6 @@
 namespace Umpire.Cli.Plugins.Commands.Contracts.Requests;
 
+using Umpire.Messages.Contracts;
 using Umpire.Cli.Plugins.Commands.Domain.Shared;
 using Umpire.Vsa.Contracts.Requests;
 

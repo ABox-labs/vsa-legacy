@@ -1,5 +1,6 @@
 namespace Jobs.Slices.CompileJob;
 
+using Umpire.Messages.Contracts;
 using Facts.Domain.Shared.Compile;
 using Umpire.Vsa.Contracts.Requests;
 

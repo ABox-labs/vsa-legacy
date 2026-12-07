@@ -1,5 +1,6 @@
 namespace Umpire.Vsa.Handlers.Requests;
 
+using Umpire.Messages.Contracts;
 using Microsoft.Extensions.DependencyInjection;
 using Umpire.Vsa.Contracts.Requests;
 using Umpire.Messages.Handlers;

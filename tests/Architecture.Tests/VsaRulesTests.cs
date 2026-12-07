@@ -1,5 +1,6 @@
 namespace EngineCore.Tests;
 
+using Umpire.Messages.Contracts;
 using Umpire.Architecture;
 using global::Tests.Shared;
 using Umpire.Kernels.Blocks;
@@ -30,7 +31,7 @@ public sealed class VsaRulesTests {
         Assert.That(owners, Is.EqualTo(new[] { part }));
     }
 
-    [TestCase(typeof(Umpire.Vsa.Contracts.Requests.IRequest<>))]
+    [TestCase(typeof(Umpire.Messages.Contracts.IRequest<>))]
     [TestCase(typeof(Umpire.Vsa.Contracts.Requests.IResponse))]
     public void The_request_bases_bind_to_the_request_contracts(Type requestBase) {
         var owners = Resolved.Parts.Where(p => p.Types.Contains(requestBase)).Select(p => p.Name).Distinct();

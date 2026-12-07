@@ -1,5 +1,6 @@
 namespace Umpire.Vsa.Definition;
 
+using Umpire.Messages.Contracts;
 using Umpire.Architecture;
 using Umpire.Vsa.Contracts.Commands;
 using Umpire.Vsa.Contracts.Events;

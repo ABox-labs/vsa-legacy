@@ -1,5 +1,6 @@
 namespace Rules.Tests;
 
+using Umpire.Messages.Contracts;
 using Microsoft.Extensions.DependencyInjection;
 using Resources;
 using Resources.Domain;
