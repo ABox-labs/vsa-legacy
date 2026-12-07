@@ -36,8 +36,7 @@ public sealed class EngineConsoleHost : ConsoleHost {
     protected override void Configure(IServiceCollection services, AppTypes types) {
         base.Configure(services, types);
         services.AddSingleton<IFactSource<DefinitionQuery, IDefinitionLoader>, DefinitionSource>();
-        services.Replace(ServiceDescriptor.Singleton<IOperationConverter>(
-            RequestConverter.Of(types, IsJobRequest)));
+        services.Replace(ServiceDescriptor.Singleton(RequestCatalog.Of(types, IsJobRequest)));
     }
 
     static bool IsJobRequest(Type request) {

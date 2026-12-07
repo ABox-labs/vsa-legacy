@@ -911,19 +911,6 @@
       "relations": []
     },
     {
-      "ref": "Umpire.Kernels.IOperationConverter, Umpire",
-      "local": true,
-      "paths": [
-        "/_/framework/Kernel/Operations/IOperationConverter.cs"
-      ],
-      "tags": [
-        "kind:interface",
-        "visibility:public",
-        "abstract"
-      ],
-      "relations": []
-    },
-    {
       "ref": "Umpire.Kernels.ISettingsProvider, Umpire",
       "local": true,
       "paths": [
@@ -1283,42 +1270,67 @@
       ]
     },
     {
-      "ref": "Umpire.Kernels.Operation, Umpire",
+      "ref": "Umpire.Kernels.RequestBinder, Umpire",
       "local": true,
       "paths": [
-        "/_/framework/Kernel/Operations/Operation.cs"
+        "/_/framework/Kernel/Requests/RequestBinder.cs"
       ],
       "tags": [
         "kind:class",
-        "visibility:public",
-        "sealed",
-        "record"
+        "visibility:internal",
+        "sealed"
       ],
       "relations": [
         {
           "kind": "Base",
           "target": "System.Object, netstandard",
           "args": []
-        },
+        }
+      ]
+    },
+    {
+      "ref": "Umpire.Kernels.RequestCatalog, Umpire",
+      "local": true,
+      "paths": [
+        "/_/framework/Kernel/Requests/RequestCatalog.cs"
+      ],
+      "tags": [
+        "kind:class",
+        "visibility:public",
+        "sealed"
+      ],
+      "relations": [
         {
-          "kind": "Implements",
-          "target": "System.IEquatable`1, netstandard",
-          "args": [
-            "Umpire.Kernels.Operation, Umpire"
-          ]
-        },
-        {
-          "kind": "Use",
-          "target": "Umpire.Kernels.Operation, Umpire",
+          "kind": "Base",
+          "target": "System.Object, netstandard",
           "args": []
         }
       ]
     },
     {
-      "ref": "Umpire.Kernels.OperationSends, Umpire",
+      "ref": "Umpire.Kernels.RequestCatalogServiceCollectionExtensions, Umpire",
       "local": true,
       "paths": [
-        "/_/framework/Kernel/Operations/OperationSends.cs"
+        "/_/framework/Kernel/Requests/RequestCatalogServiceCollectionExtensions.cs"
+      ],
+      "tags": [
+        "kind:class",
+        "visibility:public",
+        "static"
+      ],
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "System.Object, netstandard",
+          "args": []
+        }
+      ]
+    },
+    {
+      "ref": "Umpire.Kernels.RequestNames, Umpire",
+      "local": true,
+      "paths": [
+        "/_/framework/Kernel/Requests/RequestNames.cs"
       ],
       "tags": [
         "kind:class",

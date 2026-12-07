@@ -76,7 +76,7 @@ public sealed class JobTests {
             using var scope = services.CreateScope();
 
             var result = await scope.ServiceProvider.SendAsync(
-                new Operation("jobs/build", new Dictionary<string, string?> { ["project"] = root, ["bin"] = root, ["mode"] = mode.ToString() }));
+                "jobs/build", new Dictionary<string, string?> { ["project"] = root, ["bin"] = root, ["mode"] = mode.ToString() });
 
             Assert.That(result.Value, Is.InstanceOf<BuildJobReport>());
             Assert.That(ConsoleReport.Of((JobReport)result.Value!).ExitCode, Is.EqualTo(exitCode));
@@ -128,7 +128,7 @@ public sealed class JobTests {
         try {
             var services = HostBuilds.Build(host, new EngineApp(), RunEngineTests.EngineModules());
 
-            var names = services.GetRequiredService<IOperationConverter>().Names;
+            var names = services.GetRequiredService<RequestCatalog>().Names;
 
             Assert.That(names, Is.EquivalentTo(new[] { "jobs/build", "jobs/bundle", "jobs/check" }));
         } finally {

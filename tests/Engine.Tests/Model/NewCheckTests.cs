@@ -53,7 +53,7 @@ public sealed class NewCheckTests {
         if (findings is not null) {
             values["findings"] = findings;
         }
-        var result = await scope.ServiceProvider.SendAsync(new Operation("jobs/check", values));
+        var result = await scope.ServiceProvider.SendAsync("jobs/check", values);
         Assert.That(result.Error, Is.Null, result.Error?.Message);
         return (JobReport)result.Value!;
     }

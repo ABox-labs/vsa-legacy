@@ -8,6 +8,7 @@ public class LocalHost : AppHost {
     readonly object gate = new();
     readonly ManualResetEventSlim noSends = new(initialState: true);
     IServiceScope? scope;
+    RequestCatalog? catalog;
     int sends;
 
     // The provider of the one app scope: the scope that SendAsync and the events use. Null before Start and after
@@ -25,6 +26,7 @@ public class LocalHost : AppHost {
         lock (gate) {
             ended = scope;
             scope = null;
+            catalog = null;
         }
         ended?.ServiceProvider.GetService<Bus>()?.CancelPosts();
         if (!HostWork.IsCurrent) {
@@ -47,16 +49,6 @@ public class LocalHost : AppHost {
         }
     }
 
-    internal async Task<IMessageResult> SendOperationAsync(Operation operation, CancellationToken ct) {
-        var provider = Begin(null);
-        try {
-            HostWork.MarkCurrentFlow();
-            return await provider.SendAsync(operation, ct).ConfigureAwait(false);
-        } finally {
-            End();
-        }
-    }
-
     protected override void Start(IServiceProvider services, AppStop stop) {
         var started = services.CreateScope();
         if (started.ServiceProvider.GetService<ScopeContext>() is { } scopeContext) {
@@ -64,26 +56,24 @@ public class LocalHost : AppHost {
         }
         started.ServiceProvider.JoinRouter();
         lock (gate) {
+            catalog = services.GetService<RequestCatalog>();
             scope = started;
         }
     }
 
-    IServiceProvider Begin(Type? message) {
+    IServiceProvider Begin(Type message) {
         lock (gate) {
             var provider = scope?.ServiceProvider ?? throw LocalHostApps.NotRunning(GetType().Name);
-            if (message is not null && !IsRequest(message)) {
+            if (catalog?.Has(message) != true) {
                 throw new InvalidOperationException(
                     $"{GetType().Name} does not expose {message.FullName}. A host exposes only requests: "
-                    + "send a message that implements IRequest<TResponse>.");
+                    + "send a request that has a handler in a module of the app.");
             }
             sends++;
             noSends.Reset();
             return provider;
         }
     }
-
-    static bool IsRequest(Type message) =>
-        message.GetInterfaces().Any(i => i.IsGenericType && i.GetGenericTypeDefinition() == typeof(IRequest<>));
 
     void End() {
         lock (gate) {

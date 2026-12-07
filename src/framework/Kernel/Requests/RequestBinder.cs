@@ -1,4 +1,4 @@
-namespace Umpire.Vsa.Composition;
+namespace Umpire.Kernels;
 
 using System.ComponentModel;
 using System.Globalization;

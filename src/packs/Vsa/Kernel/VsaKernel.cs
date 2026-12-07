@@ -13,6 +13,6 @@ public class VsaKernel : Kernel {
         services.AddEventHandlers(typeof(Presenter));
         services.AddCommandHandlers();
         services.AddPresenters(types);
-        services.AddRequestConverter(types);
+        services.AddRequestCatalog(types);
     }
 }

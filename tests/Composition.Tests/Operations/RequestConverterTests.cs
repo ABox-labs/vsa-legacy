@@ -3,19 +3,18 @@ namespace Composition.Tests.Operations.Shop;
 using Microsoft.Extensions.DependencyInjection;
 using Umpire.Kernels;
 using Umpire.Messages.Contracts;
-using Umpire.Vsa.Composition;
 using Umpire.Vsa.Contracts.Commands;
 using Umpire.Vsa.Contracts.Requests;
 using Umpire.Vsa.Handlers.Requests;
 
 public sealed class RequestConverterTests {
-    static readonly RequestConverter Converter = RequestConverter.Of(new AppTypes(new FixedModules(new ShopModule())));
+    static readonly RequestCatalog Catalog = RequestCatalog.Of(new AppTypes(new FixedModules(new ShopModule())));
 
     [Test]
     public void The_full_name_binds_each_value_to_the_request() {
         var item = Guid.NewGuid();
 
-        var result = Converter.Convert(Op("shop/buy", ("item", item.ToString()), ("count", "3"), ("colors", "red, blue"), ("size", "Large")));
+        var result = Bind("shop/buy", ("item", item.ToString()), ("count", "3"), ("colors", "red, blue"), ("size", "Large"));
 
         Assert.That(result.Value, Is.EqualTo(new BuyRequest(item, 3, Colors.Red | Colors.Blue, Size.Large)));
     }
@@ -24,21 +23,21 @@ public sealed class RequestConverterTests {
     public void A_unique_short_name_and_a_default_value_work() {
         var item = Guid.NewGuid();
 
-        var result = Converter.Convert(Op("buy", ("Item", item.ToString()), ("colors", "red")));
+        var result = Bind("buy", ("Item", item.ToString()), ("colors", "red"));
 
         Assert.That(result.Value, Is.EqualTo(new BuyRequest(item, 1, Colors.Red, null)));
     }
 
     [Test]
     public void A_null_value_gives_null() {
-        var result = Converter.Convert(Op("shop/buy", ("item", Guid.Empty.ToString()), ("colors", "red"), ("size", null)));
+        var result = Bind("shop/buy", ("item", Guid.Empty.ToString()), ("colors", "red"), ("size", null));
 
         Assert.That(((BuyRequest)result.Value).Size, Is.Null);
     }
 
     [Test]
     public void A_missing_value_with_no_default_is_not_valid() {
-        var result = Converter.Convert(Op("shop/buy", ("colors", "red")));
+        var result = Bind("shop/buy", ("colors", "red"));
 
         Assert.That(result.Error?.Code, Is.EqualTo("request.not_valid"));
         Assert.That(result.Error?.Message, Is.EqualTo("BuyRequest needs the value 'Item'."));
@@ -50,7 +49,7 @@ public sealed class RequestConverterTests {
     public void A_value_that_does_not_convert_is_not_valid(string key, string text) {
         var values = new Dictionary<string, string?> { ["item"] = Guid.Empty.ToString(), ["colors"] = "red", [key] = text };
 
-        var result = Converter.Convert(new Operation("shop/buy", values));
+        var result = Catalog.Bind("shop/buy", values);
 
         Assert.That(result.Error?.Code, Is.EqualTo("request.not_valid"));
         Assert.That(result.Error?.Message, Does.Contain($"'{key}'").IgnoreCase);
@@ -58,7 +57,7 @@ public sealed class RequestConverterTests {
 
     [Test]
     public void A_null_for_a_value_type_is_not_valid() {
-        var result = Converter.Convert(Op("shop/buy", ("item", null), ("colors", "red")));
+        var result = Bind("shop/buy", ("item", null), ("colors", "red"));
 
         Assert.That(result.Error?.Code, Is.EqualTo("request.not_valid"));
         Assert.That(result.Error?.Message, Does.Contain("must not be null"));
@@ -66,7 +65,7 @@ public sealed class RequestConverterTests {
 
     [Test]
     public void A_value_with_no_text_form_is_not_valid() {
-        var result = Converter.Convert(Op("shop/tag", ("tags", "[\"a\",\"b\"]")));
+        var result = Bind("shop/tag", ("tags", "[\"a\",\"b\"]"));
 
         Assert.That(result.Error?.Code, Is.EqualTo("request.not_valid"));
         Assert.That(result.Error?.Message, Does.Contain("has no conversion from text"));
@@ -74,45 +73,45 @@ public sealed class RequestConverterTests {
 
     [Test]
     public void Two_requests_with_one_name_fail_only_when_a_caller_uses_that_name() {
-        var result = Converter.Convert(Op("shop/twin"));
+        var result = Bind("shop/twin");
 
-        Assert.That(result.Error?.Code, Is.EqualTo(RequestConverter.AmbiguousCode));
-        Assert.That(Converter.Convert(Op("shop/buy", ("item", Guid.Empty.ToString()))).IsSuccess, Is.True);
+        Assert.That(result.Error?.Code, Is.EqualTo(RequestCatalog.AmbiguousCode));
+        Assert.That(Bind("shop/buy", ("item", Guid.Empty.ToString())).IsSuccess, Is.True);
     }
 
     [Test]
     public void A_handler_of_an_abstract_request_accepts_each_derived_request() {
-        Assert.That(Converter.Accepts(typeof(ShapeRequest)), Is.True);
-        Assert.That(Converter.Accepts(typeof(CircleRequest)), Is.True);
-        Assert.That(Converter.Names, Does.Not.Contain("shop/shape"));
+        Assert.That(Catalog.Has(typeof(ShapeRequest)), Is.True);
+        Assert.That(Catalog.Has(typeof(CircleRequest)), Is.True);
+        Assert.That(Catalog.Names, Does.Not.Contain("shop/shape"));
     }
 
     [Test]
     public void An_unknown_name_is_not_found_and_lists_the_names() {
-        var result = Converter.Convert(Op("shop/steal"));
+        var result = Bind("shop/steal");
 
-        Assert.That(result.Error?.Code, Is.EqualTo("operation.not_found"));
+        Assert.That(result.Error?.Code, Is.EqualTo("request.not_found"));
         Assert.That(result.Error?.Message, Does.Contain("shop/buy"));
     }
 
     [Test]
     public void The_converter_accepts_only_requests() {
-        Assert.That(Converter.Accepts(typeof(BuyRequest)), Is.True);
-        Assert.That(Converter.Accepts(typeof(RestockCommand)), Is.False);
-        Assert.That(Converter.Names, Does.Contain("shop/buy"));
+        Assert.That(Catalog.Has(typeof(BuyRequest)), Is.True);
+        Assert.That(Catalog.Has(typeof(RestockCommand)), Is.False);
+        Assert.That(Catalog.Names, Does.Contain("shop/buy"));
     }
 
     [Test]
     public async Task An_operation_with_no_converter_gives_an_error() {
         using var services = new ServiceCollection().BuildServiceProvider();
 
-        var result = await services.SendAsync(Op("shop/buy"));
+        var result = await services.SendAsync("shop/buy", new Dictionary<string, string?>());
 
-        Assert.That(result.Error?.Code, Is.EqualTo(OperationSends.NoConverterCode));
+        Assert.That(result.Error?.Code, Is.EqualTo(RequestCatalogServiceCollectionExtensions.NoCatalogCode));
     }
 
-    static Operation Op(string name, params (string Key, string? Value)[] values) =>
-        new(name, values.ToDictionary(v => v.Key, v => v.Value));
+    static Result<object> Bind(string name, params (string Key, string? Value)[] values) =>
+        Catalog.Bind(name, values.ToDictionary(v => v.Key, v => v.Value));
 
     public sealed class ShopModule : Module;
 

@@ -467,7 +467,7 @@
       "relations": []
     },
     {
-      "ref": "Umpire.Kernels.IOperationConverter, Umpire.Kernels",
+      "ref": "Umpire.Kernels.RequestCatalog, Umpire.Kernels",
       "local": false,
       "paths": [],
       "tags": [],
@@ -475,13 +475,6 @@
     },
     {
       "ref": "Umpire.Messages.Contracts.IMessageResult, Umpire.Messages.Contracts",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
-      "ref": "Umpire.Vsa.Composition.RequestConverter, Umpire.Vsa.Composition",
       "local": false,
       "paths": [],
       "tags": [],
@@ -1151,12 +1144,7 @@
         },
         {
           "kind": "Use",
-          "target": "Umpire.Kernels.IOperationConverter, Umpire.Kernels",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "Umpire.Vsa.Composition.RequestConverter, Umpire.Vsa.Composition",
+          "target": "Umpire.Kernels.RequestCatalog, Umpire.Kernels",
           "args": []
         },
         {

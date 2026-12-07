@@ -5,21 +5,7 @@
   "filesWithNoType": [],
   "types": [
     {
-      "ref": "Microsoft.Extensions.DependencyInjection.Extensions.ServiceCollectionDescriptorExtensions, Microsoft.Extensions.DependencyInjection.Abstractions",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
       "ref": "Microsoft.Extensions.DependencyInjection.IServiceCollection, Microsoft.Extensions.DependencyInjection.Abstractions",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
-      "ref": "Microsoft.Extensions.DependencyInjection.ServiceDescriptor, Microsoft.Extensions.DependencyInjection.Abstractions",
       "local": false,
       "paths": [],
       "tags": [],
@@ -8075,21 +8061,7 @@
           "target": "System.Boolean, System.Runtime",
           "args": [],
           "access": "Public",
-          "member": "Accepts(System.Type)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Boolean, System.Runtime",
-          "args": [],
-          "access": "Public",
           "member": "CancelsOnSignal(System.Collections.Generic.IReadOnlyList`1<System.String>)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Collections.Generic.IReadOnlyCollection`1, System.Runtime",
-          "args": [],
-          "access": "Public",
-          "member": "Names"
         },
         {
           "kind": "Expose",
@@ -8131,21 +8103,7 @@
           "target": "System.Collections.Generic.IReadOnlyList`1, System.Runtime",
           "args": [],
           "access": "Public",
-          "member": "LineOf(Umpire.Kernels.Operation)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Collections.Generic.IReadOnlyList`1, System.Runtime",
-          "args": [],
-          "access": "Public",
           "member": "Of(System.Collections.Generic.IReadOnlyList`1<System.Type>)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Collections.Generic.IReadOnlyList`1, System.Runtime",
-          "args": [],
-          "access": "Public",
-          "member": "OperationOf(System.Collections.Generic.IReadOnlyList`1<System.String>)"
         },
         {
           "kind": "Expose",
@@ -8179,13 +8137,6 @@
           "kind": "Expose",
           "target": "System.String, System.Runtime",
           "args": [],
-          "access": "Internal",
-          "member": "KeyOf(Umpire.Cli.Plugins.Commands.Domain.Shared.CommandForm)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.String, System.Runtime",
-          "args": [],
           "access": "Public",
           "member": "CancelsOnSignal(System.Collections.Generic.IReadOnlyList`1<System.String>)"
         },
@@ -8195,27 +8146,6 @@
           "args": [],
           "access": "Public",
           "member": "Help"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.String, System.Runtime",
-          "args": [],
-          "access": "Public",
-          "member": "LineOf(Umpire.Kernels.Operation)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.String, System.Runtime",
-          "args": [],
-          "access": "Public",
-          "member": "Names"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.String, System.Runtime",
-          "args": [],
-          "access": "Public",
-          "member": "OperationOf(System.Collections.Generic.IReadOnlyList`1<System.String>)"
         },
         {
           "kind": "Expose",
@@ -8237,13 +8167,6 @@
           "args": [],
           "access": "Internal",
           "member": "IsToolRequest(System.Type)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Type, System.Runtime",
-          "args": [],
-          "access": "Public",
-          "member": "Accepts(System.Type)"
         },
         {
           "kind": "Expose",
@@ -8284,13 +8207,6 @@
           "kind": "Expose",
           "target": "Umpire.Cli.Plugins.Commands.Domain.Shared.CommandForm, Umpire.Cli",
           "args": [],
-          "access": "Internal",
-          "member": "KeyOf(Umpire.Cli.Plugins.Commands.Domain.Shared.CommandForm)"
-        },
-        {
-          "kind": "Expose",
-          "target": "Umpire.Cli.Plugins.Commands.Domain.Shared.CommandForm, Umpire.Cli",
-          "args": [],
           "access": "Public",
           "member": "Forms"
         },
@@ -8302,37 +8218,13 @@
           "member": "Select(System.Collections.Generic.IReadOnlyList`1<System.String>)"
         },
         {
-          "kind": "Expose",
-          "target": "Umpire.Kernels.Operation, Umpire.Kernels",
-          "args": [],
-          "access": "Public",
-          "member": "LineOf(Umpire.Kernels.Operation)"
-        },
-        {
-          "kind": "Expose",
-          "target": "Umpire.Kernels.Operation, Umpire.Kernels",
-          "args": [],
-          "access": "Public",
-          "member": "OperationOf(System.Collections.Generic.IReadOnlyList`1<System.String>)"
-        },
-        {
           "kind": "Use",
-          "target": "System.Collections.Generic.Dictionary`2, System.Collections",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.Collections.Generic.KeyValuePair`2, System.Runtime",
+          "target": "System.Collections.Generic.IReadOnlyCollection`1, System.Runtime",
           "args": []
         },
         {
           "kind": "Use",
           "target": "System.Func`2, System.Runtime",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.Globalization.CultureInfo, System.Runtime",
           "args": []
         },
         {
@@ -8525,72 +8417,6 @@
       ]
     },
     {
-      "ref": "Umpire.Cli.Host.ToolConverter, Umpire.Cli",
-      "local": true,
-      "paths": [
-        "App/Host/ToolConverter.cs"
-      ],
-      "tags": [
-        "kind:class",
-        "visibility:public",
-        "sealed"
-      ],
-      "relations": [
-        {
-          "kind": "Base",
-          "target": "System.Object, System.Runtime",
-          "args": []
-        },
-        {
-          "kind": "Implements",
-          "target": "Umpire.Kernels.IOperationConverter, Umpire.Kernels",
-          "args": []
-        },
-        {
-          "kind": "Expose",
-          "target": "Umpire.Cli.Host.ToolCommands, Umpire.Cli",
-          "args": [],
-          "access": "Public",
-          "member": ".ctor(Umpire.Cli.Host.ToolCommands)"
-        },
-        {
-          "kind": "Use",
-          "target": "System.Collections.Generic.IReadOnlyCollection`1, System.Runtime",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.Exception, System.Runtime",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.Type, System.Runtime",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "Umpire.Cli.Plugins.Commands.Domain.Shared.UmpireException, Umpire.Cli",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "Umpire.Kernels.Operation, Umpire.Kernels",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "Umpire.Messages.Contracts.Error, Umpire.Messages.Contracts",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "Umpire.Messages.Contracts.Result`1, Umpire.Messages.Contracts",
-          "args": []
-        }
-      ]
-    },
-    {
       "ref": "Umpire.Cli.Host.ToolHost, Umpire.Cli",
       "local": true,
       "paths": [
@@ -8632,14 +8458,7 @@
           "target": "System.Boolean, System.Runtime",
           "args": [],
           "access": "Public",
-          "member": "CancelsOnSignal(Umpire.Kernels.Operation)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Collections.Generic.IReadOnlyCollection`1, System.Runtime",
-          "args": [],
-          "access": "Public",
-          "member": "OperationOf(System.Collections.Generic.IReadOnlyCollection`1<System.String>,System.String[],Umpire.Kernels.HostArguments)"
+          "member": "CancelsOnSignal(System.Object)"
         },
         {
           "kind": "Expose",
@@ -8647,6 +8466,20 @@
           "args": [],
           "access": "Internal",
           "member": "line"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Object, System.Runtime",
+          "args": [],
+          "access": "Public",
+          "member": "CancelsOnSignal(System.Object)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Object, System.Runtime",
+          "args": [],
+          "access": "Public",
+          "member": "RequestOf(Umpire.Kernels.RequestCatalog,System.String[],Umpire.Kernels.HostArguments)"
         },
         {
           "kind": "Expose",
@@ -8667,7 +8500,7 @@
           "target": "System.String, System.Runtime",
           "args": [],
           "access": "Public",
-          "member": "OperationOf(System.Collections.Generic.IReadOnlyCollection`1<System.String>,System.String[],Umpire.Kernels.HostArguments)"
+          "member": "RequestOf(Umpire.Kernels.RequestCatalog,System.String[],Umpire.Kernels.HostArguments)"
         },
         {
           "kind": "Expose",
@@ -8695,30 +8528,25 @@
           "target": "Umpire.Kernels.HostArguments, Umpire.Kernels",
           "args": [],
           "access": "Public",
-          "member": "OperationOf(System.Collections.Generic.IReadOnlyCollection`1<System.String>,System.String[],Umpire.Kernels.HostArguments)"
+          "member": "RequestOf(Umpire.Kernels.RequestCatalog,System.String[],Umpire.Kernels.HostArguments)"
         },
         {
           "kind": "Expose",
-          "target": "Umpire.Kernels.Operation, Umpire.Kernels",
+          "target": "Umpire.Kernels.RequestCatalog, Umpire.Kernels",
           "args": [],
           "access": "Public",
-          "member": "CancelsOnSignal(Umpire.Kernels.Operation)"
+          "member": "RequestOf(Umpire.Kernels.RequestCatalog,System.String[],Umpire.Kernels.HostArguments)"
         },
         {
           "kind": "Expose",
-          "target": "Umpire.Kernels.Operation, Umpire.Kernels",
+          "target": "Umpire.Messages.Contracts.Result`1, Umpire.Messages.Contracts",
           "args": [],
           "access": "Public",
-          "member": "OperationOf(System.Collections.Generic.IReadOnlyCollection`1<System.String>,System.String[],Umpire.Kernels.HostArguments)"
+          "member": "RequestOf(Umpire.Kernels.RequestCatalog,System.String[],Umpire.Kernels.HostArguments)"
         },
         {
           "kind": "Use",
-          "target": "Microsoft.Extensions.DependencyInjection.Extensions.ServiceCollectionDescriptorExtensions, Microsoft.Extensions.DependencyInjection.Abstractions",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "Microsoft.Extensions.DependencyInjection.ServiceDescriptor, Microsoft.Extensions.DependencyInjection.Abstractions",
+          "target": "System.Exception, System.Runtime",
           "args": []
         },
         {
@@ -8728,7 +8556,7 @@
         },
         {
           "kind": "Use",
-          "target": "Umpire.Cli.Host.ToolConverter, Umpire.Cli",
+          "target": "Umpire.Cli.Plugins.Commands.Domain.Shared.UmpireException, Umpire.Cli",
           "args": []
         },
         {
@@ -8738,7 +8566,7 @@
         },
         {
           "kind": "Use",
-          "target": "Umpire.Kernels.IOperationConverter, Umpire.Kernels",
+          "target": "Umpire.Messages.Contracts.Error, Umpire.Messages.Contracts",
           "args": []
         }
       ]
@@ -10383,13 +10211,6 @@
       "relations": []
     },
     {
-      "ref": "Umpire.Kernels.IOperationConverter, Umpire.Kernels",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
       "ref": "Umpire.Kernels.Module, Umpire.Kernels",
       "local": false,
       "paths": [],
@@ -10410,7 +10231,7 @@
       "relations": []
     },
     {
-      "ref": "Umpire.Kernels.Operation, Umpire.Kernels",
+      "ref": "Umpire.Kernels.RequestCatalog, Umpire.Kernels",
       "local": false,
       "paths": [],
       "tags": [],

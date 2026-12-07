@@ -299,7 +299,7 @@ public sealed class RunEngineTests {
             var services = HostBuilds.Build(host, new EngineApp(), EngineModules());
             using var scope = services.CreateScope();
 
-            var result = await scope.ServiceProvider.SendAsync(new Operation("jobs/build", Values(HostArguments.Read(args))));
+            var result = await scope.ServiceProvider.SendAsync("jobs/build", Values(HostArguments.Read(args)));
 
             Assert.That(result.Error, Is.Null, result.Error?.Message);
             var report = (JobReport)result.Value!;

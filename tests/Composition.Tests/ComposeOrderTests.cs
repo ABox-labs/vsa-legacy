@@ -22,7 +22,7 @@ public sealed class ComposeOrderTests {
 
         var types = services.ToList().FindIndex(service => service.ServiceType == typeof(AppTypes));
         var stop = services.ToList().FindIndex(service => service.ServiceType == typeof(AppStop));
-        var requests = services.ToList().FindIndex(service => service.ServiceType == typeof(IOperationConverter));
+        var requests = services.ToList().FindIndex(service => service.ServiceType == typeof(RequestCatalog));
 
         Assert.That(types, Is.LessThan(requests));
         Assert.That(stop, Is.LessThan(requests));
@@ -34,7 +34,7 @@ public sealed class ComposeOrderTests {
         var types = new AppTypes(new FixedModules(), typeof(ComposeOrderTests).Assembly);
         new Composer(new VariantKernel(), types, HostArguments.Empty, []).Compose(services);
 
-        var requests = services.ToList().FindIndex(service => service.ServiceType == typeof(IOperationConverter));
+        var requests = services.ToList().FindIndex(service => service.ServiceType == typeof(RequestCatalog));
         var variant = services.ToList().FindIndex(s => s.ImplementationInstance is Step { Name: "variant" });
 
         Assert.That(requests, Is.LessThan(variant));

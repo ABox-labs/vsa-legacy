@@ -1,7 +1,6 @@
-namespace Umpire.Vsa.Composition;
+namespace Umpire.Kernels;
 
 using System.Reflection;
-using Umpire.Kernels;
 
 public static class RequestNames {
     const string GroupMember = "Group";
