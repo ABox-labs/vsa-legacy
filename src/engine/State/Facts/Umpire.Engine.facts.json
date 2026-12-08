@@ -916,7 +916,7 @@
           "target": "System.Collections.Generic.IEnumerable`1, netstandard",
           "args": [],
           "access": "Internal",
-          "member": "PathsIn(System.String)"
+          "member": "PathsIn(System.Text.Json.Nodes.JsonNode)"
         },
         {
           "kind": "Expose",
@@ -958,7 +958,7 @@
           "target": "System.String, netstandard",
           "args": [],
           "access": "Internal",
-          "member": "FolderOf(System.String,System.String)"
+          "member": "FolderOf(System.String,System.Text.Json.Nodes.JsonNode)"
         },
         {
           "kind": "Expose",
@@ -972,7 +972,28 @@
           "target": "System.String, netstandard",
           "args": [],
           "access": "Internal",
-          "member": "PathsIn(System.String)"
+          "member": "PathsIn(System.Text.Json.Nodes.JsonNode)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, netstandard",
+          "args": [],
+          "access": "Internal",
+          "member": "PathsKey"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, netstandard",
+          "args": [],
+          "access": "Internal",
+          "member": "ProjectFileKey"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, netstandard",
+          "args": [],
+          "access": "Internal",
+          "member": "TypesKey"
         },
         {
           "kind": "Expose",
@@ -997,24 +1018,22 @@
         },
         {
           "kind": "Expose",
-          "target": "System.Text.RegularExpressions.Regex, netstandard",
+          "target": "System.Text.Json.Nodes.JsonNode, System.Text.Json",
           "args": [],
           "access": "Internal",
-          "member": "PathsField"
+          "member": "FolderOf(System.String,System.Text.Json.Nodes.JsonNode)"
         },
         {
           "kind": "Expose",
-          "target": "System.Text.RegularExpressions.Regex, netstandard",
+          "target": "System.Text.Json.Nodes.JsonNode, System.Text.Json",
           "args": [],
           "access": "Internal",
-          "member": "ProjectFileField"
+          "member": "PathsIn(System.Text.Json.Nodes.JsonNode)"
         },
         {
-          "kind": "Expose",
-          "target": "System.Text.RegularExpressions.Regex, netstandard",
-          "args": [],
-          "access": "Internal",
-          "member": "Text"
+          "kind": "Use",
+          "target": "Facts.Infrastructure.Json.JsonFiles, Umpire.Engine",
+          "args": []
         },
         {
           "kind": "Use",
@@ -1068,32 +1087,17 @@
         },
         {
           "kind": "Use",
+          "target": "System.InvalidOperationException, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Use",
           "target": "System.Linq.Enumerable, netstandard",
           "args": []
         },
         {
           "kind": "Use",
-          "target": "System.Text.RegularExpressions.Capture, netstandard",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.Text.RegularExpressions.Group, netstandard",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.Text.RegularExpressions.GroupCollection, netstandard",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.Text.RegularExpressions.Match, netstandard",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.Text.RegularExpressions.RegexOptions, netstandard",
+          "target": "System.Text.Json.Nodes.JsonArray, System.Text.Json",
           "args": []
         },
         {
@@ -1119,6 +1123,11 @@
         {
           "kind": "Use",
           "target": "Umpire.IO.PathText, Umpire.Kernels.Definition",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "Umpire.IO.SafeFile, Umpire.Files",
           "args": []
         }
       ]
@@ -3494,12 +3503,7 @@
         },
         {
           "kind": "Use",
-          "target": "System.Text.Encoding, netstandard",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "Umpire.Engine.Polyfills.PlatformPolyfills, Umpire.Engine",
+          "target": "Umpire.IO.FileHash, Umpire.Files",
           "args": []
         }
       ]
@@ -3702,11 +3706,6 @@
         },
         {
           "kind": "Use",
-          "target": "System.IO.FileStream, netstandard",
-          "args": []
-        },
-        {
-          "kind": "Use",
           "target": "System.IO.IOException, netstandard",
           "args": []
         },
@@ -3717,7 +3716,7 @@
         },
         {
           "kind": "Use",
-          "target": "Umpire.Engine.Polyfills.PlatformPolyfills, Umpire.Engine",
+          "target": "Umpire.IO.FileHash, Umpire.Files",
           "args": []
         }
       ]
@@ -12391,13 +12390,6 @@
           "target": "System.String, netstandard",
           "args": [],
           "access": "Public",
-          "member": "Hash(System.String)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.String, netstandard",
-          "args": [],
-          "access": "Public",
           "member": "IsCurrent(System.String,System.String,System.Int64)"
         },
         {
@@ -12469,27 +12461,7 @@
         },
         {
           "kind": "Use",
-          "target": "System.IO.FileAccess, netstandard",
-          "args": []
-        },
-        {
-          "kind": "Use",
           "target": "System.IO.FileInfo, netstandard",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.IO.FileMode, netstandard",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.IO.FileShare, netstandard",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.IO.FileStream, netstandard",
           "args": []
         },
         {
@@ -12515,16 +12487,6 @@
         {
           "kind": "Use",
           "target": "System.NotSupportedException, netstandard",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.Security.Cryptography.HashAlgorithm, netstandard",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.Security.Cryptography.SHA256, netstandard",
           "args": []
         },
         {
@@ -26975,13 +26937,6 @@
       "relations": []
     },
     {
-      "ref": "Polyfills.SHA256Polyfill, Umpire.Engine",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
       "ref": "System.Action`1, netstandard",
       "local": false,
       "paths": [],
@@ -27157,13 +27112,6 @@
       "relations": []
     },
     {
-      "ref": "System.Convert, netstandard",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
       "ref": "System.DateTime, netstandard",
       "local": false,
       "paths": [],
@@ -27303,13 +27251,6 @@
       "relations": []
     },
     {
-      "ref": "System.IO.FileAccess, netstandard",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
       "ref": "System.IO.FileAttributes, netstandard",
       "local": false,
       "paths": [],
@@ -27331,21 +27272,7 @@
       "relations": []
     },
     {
-      "ref": "System.IO.FileMode, netstandard",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
       "ref": "System.IO.FileNotFoundException, netstandard",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
-      "ref": "System.IO.FileShare, netstandard",
       "local": false,
       "paths": [],
       "tags": [],
@@ -27381,13 +27308,6 @@
     },
     {
       "ref": "System.IO.SearchOption, netstandard",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
-      "ref": "System.IO.Stream, netstandard",
       "local": false,
       "paths": [],
       "tags": [],
@@ -27821,20 +27741,6 @@
       "relations": []
     },
     {
-      "ref": "System.Security.Cryptography.HashAlgorithm, netstandard",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
-      "ref": "System.Security.Cryptography.SHA256, netstandard",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
       "ref": "System.String, netstandard",
       "local": false,
       "paths": [],
@@ -27857,13 +27763,6 @@
     },
     {
       "ref": "System.StringSplitOptions, netstandard",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
-      "ref": "System.Text.Encoding, netstandard",
       "local": false,
       "paths": [],
       "tags": [],
@@ -27948,6 +27847,13 @@
     },
     {
       "ref": "System.Text.Json.JsonValueKind, System.Text.Json",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
+    },
+    {
+      "ref": "System.Text.Json.Nodes.JsonArray, System.Text.Json",
       "local": false,
       "paths": [],
       "tags": [],
@@ -45937,11 +45843,6 @@
         },
         {
           "kind": "Use",
-          "target": "System.Text.Encoding, netstandard",
-          "args": []
-        },
-        {
-          "kind": "Use",
           "target": "System.Text.Json.JsonException, System.Text.Json",
           "args": []
         },
@@ -45977,7 +45878,7 @@
         },
         {
           "kind": "Use",
-          "target": "Umpire.Engine.Polyfills.PlatformPolyfills, Umpire.Engine",
+          "target": "Umpire.IO.FileHash, Umpire.Files",
           "args": []
         },
         {
@@ -46383,11 +46284,6 @@
         },
         {
           "kind": "Use",
-          "target": "System.Text.Encoding, netstandard",
-          "args": []
-        },
-        {
-          "kind": "Use",
           "target": "System.UnauthorizedAccessException, netstandard",
           "args": []
         },
@@ -46433,12 +46329,12 @@
         },
         {
           "kind": "Use",
-          "target": "Umpire.Engine.Polyfills.PlatformPolyfills, Umpire.Engine",
+          "target": "Umpire.Files.TextFile, Umpire.Files",
           "args": []
         },
         {
           "kind": "Use",
-          "target": "Umpire.Files.TextFile, Umpire.Files",
+          "target": "Umpire.IO.FileHash, Umpire.Files",
           "args": []
         },
         {
@@ -50278,73 +50174,6 @@
       "paths": [],
       "tags": [],
       "relations": []
-    },
-    {
-      "ref": "Umpire.Engine.Polyfills.PlatformPolyfills, Umpire.Engine",
-      "local": true,
-      "paths": [
-        "Polyfills~/PlatformPolyfills.cs"
-      ],
-      "tags": [
-        "kind:class",
-        "visibility:internal",
-        "static"
-      ],
-      "relations": [
-        {
-          "kind": "Base",
-          "target": "System.Object, netstandard",
-          "args": []
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Byte, netstandard",
-          "args": [],
-          "access": "Public",
-          "member": "Sha256Hex(System.Byte[])"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.IO.Stream, netstandard",
-          "args": [],
-          "access": "Public",
-          "member": "Sha256Hex(System.IO.Stream)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.String, netstandard",
-          "args": [],
-          "access": "Public",
-          "member": "Sha256Hex(System.Byte[])"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.String, netstandard",
-          "args": [],
-          "access": "Public",
-          "member": "Sha256Hex(System.IO.Stream)"
-        },
-        {
-          "kind": "Use",
-          "target": "Polyfills.Polyfill, Umpire.Engine",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "Polyfills.SHA256Polyfill, Umpire.Engine",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.Convert, netstandard",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.Security.Cryptography.SHA256, netstandard",
-          "args": []
-        }
-      ]
     },
     {
       "ref": "Umpire.Engine.Versions.PackageVersion, Umpire.Engine.Versions",
