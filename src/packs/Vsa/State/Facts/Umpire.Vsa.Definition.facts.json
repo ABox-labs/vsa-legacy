@@ -2,7 +2,7 @@
   "version": 11,
   "id": {"project": "Umpire.Vsa.Definition"},
   "projectFile": "Definition/Umpire.Vsa.Definition.csproj",
-  "references": ["Umpire.Kernels", "Umpire.Messages.Contracts", "Umpire.Vsa", "netstandard"],
+  "references": ["Umpire.Messages", "Umpire.Vsa", "netstandard"],
   "types": [
     {
       "ref": "System.Runtime.CompilerServices.IsExternalInit",
@@ -81,8 +81,8 @@
         "implements System.IEquatable`1@netstandard<Umpire.Vsa.Definition.Layer>",
         "expose:public:'OfTypes' System.Collections.Generic.IReadOnlyList`1@netstandard System.Type@netstandard",
         "use Umpire.Architecture.Concept@Umpire.Architecture",
-        "use Umpire.Messages.Contracts.ICommand`1@Umpire.Messages.Contracts",
-        "use Umpire.Messages.Contracts.IResponse@Umpire.Messages.Contracts",
+        "use Umpire.Messages.Contracts.ICommand`1@Umpire.Messages",
+        "use Umpire.Messages.Contracts.IResponse@Umpire.Messages",
         "use Umpire.Vsa.Definition.Commands+Contracts",
         "use Umpire.Vsa.Definition.Layer"
       ]
@@ -259,8 +259,8 @@
         "implements System.IEquatable`1@netstandard<Umpire.Vsa.Definition.Layer>",
         "expose:public:'OfTypes' System.Collections.Generic.IReadOnlyList`1@netstandard System.Type@netstandard",
         "use Umpire.Architecture.Concept@Umpire.Architecture",
-        "use Umpire.Messages.Handlers.AfterHook`1@Umpire.Kernels",
-        "use Umpire.Messages.Handlers.BeforeHook`1@Umpire.Kernels",
+        "use Umpire.Messages.Handlers.AfterHook`1@Umpire.Messages",
+        "use Umpire.Messages.Handlers.BeforeHook`1@Umpire.Messages",
         "use Umpire.Vsa.Definition.Handler",
         "use Umpire.Vsa.Definition.Hooks",
         "use Umpire.Vsa.Definition.Layer"
@@ -407,8 +407,8 @@
         "use Umpire.Architecture.From@Umpire.Architecture",
         "use Umpire.Architecture.IPartChain@Umpire.Architecture",
         "use Umpire.Architecture.Rule@Umpire.Architecture",
-        "use Umpire.Kernels.KernelParts+Messages@Umpire.Kernels.Definition",
         "use Umpire.Kernels.MessagesParts+Contracts@Umpire.Kernels.Definition",
+        "use Umpire.Kernels.MessagesParts+Handlers@Umpire.Kernels.Definition",
         "use Umpire.Vsa.Definition.Commands+Contracts",
         "use Umpire.Vsa.Definition.Commands+Handlers",
         "use Umpire.Vsa.Definition.Commands",
@@ -454,7 +454,7 @@
         "implements System.IEquatable`1@netstandard<Umpire.Vsa.Definition.Slice+Validators>",
         "expose:public:'OfTypes' System.Collections.Generic.IReadOnlyList`1@netstandard System.Type@netstandard",
         "use Umpire.Architecture.Concept@Umpire.Architecture",
-        "use Umpire.Messages.Handlers.Validator`1@Umpire.Kernels",
+        "use Umpire.Messages.Handlers.Validator`1@Umpire.Messages",
         "use Umpire.Vsa.Definition.Slice+Validators"
       ]
     },
@@ -526,9 +526,9 @@
         "use Umpire.Kernels.Blocks.Module+Settings@Umpire.Kernels.Definition",
         "use Umpire.Kernels.Blocks.Module@Umpire.Kernels.Definition",
         "use Umpire.Kernels.Blocks.Pack@Umpire.Kernels.Definition",
-        "use Umpire.Kernels.KernelParts+Messages@Umpire.Kernels.Definition",
         "use Umpire.Kernels.MessagesComponent@Umpire.Kernels.Definition",
         "use Umpire.Kernels.MessagesParts+Contracts@Umpire.Kernels.Definition",
+        "use Umpire.Kernels.MessagesParts+Handlers@Umpire.Kernels.Definition",
         "use Umpire.Vsa.Definition.Commands+Contracts",
         "use Umpire.Vsa.Definition.Commands+Handlers",
         "use Umpire.Vsa.Definition.Commands",

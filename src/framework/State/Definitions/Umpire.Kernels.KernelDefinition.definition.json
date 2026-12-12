@@ -13,7 +13,6 @@
       "Umpire.Kernels.KernelParts+App@Umpire.Kernels.Definition",
       "Umpire.Kernels.KernelParts+Kernels@Umpire.Kernels.Definition",
       "Umpire.Kernels.KernelParts+Markers@Umpire.Kernels.Definition",
-      "Umpire.Kernels.KernelParts+Messages@Umpire.Kernels.Definition",
       "Umpire.Kernels.KernelParts+Modules@Umpire.Kernels.Definition",
       "Umpire.Kernels.KernelParts+Operations@Umpire.Kernels.Definition",
       "Umpire.Kernels.KernelParts+Scan@Umpire.Kernels.Definition",
@@ -50,11 +49,6 @@
         "concept": "Operations",
         "id": "App:Core:KernelParts.Operations",
         "folder": "Operations"
-      },
-      {
-        "concept": "Messages",
-        "id": "App:Core:KernelParts.Messages",
-        "folder": "Messages"
       },
       {
         "concept": "Modules",

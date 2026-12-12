@@ -1,0 +1,23 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- The message contracts and the message bus. It references no kernel project, so it is a library below the kernel.
+       It is a portable layer, so it targets netstandard2.0. -->
+  <PropertyGroup>
+    <TargetFramework>netstandard2.0</TargetFramework>
+    <Description>The message contracts and the message bus of Umpire.</Description>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Extensions.DependencyInjection.Abstractions" />
+    <PackageReference Include="Microsoft.Extensions.Logging.Abstractions" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="../Config/Umpire.Config.csproj" />
+    <ProjectReference Include="../Types/Umpire.Types.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="Bus.Tests" />
+  </ItemGroup>
+  <!-- The check entry of this block: the engine checks it with this definition when a checked block uses it. -->
+  <ItemGroup>
+    <AssemblyMetadata Include="Umpire.Architecture" Value="Umpire.Kernels.MessagesDefinition, Umpire.Kernels.Definition" />
+  </ItemGroup>
+</Project>

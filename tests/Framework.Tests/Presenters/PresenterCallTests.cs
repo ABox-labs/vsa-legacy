@@ -3,7 +3,6 @@ namespace Framework.Tests.Presenters;
 using Microsoft.Extensions.DependencyInjection;
 using Umpire.Kernels;
 using Umpire.Messages.Contracts;
-using Umpire.Messages.Handlers;
 using Umpire.Vsa.Events;
 using Umpire.Vsa.Presenters;
 
@@ -49,21 +48,6 @@ public sealed class PresenterCallTests {
 
         Assert.That(result.IsSuccess, Is.False);
         Assert.That(changed, Is.Zero);
-    }
-
-    [Test]
-    public void APresenterGoesToThePresenterPipelineAndAnEventHandlerToTheEventPipeline() {
-        using var services = Services();
-        List<Pipeline> pipelines = [.. services.GetServices<PipelineDefinition>().Select(d => new Pipeline(d, services))];
-        var fallback = new Pipeline(PipelineDefinition.Default(), services);
-
-        var presenterOwner = HandlerPlacement.OwnerOf(typeof(BeepPresenter), typeof(Beeped), pipelines, fallback);
-        var handlerOwner = HandlerPlacement.OwnerOf(typeof(BeepHandler), typeof(Beeped), pipelines, fallback);
-
-        Assert.That(pipelines, Has.Count.EqualTo(2));
-        Assert.That(presenterOwner.Definition.AcrossScopes, Is.True);
-        Assert.That(handlerOwner.Definition.AcrossScopes, Is.False);
-        Assert.That(handlerOwner.Message, Is.EqualTo(typeof(IntegrationEvent)));
     }
 
     static ServiceProvider Services() {

@@ -12,7 +12,7 @@ sealed class Core(HostArguments arguments) : Kernel {
         services.AddSingleton(types);
         services.AddTypeScan(types.Scope);
         services.TryAddSingleton<AppStop>();
-        services.TryAddSingleton(_ => MessageChecks.From(UmpireConfig.In(AppContext.BaseDirectory)));
+        services.TryAddSingleton(_ => UmpireConfig.In(AppContext.BaseDirectory).Get<MessageChecks>());
         services.AddBus();
         services.AddSerializer(types);
     }

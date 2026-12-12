@@ -69,7 +69,8 @@ public static class PipelineServiceCollectionExtensions {
         services.TryAddSingleton(provider => new Pipelines(
             provider, provider.GetServices<PipelineDefinition>(), provider.GetRequiredService<BusSettings>()));
         services.TryAddScoped<ScopeContext>();
-        services.TryAddScoped<Bus>();
+        services.TryAddScoped(provider => new Bus(
+            provider, provider.GetRequiredService<Pipelines>(), provider.GetRequiredService<ScopeContext>()));
         services.TryAddScoped<IBus>(provider => provider.GetRequiredService<Bus>());
         services.AddTypesOf(typeof(Validator<>));
         services.AddTypesOf(typeof(BeforeHook<>));

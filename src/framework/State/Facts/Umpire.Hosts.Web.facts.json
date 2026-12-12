@@ -20,7 +20,7 @@
     "System.Runtime.InteropServices",
     "System.Text.Json",
     "System.Threading",
-    "Umpire.Messages.Contracts"
+    "Umpire.Messages"
   ],
   "types": [
     {
@@ -53,9 +53,9 @@
       "relations": [
         "base Microsoft.AspNetCore.Components.Server.Circuits.CircuitHandler@Microsoft.AspNetCore.Components.Server",
         "expose:public:'OnCircuitOpenedAsync(Circuit,CancellationToken)' Microsoft.AspNetCore.Components.Server.Circuits.Circuit@Microsoft.AspNetCore.Components.Server System.Threading.CancellationToken@System.Runtime System.Threading.Tasks.Task@System.Runtime",
-        "expose:public:'.ctor(ScopeContext,IServiceProvider)' System.IServiceProvider@System.ComponentModel Umpire.Messages.Handlers.ScopeContext@Umpire.Kernels",
+        "expose:public:'.ctor(ScopeContext,IServiceProvider)' System.IServiceProvider@System.ComponentModel Umpire.Messages.Handlers.ScopeContext@Umpire.Messages",
         "use System.Threading.SynchronizationContext@System.Threading",
-        "use Umpire.Messages.Handlers.ScopeRouting@Umpire.Kernels"
+        "use Umpire.Messages.Handlers.ScopeRouting@Umpire.Messages"
       ]
     },
     {
@@ -65,9 +65,9 @@
       "relations": [
         "base System.Object@System.Runtime",
         "expose:internal:'Map(WebApplication,String)' Microsoft.AspNetCore.Builder.WebApplication@Microsoft.AspNetCore System.String@System.Runtime System.Void@System.Runtime",
-        "expose:internal:'Admit(HttpContext,Type)' Microsoft.AspNetCore.Http.HttpContext@Microsoft.AspNetCore.Http.Abstractions System.Type@System.Runtime Umpire.Messages.Contracts.Error@Umpire.Messages.Contracts",
+        "expose:internal:'Admit(HttpContext,Type)' Microsoft.AspNetCore.Http.HttpContext@Microsoft.AspNetCore.Http.Abstractions System.Type@System.Runtime Umpire.Messages.Contracts.Error@Umpire.Messages",
         "expose:internal:'Handle(HttpContext)' Microsoft.AspNetCore.Http.HttpContext@Microsoft.AspNetCore.Http.Abstractions Microsoft.AspNetCore.Http.IResult@Microsoft.AspNetCore.Http.Abstractions System.Threading.Tasks.Task`1@System.Runtime",
-        "expose:internal:'Problem(Error)' Microsoft.AspNetCore.Http.IResult@Microsoft.AspNetCore.Http.Abstractions Umpire.Messages.Contracts.Error@Umpire.Messages.Contracts",
+        "expose:internal:'Problem(Error)' Microsoft.AspNetCore.Http.IResult@Microsoft.AspNetCore.Http.Abstractions Umpire.Messages.Contracts.Error@Umpire.Messages",
         "expose:internal:'Methods' System.String@System.Runtime",
         "expose:internal:'NameKey' System.String@System.Runtime",
         "use Microsoft.AspNetCore.Builder.EndpointRouteBuilderExtensions@Microsoft.AspNetCore.Routing",
@@ -87,10 +87,10 @@
         "use System.Text.Json.Nodes.JsonObject@System.Text.Json",
         "use Umpire.Hosts.Web.HttpEffect",
         "use Umpire.Hosts.Web.HttpValues",
-        "use Umpire.Messages.Contracts.ICommand@Umpire.Messages.Contracts",
-        "use Umpire.Messages.Contracts.IMessageResult@Umpire.Messages.Contracts",
-        "use Umpire.Messages.Contracts.Result`1@Umpire.Messages.Contracts",
-        "use Umpire.Messages.Handlers.Bus@Umpire.Kernels",
+        "use Umpire.Messages.Contracts.ICommand@Umpire.Messages",
+        "use Umpire.Messages.Contracts.IMessageResult@Umpire.Messages",
+        "use Umpire.Messages.Contracts.Result`1@Umpire.Messages",
+        "use Umpire.Messages.Handlers.Bus@Umpire.Messages",
         "use Umpire.Serialization.ISerializer@Umpire.Kernels",
         "use Umpire.Serialization.Serialized@Umpire.Kernels",
         "use Umpire.Serialization.SerializerFormats@Umpire.Kernels"
@@ -103,14 +103,14 @@
       "relations": [
         "base System.Object@System.Runtime",
         "expose:internal:'Statics' System.Reflection.BindingFlags@System.Runtime",
-        "expose:internal:'Admit(String,Type)' System.String@System.Runtime System.Type@System.Runtime Umpire.Messages.Contracts.Error@Umpire.Messages.Contracts",
+        "expose:internal:'Admit(String,Type)' System.String@System.Runtime System.Type@System.Runtime Umpire.Messages.Contracts.Error@Umpire.Messages",
         "expose:internal:'EffectMember' System.String@System.Runtime",
         "expose:internal:'MethodOf(Type)' System.String@System.Runtime System.Type@System.Runtime",
         "expose:internal:'WrongMethodCode' System.String@System.Runtime",
         "use Microsoft.AspNetCore.Http.HttpMethods@Microsoft.AspNetCore.Http.Abstractions",
         "use System.Reflection.MemberInfo@System.Runtime",
         "use System.Reflection.PropertyInfo@System.Runtime",
-        "use Umpire.Messages.Contracts.Effect@Umpire.Messages.Contracts"
+        "use Umpire.Messages.Contracts.Effect@Umpire.Messages"
       ]
     },
     {

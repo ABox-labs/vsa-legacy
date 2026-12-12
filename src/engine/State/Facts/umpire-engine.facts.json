@@ -13,7 +13,7 @@
     "Umpire.Architecture",
     "Umpire.Engine",
     "Umpire.Engine.Versions",
-    "Umpire.Messages.Contracts"
+    "Umpire.Messages"
   ],
   "types": [
     {
@@ -141,7 +141,7 @@
         "expose:internal:'mismatch' Operations.Domain.Shared.ReportMode@Umpire.Engine System.Nullable`1@System.Runtime",
         "expose:public:'Exposes(Type)' System.Boolean@System.Runtime System.Type@System.Runtime",
         "expose:public:'Start(IServiceProvider,AppStop)' System.IServiceProvider@System.ComponentModel System.Void@System.Runtime Umpire.Kernels.AppStop@Umpire.Kernels",
-        "expose:public:'ExitCodeOf(IMessageResult)' System.Int32@System.Runtime Umpire.Messages.Contracts.IMessageResult@Umpire.Messages.Contracts",
+        "expose:public:'ExitCodeOf(IMessageResult)' System.Int32@System.Runtime Umpire.Messages.Contracts.IMessageResult@Umpire.Messages",
         "expose:internal:'JobWords' System.String@System.Runtime",
         "expose:public:'.ctor(String[])' System.String@System.Runtime",
         "use Facts.Infrastructure.DefinitionQuery@Umpire.Engine",

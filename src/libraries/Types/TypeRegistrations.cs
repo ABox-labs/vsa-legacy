@@ -12,8 +12,12 @@ sealed class TypeRegistrations(TypesOf types) {
         }
         var registration = new TypeRegistration(baseType, lifetime);
         all.Add(registration);
-        foreach (var found in types.Of(baseType).Where(found => !found.Implementation.IsGenericTypeDefinition)) {
-            Add(services, found.Implementation, lifetime, [new RegisteredService(found.Service, lifetime)]);
+        foreach (var found in types.Of(baseType)) {
+            if (found.Implementation.IsGenericTypeDefinition) {
+                services.TryAdd(new ServiceDescriptor(found.Implementation, found.Implementation, lifetime));
+            } else {
+                Add(services, found.Implementation, lifetime, [new RegisteredService(found.Service, lifetime)]);
+            }
         }
     }
 

@@ -21,6 +21,8 @@ public sealed class Pipelines {
     readonly HandlerSource appTypes;
     readonly BusSettings settings;
     readonly ConcurrentDictionary<Type, ScopeLists> eachPublish = new();
+    readonly Lazy<IReadOnlyList<Type>> handled;
+    readonly ConcurrentDictionary<Type, bool> handles = new();
 
     internal Pipelines(
         IServiceProvider root, IEnumerable<PipelineDefinition> definitions, BusSettings settings) {
@@ -33,6 +35,10 @@ public sealed class Pipelines {
         List<Type> listed = [.. all.SelectMany(d => d.Handlers)];
         listed.Where(h => h.IsGenericTypeDefinition).ToList().ForEach(MessageTypes.CheckOpenHandler);
         appTypes = new HandlerSource([.. (types is null ? [] : MessageTypes.HandlersIn(types)).Concat(listed).Distinct()]);
+        handled = new(() => [.. (types is null ? [] : MessageTypes.HandlersIn(types))
+            .SelectMany(MessageTypes.OfHandler)
+            .SelectMany(OpenFormsOf)
+            .Distinct()]);
         Router = new ScopeRouter(
             root.GetService<ILoggerFactory>()?.CreateLogger("Umpire.Messages.ScopeRouter") ?? NullLogger.Instance);
     }
@@ -75,20 +81,21 @@ public sealed class Pipelines {
         return untypedRuns.GetOrAdd(message.GetType(), UntypedRun)(message, bus, ct);
     }
 
-    internal void CheckStart(MessageChecks checks, Action<MessageCheckLevel, string> report) {
-        var types = root.GetRequiredService<TypesOf>();
-        var known = MessageTypes.MessagesIn(types).ToList();
-        ThrowIfAny(ShapeErrors(types, known));
-        ThrowIfAny(PlanErrors(known, checks, report));
-    }
+    public bool Handles(Type message) =>
+        handles.GetOrAdd(message, type => handled.Value.Any(handledType => MessageTypes.Reaches(type, handledType)));
 
-    static void ThrowIfAny(List<string> errors) {
-        if (errors.Count > 0) {
-            throw new InvalidOperationException(string.Join(Environment.NewLine, errors));
+    public void CheckStart() {
+        if (root.GetService<TypesOf>() is { } types) {
+            StartCheck.Run(this, root, types);
         }
     }
 
-    List<string> ShapeErrors(TypesOf types, List<Type> known) {
+    static IEnumerable<Type> OpenFormsOf(Type message) =>
+        message.IsGenericParameter ? message.GetGenericParameterConstraints()
+        : message.ContainsGenericParameters ? [message.GetGenericTypeDefinition()]
+        : [message];
+
+    internal List<string> ShapeErrors(TypesOf types, List<Type> known) {
         var errors = new List<string>();
         foreach (var handler in appTypes.Closed.Where(types.Scope.InNamespaces)) {
             foreach (var message in MessageTypes.OfHandler(handler)) {
@@ -115,7 +122,7 @@ public sealed class Pipelines {
         return errors;
     }
 
-    List<string> PlanErrors(List<Type> known, MessageChecks checks, Action<MessageCheckLevel, string> report) {
+    internal List<string> PlanErrors(List<Type> known, MessageChecks checks, Action<MessageCheckLevel, string> report) {
         var errors = new List<string>();
         foreach (var message in known) {
             var plan = PlanOf(message);

@@ -11,7 +11,7 @@
     "System.Runtime",
     "Umpire.Architecture",
     "Umpire.Check",
-    "Umpire.Messages.Contracts",
+    "Umpire.Messages",
     "Umpire.Vsa",
     "Umpire.Vsa.Definition"
   ],
@@ -39,7 +39,7 @@
         "base Umpire.Vsa.Testing.Unit.VsaUnitTest@Umpire.Vsa.Testing.Unit",
         "expose:public:'Configure(IServiceCollection)' Microsoft.Extensions.DependencyInjection.IServiceCollection@Microsoft.Extensions.DependencyInjection.Abstractions System.Void@System.Runtime",
         "expose:public:'Failure_of_the_publisher_stops_the_request()' System.Void@System.Runtime",
-        "expose:internal:'bus' Umpire.Messages.Contracts.IBus@Umpire.Messages.Contracts",
+        "expose:internal:'bus' Umpire.Messages.Contracts.IBus@Umpire.Messages",
         "memberAttribute:'Failure_of_the_publisher_stops_the_request' NUnit.Framework.TestAttribute@nunit.framework",
         "use NSubstitute.Arg@NSubstitute",
         "use NSubstitute.ExceptionExtensions.ExceptionExtensions@NSubstitute",
@@ -50,7 +50,7 @@
         "use System.Guid@System.Runtime",
         "use System.Threading.CancellationToken@System.Runtime",
         "use System.TimeoutException@System.Runtime",
-        "use Umpire.Messages.Contracts.Result@Umpire.Messages.Contracts"
+        "use Umpire.Messages.Contracts.Result@Umpire.Messages"
       ]
     },
     {
@@ -76,8 +76,8 @@
         "use System.Linq.Enumerable@System.Linq",
         "use System.String@System.Runtime",
         "use System.Threading.Tasks.Task`1@System.Runtime",
-        "use Umpire.Messages.Contracts.Error@Umpire.Messages.Contracts",
-        "use Umpire.Messages.Contracts.Result`1@Umpire.Messages.Contracts",
+        "use Umpire.Messages.Contracts.Error@Umpire.Messages",
+        "use Umpire.Messages.Contracts.Result`1@Umpire.Messages",
         "use Umpire.Vsa.Infrastructure.InMemoryRepository`2@Umpire.Vsa",
         "use Umpire.Vsa.Testing.Unit.InMemoryRepository`2@Umpire.Vsa.Testing.Unit",
         "use Umpire.Vsa.Testing.Unit.RecordedEvents@Umpire.Vsa.Testing.Unit"
@@ -107,8 +107,8 @@
         "use System.Linq.Enumerable@System.Linq",
         "use System.String@System.Runtime",
         "use System.Threading.Tasks.Task`1@System.Runtime",
-        "use Umpire.Messages.Contracts.Error@Umpire.Messages.Contracts",
-        "use Umpire.Messages.Contracts.Result`1@Umpire.Messages.Contracts",
+        "use Umpire.Messages.Contracts.Error@Umpire.Messages",
+        "use Umpire.Messages.Contracts.Result`1@Umpire.Messages",
         "use Umpire.Vsa.Domain.Entity`1@Umpire.Vsa",
         "use Umpire.Vsa.Infrastructure.InMemoryRepository`2@Umpire.Vsa",
         "use Umpire.Vsa.Testing.Unit.InMemoryRepository`2@Umpire.Vsa.Testing.Unit",

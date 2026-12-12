@@ -42,7 +42,7 @@ public class TestApp<THost>(params Module[] modules) where THost : AppHost, ITes
     public TestBuild Build(params string[] args) {
         var build = Composed(args);
         try {
-            MessageStart.Check(build.Services);
+            build.Services.GetService<Pipelines>()?.CheckStart();
         } catch {
             build.Dispose();
             throw;

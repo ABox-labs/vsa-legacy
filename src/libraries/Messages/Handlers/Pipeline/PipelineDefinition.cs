@@ -1,6 +1,5 @@
 namespace Umpire.Messages.Handlers;
 
-using Umpire.Kernels;
 using Umpire.Messages.Contracts;
 
 sealed record PipelineDefinition(
@@ -9,15 +8,13 @@ sealed record PipelineDefinition(
     IReadOnlyList<Type> Handlers,
     IReadOnlyList<Type> HookBases,
     IReadOnlyList<Type> ValidatorBases,
-    Type Runner) : IDispatchClose {
+    Type Runner) {
     public bool AcrossScopes { get; init; }
     public int Priority { get; init; }
     public TriggerScope? TriggerScope { get; init; }
     public ThrowStop? ThrowStop { get; init; }
     public bool FromOriginal { get; init; }
     public bool Removed { get; init; }
-
-    public IReadOnlyList<Type> ClosedServices => [typeof(IHandler<,>), typeof(IHandler<>), .. ValidatorBases, .. HookBases];
 
     internal static PipelineDefinition Default() =>
         new(typeof(IMessage), [], [], [typeof(BeforeHook<>), typeof(AfterHook<>)], [typeof(Validator<>)], typeof(InlineRunner));

@@ -76,7 +76,7 @@ public sealed class OpenClosingTests {
     }
 
     [Test]
-    public void The_registration_holds_one_closed_type_for_each_key_and_no_generic_definition() {
+    public void The_registration_holds_one_closed_type_for_each_key_and_each_generic_definition_only_as_itself() {
         var services = Composed(new MetersModule());
 
         var handlers = ServicesOf(services, typeof(RequestHandler<,>));
@@ -94,8 +94,27 @@ public sealed class OpenClosingTests {
             typeof(Validator<ChangeMeterRequest<Pressure>>),
             typeof(Validator<ChangeMeterRequest<int>>),
         }));
-        Assert.That(services.Select(d => d.ImplementationType).OfType<Type>(),
-            Has.None.Matches<Type>(t => t.ContainsGenericParameters && t.Assembly == typeof(MetersModule).Assembly));
+        Assert.That(services.Where(d => d.ImplementationType is { ContainsGenericParameters: true } t
+                && t.Assembly == typeof(MetersModule).Assembly),
+            Has.All.Matches<ServiceDescriptor>(d => d.ServiceType == d.ImplementationType));
+    }
+
+    [Test]
+    public void A_found_open_validator_stays_a_scoped_open_descriptor_of_itself() {
+        var services = Composed(new MetersModule());
+        var open = Registered("ChangeMeterValidator`1");
+        var closed = open.MakeGenericType(typeof(Heat));
+        using var provider = services.BuildServiceProvider();
+        using var one = provider.CreateScope();
+        using var two = provider.CreateScope();
+
+        var descriptor = services.Single(d => d.ServiceType == open);
+        var first = one.ServiceProvider.GetRequiredService(closed);
+
+        Assert.That(descriptor.ImplementationType, Is.EqualTo(open));
+        Assert.That(descriptor.Lifetime, Is.EqualTo(ServiceLifetime.Scoped));
+        Assert.That(one.ServiceProvider.GetRequiredService(closed), Is.SameAs(first));
+        Assert.That(two.ServiceProvider.GetRequiredService(closed), Is.Not.SameAs(first));
     }
 
     [TestCase(typeof(MarkedStruct), true)]
@@ -366,30 +385,26 @@ public sealed class OpenClosingTests {
     }
 
     [Test]
-    public void An_open_handler_in_an_app_with_no_registered_pipeline_closes_for_the_default_pipeline() {
-        var services = Composed(new RelayModule());
+    public async Task An_open_handler_in_an_app_with_no_registered_pipeline_closes_at_the_publish_and_runs_in_the_default_pipeline() {
+        using var provider = Composed(new RelayModule()).BuildServiceProvider();
+        using var scope = provider.CreateScope();
 
-        Assert.That(ClosedRelayHandlers(services), Is.EqualTo(new[] { "RelayHandler`1[String]" }));
+        var relay = await scope.ServiceProvider.GetRequiredService<IBus>().Publish(new NameRelay("Ada"), default);
+
+        Assert.That(relay.Value, Is.EqualTo("String Ada"));
     }
 
     [Test]
     public async Task An_open_handler_closes_for_the_default_pipeline_also_next_to_a_registered_pipeline_and_runs_there() {
         var services = Composed(new RelayModule(), s => s.AddPipeline(new PipelineBuilder<IntegrationEvent>()));
-        Assert.That(services.Count(d => d.ImplementationInstance is PipelineDefinition), Is.EqualTo(1));
+        Assert.That(services.Count(d => d.ServiceType.Name == "PipelineDefinition"), Is.EqualTo(1));
         using var provider = services.BuildServiceProvider();
         using var scope = provider.CreateScope();
 
         var relay = await scope.ServiceProvider.GetRequiredService<IBus>().Publish(new NameRelay("Ada"), default);
 
-        Assert.That(ClosedRelayHandlers(services), Is.EqualTo(new[] { "RelayHandler`1[String]" }));
         Assert.That(relay.Value, Is.EqualTo("String Ada"));
     }
-
-    static string[] ClosedRelayHandlers(IServiceCollection services) =>
-        [.. services.Select(d => d.ServiceType)
-            .Where(t => t.IsConstructedGenericType && t.Name == "RelayHandler`1")
-            .Select(t => $"{t.Name}[{string.Join(",", t.GetGenericArguments().Select(a => a.Name))}]")
-            .Distinct()];
 
     static Type Registered(string name) => typeof(MetersModule).Assembly.GetTypes().Single(t => t.Name == name);
 

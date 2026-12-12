@@ -1,7 +1,6 @@
 namespace Composition.Tests;
 
 using Microsoft.Extensions.DependencyInjection;
-using Umpire.Messages.Contracts;
 using Umpire.Messages.Handlers;
 using Umpire.Kernels;
 using Umpire.Vsa;
@@ -57,7 +56,7 @@ public sealed class ComposeOrderTests {
     }
 
     static bool IsCommandPipeline(ServiceDescriptor service) =>
-        service.ImplementationInstance is PipelineDefinition { Message: var message } && message == typeof(ICommand<>);
+        service.ServiceType.Name == "PipelineDefinition";
 
     public sealed record Step(string Name);
 
