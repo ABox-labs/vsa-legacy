@@ -74,6 +74,17 @@ public sealed class OpenClosingTests {
     }
 
     [Test]
+    public void A_kept_open_module_service_gives_one_instance_in_a_list_resolve_of_a_key_type() {
+        using var host = MetersApp().Build();
+        using var scope = host.Services.CreateScope();
+        var log = Registered("MeterLog`1").MakeGenericType(typeof(Heat));
+
+        var all = scope.ServiceProvider.GetServices(log);
+
+        Assert.That(all.Count(), Is.EqualTo(1));
+    }
+
+    [Test]
     public async Task An_open_validator_checks_each_key_that_meets_its_constraints() {
         using var host = MetersApp().Build();
         await using var scope = host.Services.CreateAsyncScope();
