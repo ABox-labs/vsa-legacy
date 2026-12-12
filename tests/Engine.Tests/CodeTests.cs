@@ -114,7 +114,7 @@ public sealed class CodeTests {
     }
 
     static IEnumerable<string> HookCodes() {
-        var targets = File.ReadAllText(Repo.Path("src", "packages", "Umpire", "build", "Umpire.After.targets"));
+        var targets = File.ReadAllText(Repo.Path("packages", "build", "Umpire.After.targets"));
         return Regex.Matches(targets, @"Code=""(UMP03\d{4})""").Select(match => match.Groups[1].Value).Distinct();
     }
 

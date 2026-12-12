@@ -11,7 +11,7 @@
     <IncludeBuildOutput>false</IncludeBuildOutput>
     <SuppressDependenciesWhenPacking>true</SuppressDependenciesWhenPacking>
     <NoWarn>$(NoWarn);NU5128;NU5100</NoWarn>
-    <UmpireRoot>$([MSBuild]::NormalizeDirectory('$(MSBuildThisFileDirectory)', '..', '..', '..'))</UmpireRoot>
+    <UmpireRoot>$([MSBuild]::NormalizeDirectory('$(MSBuildThisFileDirectory)', '..', '..'))</UmpireRoot>
     <UmpireNoAnalyzer>true</UmpireNoAnalyzer>
   </PropertyGroup>
   <ItemGroup>
@@ -26,7 +26,7 @@
   <PropertyGroup>
     <_UmpireEngineProject>$(UmpireRoot)src/engine/Entries/Console/Engine.Console.csproj</_UmpireEngineProject>
     <_UmpireAnalyzerProject>$(UmpireRoot)src/engine/Entries/Analyzer/Engine.Analyzer.csproj</_UmpireAnalyzerProject>
-    <_UmpireEngineProperties>UmpireCheck=false;ArtifactsPath=$(ArtifactsPath)/engine-package;DebugType=embedded;PathMap=$([MSBuild]::NormalizeDirectory('$(UmpireRoot)', 'src'))=/_/</_UmpireEngineProperties>
+    <_UmpireEngineProperties>UmpireCheck=false;ArtifactsPath=$(ArtifactsPath)/engine-package;DebugType=embedded;PathMap=$(UmpireRoot)=/_/</_UmpireEngineProperties>
   </PropertyGroup>
   <Target Name="_UmpireEngineInPackage" BeforeTargets="_GetPackageFiles">
     <!-- The output folder of the entries is new, so they need their own restore. A restore needs its own evaluation. -->

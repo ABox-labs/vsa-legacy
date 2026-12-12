@@ -8,5 +8,5 @@
     <!-- A new app has no central package versions, so each PackageReference of a template gives its version. -->
     <ImportDirectoryPackagesProps>false</ImportDirectoryPackagesProps>
   </PropertyGroup>
-  <Import Project="$(MSBuildThisFileDirectory)../../packages/SourceMode/Umpire.SourceMode.props" />
+  <Import Project="$(MSBuildThisFileDirectory)../../../packages/SourceMode/Umpire.SourceMode.props" />
 </Project>

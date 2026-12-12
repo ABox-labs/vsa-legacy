@@ -6,7 +6,7 @@
        project: source mode runs the engine of the source build (Umpire.After.targets). PackDefinition names the definition
        project of the pack that a package gives, also through the packages that it depends on. -->
   <PropertyGroup>
-    <_UmpireSourceDir>$([MSBuild]::NormalizeDirectory('$(MSBuildThisFileDirectory)', '..', '..'))</_UmpireSourceDir>
+    <_UmpireSourceDir>$([MSBuild]::NormalizeDirectory('$(MSBuildThisFileDirectory)', '..', '..', 'src'))</_UmpireSourceDir>
   </PropertyGroup>
   <ItemGroup>
     <UmpireSourcePackage Include="Umpire" ProjectFile="$(_UmpireSourceDir)framework/Kernel/Core/Umpire.csproj" />

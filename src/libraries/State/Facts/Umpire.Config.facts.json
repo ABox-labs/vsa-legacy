@@ -17,7 +17,7 @@
     },
     {
       "ref": "System.Runtime.CompilerServices.IsExternalInit",
-      "paths": ["../packages/Umpire/build/Polyfills~/IsExternalInit.cs"],
+      "paths": ["../../packages/build/Polyfills~/IsExternalInit.cs"],
       "tags": ["kind:class", "visibility:internal", "static"],
       "relations": [
         "base System.Object@netstandard"

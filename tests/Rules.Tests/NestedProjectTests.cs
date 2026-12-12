@@ -38,7 +38,7 @@ public sealed class NestedProjectTests {
     }
 
     static void WriteApp(string root, int files) {
-        var targets = Repo.Path("src", "packages", "Umpire", "build", "Umpire.After.targets");
+        var targets = Repo.Path("packages", "build", "Umpire.After.targets");
         File.WriteAllText(Path.Combine(root, "Root.csproj"), $"""
             <Project>
               <Import Project="Sdk.props" Sdk="Microsoft.NET.Sdk" />

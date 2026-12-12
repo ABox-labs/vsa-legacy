@@ -5,7 +5,7 @@ public static class LocalFeed {
 
     internal const string FeedPrefix = "f-";
 
-    public static readonly IReadOnlyList<string> PackRoots = ["src"];
+    public static readonly IReadOnlyList<string> PackRoots = ["src", "packages"];
 
     static readonly TimeSpan UnusedFeedLife = TimeSpan.FromHours(2);
 

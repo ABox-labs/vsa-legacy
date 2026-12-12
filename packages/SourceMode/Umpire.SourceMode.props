@@ -9,7 +9,7 @@
   <!-- Each app of this repository is a block: its Directory.Build.props sets UmpireBlock to its folder and then imports this
        file. A block has its own artifacts folder, and its projects are not packages, except the tool (Umpire.Cli). -->
   <PropertyGroup>
-    <UmpireFrameworkSourceDir Condition="'$(UmpireFrameworkSourceDir)' == ''">$([MSBuild]::NormalizeDirectory('$(MSBuildThisFileDirectory)', '..', '..', '..'))</UmpireFrameworkSourceDir>
+    <UmpireFrameworkSourceDir Condition="'$(UmpireFrameworkSourceDir)' == ''">$([MSBuild]::NormalizeDirectory('$(MSBuildThisFileDirectory)', '..', '..'))</UmpireFrameworkSourceDir>
     <ArtifactsPath Condition="'$(UmpireBlock)' != ''">$(UmpireBlock)artifacts</ArtifactsPath>
     <IsPackable Condition="'$(IsPackable)' == ''">false</IsPackable>
   </PropertyGroup>
@@ -21,7 +21,7 @@
     <!-- The apps of this repository also check the recommended .NET rules. The framework projects use the default analysis level. -->
     <AnalysisLevel Condition="'$(AnalysisLevel)' == ''">latest-recommended</AnalysisLevel>
   </PropertyGroup>
-  <Import Project="$(MSBuildThisFileDirectory)../Umpire/build/Umpire.props" Condition="'$(UmpireSourceMode)' == 'true'" />
+  <Import Project="$(MSBuildThisFileDirectory)../build/Umpire.props" Condition="'$(UmpireSourceMode)' == 'true'" />
   <PropertyGroup Condition="'$(UmpireSourceMode)' == 'true'">
     <AfterMicrosoftNETSdkTargets>$(AfterMicrosoftNETSdkTargets);$(MSBuildThisFileDirectory)Umpire.SourceMode.targets</AfterMicrosoftNETSdkTargets>
   </PropertyGroup>

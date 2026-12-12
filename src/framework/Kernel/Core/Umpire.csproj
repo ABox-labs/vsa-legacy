@@ -45,8 +45,8 @@
        polyfills and the architecture check). They are also in buildTransitive/, so a project that gets Umpire through
        another Umpire package gets them too. -->
   <ItemGroup>
-    <None Include="../../../packages/Umpire/build/*" Pack="true" PackagePath="build;buildTransitive" Visible="false" />
-    <None Include="../../../packages/Umpire/build/Polyfills~/*" Pack="true" PackagePath="build/Polyfills~;buildTransitive/Polyfills~" Visible="false" />
+    <None Include="../../../../packages/build/*" Pack="true" PackagePath="build;buildTransitive" Visible="false" />
+    <None Include="../../../../packages/build/Polyfills~/*" Pack="true" PackagePath="build/Polyfills~;buildTransitive/Polyfills~" Visible="false" />
   </ItemGroup>
   <!-- The package depends on the package Umpire.Engine, which holds the analyzer entry of the engine (all Umpire rules about
        code, with their values from .umpireconfig), so each project that references the package Umpire gets the analyzer. The
@@ -54,7 +54,7 @@
        Umpire.SourceMode.targets. The analyzer build and the build of the engine entries in the package Umpire.Engine do not
        pack, so they do not get the reference. -->
   <ItemGroup Condition="'$(_IsPacking)' == 'true' and '$(UmpireAnalyzerBuild)' != 'true'">
-    <ProjectReference Include="../../../packages/Engine/Umpire.Engine.csproj" Private="false" PrivateAssets="none" ExcludeAssets="compile" />
+    <ProjectReference Include="../../../../packages/Engine/Umpire.Engine.csproj" Private="false" PrivateAssets="none" ExcludeAssets="compile" />
   </ItemGroup>
   <!-- NuGet takes the dependencies from the restore. A restore with no _IsPacking (dotnet pack with its no-restore switch)
        has no engine reference, so the package would have no analyzer. -->
