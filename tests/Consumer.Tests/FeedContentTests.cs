@@ -150,7 +150,7 @@ public sealed class FeedContentTests {
     static IReadOnlyList<string> Namespaces(string package) {
         using var nupkg = ZipFile.OpenRead(Path.Combine(LocalFeed.Path, $"{package}.{LocalFeed.Version}.nupkg"));
         using var stream = new MemoryStream();
-        using (var dll = nupkg.GetEntry($"lib/netstandard2.0/{package}.dll")!.Open()) {
+        using (var dll = nupkg.Entries.Single(entry => entry.FullName.StartsWith("lib/", StringComparison.Ordinal) && entry.Name == $"{package}.dll").Open()) {
             dll.CopyTo(stream);
         }
         stream.Position = 0;
