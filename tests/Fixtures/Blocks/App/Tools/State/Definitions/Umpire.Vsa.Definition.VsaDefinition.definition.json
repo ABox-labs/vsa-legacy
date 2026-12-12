@@ -277,7 +277,7 @@
         "concept": "Core",
         "id": "Core",
         "tags": ["block", "block-place"],
-        "folder": "framework/Kernel"
+        "folder": "framework/Kernel/Core"
       },
       {
         "concept": "KernelParts.App",

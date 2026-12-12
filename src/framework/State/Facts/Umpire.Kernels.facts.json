@@ -1,7 +1,7 @@
 {
   "version": 11,
   "id": {"project": "Umpire.Kernels"},
-  "projectFile": "Kernel/Umpire.Kernels.csproj",
+  "projectFile": "Kernel/Core/Umpire.Kernels.csproj",
   "references": [
     "Microsoft.Extensions.DependencyInjection",
     "Microsoft.Extensions.DependencyInjection.Abstractions",
@@ -60,7 +60,7 @@
     },
     {
       "ref": "Umpire.Config.UmpireConfigReads",
-      "paths": ["Kernel/Modules/UmpireConfigReads.cs"],
+      "paths": ["Kernel/Core/Modules/UmpireConfigReads.cs"],
       "tags": ["kind:class", "visibility:public", "static"],
       "relations": [
         "base System.Object@netstandard",
@@ -85,7 +85,7 @@
     },
     {
       "ref": "Umpire.Kernels.App",
-      "paths": ["Kernel/App/App.cs"],
+      "paths": ["Kernel/Core/App/App.cs"],
       "tags": [
         "kind:class",
         "visibility:public",
@@ -153,7 +153,7 @@
     },
     {
       "ref": "Umpire.Kernels.AppAssemblies",
-      "paths": ["Kernel/Scan/AppAssemblies.cs"],
+      "paths": ["Kernel/Core/Scan/AppAssemblies.cs"],
       "tags": ["kind:class", "visibility:internal", "sealed"],
       "relations": [
         "base System.Object@netstandard",
@@ -197,7 +197,7 @@
     },
     {
       "ref": "Umpire.Kernels.AppAssemblies+AssemblyFile",
-      "paths": ["Kernel/Scan/AppAssemblies.cs"],
+      "paths": ["Kernel/Core/Scan/AppAssemblies.cs"],
       "tags": ["kind:class", "visibility:private", "sealed", "record"],
       "relations": [
         "base System.Object@netstandard",
@@ -210,7 +210,7 @@
     },
     {
       "ref": "Umpire.Kernels.AppBuilder`1",
-      "paths": ["Kernel/App/AppBuilder.cs"],
+      "paths": ["Kernel/Core/App/AppBuilder.cs"],
       "tags": [
         "kind:class",
         "visibility:public",
@@ -260,7 +260,7 @@
     },
     {
       "ref": "Umpire.Kernels.AppHost",
-      "paths": ["Kernel/Hosts/AppHost.cs"],
+      "paths": ["Kernel/Core/Hosts/AppHost.cs"],
       "tags": ["kind:class", "visibility:public", "mutable:members:'provider':'claimed':'Args'"],
       "relations": [
         "base System.Object@netstandard",
@@ -294,7 +294,7 @@
     },
     {
       "ref": "Umpire.Kernels.AppSignals",
-      "paths": ["Kernel/Hosts/AppSignals.cs"],
+      "paths": ["Kernel/Core/Hosts/AppSignals.cs"],
       "tags": ["kind:class", "visibility:internal", "sealed"],
       "relations": [
         "base System.Object@netstandard",
@@ -312,7 +312,7 @@
     },
     {
       "ref": "Umpire.Kernels.AppState",
-      "paths": ["Kernel/App/AppState.cs"],
+      "paths": ["Kernel/Core/App/AppState.cs"],
       "tags": ["kind:enum", "visibility:public", "sealed"],
       "relations": [
         "base System.Enum@netstandard",
@@ -326,7 +326,7 @@
     },
     {
       "ref": "Umpire.Kernels.AppStop",
-      "paths": ["Kernel/App/AppStop.cs"],
+      "paths": ["Kernel/Core/App/AppStop.cs"],
       "tags": ["kind:class", "visibility:public", "sealed", "mutable:members:'listener':'exitCode'"],
       "relations": [
         "base System.Object@netstandard",
@@ -339,7 +339,7 @@
     },
     {
       "ref": "Umpire.Kernels.AppTypes",
-      "paths": ["Kernel/Scan/AppTypes.cs"],
+      "paths": ["Kernel/Core/Scan/AppTypes.cs"],
       "tags": [
         "kind:class",
         "visibility:public",
@@ -384,7 +384,7 @@
     },
     {
       "ref": "Umpire.Kernels.App`1",
-      "paths": ["Kernel/App/AppOfTKernel.cs"],
+      "paths": ["Kernel/Core/App/AppOfTKernel.cs"],
       "tags": ["kind:class", "visibility:public", "abstract"],
       "relations": [
         "base Umpire.Kernels.App",
@@ -395,7 +395,7 @@
     },
     {
       "ref": "Umpire.Kernels.Composer",
-      "paths": ["Kernel/App/Composer.cs"],
+      "paths": ["Kernel/Core/App/Composer.cs"],
       "tags": ["kind:class", "visibility:public", "sealed"],
       "relations": [
         "base System.Object@netstandard",
@@ -420,7 +420,7 @@
     },
     {
       "ref": "Umpire.Kernels.Core",
-      "paths": ["Kernel/Core.cs"],
+      "paths": ["Kernel/Core/Core.cs"],
       "tags": ["kind:class", "visibility:internal", "sealed"],
       "relations": [
         "base Umpire.Kernels.Kernel",
@@ -441,7 +441,7 @@
     },
     {
       "ref": "Umpire.Kernels.DefaultLogging",
-      "paths": ["Kernel/DefaultLogging.cs"],
+      "paths": ["Kernel/Core/DefaultLogging.cs"],
       "tags": ["kind:class", "visibility:internal", "static"],
       "relations": [
         "base System.Object@netstandard",
@@ -461,7 +461,7 @@
     },
     {
       "ref": "Umpire.Kernels.FixedModules",
-      "paths": ["Kernel/Modules/FixedModules.cs"],
+      "paths": ["Kernel/Core/Modules/FixedModules.cs"],
       "tags": ["kind:class", "visibility:public", "sealed"],
       "relations": [
         "base System.Object@netstandard",
@@ -479,7 +479,7 @@
     },
     {
       "ref": "Umpire.Kernels.HostArguments",
-      "paths": ["Kernel/Hosts/HostArguments.cs"],
+      "paths": ["Kernel/Core/Hosts/HostArguments.cs"],
       "tags": ["kind:class", "visibility:public", "sealed"],
       "relations": [
         "base System.Object@netstandard",
@@ -500,7 +500,7 @@
     },
     {
       "ref": "Umpire.Kernels.HostStep",
-      "paths": ["Kernel/App/HostStep.cs"],
+      "paths": ["Kernel/Core/App/HostStep.cs"],
       "tags": ["kind:class", "visibility:internal", "sealed"],
       "relations": [
         "base System.Object@netstandard",
@@ -511,7 +511,7 @@
     },
     {
       "ref": "Umpire.Kernels.HostWork",
-      "paths": ["Kernel/Hosts/HostWork.cs"],
+      "paths": ["Kernel/Core/Hosts/HostWork.cs"],
       "tags": ["kind:class", "visibility:internal", "static"],
       "relations": [
         "base System.Object@netstandard",
@@ -523,7 +523,7 @@
     },
     {
       "ref": "Umpire.Kernels.IApp",
-      "paths": ["Kernel/App/IApp.cs"],
+      "paths": ["Kernel/Core/App/IApp.cs"],
       "tags": ["kind:interface", "visibility:public", "abstract"],
       "relations": [
         "expose:public:'Completion' System.Int32@netstandard System.Threading.Tasks.Task`1@netstandard",
@@ -533,7 +533,7 @@
     },
     {
       "ref": "Umpire.Kernels.IAppEntry`1",
-      "paths": ["Kernel/App/IAppEntry.cs"],
+      "paths": ["Kernel/Core/App/IAppEntry.cs"],
       "tags": ["kind:interface", "visibility:public", "abstract"],
       "relations": [
         "use Umpire.Kernels.Kernel"
@@ -541,7 +541,7 @@
     },
     {
       "ref": "Umpire.Kernels.ICompositionStep",
-      "paths": ["Kernel/App/ICompositionStep.cs"],
+      "paths": ["Kernel/Core/App/ICompositionStep.cs"],
       "tags": ["kind:interface", "visibility:public", "abstract"],
       "relations": [
         "expose:public:'Apply(IServiceCollection,AppTypes)' Microsoft.Extensions.DependencyInjection.IServiceCollection@Microsoft.Extensions.DependencyInjection.Abstractions System.Void@netstandard Umpire.Kernels.AppTypes"
@@ -549,7 +549,7 @@
     },
     {
       "ref": "Umpire.Kernels.IModuleProvider",
-      "paths": ["Kernel/Modules/IModuleProvider.cs"],
+      "paths": ["Kernel/Core/Modules/IModuleProvider.cs"],
       "tags": ["kind:interface", "visibility:public", "abstract"],
       "relations": [
         "expose:public:'Modules(ModuleScan)' System.Collections.Generic.IReadOnlyList`1@netstandard Umpire.Kernels.Module Umpire.Kernels.ModuleScan"
@@ -557,7 +557,7 @@
     },
     {
       "ref": "Umpire.Kernels.ISettingsProvider",
-      "paths": ["Kernel/Modules/ISettingsProvider.cs"],
+      "paths": ["Kernel/Core/Modules/ISettingsProvider.cs"],
       "tags": ["kind:interface", "visibility:public", "abstract"],
       "relations": [
         "expose:public:'Get(Module)' Umpire.Kernels.Module"
@@ -565,7 +565,7 @@
     },
     {
       "ref": "Umpire.Kernels.Kernel",
-      "paths": ["Kernel/Kernels/Kernel.cs"],
+      "paths": ["Kernel/Core/Kernels/Kernel.cs"],
       "tags": ["kind:class", "visibility:public"],
       "relations": [
         "base System.Object@netstandard",
@@ -575,7 +575,7 @@
     },
     {
       "ref": "Umpire.Kernels.LocalHost",
-      "paths": ["Kernel/Hosts/LocalHost.cs"],
+      "paths": ["Kernel/Core/Hosts/LocalHost.cs"],
       "tags": ["kind:class", "visibility:public", "mutable:members:'scope':'pipelines':'sends'"],
       "relations": [
         "base Umpire.Kernels.AppHost",
@@ -607,7 +607,7 @@
     },
     {
       "ref": "Umpire.Kernels.MarkedTypes",
-      "paths": ["Kernel/Scan/MarkedTypes.cs"],
+      "paths": ["Kernel/Core/Scan/MarkedTypes.cs"],
       "tags": ["kind:class", "visibility:public", "static"],
       "relations": [
         "base System.Object@netstandard",
@@ -626,7 +626,7 @@
     },
     {
       "ref": "Umpire.Kernels.Module",
-      "paths": ["Kernel/Modules/Module.cs"],
+      "paths": ["Kernel/Core/Modules/Module.cs"],
       "tags": ["kind:class", "visibility:public", "abstract"],
       "relations": [
         "base System.Object@netstandard",
@@ -639,7 +639,7 @@
     },
     {
       "ref": "Umpire.Kernels.ModuleRoot",
-      "paths": ["Kernel/Scan/ModuleRoot.cs"],
+      "paths": ["Kernel/Core/Scan/ModuleRoot.cs"],
       "tags": ["kind:class", "visibility:internal", "sealed", "record"],
       "relations": [
         "base System.Object@netstandard",
@@ -664,7 +664,7 @@
     },
     {
       "ref": "Umpire.Kernels.ModuleScan",
-      "paths": ["Kernel/Scan/ModuleScan.cs"],
+      "paths": ["Kernel/Core/Scan/ModuleScan.cs"],
       "tags": ["kind:class", "visibility:public", "sealed", "mutable:members:'roots'"],
       "relations": [
         "base System.Object@netstandard",
@@ -682,7 +682,7 @@
     },
     {
       "ref": "Umpire.Kernels.ModuleSettings",
-      "paths": ["Kernel/Modules/ModuleSettings.cs"],
+      "paths": ["Kernel/Core/Modules/ModuleSettings.cs"],
       "tags": ["kind:class", "visibility:public", "sealed"],
       "relations": [
         "base System.Object@netstandard",
@@ -697,7 +697,7 @@
     },
     {
       "ref": "Umpire.Kernels.Module`1",
-      "paths": ["Kernel/Modules/ModuleOfTSettings.cs"],
+      "paths": ["Kernel/Core/Modules/ModuleOfTSettings.cs"],
       "tags": ["kind:class", "visibility:public", "abstract"],
       "relations": [
         "base Umpire.Kernels.Module",
@@ -709,7 +709,7 @@
     },
     {
       "ref": "Umpire.Kernels.NoSettings",
-      "paths": ["Kernel/Modules/NoSettings.cs"],
+      "paths": ["Kernel/Core/Modules/NoSettings.cs"],
       "tags": ["kind:class", "visibility:public", "sealed"],
       "relations": [
         "base System.Object@netstandard",
@@ -719,7 +719,7 @@
     },
     {
       "ref": "Umpire.Kernels.OpenDescriptors",
-      "paths": ["Kernel/Kernels/OpenDescriptors.cs"],
+      "paths": ["Kernel/Core/Kernels/OpenDescriptors.cs"],
       "tags": ["kind:class", "visibility:internal", "sealed"],
       "relations": [
         "base System.Object@netstandard",
@@ -776,7 +776,7 @@
     },
     {
       "ref": "Umpire.Kernels.OpenDescriptors+ByReference",
-      "paths": ["Kernel/Kernels/OpenDescriptors.cs"],
+      "paths": ["Kernel/Core/Kernels/OpenDescriptors.cs"],
       "tags": ["kind:class", "visibility:private", "sealed"],
       "relations": [
         "base System.Object@netstandard",
@@ -788,7 +788,7 @@
     },
     {
       "ref": "Umpire.Kernels.OpenDescriptors+ServicePair",
-      "paths": ["Kernel/Kernels/OpenDescriptors.cs"],
+      "paths": ["Kernel/Core/Kernels/OpenDescriptors.cs"],
       "tags": ["kind:struct", "visibility:private", "sealed", "record", "read-only"],
       "relations": [
         "base System.ValueType@netstandard",
@@ -801,7 +801,7 @@
     },
     {
       "ref": "Umpire.Kernels.ScannedModules",
-      "paths": ["Kernel/Modules/ScannedModules.cs"],
+      "paths": ["Kernel/Core/Modules/ScannedModules.cs"],
       "tags": ["kind:class", "visibility:public", "sealed"],
       "relations": [
         "base System.Object@netstandard",
@@ -811,7 +811,7 @@
     },
     {
       "ref": "Umpire.Kernels.ServicesStep",
-      "paths": ["Kernel/App/ServicesStep.cs"],
+      "paths": ["Kernel/Core/App/ServicesStep.cs"],
       "tags": ["kind:class", "visibility:internal", "sealed"],
       "relations": [
         "base System.Object@netstandard",
@@ -822,7 +822,7 @@
     },
     {
       "ref": "Umpire.Kernels.UmpireConfigSettings",
-      "paths": ["Kernel/Modules/UmpireConfigSettings.cs"],
+      "paths": ["Kernel/Core/Modules/UmpireConfigSettings.cs"],
       "tags": ["kind:class", "visibility:public", "sealed"],
       "relations": [
         "base System.Object@netstandard",
@@ -834,7 +834,7 @@
     },
     {
       "ref": "Umpire.Markers.AutoCloseAttribute",
-      "paths": ["Kernel/Markers/AutoCloseAttribute.cs"],
+      "paths": ["Kernel/Core/Markers/AutoCloseAttribute.cs"],
       "tags": ["kind:class", "visibility:public", "sealed"],
       "relations": [
         "base System.Attribute@netstandard",
@@ -846,7 +846,7 @@
     },
     {
       "ref": "Umpire.Serialization.CommandConverter",
-      "paths": ["Kernel/Serialization/CommandConverter.cs"],
+      "paths": ["Kernel/Core/Serialization/CommandConverter.cs"],
       "tags": ["kind:class", "visibility:internal", "sealed"],
       "relations": [
         "base Umpire.Serialization.Converter`1<Umpire.Messages.Contracts.ICommand@Umpire.Messages>",
@@ -858,7 +858,7 @@
     },
     {
       "ref": "Umpire.Serialization.Converter",
-      "paths": ["Kernel/Serialization/Converter.cs"],
+      "paths": ["Kernel/Core/Serialization/Converter.cs"],
       "tags": ["kind:class", "visibility:internal", "abstract"],
       "relations": [
         "base System.Object@netstandard",
@@ -870,7 +870,7 @@
     },
     {
       "ref": "Umpire.Serialization.ConverterBridge",
-      "paths": ["Kernel/Serialization/ConverterBridge.cs"],
+      "paths": ["Kernel/Core/Serialization/ConverterBridge.cs"],
       "tags": ["kind:class", "visibility:internal", "sealed", "mutable:members:'outer'"],
       "relations": [
         "base System.Text.Json.Serialization.JsonConverterFactory@System.Text.Json",
@@ -892,7 +892,7 @@
     },
     {
       "ref": "Umpire.Serialization.ConverterBridge+Field`1",
-      "paths": ["Kernel/Serialization/ConverterBridge.cs"],
+      "paths": ["Kernel/Core/Serialization/ConverterBridge.cs"],
       "tags": ["kind:class", "visibility:private", "sealed"],
       "relations": [
         "base System.Text.Json.Serialization.JsonConverter`1@System.Text.Json",
@@ -912,7 +912,7 @@
     },
     {
       "ref": "Umpire.Serialization.Converter`1",
-      "paths": ["Kernel/Serialization/Converter.cs"],
+      "paths": ["Kernel/Core/Serialization/Converter.cs"],
       "tags": ["kind:class", "visibility:internal"],
       "relations": [
         "base Umpire.Serialization.Converter",
@@ -950,7 +950,7 @@
     },
     {
       "ref": "Umpire.Serialization.Converter`1+KeyedType",
-      "paths": ["Kernel/Serialization/Converter.cs"],
+      "paths": ["Kernel/Core/Serialization/Converter.cs"],
       "tags": ["kind:class", "visibility:private", "sealed", "record"],
       "relations": [
         "base System.Object@netstandard",
@@ -963,7 +963,7 @@
     },
     {
       "ref": "Umpire.Serialization.IFormat",
-      "paths": ["Kernel/Serialization/IFormat.cs"],
+      "paths": ["Kernel/Core/Serialization/IFormat.cs"],
       "tags": ["kind:interface", "visibility:internal", "abstract"],
       "relations": [
         "expose:public:'Read(Object)' System.Object@netstandard System.Text.Json.Nodes.JsonNode@System.Text.Json",
@@ -974,7 +974,7 @@
     },
     {
       "ref": "Umpire.Serialization.ISerializer",
-      "paths": ["Kernel/Serialization/ISerializer.cs"],
+      "paths": ["Kernel/Core/Serialization/ISerializer.cs"],
       "tags": ["kind:interface", "visibility:internal", "abstract"],
       "relations": [
         "expose:public:'Find(String,Func`2<Type,Boolean>)' System.Boolean@netstandard System.Func`2@netstandard System.String@netstandard System.Type@netstandard Umpire.Messages.Contracts.Result`1@Umpire.Messages",
@@ -985,7 +985,7 @@
     },
     {
       "ref": "Umpire.Serialization.JsonFormat",
-      "paths": ["Kernel/Serialization/JsonFormat.cs"],
+      "paths": ["Kernel/Core/Serialization/JsonFormat.cs"],
       "tags": ["kind:class", "visibility:internal", "sealed"],
       "relations": [
         "base System.Object@netstandard",
@@ -1005,7 +1005,7 @@
     },
     {
       "ref": "Umpire.Serialization.Serialized",
-      "paths": ["Kernel/Serialization/Serialized.cs"],
+      "paths": ["Kernel/Core/Serialization/Serialized.cs"],
       "tags": ["kind:class", "visibility:internal", "sealed", "record"],
       "relations": [
         "base System.Object@netstandard",
@@ -1018,7 +1018,7 @@
     },
     {
       "ref": "Umpire.Serialization.Serializer",
-      "paths": ["Kernel/Serialization/Serializer.cs"],
+      "paths": ["Kernel/Core/Serialization/Serializer.cs"],
       "tags": ["kind:class", "visibility:internal", "sealed"],
       "relations": [
         "base System.Object@netstandard",
@@ -1049,7 +1049,7 @@
     },
     {
       "ref": "Umpire.Serialization.SerializerContext",
-      "paths": ["Kernel/Serialization/SerializerContext.cs"],
+      "paths": ["Kernel/Core/Serialization/SerializerContext.cs"],
       "tags": [
         "kind:class",
         "visibility:internal",
@@ -1069,7 +1069,7 @@
     },
     {
       "ref": "Umpire.Serialization.SerializerErrors",
-      "paths": ["Kernel/Serialization/SerializerErrors.cs"],
+      "paths": ["Kernel/Core/Serialization/SerializerErrors.cs"],
       "tags": ["kind:class", "visibility:internal", "static"],
       "relations": [
         "base System.Object@netstandard",
@@ -1085,7 +1085,7 @@
     },
     {
       "ref": "Umpire.Serialization.SerializerFormats",
-      "paths": ["Kernel/Serialization/SerializerFormats.cs"],
+      "paths": ["Kernel/Core/Serialization/SerializerFormats.cs"],
       "tags": ["kind:class", "visibility:internal", "static"],
       "relations": [
         "base System.Object@netstandard",
@@ -1098,7 +1098,7 @@
     },
     {
       "ref": "Umpire.Serialization.SerializerJson",
-      "paths": ["Kernel/Serialization/SerializerJson.cs"],
+      "paths": ["Kernel/Core/Serialization/SerializerJson.cs"],
       "tags": ["kind:class", "visibility:internal", "static"],
       "relations": [
         "base System.Object@netstandard",
@@ -1139,7 +1139,7 @@
     },
     {
       "ref": "Umpire.Serialization.SerializerJson+NameEnumConverter",
-      "paths": ["Kernel/Serialization/SerializerJson.cs"],
+      "paths": ["Kernel/Core/Serialization/SerializerJson.cs"],
       "tags": ["kind:class", "visibility:private", "sealed"],
       "relations": [
         "base System.Text.Json.Serialization.JsonConverterFactory@System.Text.Json",
@@ -1152,7 +1152,7 @@
     },
     {
       "ref": "Umpire.Serialization.SerializerJson+OneName`1",
-      "paths": ["Kernel/Serialization/SerializerJson.cs"],
+      "paths": ["Kernel/Core/Serialization/SerializerJson.cs"],
       "tags": ["kind:class", "visibility:private", "sealed"],
       "relations": [
         "base System.Text.Json.Serialization.JsonConverter`1@System.Text.Json",
@@ -1173,7 +1173,7 @@
     },
     {
       "ref": "Umpire.Serialization.SerializerJson+TextBoolConverter",
-      "paths": ["Kernel/Serialization/SerializerJson.cs"],
+      "paths": ["Kernel/Core/Serialization/SerializerJson.cs"],
       "tags": ["kind:class", "visibility:private", "sealed"],
       "relations": [
         "base System.Text.Json.Serialization.JsonConverter`1@System.Text.Json<System.Boolean@netstandard>",
@@ -1185,7 +1185,7 @@
     },
     {
       "ref": "Umpire.Serialization.SerializerServiceCollectionExtensions",
-      "paths": ["Kernel/Serialization/SerializerServiceCollectionExtensions.cs"],
+      "paths": ["Kernel/Core/Serialization/SerializerServiceCollectionExtensions.cs"],
       "tags": ["kind:class", "visibility:internal", "static"],
       "relations": [
         "base System.Object@netstandard",
@@ -1204,7 +1204,7 @@
     },
     {
       "ref": "Umpire.Serialization.TomlFormat",
-      "paths": ["Kernel/Serialization/TomlFormat.cs"],
+      "paths": ["Kernel/Core/Serialization/TomlFormat.cs"],
       "tags": ["kind:class", "visibility:internal", "sealed"],
       "relations": [
         "base System.Object@netstandard",
@@ -1240,7 +1240,7 @@
     },
     {
       "ref": "Umpire.Serialization.TypeKeys",
-      "paths": ["Kernel/Serialization/TypeKeys.cs"],
+      "paths": ["Kernel/Core/Serialization/TypeKeys.cs"],
       "tags": ["kind:class", "visibility:internal", "static"],
       "relations": [
         "base System.Object@netstandard",
@@ -1264,7 +1264,7 @@
     },
     {
       "ref": "Umpire.Utility.KebabCase",
-      "paths": ["Kernel/Utility/KebabCase.cs"],
+      "paths": ["Kernel/Core/Utility/KebabCase.cs"],
       "tags": ["kind:class", "visibility:internal", "static"],
       "relations": [
         "base System.Object@netstandard",

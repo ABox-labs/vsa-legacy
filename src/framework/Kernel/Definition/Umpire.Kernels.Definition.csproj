@@ -6,7 +6,7 @@
     <TargetFramework>netstandard2.0</TargetFramework>
   </PropertyGroup>
   <ItemGroup>
-    <ProjectReference Include="../Umpire.Kernels.csproj" />
+    <ProjectReference Include="../Core/Umpire.Kernels.csproj" />
     <ProjectReference Include="../../../architecture/Umpire.Architecture.csproj" />
   </ItemGroup>
 </Project>

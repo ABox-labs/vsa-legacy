@@ -7,7 +7,7 @@
     <FrameworkReference Include="Microsoft.AspNetCore.App" />
   </ItemGroup>
   <ItemGroup>
-    <ProjectReference Include="../../Kernel/Umpire.Kernels.csproj" />
+    <ProjectReference Include="../../Kernel/Core/Umpire.Kernels.csproj" />
   </ItemGroup>
   <ItemGroup>
     <InternalsVisibleTo Include="Framework.Tests" />

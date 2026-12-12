@@ -14,7 +14,7 @@
       <Parts>
         $(_UmpireBundleSrc)libraries/Config/Umpire.Config.csproj;
         $(_UmpireBundleSrc)libraries/Messages/Umpire.Messages.csproj;
-        $(_UmpireBundleSrc)framework/Kernel/Umpire.Kernels.csproj;
+        $(_UmpireBundleSrc)framework/Kernel/Core/Umpire.Kernels.csproj;
         $(_UmpireBundleSrc)libraries/Types/Umpire.Types.csproj
       </Parts>
     </UmpireBundle>
