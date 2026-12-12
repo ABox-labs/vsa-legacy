@@ -8,7 +8,7 @@ A gate is a run that can stop a pull request or a merge: if it fails, the change
 
 | Gate | Purpose | Time |
 |---|---|---|
-| Full set | The change broke no logic, and the packages work in a consumer build | 2 min, local |
+| Full set | The change broke no logic, and the packages work in a consumer build. The merger runs it before each merge, one at a time on the machine | 2 min, local |
 | CI | The trunk commit passes from a clean Linux clone. The gate for the next merge and for `main` | 9 min, after the merge |
 | Review | The change agrees with the task | 2 to 10 min |
 
@@ -70,7 +70,7 @@ gh run view <run> --log-failed
 |---|---|
 | Runs | One agent reads the diff against the task, and searches the tree. No build and no test |
 | Needs | The pushed branch and the text of the task |
-| Finds | A behavior change that the pull request text does not name, a test that expects the old behavior, a missing test, a fault of design |
+| Finds | A behavior change that the pull request text does not name, a false test (it passes when its rule is broken, or it expects the old behavior), a fault of design |
 | Cannot find | A fault that only a run shows |
 
 ## Results of a gate
@@ -102,7 +102,7 @@ Read the output before you run again.
 - Do not run a full gate a second time before you read the output.
 - Do not correct a fault of the base commit in the same pull request.
 - Do not change a gate to make it pass.
-- For the limit of red runs, see "Rounds" in `docs/workflow.md`.
+- For the limit of red full sets, see `docs/roles/merger.md`.
 - CI runs on the trunk after the merge. For a red run, run the failed job again one time with `gh run rerun <run> --failed`. If it stays red, its correction is the next task.
 - Warnings and skipped tests do not stop a gate. No gate reads the warning count.
 

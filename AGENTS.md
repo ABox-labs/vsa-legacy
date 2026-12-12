@@ -10,7 +10,9 @@ Umpire: a framework and a rule engine that check the architecture of an app. Its
 
 | Topic | Document |
 |---|---|
-| The loop of a task, the pull request, the review, when to stop and ask | `docs/workflow.md` |
+| The flow of the work, the lanes, the general rules, the state line | `docs/workflow.md` |
+| The rules of each role: orchestrator, worker, review agent, merger | `docs/roles/orchestrator.md`, `docs/roles/worker.md`, `docs/roles/reviewer.md`, `docs/roles/merger.md` |
+| The code guidelines for each change | `docs/code.md` |
 | The gates, their commands and results, the kind of a new test | `docs/testing.md` |
 | The check groups and what each trigger starts | `docs/checks.md` |
 | Build output, `Umpire.slnx`, source mode, more than one session on one machine | `docs/build.md` |
@@ -51,10 +53,4 @@ Umpire: a framework and a rule engine that check the architecture of an app. Its
 
 ## Rules for each change
 
-- Follow the conventions of the surrounding code (naming, structure).
-- Do not write comments in C# code (`UMP010106`). Put the information in a name: a type, a member, a variable or a test.
-- Both namespace forms are permitted (block and file-scoped).
-- Do not use a tuple: use a small named record or struct. Do not use `global::`.
-- Give a property the name of its type. Do not add an empty plumbing class to a consumer app.
-- Add or update tests with each behavior change.
-- Document each notable architecture decision in `docs/`. Put each fact in one home document, and keep the document and this index current when a convention changes.
+Follow `docs/code.md`.
