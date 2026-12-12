@@ -5,9 +5,9 @@
     "tags": ["permission:allow"],
     "types": [
       "System.Object@System.Private.CoreLib",
-      "Umpire.Architecture.Blocks.App@Umpire.Architecture",
-      "Umpire.Architecture.Blocks.Component@Umpire.Architecture",
-      "Umpire.Architecture.Blocks.Definition@Umpire.Architecture",
+      "Umpire.Architecture.Blocks.App@Umpire.Definition",
+      "Umpire.Architecture.Blocks.Component@Umpire.Definition",
+      "Umpire.Architecture.Blocks.Definition@Umpire.Definition",
       "Umpire.Kernels.ComponentDefinition@Umpire.Kernels.Definition"
     ],
     "parts": [

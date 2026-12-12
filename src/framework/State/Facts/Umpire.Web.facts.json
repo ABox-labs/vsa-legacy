@@ -1,7 +1,7 @@
 {
   "version": 11,
-  "id": {"project": "Umpire.Hosts.Web"},
-  "projectFile": "Hosts/Web/Umpire.Hosts.Web.csproj",
+  "id": {"project": "Umpire.Web"},
+  "projectFile": "Hosts/Web/Umpire.Web.csproj",
   "references": [
     "Microsoft.AspNetCore",
     "Microsoft.AspNetCore.Antiforgery",
@@ -91,9 +91,9 @@
         "use Umpire.Messages.Contracts.IMessageResult@Umpire.Messages",
         "use Umpire.Messages.Contracts.Result`1@Umpire.Messages",
         "use Umpire.Messages.Handlers.Bus@Umpire.Messages",
-        "use Umpire.Serialization.ISerializer@Umpire.Kernels",
-        "use Umpire.Serialization.Serialized@Umpire.Kernels",
-        "use Umpire.Serialization.SerializerFormats@Umpire.Kernels"
+        "use Umpire.Serialization.ISerializer@Umpire",
+        "use Umpire.Serialization.Serialized@Umpire",
+        "use Umpire.Serialization.SerializerFormats@Umpire"
       ]
     },
     {
@@ -142,7 +142,7 @@
         "expose:internal:'Map(WebApplication,Type)' Microsoft.AspNetCore.Builder.WebApplication@Microsoft.AspNetCore System.Type@System.Runtime System.Void@System.Runtime",
         "expose:internal:'MapRoot(WebApplication)' Microsoft.AspNetCore.Builder.WebApplication@Microsoft.AspNetCore System.Void@System.Runtime",
         "expose:internal:'FindRoot(IReadOnlyList`1<Type>)' System.Collections.Generic.IReadOnlyList`1@System.Runtime System.Type@System.Runtime",
-        "expose:internal:'RootOf(AppTypes)' System.Type@System.Runtime Umpire.Kernels.AppTypes@Umpire.Kernels",
+        "expose:internal:'RootOf(AppTypes)' System.Type@System.Runtime Umpire.Kernels.AppTypes@Umpire",
         "use Microsoft.AspNetCore.Builder.AntiforgeryApplicationBuilderExtensions@Microsoft.AspNetCore.Antiforgery",
         "use Microsoft.AspNetCore.Builder.RazorComponentsEndpointRouteBuilderExtensions@Microsoft.AspNetCore.Components.Endpoints",
         "use Microsoft.AspNetCore.Builder.ServerRazorComponentsEndpointConventionBuilderExtensions@Microsoft.AspNetCore.Components.Server",
@@ -178,21 +178,21 @@
         "mutable:members:'builder':'web':'signals':'terminate':'stopping':'root'"
       ],
       "relations": [
-        "base Umpire.Kernels.AppHost@Umpire.Kernels",
+        "base Umpire.Kernels.AppHost@Umpire",
         "implements System.IDisposable@System.Runtime",
         "expose:internal:'web' Microsoft.AspNetCore.Builder.WebApplication@Microsoft.AspNetCore",
         "expose:internal:'builder' Microsoft.AspNetCore.Builder.WebApplicationBuilder@Microsoft.AspNetCore",
         "expose:public:'BuildProvider(IServiceCollection)' Microsoft.Extensions.DependencyInjection.IServiceCollection@Microsoft.Extensions.DependencyInjection.Abstractions System.IServiceProvider@System.ComponentModel",
-        "expose:public:'Configure(IServiceCollection,AppTypes)' Microsoft.Extensions.DependencyInjection.IServiceCollection@Microsoft.Extensions.DependencyInjection.Abstractions System.Void@System.Runtime Umpire.Kernels.AppTypes@Umpire.Kernels",
+        "expose:public:'Configure(IServiceCollection,AppTypes)' Microsoft.Extensions.DependencyInjection.IServiceCollection@Microsoft.Extensions.DependencyInjection.Abstractions System.Void@System.Runtime Umpire.Kernels.AppTypes@Umpire",
         "expose:public:'CreateServices()' Microsoft.Extensions.DependencyInjection.IServiceCollection@Microsoft.Extensions.DependencyInjection.Abstractions",
-        "expose:public:'Start(IServiceProvider,AppStop)' System.IServiceProvider@System.ComponentModel System.Void@System.Runtime Umpire.Kernels.AppStop@Umpire.Kernels",
+        "expose:public:'Start(IServiceProvider,AppStop)' System.IServiceProvider@System.ComponentModel System.Void@System.Runtime Umpire.Kernels.AppStop@Umpire",
         "expose:internal:'terminate' System.Runtime.InteropServices.PosixSignalRegistration@System.Runtime.InteropServices",
         "expose:public:'.ctor(String[])' System.String@System.Runtime",
         "expose:public:'RoutePattern' System.String@System.Runtime",
         "expose:internal:'stopping' System.Threading.CancellationTokenRegistration@System.Runtime",
         "expose:internal:'root' System.Type@System.Runtime",
         "expose:public:'Dispose()' System.Void@System.Runtime",
-        "expose:internal:'signals' Umpire.Kernels.AppSignals@Umpire.Kernels",
+        "expose:internal:'signals' Umpire.Kernels.AppSignals@Umpire",
         "use Microsoft.AspNetCore.Builder.UseExtensions@Microsoft.AspNetCore.Http.Abstractions",
         "use Microsoft.AspNetCore.Components.Server.Circuits.CircuitHandler@Microsoft.AspNetCore.Components.Server",
         "use Microsoft.AspNetCore.Http.HttpContext@Microsoft.AspNetCore.Http.Abstractions",
@@ -217,11 +217,11 @@
         "use Umpire.Hosts.Web.CircuitContext",
         "use Umpire.Hosts.Web.HttpApi",
         "use Umpire.Hosts.Web.Views",
-        "use Umpire.Kernels.HostWork@Umpire.Kernels"
+        "use Umpire.Kernels.HostWork@Umpire"
       ]
     },
     {
-      "ref": "Umpire.Kernels.AppHost@Umpire.Kernels",
+      "ref": "Umpire.Kernels.AppHost@Umpire",
       "relations": [
         "base System.Object@System.Runtime"
       ]

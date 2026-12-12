@@ -31,7 +31,7 @@
       ]
     },
     {
-      "ref": "Umpire.Kernels.Module@Umpire.Kernels",
+      "ref": "Umpire.Kernels.Module@Umpire",
       "relations": [
         "base System.Object@System.Runtime"
       ]
@@ -41,7 +41,7 @@
       "paths": ["Blazor/JsInterop/JsInteropPlugin.cs"],
       "tags": ["kind:class", "visibility:public", "sealed"],
       "relations": [
-        "base Umpire.Kernels.Module@Umpire.Kernels"
+        "base Umpire.Kernels.Module@Umpire"
       ]
     },
     {

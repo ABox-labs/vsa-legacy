@@ -13,8 +13,8 @@
       "Spike.Bravo.Definition.Zulu@Spike.Bravo",
       "Spike.Bravo.Definition.Zulu+Z1@Spike.Bravo",
       "Spike.Bravo.Definition.Zulu+Z2@Spike.Bravo",
-      "Umpire.Architecture.Blocks.App@Umpire.Architecture",
-      "Umpire.Architecture.Blocks.Definition@Umpire.Architecture"
+      "Umpire.Architecture.Blocks.App@Umpire.Definition",
+      "Umpire.Architecture.Blocks.Definition@Umpire.Definition"
     ],
     "parts": [
       {

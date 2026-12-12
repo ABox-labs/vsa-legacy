@@ -6,8 +6,8 @@
     "Ecs.Definition",
     "PackVariant",
     "System.Runtime",
-    "Umpire.Architecture",
-    "Umpire.Check"
+    "Umpire.Check",
+    "Umpire.Definition"
   ],
   "types": [
     {
@@ -39,7 +39,7 @@
       "paths": ["App/Packs/Ecs/Tests/EcsArchitectureTests.cs"],
       "tags": ["kind:class", "visibility:public", "sealed"],
       "relations": [
-        "base Umpire.Vsa.Testing.Unit.VsaArchitectureTest`1@Umpire.Vsa.Testing.Unit<PackVariant.Packs.Ecs.Definition.EcsDefinition@Ecs.Definition>",
+        "base Umpire.Vsa.Testing.Unit.VsaArchitectureTest`1@Umpire.Testing<PackVariant.Packs.Ecs.Definition.EcsDefinition@Ecs.Definition>",
         "expose:public:'A_feature_module_keeps_the_slices_of_the_VSA_architecture()' System.Void@System.Runtime",
         "expose:public:'A_system_binds_to_the_systems_of_its_module()' System.Void@System.Runtime",
         "expose:public:'A_system_uses_the_components_of_its_own_module()' System.Void@System.Runtime",
@@ -54,22 +54,22 @@
         "use PackVariant.EcsFeatures.Combat.Systems.DamageSystem@PackVariant",
         "use PackVariant.Packs.Ecs.Definition.EcsDefinition@Ecs.Definition",
         "use System.String@System.Runtime",
-        "use Umpire.Architecture.ArchitectureTest`1@Umpire.Vsa.Testing.Unit",
+        "use Umpire.Architecture.ArchitectureTest`1@Umpire.Testing",
         "use Umpire.Architecture.Decision@Umpire.Check",
-        "use Umpire.Architecture.Permission@Umpire.Architecture",
-        "use Umpire.Architecture.Place@Umpire.Vsa.Testing.Unit"
+        "use Umpire.Architecture.Permission@Umpire.Definition",
+        "use Umpire.Architecture.Place@Umpire.Testing"
       ]
     },
     {
-      "ref": "Umpire.Architecture.ArchitectureTest`1@Umpire.Vsa.Testing.Unit",
+      "ref": "Umpire.Architecture.ArchitectureTest`1@Umpire.Testing",
       "relations": [
         "base System.Object@System.Runtime"
       ]
     },
     {
-      "ref": "Umpire.Vsa.Testing.Unit.VsaArchitectureTest`1@Umpire.Vsa.Testing.Unit",
+      "ref": "Umpire.Vsa.Testing.Unit.VsaArchitectureTest`1@Umpire.Testing",
       "relations": [
-        "base Umpire.Architecture.ArchitectureTest`1@Umpire.Vsa.Testing.Unit"
+        "base Umpire.Architecture.ArchitectureTest`1@Umpire.Testing"
       ]
     }
   ]

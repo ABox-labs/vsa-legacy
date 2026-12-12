@@ -25,7 +25,7 @@
       ]
     },
     {
-      "ref": "Umpire.Kernels.Kernel@Umpire.Kernels",
+      "ref": "Umpire.Kernels.Kernel@Umpire",
       "relations": [
         "base System.Object@System.Runtime"
       ]
@@ -33,7 +33,7 @@
     {
       "ref": "Umpire.Vsa.VsaKernel@Umpire.Vsa",
       "relations": [
-        "base Umpire.Kernels.Kernel@Umpire.Kernels"
+        "base Umpire.Kernels.Kernel@Umpire"
       ]
     }
   ]

@@ -13,7 +13,7 @@
       "paths": ["App/EcsFeatures/Combat/CombatModule.cs"],
       "tags": ["kind:class", "visibility:public", "sealed"],
       "relations": [
-        "base Umpire.Kernels.Module@Umpire.Kernels",
+        "base Umpire.Kernels.Module@Umpire",
         "expose:public:'Configure(IServiceCollection)' Microsoft.Extensions.DependencyInjection.IServiceCollection@Microsoft.Extensions.DependencyInjection.Abstractions System.Void@System.Runtime",
         "use Microsoft.Extensions.DependencyInjection.ServiceCollectionServiceExtensions@Microsoft.Extensions.DependencyInjection.Abstractions",
         "use PackVariant.EcsFeatures.Combat.Systems.DamageSystem"
@@ -46,7 +46,7 @@
       "paths": ["App/Features/Inventory/InventoryModule.cs"],
       "tags": ["kind:class", "visibility:public", "sealed"],
       "relations": [
-        "base Umpire.Kernels.Module@Umpire.Kernels"
+        "base Umpire.Kernels.Module@Umpire"
       ]
     },
     {
@@ -96,9 +96,9 @@
       "paths": ["App/PackVariantApp.cs"],
       "tags": ["kind:class", "visibility:public"],
       "relations": [
-        "base Umpire.Kernels.App`1@Umpire.Kernels<PackVariant.Packs.Ecs.Kernel.EcsKernel@Ecs.Kernel>",
-        "implements Umpire.Kernels.IApp@Umpire.Kernels",
-        "implements Umpire.Kernels.IAppEntry`1@Umpire.Kernels<PackVariant.Packs.Ecs.Kernel.EcsKernel@Ecs.Kernel>",
+        "base Umpire.Kernels.App`1@Umpire<PackVariant.Packs.Ecs.Kernel.EcsKernel@Ecs.Kernel>",
+        "implements Umpire.Kernels.IApp@Umpire",
+        "implements Umpire.Kernels.IAppEntry`1@Umpire<PackVariant.Packs.Ecs.Kernel.EcsKernel@Ecs.Kernel>",
         "use PackVariant.Packs.Ecs.Kernel.EcsKernel@Ecs.Kernel"
       ]
     },
@@ -109,19 +109,19 @@
       ]
     },
     {
-      "ref": "Umpire.Kernels.App@Umpire.Kernels",
+      "ref": "Umpire.Kernels.App@Umpire",
       "relations": [
         "base System.Object@System.Runtime"
       ]
     },
     {
-      "ref": "Umpire.Kernels.App`1@Umpire.Kernels",
+      "ref": "Umpire.Kernels.App`1@Umpire",
       "relations": [
-        "base Umpire.Kernels.App@Umpire.Kernels"
+        "base Umpire.Kernels.App@Umpire"
       ]
     },
     {
-      "ref": "Umpire.Kernels.Module@Umpire.Kernels",
+      "ref": "Umpire.Kernels.Module@Umpire",
       "relations": [
         "base System.Object@System.Runtime"
       ]

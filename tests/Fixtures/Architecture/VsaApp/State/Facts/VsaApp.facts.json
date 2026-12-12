@@ -15,21 +15,21 @@
       ]
     },
     {
-      "ref": "Umpire.Kernels.AppHost@Umpire.Kernels",
+      "ref": "Umpire.Kernels.AppHost@Umpire",
       "relations": [
         "base System.Object@System.Runtime"
       ]
     },
     {
-      "ref": "Umpire.Kernels.Module@Umpire.Kernels",
+      "ref": "Umpire.Kernels.Module@Umpire",
       "relations": [
         "base System.Object@System.Runtime"
       ]
     },
     {
-      "ref": "Umpire.Kernels.Module`1@Umpire.Kernels",
+      "ref": "Umpire.Kernels.Module`1@Umpire",
       "relations": [
-        "base Umpire.Kernels.Module@Umpire.Kernels"
+        "base Umpire.Kernels.Module@Umpire"
       ]
     },
     {
@@ -95,7 +95,7 @@
       "paths": ["App/Features/Notebook/NotebookModule.cs"],
       "tags": ["kind:class", "visibility:public", "sealed"],
       "relations": [
-        "base Umpire.Kernels.Module@Umpire.Kernels"
+        "base Umpire.Kernels.Module@Umpire"
       ]
     },
     {
@@ -423,7 +423,7 @@
       "paths": ["App/Features/Settled/SettledModule.cs"],
       "tags": ["kind:class", "visibility:public", "sealed"],
       "relations": [
-        "base Umpire.Kernels.Module`1@Umpire.Kernels<VsaApp.Features.Settled.SettledSettings>",
+        "base Umpire.Kernels.Module`1@Umpire<VsaApp.Features.Settled.SettledSettings>",
         "expose:public:'Configure(IServiceCollection,SettledSettings)' Microsoft.Extensions.DependencyInjection.IServiceCollection@Microsoft.Extensions.DependencyInjection.Abstractions System.Void@System.Runtime VsaApp.Features.Settled.SettledSettings",
         "use Microsoft.Extensions.DependencyInjection.ServiceCollectionServiceExtensions@Microsoft.Extensions.DependencyInjection.Abstractions",
         "use System.IServiceProvider@System.ComponentModel",
@@ -565,7 +565,7 @@
       "paths": ["App/Features/Shop/ShopModule.cs"],
       "tags": ["kind:class", "visibility:public", "sealed"],
       "relations": [
-        "base Umpire.Kernels.Module@Umpire.Kernels"
+        "base Umpire.Kernels.Module@Umpire"
       ]
     },
     {
@@ -681,7 +681,7 @@
       "paths": ["App/Features/Twin/TwinModule.cs"],
       "tags": ["kind:class", "visibility:public", "sealed"],
       "relations": [
-        "base Umpire.Kernels.Module@Umpire.Kernels"
+        "base Umpire.Kernels.Module@Umpire"
       ]
     },
     {
@@ -689,9 +689,9 @@
       "paths": ["App/Host/FixedHost.cs"],
       "tags": ["kind:class", "visibility:public", "sealed"],
       "relations": [
-        "base Umpire.Kernels.AppHost@Umpire.Kernels",
+        "base Umpire.Kernels.AppHost@Umpire",
         "implements System.IDisposable@System.Runtime",
-        "expose:public:'Modules()' Umpire.Kernels.FixedModules@Umpire.Kernels",
+        "expose:public:'Modules()' Umpire.Kernels.FixedModules@Umpire",
         "use VsaApp.Features.Notebook.NotebookModule"
       ]
     },
@@ -700,7 +700,7 @@
       "paths": ["App/Plugins/Clock/ClockPlugin.cs"],
       "tags": ["kind:class", "visibility:public", "sealed"],
       "relations": [
-        "base Umpire.Kernels.Module@Umpire.Kernels"
+        "base Umpire.Kernels.Module@Umpire"
       ]
     },
     {
@@ -737,7 +737,7 @@
       "paths": ["App/Plugins/Tools/ToolsPlugin.cs"],
       "tags": ["kind:class", "visibility:public", "sealed"],
       "relations": [
-        "base Umpire.Kernels.Module@Umpire.Kernels"
+        "base Umpire.Kernels.Module@Umpire"
       ]
     }
   ]
