@@ -5,6 +5,9 @@ using Umpire.Messages.Contracts;
 using Umpire.Utility;
 
 static class MessageTypes {
+    static readonly Type[] stageContracts =
+        [typeof(IHandler<>), typeof(IHandler<,>), typeof(Validator<>), typeof(BeforeHook<>), typeof(AfterHook<>)];
+
     internal static bool IsHandler(Type type) => HandlerContracts(type).Length > 0;
 
     internal static IEnumerable<Type> HandlersIn(TypesOf types) =>
@@ -116,6 +119,23 @@ static class MessageTypes {
 
     internal static bool ClosesFromMessage(Type open, IEnumerable<Type> patterns) =>
         patterns.Any(pattern => OpenGenerics.UsesEachParameter(open, pattern));
+
+    // Each open behaviour that the scan finds, in each namespace. The kernel skips the same set.
+    internal static IEnumerable<string> UnclosedErrors(TypesOf types) {
+        List<Type> found = [.. types.Of(typeof(IBehaviour)).Select(f => f.Implementation)];
+        var closed = new HashSet<Type>(found.Where(t => t.IsConstructedGenericType).Select(t => t.GetGenericTypeDefinition()));
+        return found
+            .Where(t => t.IsGenericTypeDefinition && !closed.Contains(t) && !ClosesFromMessage(t, MessagePatternsOf(t)))
+            .Distinct()
+            .Select(open => $"{OpenGenerics.NameOf(open)} has no type argument. "
+                + $"Mark a type that meets the constraints of {string.Join(", ", open.GetGenericArguments().Select(p => p.Name))} "
+                + "with [AutoClose], or remove the AddTypesOf call of its base.");
+    }
+
+    static IEnumerable<Type> MessagePatternsOf(Type open) =>
+        OpenGenerics.Implemented(open)
+            .Where(c => c.IsGenericType && stageContracts.Contains(c.GetGenericTypeDefinition()))
+            .Select(c => c.GetGenericArguments()[0]);
 
     internal static void CheckOpenHandler(Type open) {
         if (!ClosesFromMessage(open, OfHandler(open))) {

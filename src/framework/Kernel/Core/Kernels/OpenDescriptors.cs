@@ -22,7 +22,7 @@ sealed class OpenDescriptors {
         registrations = TypesOf.In(services)?.Registrations;
         openRegistered = registrations?.Open() ?? [];
         open = [.. services.Where(d => !kernelServices.Contains(d) && IsOpen(d) && !IsOfMicrosoftExtensions(d)
-            && !openRegistered.Contains(d.ImplementationType!))];
+            && !IsOpenRegisteredSelf(d))];
         foreach (var descriptor in services) {
             if (Pair(descriptor) is { } pair) {
                 known.Add(pair);
@@ -30,6 +30,9 @@ sealed class OpenDescriptors {
             }
         }
     }
+
+    bool IsOpenRegisteredSelf(ServiceDescriptor descriptor) =>
+        descriptor.ServiceType == descriptor.ImplementationType && openRegistered.Contains(descriptor.ImplementationType);
 
     internal static HashSet<ServiceDescriptor> Snapshot(IServiceCollection services) =>
         new(services, ByReference.Instance);
@@ -155,9 +158,33 @@ sealed class OpenDescriptors {
     }
 
     void RemoveClosedOpenDescriptors() {
-        foreach (var source in open.Where(closedSome.Contains)) {
+        var kept = OpenDependenciesOfOpenBehaviours();
+        foreach (var source in open.Where(d => closedSome.Contains(d) && !kept.Contains(d.ServiceType))) {
             services.Remove(source);
         }
+    }
+
+    // The bus closes an open behaviour at the publish, for any message type. So each open service that its
+    // constructor needs, and each open service that those need, keeps its open descriptor.
+    HashSet<Type> OpenDependenciesOfOpenBehaviours() {
+        var kept = new HashSet<Type>();
+        var pending = new Queue<Type>(openRegistered.Where(typeof(IBehaviour).IsAssignableFrom));
+        var seen = new HashSet<Type>();
+        while (pending.Count > 0) {
+            var type = pending.Dequeue();
+            if (!seen.Add(type)) {
+                continue;
+            }
+            foreach (var parameter in ParametersOf(type).Select(p => ItemOf(p.ParameterType))
+                .Where(t => t.IsConstructedGenericType && t.ContainsGenericParameters)) {
+                var definition = parameter.GetGenericTypeDefinition();
+                kept.Add(definition);
+                foreach (var source in open.Where(d => d.ServiceType == definition)) {
+                    pending.Enqueue(source.ImplementationType!);
+                }
+            }
+        }
+        return kept;
     }
 
     void StopIfAnOpenClassHasNoClosedType() {
