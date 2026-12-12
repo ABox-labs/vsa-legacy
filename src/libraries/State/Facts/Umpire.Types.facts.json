@@ -2,7 +2,7 @@
   "version": 11,
   "id": {"project": "Umpire.Types"},
   "projectFile": "Types/Umpire.Types.csproj",
-  "references": ["netstandard"],
+  "references": ["Microsoft.Extensions.DependencyInjection.Abstractions", "netstandard"],
   "types": [
     {
       "ref": "System.Runtime.CompilerServices.IsExternalInit",
@@ -52,10 +52,10 @@
         "expose:internal:'AddParameters(Type,HashSet`1<Type>)' System.Collections.Generic.HashSet`1@netstandard System.Type@netstandard System.Void@netstandard",
         "expose:internal:'CloseOver(Type,IReadOnlyList`1<Type>)' System.Collections.Generic.IEnumerable`1@netstandard System.Collections.Generic.IReadOnlyList`1@netstandard System.Type@netstandard",
         "expose:internal:'OuterFirst(Type)' System.Collections.Generic.IEnumerable`1@netstandard System.Type@netstandard",
-        "expose:public:'ForMessage(Type,Type,Type)' System.Collections.Generic.IEnumerable`1@netstandard System.Type@netstandard",
+        "expose:public:'ForArgument(Type,Type,Type)' System.Collections.Generic.IEnumerable`1@netstandard System.Type@netstandard",
         "expose:public:'Implemented(Type)' System.Collections.Generic.IEnumerable`1@netstandard System.Type@netstandard",
+        "expose:public:'ArgumentShapesOf(Type,Type)' System.Collections.Generic.IReadOnlyList`1@netstandard System.Type@netstandard",
         "expose:public:'Close(Type,IReadOnlyList`1<Type>)' System.Collections.Generic.IReadOnlyList`1@netstandard System.Type@netstandard",
-        "expose:public:'MessageShapesOf(Type,Type)' System.Collections.Generic.IReadOnlyList`1@netstandard System.Type@netstandard",
         "expose:public:'Unmet(Type,IReadOnlyList`1<Type>)' System.Collections.Generic.IReadOnlyList`1@netstandard System.String@netstandard System.Type@netstandard",
         "expose:internal:'ArityOf(String)' System.Int32@netstandard System.String@netstandard",
         "expose:public:'NameOf(Type)' System.String@netstandard System.Type@netstandard",
@@ -76,6 +76,19 @@
       ]
     },
     {
+      "ref": "Umpire.Kernels.RegisteredService",
+      "paths": ["Types/TypeRegistrations.cs"],
+      "tags": ["kind:class", "visibility:internal", "sealed", "record"],
+      "relations": [
+        "base System.Object@netstandard",
+        "implements System.IEquatable`1@netstandard<Umpire.Kernels.RegisteredService>",
+        "expose:public:'.ctor(Type,ServiceLifetime)' Microsoft.Extensions.DependencyInjection.ServiceLifetime@Microsoft.Extensions.DependencyInjection.Abstractions System.Type@netstandard",
+        "expose:public:'Lifetime' Microsoft.Extensions.DependencyInjection.ServiceLifetime@Microsoft.Extensions.DependencyInjection.Abstractions",
+        "expose:public:'Service' System.Type@netstandard",
+        "use Umpire.Kernels.RegisteredService"
+      ]
+    },
+    {
       "ref": "Umpire.Kernels.ServiceImplementation",
       "paths": ["Types/ServiceImplementation.cs"],
       "tags": ["kind:class", "visibility:public", "sealed", "record"],
@@ -86,6 +99,111 @@
         "expose:public:'Implementation' System.Type@netstandard",
         "expose:public:'Service' System.Type@netstandard",
         "use Umpire.Kernels.ServiceImplementation"
+      ]
+    },
+    {
+      "ref": "Umpire.Kernels.TypeRegistrations",
+      "paths": ["Types/TypeRegistrations.cs"],
+      "tags": ["kind:class", "visibility:internal", "sealed"],
+      "relations": [
+        "base System.Object@netstandard",
+        "expose:internal:'Add(IServiceCollection,Type,ServiceLifetime)' Microsoft.Extensions.DependencyInjection.IServiceCollection@Microsoft.Extensions.DependencyInjection.Abstractions Microsoft.Extensions.DependencyInjection.ServiceLifetime@Microsoft.Extensions.DependencyInjection.Abstractions System.Type@netstandard System.Void@netstandard",
+        "expose:internal:'Add(IServiceCollection,Type,ServiceLifetime,IEnumerable`1<RegisteredService>)' Microsoft.Extensions.DependencyInjection.IServiceCollection@Microsoft.Extensions.DependencyInjection.Abstractions Microsoft.Extensions.DependencyInjection.ServiceLifetime@Microsoft.Extensions.DependencyInjection.Abstractions System.Collections.Generic.IEnumerable`1@netstandard System.Type@netstandard System.Void@netstandard Umpire.Kernels.RegisteredService",
+        "expose:internal:'ImplementationOf(ServiceDescriptor)' Microsoft.Extensions.DependencyInjection.ServiceDescriptor@Microsoft.Extensions.DependencyInjection.Abstractions System.Type@netstandard",
+        "expose:internal:'Open()' System.Collections.Generic.IReadOnlyList`1@netstandard System.Type@netstandard",
+        "expose:internal:'ServicesOf(Type)' System.Collections.Generic.IReadOnlyList`1@netstandard System.Type@netstandard Umpire.Kernels.RegisteredService",
+        "expose:internal:'all' System.Collections.Generic.List`1@netstandard Umpire.Kernels.TypeRegistrations+TypeRegistration",
+        "expose:public:'.ctor(TypesOf)' Umpire.Kernels.TypesOf",
+        "use Microsoft.Extensions.DependencyInjection.Extensions.ServiceCollectionDescriptorExtensions@Microsoft.Extensions.DependencyInjection.Abstractions",
+        "use System.Collections.Generic.ICollection`1@netstandard",
+        "use System.Delegate@netstandard",
+        "use System.Linq.Enumerable@netstandard",
+        "use Umpire.Kernels.ServiceImplementation",
+        "use Umpire.Kernels.TypeRegistrations+Forward"
+      ]
+    },
+    {
+      "ref": "Umpire.Kernels.TypeRegistrations+Forward",
+      "paths": ["Types/TypeRegistrations.cs"],
+      "tags": ["kind:class", "visibility:private", "sealed"],
+      "relations": [
+        "base System.Object@netstandard",
+        "expose:public:'Resolve(IServiceProvider)' System.IServiceProvider@netstandard System.Object@netstandard",
+        "expose:public:'.ctor(Type)' System.Type@netstandard",
+        "expose:public:'Implementation' System.Type@netstandard",
+        "use Microsoft.Extensions.DependencyInjection.ServiceProviderServiceExtensions@Microsoft.Extensions.DependencyInjection.Abstractions"
+      ]
+    },
+    {
+      "ref": "Umpire.Kernels.TypeRegistrations+TypeRegistration",
+      "paths": ["Types/TypeRegistrations.cs"],
+      "tags": ["kind:class", "visibility:private", "sealed", "record"],
+      "relations": [
+        "base System.Object@netstandard",
+        "implements System.IEquatable`1@netstandard<Umpire.Kernels.TypeRegistrations+TypeRegistration>",
+        "expose:public:'.ctor(Type,ServiceLifetime)' Microsoft.Extensions.DependencyInjection.ServiceLifetime@Microsoft.Extensions.DependencyInjection.Abstractions System.Type@netstandard",
+        "expose:public:'Lifetime' Microsoft.Extensions.DependencyInjection.ServiceLifetime@Microsoft.Extensions.DependencyInjection.Abstractions",
+        "expose:public:'Base' System.Type@netstandard",
+        "use Umpire.Kernels.TypeRegistrations+TypeRegistration"
+      ]
+    },
+    {
+      "ref": "Umpire.Kernels.TypeScanServiceCollectionExtensions",
+      "paths": ["Types/TypeScanServiceCollectionExtensions.cs"],
+      "tags": ["kind:class", "visibility:public", "static"],
+      "relations": [
+        "base System.Object@netstandard",
+        "expose:public:'AddTypeScan(IServiceCollection,TypeScope)' Microsoft.Extensions.DependencyInjection.IServiceCollection@Microsoft.Extensions.DependencyInjection.Abstractions Umpire.Kernels.TypeScope",
+        "expose:public:'AddTypesOf(IServiceCollection,ServiceLifetime)' Microsoft.Extensions.DependencyInjection.IServiceCollection@Microsoft.Extensions.DependencyInjection.Abstractions Microsoft.Extensions.DependencyInjection.ServiceLifetime@Microsoft.Extensions.DependencyInjection.Abstractions",
+        "expose:public:'AddTypesOf(IServiceCollection,Type,ServiceLifetime)' Microsoft.Extensions.DependencyInjection.IServiceCollection@Microsoft.Extensions.DependencyInjection.Abstractions Microsoft.Extensions.DependencyInjection.ServiceLifetime@Microsoft.Extensions.DependencyInjection.Abstractions System.Type@netstandard",
+        "use Microsoft.Extensions.DependencyInjection.ServiceCollectionServiceExtensions@Microsoft.Extensions.DependencyInjection.Abstractions",
+        "use System.ArgumentNullException@netstandard",
+        "use Umpire.Kernels.TypeRegistrations",
+        "use Umpire.Kernels.TypesOf"
+      ]
+    },
+    {
+      "ref": "Umpire.Kernels.TypeScope",
+      "paths": ["Types/TypeScope.cs"],
+      "tags": ["kind:class", "visibility:public", "sealed"],
+      "relations": [
+        "base System.Object@netstandard",
+        "expose:public:'InNamespaces(Type)' System.Boolean@netstandard System.Type@netstandard",
+        "expose:public:'.ctor(IEnumerable`1<Assembly>,IEnumerable`1<String>,IEnumerable`1<Type>)' System.Collections.Generic.IEnumerable`1@netstandard System.Reflection.Assembly@netstandard System.String@netstandard System.Type@netstandard",
+        "expose:public:'Assemblies' System.Collections.Generic.IReadOnlyList`1@netstandard System.Reflection.Assembly@netstandard",
+        "expose:public:'CloseArguments' System.Collections.Generic.IReadOnlyList`1@netstandard System.Type@netstandard",
+        "expose:public:'Namespaces' System.Collections.Generic.IReadOnlyList`1@netstandard System.String@netstandard",
+        "use System.ArgumentNullException@netstandard",
+        "use System.Linq.Enumerable@netstandard",
+        "use System.StringComparison@netstandard"
+      ]
+    },
+    {
+      "ref": "Umpire.Kernels.TypesOf",
+      "paths": ["Types/TypesOf.cs"],
+      "tags": ["kind:class", "visibility:public", "sealed"],
+      "relations": [
+        "base System.Object@netstandard",
+        "expose:internal:'In(IServiceCollection)' Microsoft.Extensions.DependencyInjection.IServiceCollection@Microsoft.Extensions.DependencyInjection.Abstractions Umpire.Kernels.TypesOf",
+        "expose:internal:'IsConcrete(Type)' System.Boolean@netstandard System.Type@netstandard",
+        "expose:internal:'found' System.Collections.Concurrent.ConcurrentDictionary`2@netstandard System.Collections.Generic.IReadOnlyList`1@netstandard System.Type@netstandard Umpire.Kernels.ServiceImplementation",
+        "expose:internal:'Find(Type)' System.Collections.Generic.IReadOnlyList`1@netstandard System.Type@netstandard Umpire.Kernels.ServiceImplementation",
+        "expose:internal:'concrete' System.Collections.Generic.IReadOnlyList`1@netstandard System.Lazy`1@netstandard System.Type@netstandard",
+        "expose:public:'Of(Type)' System.Collections.Generic.IReadOnlyList`1@netstandard System.Type@netstandard Umpire.Kernels.ServiceImplementation",
+        "expose:internal:'ServiceOf(Type,Type)' System.Type@netstandard",
+        "expose:internal:'Registrations' Umpire.Kernels.TypeRegistrations",
+        "expose:public:'.ctor(TypeScope)' Umpire.Kernels.TypeScope",
+        "expose:public:'Scope' Umpire.Kernels.TypeScope",
+        "use Microsoft.Extensions.DependencyInjection.ServiceDescriptor@Microsoft.Extensions.DependencyInjection.Abstractions",
+        "use System.ArgumentNullException@netstandard",
+        "use System.Collections.Generic.IEnumerable`1@netstandard",
+        "use System.Linq.Enumerable@netstandard",
+        "use System.Reflection.Assembly@netstandard",
+        "use System.Reflection.CustomAttributeExtensions@netstandard",
+        "use System.Runtime.CompilerServices.CompilerGeneratedAttribute@netstandard",
+        "use Umpire.Kernels.OpenGenerics",
+        "use Umpire.Utility.ClosedBase",
+        "use Umpire.Utility.LoadedTypes"
       ]
     },
     {

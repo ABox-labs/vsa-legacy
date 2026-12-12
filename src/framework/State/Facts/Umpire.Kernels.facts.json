@@ -344,7 +344,7 @@
         "kind:class",
         "visibility:public",
         "sealed",
-        "mutable:members:'modules':'assemblies':'scanned':'loaded':'registered':'autoCloseTypes':'openRegistered':'declared'"
+        "mutable:members:'modules':'assemblies':'scanned':'loaded':'autoCloseTypes':'declared':'scope'"
       ],
       "relations": [
         "base System.Object@netstandard",
@@ -356,11 +356,7 @@
         "expose:public:'AutoCloseTypes()' System.Collections.Generic.IReadOnlyList`1@netstandard System.Type@netstandard",
         "expose:public:'ConcreteTypesOf(Type)' System.Collections.Generic.IReadOnlyList`1@netstandard System.Type@netstandard",
         "expose:public:'Declared()' System.Collections.Generic.IReadOnlyList`1@netstandard System.Type@netstandard",
-        "expose:public:'Implementations(Type)' System.Collections.Generic.IReadOnlyList`1@netstandard System.Type@netstandard Umpire.Kernels.ServiceImplementation@Umpire.Types",
         "expose:public:'Modules' System.Collections.Generic.IReadOnlyList`1@netstandard Umpire.Kernels.Module",
-        "expose:public:'OpenImplementations(Type)' System.Collections.Generic.IReadOnlyList`1@netstandard System.Type@netstandard Umpire.Kernels.ServiceImplementation@Umpire.Types",
-        "expose:public:'OpenRegistered()' System.Collections.Generic.IReadOnlyList`1@netstandard System.Type@netstandard",
-        "expose:public:'Registered()' System.Collections.Generic.IReadOnlyList`1@netstandard System.Type@netstandard",
         "expose:internal:'Assemblies()' System.Reflection.Assembly@netstandard",
         "expose:internal:'Scanned()' System.Reflection.Assembly@netstandard",
         "expose:internal:'appAssembly' System.Reflection.Assembly@netstandard",
@@ -369,24 +365,21 @@
         "expose:public:'.ctor(IModuleProvider,Assembly)' System.Reflection.Assembly@netstandard Umpire.Kernels.IModuleProvider",
         "expose:public:'NameOf(Type)' System.String@netstandard System.Type@netstandard",
         "expose:internal:'Loaded()' System.Type@netstandard",
-        "expose:internal:'ServiceOf(Type,Type)' System.Type@netstandard",
         "expose:internal:'autoCloseTypes' System.Type@netstandard",
         "expose:internal:'declared' System.Type@netstandard",
         "expose:internal:'loaded' System.Type@netstandard",
-        "expose:internal:'openRegistered' System.Type@netstandard",
-        "expose:internal:'registered' System.Type@netstandard",
         "expose:internal:'scan' Umpire.Kernels.AppAssemblies",
         "expose:internal:'provider' Umpire.Kernels.IModuleProvider",
         "expose:internal:'moduleScan' Umpire.Kernels.ModuleScan",
+        "expose:internal:'scope' Umpire.Kernels.TypeScope@Umpire.Types",
+        "expose:public:'Scope' Umpire.Kernels.TypeScope@Umpire.Types",
         "use System.Linq.Enumerable@netstandard",
         "use System.Reflection.CustomAttributeExtensions@netstandard",
         "use System.Reflection.MemberInfo@netstandard",
         "use System.Runtime.CompilerServices.CompilerGeneratedAttribute@netstandard",
         "use System.StringComparer@netstandard",
         "use Umpire.Kernels.MarkedTypes",
-        "use Umpire.Kernels.OpenGenerics@Umpire.Types",
-        "use Umpire.Kernels.ScannedModules",
-        "use Umpire.Utility.ClosedBase@Umpire.Types"
+        "use Umpire.Kernels.ScannedModules"
       ]
     },
     {
@@ -398,36 +391,6 @@
         "implements Umpire.Kernels.IApp",
         "implements Umpire.Kernels.IAppEntry`1",
         "expose:public:'Kernel' Umpire.Kernels.Kernel"
-      ]
-    },
-    {
-      "ref": "Umpire.Kernels.AutoRegistration",
-      "paths": ["Kernel/Kernels/AutoRegistration.cs"],
-      "tags": ["kind:class", "visibility:internal", "static"],
-      "relations": [
-        "base System.Object@netstandard",
-        "expose:internal:'Add(IServiceCollection,AppTypes)' Microsoft.Extensions.DependencyInjection.IServiceCollection@Microsoft.Extensions.DependencyInjection.Abstractions System.Void@netstandard Umpire.Kernels.AppTypes",
-        "expose:internal:'AddClosed(IServiceCollection,Type)' Microsoft.Extensions.DependencyInjection.IServiceCollection@Microsoft.Extensions.DependencyInjection.Abstractions System.Type@netstandard System.Void@netstandard",
-        "expose:internal:'ImplementationOf(ServiceDescriptor)' Microsoft.Extensions.DependencyInjection.ServiceDescriptor@Microsoft.Extensions.DependencyInjection.Abstractions System.Type@netstandard",
-        "use Microsoft.Extensions.DependencyInjection.Extensions.ServiceCollectionDescriptorExtensions@Microsoft.Extensions.DependencyInjection.Abstractions",
-        "use Microsoft.Extensions.DependencyInjection.ServiceLifetime@Microsoft.Extensions.DependencyInjection.Abstractions",
-        "use System.Collections.Generic.ICollection`1@netstandard",
-        "use System.Collections.Generic.IEnumerable`1@netstandard",
-        "use System.Delegate@netstandard",
-        "use Umpire.Kernels.AutoRegistration+Forward",
-        "use Umpire.Kernels.MarkedTypes"
-      ]
-    },
-    {
-      "ref": "Umpire.Kernels.AutoRegistration+Forward",
-      "paths": ["Kernel/Kernels/AutoRegistration.cs"],
-      "tags": ["kind:class", "visibility:private", "sealed"],
-      "relations": [
-        "base System.Object@netstandard",
-        "expose:public:'Resolve(IServiceProvider)' System.IServiceProvider@netstandard System.Object@netstandard",
-        "expose:public:'.ctor(Type)' System.Type@netstandard",
-        "expose:public:'Implementation' System.Type@netstandard",
-        "use Microsoft.Extensions.DependencyInjection.ServiceProviderServiceExtensions@Microsoft.Extensions.DependencyInjection.Abstractions"
       ]
     },
     {
@@ -469,7 +432,7 @@
         "use System.IServiceProvider@netstandard",
         "use Umpire.Config.UmpireConfig@Umpire.Config",
         "use Umpire.Kernels.AppStop",
-        "use Umpire.Kernels.AutoRegistration",
+        "use Umpire.Kernels.TypeScanServiceCollectionExtensions@Umpire.Types",
         "use Umpire.Messages.Handlers.MessageChecks",
         "use Umpire.Messages.Handlers.PipelineServiceCollectionExtensions",
         "use Umpire.Serialization.SerializerServiceCollectionExtensions"
@@ -656,24 +619,17 @@
       "tags": ["kind:class", "visibility:public", "static"],
       "relations": [
         "base System.Object@netstandard",
-        "expose:public:'LifetimeOf(Type)' Microsoft.Extensions.DependencyInjection.ServiceLifetime@Microsoft.Extensions.DependencyInjection.Abstractions System.Type@netstandard",
         "expose:public:'IsAutoClose(Type)' System.Boolean@netstandard System.Type@netstandard",
-        "expose:public:'IsAutoRegistered(Type)' System.Boolean@netstandard System.Type@netstandard",
         "expose:public:'AutoCloseTypesOf(Assembly)' System.Collections.Generic.IEnumerable`1@netstandard System.Reflection.Assembly@netstandard System.Type@netstandard",
-        "expose:public:'ServicesOf(Type)' System.Collections.Generic.IEnumerable`1@netstandard System.Type@netstandard",
         "expose:internal:'Declared(Type,String)' System.Reflection.CustomAttributeData@netstandard System.String@netstandard System.Type@netstandard",
         "expose:internal:'Marker(Type,String)' System.Reflection.CustomAttributeData@netstandard System.String@netstandard System.Type@netstandard",
         "expose:public:'AutoCloseName' System.String@netstandard",
-        "expose:public:'AutoRegisterName' System.String@netstandard",
         "use System.Collections.Generic.ICollection`1@netstandard",
         "use System.Collections.Generic.IList`1@netstandard",
-        "use System.Collections.IEnumerable@netstandard",
-        "use System.Int32@netstandard",
         "use System.Linq.Enumerable@netstandard",
         "use System.Reflection.CustomAttributeTypedArgument@netstandard",
         "use System.Reflection.MemberInfo@netstandard",
-        "use Umpire.Markers.AutoCloseAttribute",
-        "use Umpire.Markers.AutoRegisterAttribute"
+        "use Umpire.Markers.AutoCloseAttribute"
       ]
     },
     {
@@ -792,8 +748,10 @@
         "expose:internal:'walked' System.Collections.Generic.HashSet`1@netstandard System.Type@netstandard",
         "expose:internal:'DispatchShapesOf(Type,IReadOnlyList`1<IDispatchClose>)' System.Collections.Generic.IEnumerable`1@netstandard System.Collections.Generic.IReadOnlyList`1@netstandard System.Type@netstandard Umpire.Kernels.IDispatchClose Umpire.Kernels.OpenDescriptors+DispatchShape",
         "expose:internal:'ParametersOf(Type)' System.Collections.Generic.IEnumerable`1@netstandard System.Reflection.ParameterInfo@netstandard System.Type@netstandard",
+        "expose:internal:'openRegistered' System.Collections.Generic.IReadOnlyList`1@netstandard System.Type@netstandard",
         "expose:internal:'dispatch' System.Collections.Generic.List`1@netstandard Umpire.Kernels.IDispatchClose",
         "expose:internal:'queue' System.Collections.Generic.Queue`1@netstandard System.Type@netstandard",
+        "expose:internal:'AddRegistered(Type)' System.Type@netstandard System.Void@netstandard",
         "expose:internal:'DefinitionOf(Type)' System.Type@netstandard",
         "expose:internal:'ItemOf(Type)' System.Type@netstandard",
         "expose:internal:'Request(Type)' System.Type@netstandard System.Void@netstandard",
@@ -803,8 +761,10 @@
         "expose:internal:'StopIfAnOpenClassHasNoClosedType()' System.Void@netstandard",
         "expose:internal:'Walk()' System.Void@netstandard",
         "expose:internal:'types' Umpire.Kernels.AppTypes",
+        "expose:internal:'registrations' Umpire.Kernels.TypeRegistrations@Umpire.Types",
         "use System.Collections.Generic.ICollection`1@netstandard",
         "use System.Collections.Generic.IList`1@netstandard",
+        "use System.Collections.Generic.IReadOnlyCollection`1@netstandard",
         "use System.Exception@netstandard",
         "use System.IO.FileNotFoundException@netstandard",
         "use System.Int32@netstandard",
@@ -819,10 +779,10 @@
         "use System.String@netstandard",
         "use System.StringComparison@netstandard",
         "use System.TypeLoadException@netstandard",
-        "use Umpire.Kernels.AutoRegistration",
-        "use Umpire.Kernels.MarkedTypes",
         "use Umpire.Kernels.OpenDescriptors+ByReference",
         "use Umpire.Kernels.OpenGenerics@Umpire.Types",
+        "use Umpire.Kernels.RegisteredService@Umpire.Types",
+        "use Umpire.Kernels.TypesOf@Umpire.Types",
         "use Umpire.Messages.Handlers.MessageTypes"
       ]
     },
@@ -910,32 +870,6 @@
       ]
     },
     {
-      "ref": "Umpire.Markers.AutoRegisterAttribute",
-      "paths": ["Kernel/Markers/AutoRegisterAttribute.cs"],
-      "tags": ["kind:class", "visibility:public", "sealed"],
-      "relations": [
-        "base System.Attribute@netstandard",
-        "expose:public:'.ctor(Lifetime)' Umpire.Markers.Lifetime",
-        "expose:public:'Lifetime' Umpire.Markers.Lifetime",
-        "attribute System.AttributeUsageAttribute@netstandard",
-        "use System.AttributeTargets@netstandard"
-      ]
-    },
-    {
-      "ref": "Umpire.Markers.Lifetime",
-      "paths": ["Kernel/Markers/Lifetime.cs"],
-      "tags": ["kind:enum", "visibility:public", "sealed"],
-      "relations": [
-        "base System.Enum@netstandard",
-        "implements System.IComparable@netstandard",
-        "implements System.IConvertible@netstandard",
-        "implements System.IFormattable@netstandard",
-        "expose:public:'Scoped' Umpire.Markers.Lifetime",
-        "expose:public:'Singleton' Umpire.Markers.Lifetime",
-        "expose:public:'Transient' Umpire.Markers.Lifetime"
-      ]
-    },
-    {
       "ref": "Umpire.Messages.Handlers.Acceptance",
       "paths": ["Kernel/Messages/Pipeline/Acceptance.cs"],
       "tags": ["kind:enum", "visibility:internal", "sealed"],
@@ -961,7 +895,6 @@
         "expose:internal:'IAfterCall.CallAsync(Envelope)' System.Threading.Tasks.Task@netstandard Umpire.Messages.Contracts.Envelope@Umpire.Messages.Contracts",
         "expose:public:'AfterAsync(IEnvelope`1<TMessage>,IMessageResult)' System.Threading.Tasks.Task@netstandard Umpire.Messages.Contracts.IEnvelope`1@Umpire.Messages.Contracts Umpire.Messages.Contracts.IMessageResult@Umpire.Messages.Contracts",
         "expose:internal:'OutcomeOf(Envelope)' Umpire.Messages.Contracts.Envelope@Umpire.Messages.Contracts Umpire.Messages.Contracts.IMessageResult@Umpire.Messages.Contracts",
-        "attribute Umpire.Markers.AutoRegisterAttribute",
         "use Umpire.Messages.Contracts.TriggerScope@Umpire.Messages.Contracts",
         "use Umpire.Messages.Handlers.EnvelopeResults"
       ]
@@ -993,7 +926,6 @@
         "implements Umpire.Messages.Handlers.IBeforeCall",
         "expose:internal:'IBeforeCall.CallAsync(Envelope)' System.Object@netstandard System.Threading.Tasks.Task`1@netstandard Umpire.Messages.Contracts.Envelope@Umpire.Messages.Contracts",
         "expose:public:'BeforeAsync(IEnvelope`1<TMessage>)' System.Threading.Tasks.Task`1@netstandard Umpire.Messages.Contracts.IEnvelope`1@Umpire.Messages.Contracts",
-        "attribute Umpire.Markers.AutoRegisterAttribute",
         "use Umpire.Messages.Contracts.TriggerScope@Umpire.Messages.Contracts"
       ]
     },
@@ -1139,9 +1071,8 @@
         "expose:public:'Contains(Type)' System.Boolean@netstandard System.Type@netstandard",
         "expose:internal:'Open(Type)' System.Collections.Generic.IEnumerable`1@netstandard System.Type@netstandard",
         "expose:internal:'handled' System.Collections.Generic.IReadOnlyList`1@netstandard System.Lazy`1@netstandard System.Type@netstandard",
-        "expose:public:'.ctor(AppTypes)' Umpire.Kernels.AppTypes",
+        "expose:public:'.ctor(TypesOf)' Umpire.Kernels.TypesOf@Umpire.Types",
         "use System.Linq.Enumerable@netstandard",
-        "use Umpire.Messages.Handlers.MessageScan",
         "use Umpire.Messages.Handlers.MessageTypes"
       ]
     },
@@ -1193,15 +1124,14 @@
         "expose:internal:'For(Type)' System.Collections.Generic.IReadOnlyList`1@netstandard System.Type@netstandard Umpire.Messages.Handlers.RouteHandler",
         "expose:internal:'Match(Type)' System.Collections.Generic.IReadOnlyList`1@netstandard System.Type@netstandard Umpire.Messages.Handlers.RouteHandler",
         "expose:internal:'Nearest(IReadOnlyList`1<RouteHandler>,Type)' System.Collections.Generic.IReadOnlyList`1@netstandard System.Type@netstandard Umpire.Messages.Handlers.RouteHandler",
-        "expose:internal:'NearestOf(IReadOnlyList`1<RouteHandler>)' System.Collections.Generic.IReadOnlyList`1@netstandard System.Collections.Generic.List`1@netstandard Umpire.Messages.Handlers.RouteHandler",
         "expose:internal:'TieOf(IReadOnlyList`1<RouteHandler>,Type)' System.Collections.Generic.IReadOnlyList`1@netstandard System.String@netstandard System.Type@netstandard Umpire.Messages.Handlers.RouteHandler",
         "expose:internal:'open' System.Collections.Generic.List`1@netstandard System.Type@netstandard",
         "expose:internal:'Empty' Umpire.Messages.Handlers.HandlerSource",
         "use System.Collections.Generic.KeyValuePair`2@netstandard",
         "use System.InvalidOperationException@netstandard",
         "use System.Linq.Enumerable@netstandard",
-        "use System.Linq.IGrouping`2@netstandard",
         "use System.Reflection.MemberInfo@netstandard",
+        "use Umpire.Kernels.OpenGenerics@Umpire.Types",
         "use Umpire.Messages.Handlers.MessageTypes"
       ]
     },
@@ -1325,22 +1255,6 @@
       ]
     },
     {
-      "ref": "Umpire.Messages.Handlers.MessageScan",
-      "paths": ["Kernel/Messages/Pipeline/MessageScan.cs"],
-      "tags": ["kind:class", "visibility:internal", "static"],
-      "relations": [
-        "base System.Object@netstandard",
-        "expose:internal:'InModule(AppTypes,Type)' System.Boolean@netstandard System.Type@netstandard Umpire.Kernels.AppTypes",
-        "expose:internal:'Handlers(AppTypes)' System.Collections.Generic.IEnumerable`1@netstandard System.Type@netstandard Umpire.Kernels.AppTypes",
-        "expose:internal:'Messages(AppTypes)' System.Collections.Generic.IEnumerable`1@netstandard System.Type@netstandard Umpire.Kernels.AppTypes",
-        "use System.Linq.Enumerable@netstandard",
-        "use System.String@netstandard",
-        "use System.StringComparison@netstandard",
-        "use Umpire.Kernels.Module",
-        "use Umpire.Messages.Handlers.MessageTypes"
-      ]
-    },
-    {
       "ref": "Umpire.Messages.Handlers.MessageStart",
       "paths": ["Kernel/Messages/Bus/MessageStart.cs"],
       "tags": ["kind:class", "visibility:internal", "static"],
@@ -1355,7 +1269,7 @@
         "use System.Environment@netstandard",
         "use System.InvalidOperationException@netstandard",
         "use System.String@netstandard",
-        "use Umpire.Kernels.AppTypes",
+        "use Umpire.Kernels.TypesOf@Umpire.Types",
         "use Umpire.Messages.Handlers.MessageCheckLevel",
         "use Umpire.Messages.Handlers.MessageChecks",
         "use Umpire.Messages.Handlers.Pipelines"
@@ -1377,11 +1291,15 @@
         "expose:internal:'IsResponderOf(RouteHandler)' System.Boolean@netstandard Umpire.Messages.Handlers.RouteHandler",
         "expose:internal:'Reaches(Type,Type)' System.Boolean@netstandard System.Type@netstandard",
         "expose:internal:'CloseFailures(Type,Type,Type)' System.Collections.Generic.IEnumerable`1@netstandard System.String@netstandard System.Type@netstandard",
-        "expose:internal:'Closed(Type,Type,Type)' System.Collections.Generic.IEnumerable`1@netstandard System.Type@netstandard",
+        "expose:internal:'HandlersIn(TypesOf)' System.Collections.Generic.IEnumerable`1@netstandard System.Type@netstandard Umpire.Kernels.TypesOf@Umpire.Types",
         "expose:internal:'Lineage(Type)' System.Collections.Generic.IEnumerable`1@netstandard System.Type@netstandard",
+        "expose:internal:'MessagesIn(TypesOf)' System.Collections.Generic.IEnumerable`1@netstandard System.Type@netstandard Umpire.Kernels.TypesOf@Umpire.Types",
         "expose:internal:'NearestFirst(IEnumerable`1<T>,Func`2<T,Type>)' System.Collections.Generic.IEnumerable`1@netstandard System.Collections.Generic.List`1@netstandard System.Func`2@netstandard System.Type@netstandard",
         "expose:internal:'NearestPerDefinition(IEnumerable`1<T>,Func`2<T,Type>,Func`2<T,Type>)' System.Collections.Generic.IEnumerable`1@netstandard System.Func`2@netstandard System.Type@netstandard",
+        "expose:internal:'Nearness(Type,IEnumerable`1<Type>)' System.Collections.Generic.IEnumerable`1@netstandard System.Int32@netstandard System.Type@netstandard",
         "expose:internal:'Narrowest(IReadOnlyList`1<T>,Func`2<T,Type>)' System.Collections.Generic.IReadOnlyList`1@netstandard System.Collections.Generic.List`1@netstandard System.Func`2@netstandard System.Type@netstandard",
+        "expose:internal:'NearestOwners(IReadOnlyList`1<T>,Func`2<T,Type>)' System.Collections.Generic.IReadOnlyList`1@netstandard System.Collections.Generic.List`1@netstandard System.Func`2@netstandard System.Type@netstandard",
+        "expose:internal:'NearestResponders(IReadOnlyList`1<RouteHandler>)' System.Collections.Generic.IReadOnlyList`1@netstandard System.Collections.Generic.List`1@netstandard Umpire.Messages.Handlers.RouteHandler",
         "expose:internal:'OfHandler(Type)' System.Collections.Generic.IReadOnlyList`1@netstandard System.Type@netstandard",
         "expose:internal:'NotAHandler(Type)' System.InvalidOperationException@netstandard System.Type@netstandard",
         "expose:internal:'CheckOpenHandler(Type)' System.Type@netstandard System.Void@netstandard",
@@ -1391,11 +1309,13 @@
         "expose:internal:'ResponseOfHandler(Type,Type)' System.Type@netstandard",
         "use System.Array@netstandard",
         "use System.Collections.IEnumerable@netstandard",
-        "use System.Int32@netstandard",
         "use System.Linq.Enumerable@netstandard",
         "use System.Linq.IGrouping`2@netstandard",
         "use System.Reflection.MemberInfo@netstandard",
         "use Umpire.Kernels.OpenGenerics@Umpire.Types",
+        "use Umpire.Kernels.ServiceImplementation@Umpire.Types",
+        "use Umpire.Kernels.TypeScope@Umpire.Types",
+        "use Umpire.Messages.Contracts.IHandler@Umpire.Messages.Contracts",
         "use Umpire.Messages.Contracts.IHandler`1@Umpire.Messages.Contracts",
         "use Umpire.Messages.Contracts.IHandler`2@Umpire.Messages.Contracts",
         "use Umpire.Messages.Contracts.IMessage@Umpire.Messages.Contracts",
@@ -1415,7 +1335,7 @@
         "expose:internal:'Found()' System.Collections.Generic.IEnumerable`1@netstandard Umpire.Kernels.ServiceImplementation@Umpire.Types",
         "expose:internal:'Hooks()' System.Collections.Generic.IEnumerable`1@netstandard System.String@netstandard",
         "expose:internal:'KindsOf(Type)' System.Collections.Generic.IEnumerable`1@netstandard System.Type@netstandard",
-        "expose:public:'.ctor(AppTypes,IReadOnlyList`1<Pipeline>,IReadOnlyList`1<Type>)' System.Collections.Generic.IReadOnlyList`1@netstandard System.Type@netstandard Umpire.Kernels.AppTypes Umpire.Messages.Handlers.Pipeline",
+        "expose:public:'.ctor(TypesOf,IReadOnlyList`1<Pipeline>,IReadOnlyList`1<Type>)' System.Collections.Generic.IReadOnlyList`1@netstandard System.Type@netstandard Umpire.Kernels.TypesOf@Umpire.Types Umpire.Messages.Handlers.Pipeline",
         "expose:internal:'HandlerText(Type,Type)' System.String@netstandard System.Type@netstandard",
         "expose:internal:'HookText(ServiceImplementation)' System.String@netstandard Umpire.Kernels.ServiceImplementation@Umpire.Types",
         "expose:internal:'KeepDefault' System.String@netstandard",
@@ -1427,13 +1347,13 @@
         "use System.Linq.Enumerable@netstandard",
         "use System.Linq.IGrouping`2@netstandard",
         "use System.Reflection.MemberInfo@netstandard",
+        "use Umpire.Kernels.TypeScope@Umpire.Types",
         "use Umpire.Messages.Handlers.Acceptance",
         "use Umpire.Messages.Handlers.AfterHook`1",
         "use Umpire.Messages.Handlers.BeforeHook`1",
         "use Umpire.Messages.Handlers.IAfterCall",
         "use Umpire.Messages.Handlers.IBeforeCall",
         "use Umpire.Messages.Handlers.IValidation",
-        "use Umpire.Messages.Handlers.MessageScan",
         "use Umpire.Messages.Handlers.MessageTypes",
         "use Umpire.Messages.Handlers.TypeText",
         "use Umpire.Messages.Handlers.Validator`1",
@@ -1472,7 +1392,6 @@
         "expose:internal:'HandlersDerivedFrom(Type)' System.Collections.Generic.IEnumerable`1@netstandard System.Type@netstandard",
         "expose:internal:'NearestFirst(IEnumerable`1<ServiceImplementation>,Type)' System.Collections.Generic.IEnumerable`1@netstandard System.Type@netstandard Umpire.Kernels.ServiceImplementation@Umpire.Types",
         "expose:internal:'Scanned()' System.Collections.Generic.IEnumerable`1@netstandard System.Type@netstandard",
-        "expose:internal:'Found(Type)' System.Collections.Generic.IReadOnlyList`1@netstandard System.Type@netstandard Umpire.Kernels.ServiceImplementation@Umpire.Types",
         "expose:internal:'RunAsync(Object,IServiceProvider,CancellationToken,IReadOnlyList`1<RouteHandler>,RouteHandler)' System.Collections.Generic.IReadOnlyList`1@netstandard System.IServiceProvider@netstandard System.Object@netstandard System.Threading.CancellationToken@netstandard System.Threading.Tasks.Task`1@netstandard Umpire.Messages.Contracts.Envelope@Umpire.Messages.Contracts Umpire.Messages.Handlers.RouteHandler",
         "expose:internal:'.ctor(PipelineDefinition,IServiceProvider)' System.IServiceProvider@netstandard Umpire.Messages.Handlers.PipelineDefinition",
         "expose:internal:'CreateRunner(PipelineDefinition,IServiceProvider)' System.IServiceProvider@netstandard Umpire.Messages.Handlers.IRunner Umpire.Messages.Handlers.PipelineDefinition",
@@ -1488,7 +1407,7 @@
         "expose:internal:'OwnPlanOf(Type)' System.Type@netstandard Umpire.Messages.Handlers.OwnPlan",
         "expose:internal:'Route(Type)' System.Type@netstandard Umpire.Messages.Handlers.MessageRoute",
         "expose:internal:'RouteOf(Type)' System.Type@netstandard Umpire.Messages.Handlers.MessageRoute",
-        "expose:internal:'types' Umpire.Kernels.AppTypes",
+        "expose:internal:'types' Umpire.Kernels.TypesOf@Umpire.Types",
         "expose:internal:'ScopedOf(Envelope)' Umpire.Messages.Contracts.Envelope@Umpire.Messages.Contracts Umpire.Messages.Handlers.ScopedRoute",
         "expose:internal:'OwnHandlers()' Umpire.Messages.Handlers.HandlerSource",
         "expose:internal:'own' Umpire.Messages.Handlers.HandlerSource",
@@ -1506,6 +1425,7 @@
         "use System.Linq.Enumerable@netstandard",
         "use System.Reflection.MemberInfo@netstandard",
         "use System.String@netstandard",
+        "use Umpire.Kernels.OpenGenerics@Umpire.Types",
         "use Umpire.Messages.Contracts.Error@Umpire.Messages.Contracts",
         "use Umpire.Messages.Handlers.Acceptance",
         "use Umpire.Messages.Handlers.BusSettings",
@@ -1515,7 +1435,6 @@
         "use Umpire.Messages.Handlers.IAfterCall",
         "use Umpire.Messages.Handlers.IBeforeCall",
         "use Umpire.Messages.Handlers.IValidation",
-        "use Umpire.Messages.Handlers.MessageScan",
         "use Umpire.Messages.Handlers.MessageTypes",
         "use Umpire.Messages.Handlers.PipelineRun",
         "use Umpire.Messages.Handlers.PublishPlan",
@@ -1722,13 +1641,17 @@
         "use System.Linq.Enumerable@netstandard",
         "use System.String@netstandard",
         "use System.Type@netstandard",
+        "use Umpire.Kernels.TypeScanServiceCollectionExtensions@Umpire.Types",
         "use Umpire.Messages.Contracts.IBus@Umpire.Messages.Contracts",
         "use Umpire.Messages.Contracts.IMessage@Umpire.Messages.Contracts",
+        "use Umpire.Messages.Handlers.AfterHook`1",
+        "use Umpire.Messages.Handlers.BeforeHook`1",
         "use Umpire.Messages.Handlers.Bus",
         "use Umpire.Messages.Handlers.MessageTypes",
         "use Umpire.Messages.Handlers.PipelineDefinition",
         "use Umpire.Messages.Handlers.Pipelines",
-        "use Umpire.Messages.Handlers.ScopeContext"
+        "use Umpire.Messages.Handlers.ScopeContext",
+        "use Umpire.Messages.Handlers.Validator`1"
       ]
     },
     {
@@ -1749,7 +1672,7 @@
         "expose:internal:'OwnersOf(RouteHandler)' System.Collections.Generic.IReadOnlyList`1@netstandard Umpire.Messages.Handlers.Pipeline Umpire.Messages.Handlers.RouteHandler",
         "expose:internal:'RunEachAsync(IReadOnlyList`1<LocalRun>,PublishRun,Bus)' System.Collections.Generic.IReadOnlyList`1@netstandard System.Threading.Tasks.Task@netstandard Umpire.Messages.Handlers.Bus Umpire.Messages.Handlers.LocalRun Umpire.Messages.Handlers.PublishRun",
         "expose:internal:'pipelines' System.Collections.Generic.IReadOnlyList`1@netstandard Umpire.Messages.Handlers.Pipeline",
-        "expose:internal:'ShapeErrors(AppTypes,List`1<Type>)' System.Collections.Generic.List`1@netstandard System.String@netstandard System.Type@netstandard Umpire.Kernels.AppTypes",
+        "expose:internal:'ShapeErrors(TypesOf,List`1<Type>)' System.Collections.Generic.List`1@netstandard System.String@netstandard System.Type@netstandard Umpire.Kernels.TypesOf@Umpire.Types",
         "expose:internal:'ThrowIfAny(List`1<String>)' System.Collections.Generic.List`1@netstandard System.String@netstandard System.Void@netstandard",
         "expose:internal:'UntypedRun(Type)' System.Func`4@netstandard System.Object@netstandard System.Threading.CancellationToken@netstandard System.Threading.Tasks.Task`1@netstandard System.Type@netstandard Umpire.Messages.Contracts.IMessageResult@Umpire.Messages.Contracts Umpire.Messages.Handlers.Bus",
         "expose:internal:'root' System.IServiceProvider@netstandard",
@@ -1783,6 +1706,7 @@
         "use System.Linq.Enumerable@netstandard",
         "use System.Reflection.BindingFlags@netstandard",
         "use System.Reflection.MemberInfo@netstandard",
+        "use Umpire.Kernels.TypeScope@Umpire.Types",
         "use Umpire.Messages.Contracts.EnvelopeStage@Umpire.Messages.Contracts",
         "use Umpire.Messages.Contracts.EnvelopeState@Umpire.Messages.Contracts",
         "use Umpire.Messages.Contracts.Error@Umpire.Messages.Contracts",
@@ -1795,7 +1719,6 @@
         "use Umpire.Messages.Handlers.HandlerPlacement",
         "use Umpire.Messages.Handlers.IAfterCall",
         "use Umpire.Messages.Handlers.MessageRoute",
-        "use Umpire.Messages.Handlers.MessageScan",
         "use Umpire.Messages.Handlers.MessageTypes",
         "use Umpire.Messages.Handlers.OrphanBehaviours",
         "use Umpire.Messages.Handlers.PipelineRun",
@@ -2133,7 +2056,6 @@
         "implements Umpire.Messages.Handlers.IValidation",
         "expose:internal:'IValidation.Validate(Envelope)' Umpire.Messages.Contracts.Envelope@Umpire.Messages.Contracts Umpire.Messages.Contracts.Error@Umpire.Messages.Contracts",
         "expose:public:'Validate(IEnvelope`1<TMessage>)' Umpire.Messages.Contracts.Error@Umpire.Messages.Contracts Umpire.Messages.Contracts.IEnvelope`1@Umpire.Messages.Contracts",
-        "attribute Umpire.Markers.AutoRegisterAttribute",
         "use Umpire.Messages.Contracts.TriggerScope@Umpire.Messages.Contracts"
       ]
     },
