@@ -1642,6 +1642,7 @@
         "use System.String@netstandard",
         "use System.Type@netstandard",
         "use Umpire.Kernels.TypeScanServiceCollectionExtensions@Umpire.Types",
+        "use Umpire.Kernels.TypesOf@Umpire.Types",
         "use Umpire.Messages.Contracts.IBus@Umpire.Messages.Contracts",
         "use Umpire.Messages.Contracts.IMessage@Umpire.Messages.Contracts",
         "use Umpire.Messages.Handlers.AfterHook`1",

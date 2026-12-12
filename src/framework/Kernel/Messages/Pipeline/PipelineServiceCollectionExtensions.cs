@@ -71,9 +71,11 @@ public static class PipelineServiceCollectionExtensions {
         services.TryAddScoped<ScopeContext>();
         services.TryAddScoped<Bus>();
         services.TryAddScoped<IBus>(provider => provider.GetRequiredService<Bus>());
-        services.AddTypesOf(typeof(Validator<>));
-        services.AddTypesOf(typeof(BeforeHook<>));
-        services.AddTypesOf(typeof(AfterHook<>));
+        if (services.Any(d => !d.IsKeyedService && d.ImplementationInstance is TypesOf)) {
+            services.AddTypesOf(typeof(Validator<>));
+            services.AddTypesOf(typeof(BeforeHook<>));
+            services.AddTypesOf(typeof(AfterHook<>));
+        }
         return services;
     }
 }
