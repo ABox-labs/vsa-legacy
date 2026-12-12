@@ -62,7 +62,7 @@ namespace Bus.Tests.Flow.HookAndHandler.Fare {
 
     public interface IFareSeen;
 
-    public sealed record Fared : ICommand<int>;
+    public sealed record Fared : IMessage<int>;
 
     public sealed class FaredResponder(Lines lines) : Responder<Fared, int> {
         public override Task<Result<int>> HandleAsync(IEnvelope<Fared> envelope) {

@@ -27,7 +27,7 @@ public sealed class EmbeddedPdbTests {
             .Where(file => !file.StartsWith("/_/packages/Umpire/build/Polyfills~/", StringComparison.Ordinal)).ToList();
 
         Assert.That(files, Is.Not.Empty.And.All.StartsWith("/_/packs/Vsa/Kernel/")
-            .Or.StartsWith("/_/packs/Vsa/Plugins/JsInterop/Commands/"));
+            .Or.StartsWith("/_/packs/Vsa/Plugins/JsInterop/Requests/"));
         Assert.That(files, Has.None.StartsWith("/_/packs/Vsa/Kernel/Views/"));
     }
 

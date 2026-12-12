@@ -27,15 +27,15 @@ public sealed class PackDefinitionTests {
     public void A_pack_with_its_architecture_has_the_kernel_of_that_architecture_as_folder_parts() {
         var kernel = WithKernel().Parts.Where(p => p.Path.StartsWith("Kernel/", StringComparison.Ordinal)).ToList();
 
-        Assert.That(kernel.Select(p => p.Path), Does.Contain("Kernel/Domain").And.Contain("Kernel/Commands"));
+        Assert.That(kernel.Select(p => p.Path), Does.Contain("Kernel/Domain").And.Contain("Kernel/Requests"));
         Assert.That(kernel, Has.All.Matches<Part>(p => !p.IsExternal && p.Types.Count == 0));
     }
 
     [Test]
     public void A_type_in_a_kernel_layer_folder_binds_to_that_layer() {
-        var bindings = WithKernel().Place([Fact("Kernel/Commands/CommandHandler.cs", "CommandHandler")], PackFolder);
+        var bindings = WithKernel().Place([Fact("Kernel/Requests/RequestHandler.cs", "RequestHandler")], PackFolder);
 
-        Assert.That(bindings.All.Single().Part.Name, Is.EqualTo("Commands"));
+        Assert.That(bindings.All.Single().Part.Name, Is.EqualTo("Requests"));
     }
 
     [Test]

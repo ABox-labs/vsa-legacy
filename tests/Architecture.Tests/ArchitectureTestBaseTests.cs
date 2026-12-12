@@ -4,8 +4,8 @@ extern alias testing;
 
 using Umpire.Architecture;
 using Umpire.Messages.Contracts;
-using Umpire.Vsa.Definition;
 using Umpire.Vsa.Commands;
+using Umpire.Vsa.Definition;
 using Umpire.Vsa.Requests;
 using testing::Umpire.Architecture;
 
@@ -14,9 +14,9 @@ public sealed class ArchitectureTestBaseTests : ArchitectureTest<VsaDefinition> 
 
     [Test]
     public void A_command_handler_in_a_slice_binds_to_the_command_handlers() {
-        var place = At<SampleCommandHandler>(Slice);
+        var place = At<SampleRequestHandler>(Slice);
 
-        Assert.That(place.Part, Is.EqualTo("Commands.Handlers"));
+        Assert.That(place.Part, Is.EqualTo("Requests.Handlers"));
         Assert.That(place.Values["Feature"], Is.EqualTo("Notebook"));
         Assert.That(place.Values["Slice"], Is.EqualTo("Archive"));
         Assert.That(place.Path, Is.EqualTo(Slice));
@@ -61,7 +61,7 @@ public sealed class ArchitectureTestBaseTests : ArchitectureTest<VsaDefinition> 
 
     [Test]
     public void A_helper_follows_its_user_when_the_user_is_a_neighbor() {
-        Assert.That(At<SampleDetail>(Slice, typeof(SampleRequest)).Part, Is.EqualTo("Requests.Contracts"));
+        Assert.That(At<SampleDetail>(Slice, typeof(SampleCommand)).Part, Is.EqualTo("Commands.Contracts"));
     }
 
     [Test]
@@ -89,16 +89,16 @@ public sealed class ArchitectureTestBaseTests : ArchitectureTest<VsaDefinition> 
 
     [Test]
     public void A_request_handler_does_not_use_a_request_of_another_slice() {
-        var handler = At<SampleRequestHandler>(Slice);
-        var request = At<SampleRequest>("App/Features/Notebook/Slices/GetNote");
+        var handler = At<SampleCommandHandler>(Slice);
+        var request = At<SampleCommand>("App/Features/Notebook/Slices/GetNote");
 
         Assert.That(MayUse(handler, request).Permission, Is.EqualTo(Permission.Deny));
     }
 
     [Test]
     public void A_command_handler_uses_a_command_of_another_slice() {
-        var handler = At<SampleCommandHandler>(Slice);
-        var command = At<SampleCommand>("App/Features/Notebook/Slices/GetNote");
+        var handler = At<SampleRequestHandler>(Slice);
+        var command = At<SampleRequest>("App/Features/Notebook/Slices/GetNote");
 
         Assert.That(MayUse(handler, command).Permission, Is.EqualTo(Permission.Allow));
     }
@@ -111,7 +111,7 @@ public sealed class ArchitectureTestBaseTests : ArchitectureTest<VsaDefinition> 
     [Test]
     public void A_validator_uses_the_request_of_its_slice() {
         var validator = At<SampleValidator>(Slice);
-        var request = At<SampleRequest>(Slice);
+        var request = At<SampleCommand>(Slice);
 
         Assert.That(MayUse(validator, request).Permission, Is.EqualTo(Permission.Allow));
     }
@@ -119,7 +119,7 @@ public sealed class ArchitectureTestBaseTests : ArchitectureTest<VsaDefinition> 
     [Test]
     public void A_validator_does_not_use_a_request_of_another_slice() {
         var validator = At<SampleValidator>(Slice);
-        var request = At<SampleRequest>("App/Features/Notebook/Slices/GetNote");
+        var request = At<SampleCommand>("App/Features/Notebook/Slices/GetNote");
 
         Assert.That(MayUse(validator, request).Permission, Is.EqualTo(Permission.Deny));
     }
@@ -134,16 +134,16 @@ public sealed class ArchitectureTestBaseTests : ArchitectureTest<VsaDefinition> 
     [Test]
     public void A_validator_uses_a_base_command_of_a_plugin() {
         var validator = At<SampleValidator>(Slice);
-        var baseCommand = At<SampleCommand>("App/Plugins/Journal/Commands");
+        var baseCommand = At<SampleRequest>("App/Plugins/Journal/Requests");
 
-        Assert.That(baseCommand.Part, Is.EqualTo("Commands.Contracts"));
+        Assert.That(baseCommand.Part, Is.EqualTo("Requests.Contracts"));
         Assert.That(MayUse(validator, baseCommand).Permission, Is.EqualTo(Permission.Allow));
     }
 
     [Test]
     public void A_validator_uses_a_request_handler_of_a_plugin() {
         var validator = At<SampleValidator>(Slice);
-        var handler = At<SampleRequestHandler>("App/Plugins/Journal/Requests");
+        var handler = At<SampleCommandHandler>("App/Plugins/Journal/Commands");
 
         Assert.That(MayUse(validator, handler).Permission, Is.EqualTo(Permission.Allow));
     }
@@ -152,7 +152,7 @@ public sealed class ArchitectureTestBaseTests : ArchitectureTest<VsaDefinition> 
     public void A_subclass_with_no_user_follows_its_base_class() {
         var place = At<SampleCheck>(Slice, typeof(SampleCheckBase), typeof(SampleCheckingHandler));
 
-        Assert.That(place.Part, Is.EqualTo("Requests.Handlers"));
+        Assert.That(place.Part, Is.EqualTo("Commands.Handlers"));
     }
 
     [Test]
@@ -167,7 +167,7 @@ public sealed class ArchitectureTestBaseTests : ArchitectureTest<VsaDefinition> 
         Assert.Throws<InvalidOperationException>(() => MayUse(notMapped, At("App/Features/Notebook/Domain")));
     }
 
-    public sealed record SampleRequest : IRequest<SampleResponse> {
+    public sealed record SampleCommand : ICommand<SampleResponse> {
         public static Effect Effect => Effect.Read;
         public SampleDetail? Detail { get; init; }
     }
@@ -176,43 +176,43 @@ public sealed class ArchitectureTestBaseTests : ArchitectureTest<VsaDefinition> 
 
     public sealed record SampleDetail(string Text);
 
-    public sealed record SampleCommand : Umpire.Messages.Contracts.ICommand<SampleResponse>;
-
-    public sealed class SampleRequestHandler : RequestHandler<SampleRequest, SampleResponse> {
-        public override Task<Umpire.Messages.Contracts.Result<SampleResponse>> HandleAsync(
-            Umpire.Messages.Contracts.IEnvelope<SampleRequest> envelope) => throw new NotSupportedException();
-    }
+    public sealed record SampleRequest : Umpire.Vsa.Requests.IRequest<SampleResponse>;
 
     public sealed class SampleCommandHandler : CommandHandler<SampleCommand, SampleResponse> {
         public override Task<Umpire.Messages.Contracts.Result<SampleResponse>> HandleAsync(
             Umpire.Messages.Contracts.IEnvelope<SampleCommand> envelope) => throw new NotSupportedException();
     }
 
-    public sealed class SampleValidator : Umpire.Messages.Handlers.Validator<SampleRequest> {
-        public override Umpire.Messages.Contracts.Error? Validate(Umpire.Messages.Contracts.IEnvelope<SampleRequest> envelope) => null;
+    public sealed class SampleRequestHandler : RequestHandler<SampleRequest, SampleResponse> {
+        public override Task<Umpire.Messages.Contracts.Result<SampleResponse>> HandleAsync(
+            Umpire.Messages.Contracts.IEnvelope<SampleRequest> envelope) => throw new NotSupportedException();
+    }
+
+    public sealed class SampleValidator : Umpire.Messages.Handlers.Validator<SampleCommand> {
+        public override Umpire.Messages.Contracts.Error? Validate(Umpire.Messages.Contracts.IEnvelope<SampleCommand> envelope) => null;
     }
 
     public abstract class SampleCheckBase {
-        public abstract bool Passes(SampleRequest request);
+        public abstract bool Passes(SampleCommand request);
     }
 
     public sealed class SampleCheck : SampleCheckBase {
-        public override bool Passes(SampleRequest request) => true;
+        public override bool Passes(SampleCommand request) => true;
     }
 
-    public sealed class SampleCheckingHandler(SampleCheckBase check) : RequestHandler<SampleRequest, SampleResponse> {
+    public sealed class SampleCheckingHandler(SampleCheckBase check) : CommandHandler<SampleCommand, SampleResponse> {
         public override Task<Umpire.Messages.Contracts.Result<SampleResponse>> HandleAsync(
-            Umpire.Messages.Contracts.IEnvelope<SampleRequest> envelope) =>
+            Umpire.Messages.Contracts.IEnvelope<SampleCommand> envelope) =>
             check.Passes(envelope.Message) ? throw new NotSupportedException() : throw new InvalidOperationException();
     }
 
-    public sealed class SampleHook : Umpire.Messages.Handlers.BeforeHook<SampleCommand> {
-        public override Task<SampleCommand> BeforeAsync(Umpire.Messages.Contracts.IEnvelope<SampleCommand> envelope) =>
+    public sealed class SampleHook : Umpire.Messages.Handlers.BeforeHook<SampleRequest> {
+        public override Task<SampleRequest> BeforeAsync(Umpire.Messages.Contracts.IEnvelope<SampleRequest> envelope) =>
             Task.FromResult(envelope.Message);
     }
 
-    public sealed class SampleChime : Umpire.Messages.Handlers.BeforeHook<SampleCommand> {
-        public override Task<SampleCommand> BeforeAsync(Umpire.Messages.Contracts.IEnvelope<SampleCommand> envelope) =>
+    public sealed class SampleChime : Umpire.Messages.Handlers.BeforeHook<SampleRequest> {
+        public override Task<SampleRequest> BeforeAsync(Umpire.Messages.Contracts.IEnvelope<SampleRequest> envelope) =>
             Task.FromResult(envelope.Message);
     }
 
@@ -223,10 +223,10 @@ public sealed class ArchitectureTestBaseTests : ArchitectureTest<VsaDefinition> 
             Umpire.Messages.Contracts.IEnvelope<SampleRang> envelope, IMessageResult outcome) => Task.CompletedTask;
     }
 
-    public abstract class SampleBellHook : Umpire.Messages.Handlers.BeforeHook<SampleCommand>;
+    public abstract class SampleBellHook : Umpire.Messages.Handlers.BeforeHook<SampleRequest>;
 
     public sealed class SampleLoud : SampleBellHook {
-        public override Task<SampleCommand> BeforeAsync(Umpire.Messages.Contracts.IEnvelope<SampleCommand> envelope) =>
+        public override Task<SampleRequest> BeforeAsync(Umpire.Messages.Contracts.IEnvelope<SampleRequest> envelope) =>
             Task.FromResult(envelope.Message);
     }
 }

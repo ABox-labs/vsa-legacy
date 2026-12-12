@@ -2,7 +2,6 @@ namespace EngineCore.Tests;
 
 using Umpire.Architecture;
 using Umpire.IO;
-using Umpire.Messages.Contracts;
 using Umpire.Vsa.Definition;
 
 public sealed class UmpireTypeBindingTests {
@@ -46,10 +45,10 @@ public sealed class UmpireTypeBindingTests {
     [Test]
     public void An_Umpire_type_in_a_kernel_body_binds_to_its_layer() {
         var sender = Bind(Fact(
-            "Umpire.Vsa.Commands.CommandHandler`2", "Umpire.Vsa",
-            "C:/repo/packs/Vsa/Kernel/Commands/CommandHandler.cs"));
+            "Umpire.Vsa.Requests.RequestHandler`2", "Umpire.Vsa",
+            "C:/repo/packs/Vsa/Kernel/Requests/RequestHandler.cs"));
 
-        Assert.That(sender?.Part.SelfAndAncestors().Select(p => p.Name), Is.EqualTo(new[] { "Commands", "Kernel", "(root)" }));
+        Assert.That(sender?.Part.SelfAndAncestors().Select(p => p.Name), Is.EqualTo(new[] { "Requests", "Kernel", "(root)" }));
     }
 
     [Test]

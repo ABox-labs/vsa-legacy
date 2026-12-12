@@ -1,9 +1,9 @@
 namespace Notes.Features.Ping.Slices.Ping;
 
 using Umpire.Messages.Contracts;
-using Umpire.Vsa.Requests;
+using Umpire.Vsa.Commands;
 
-sealed class PingHandler : RequestHandler<PingRequest, PingResponse> {
-    public override Task<Result<PingResponse>> HandleAsync(IEnvelope<PingRequest> envelope) =>
+sealed class PingHandler : CommandHandler<PingCommand, PingResponse> {
+    public override Task<Result<PingResponse>> HandleAsync(IEnvelope<PingCommand> envelope) =>
         Task.FromResult<Result<PingResponse>>(new PingResponse("pong"));
 }

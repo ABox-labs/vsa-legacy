@@ -23,7 +23,7 @@ public sealed class AppScopeTests {
         var view = new NoteView();
         app.Host.Binder!.Bind(view);
 
-        var scope = (await app.Host.SendAsync(new LocalHostTests.ScopeRequest())).Value.Scope;
+        var scope = (await app.Host.SendAsync(new LocalHostTests.ScopeCommand())).Value.Scope;
 
         Assert.That(view.Note, Is.Not.Null);
         Assert.That(view.Note, Is.SameAs(scope.GetRequiredService<Note>()));
@@ -31,7 +31,7 @@ public sealed class AppScopeTests {
 
     [Test]
     public async Task The_app_scope_is_the_scope_of_SendAsync() {
-        var scope = (await app.Host.SendAsync(new LocalHostTests.ScopeRequest())).Value.Scope;
+        var scope = (await app.Host.SendAsync(new LocalHostTests.ScopeCommand())).Value.Scope;
 
         Assert.That(app.Host.Scope, Is.SameAs(scope));
     }

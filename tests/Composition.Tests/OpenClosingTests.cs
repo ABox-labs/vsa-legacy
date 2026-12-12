@@ -14,7 +14,7 @@ using Till.Slices.Swap;
 using Umpire.Kernels;
 using Umpire.Markers;
 using Umpire.Messages.Handlers;
-using Umpire.Vsa.Commands;
+using Umpire.Vsa.Requests;
 using Umpire.Vsa.Events;
 using Relay;
 using Relay.Slices.Pass;
@@ -29,9 +29,9 @@ public sealed class OpenClosingTests {
         await using var scope = host.Services.CreateAsyncScope();
         var sender = scope.ServiceProvider.GetRequiredService<IBus>();
 
-        var heat = await sender.Publish(new ChangeMeterCommand<Heat>(2), default);
-        var charge = await sender.Publish(new ChangeMeterCommand<Charge>(-1), default);
-        var pressure = await sender.Publish(new ChangeMeterCommand<Pressure>(3), default);
+        var heat = await sender.Publish(new ChangeMeterRequest<Heat>(2), default);
+        var charge = await sender.Publish(new ChangeMeterRequest<Charge>(-1), default);
+        var pressure = await sender.Publish(new ChangeMeterRequest<Pressure>(3), default);
 
         Assert.That(heat.Value, Is.EqualTo("Heat 2"));
         Assert.That(charge.Value, Is.EqualTo("Charge -1"));
@@ -44,7 +44,7 @@ public sealed class OpenClosingTests {
         await using var scope = host.Services.CreateAsyncScope();
         var sender = scope.ServiceProvider.GetRequiredService<IBus>();
 
-        var count = await sender.Publish(new ChangeMeterCommand<int>(4), default);
+        var count = await sender.Publish(new ChangeMeterRequest<int>(4), default);
 
         Assert.That(count.Value, Is.EqualTo("Int32 4"));
     }
@@ -55,8 +55,8 @@ public sealed class OpenClosingTests {
         await using var scope = host.Services.CreateAsyncScope();
         var sender = scope.ServiceProvider.GetRequiredService<IBus>();
 
-        var weight = await sender.Publish(new ChangeMeterCommand<Weight>(1), default);
-        var none = await sender.Publish(new ChangeMeterCommand<Weight>(0), default);
+        var weight = await sender.Publish(new ChangeMeterRequest<Weight>(1), default);
+        var none = await sender.Publish(new ChangeMeterRequest<Weight>(0), default);
 
         Assert.That(weight.Value, Is.EqualTo("Weight 1"));
         Assert.That(none.Error, Is.EqualTo(MeterErrors.NoChange));
@@ -68,8 +68,8 @@ public sealed class OpenClosingTests {
         await using var scope = host.Services.CreateAsyncScope();
         var sender = scope.ServiceProvider.GetRequiredService<IBus>();
 
-        var heat = await sender.Publish(new ChangeMeterCommand<Heat>(0), default);
-        var pressure = await sender.Publish(new ChangeMeterCommand<Pressure>(0), default);
+        var heat = await sender.Publish(new ChangeMeterRequest<Heat>(0), default);
+        var pressure = await sender.Publish(new ChangeMeterRequest<Pressure>(0), default);
 
         Assert.That(heat.Error, Is.EqualTo(MeterErrors.NoChange));
         Assert.That(pressure.Error, Is.EqualTo(MeterErrors.NoChange));
@@ -79,20 +79,20 @@ public sealed class OpenClosingTests {
     public void The_module_types_hold_one_closed_type_for_each_key_and_no_generic_definition() {
         var types = new AppTypes(new FixedModules(new MetersModule()));
 
-        var handlers = types.Implementations(typeof(CommandHandler<,>));
+        var handlers = types.Implementations(typeof(RequestHandler<,>));
         var validators = types.Implementations(typeof(Validator<>));
 
         Assert.That(handlers.Select(h => h.Service), Is.EquivalentTo(new[] {
-            typeof(CommandHandler<ChangeMeterCommand<Heat>, string>),
-            typeof(CommandHandler<ChangeMeterCommand<Charge>, string>),
-            typeof(CommandHandler<ChangeMeterCommand<Pressure>, string>),
-            typeof(CommandHandler<ChangeMeterCommand<int>, string>),
+            typeof(RequestHandler<ChangeMeterRequest<Heat>, string>),
+            typeof(RequestHandler<ChangeMeterRequest<Charge>, string>),
+            typeof(RequestHandler<ChangeMeterRequest<Pressure>, string>),
+            typeof(RequestHandler<ChangeMeterRequest<int>, string>),
         }));
         Assert.That(validators.Select(v => v.Service), Is.EquivalentTo(new[] {
-            typeof(Validator<ChangeMeterCommand<Heat>>),
-            typeof(Validator<ChangeMeterCommand<Charge>>),
-            typeof(Validator<ChangeMeterCommand<Pressure>>),
-            typeof(Validator<ChangeMeterCommand<int>>),
+            typeof(Validator<ChangeMeterRequest<Heat>>),
+            typeof(Validator<ChangeMeterRequest<Charge>>),
+            typeof(Validator<ChangeMeterRequest<Pressure>>),
+            typeof(Validator<ChangeMeterRequest<int>>),
         }));
         Assert.That(handlers.Concat(validators).Select(h => h.Implementation),
             Has.None.Matches<Type>(t => t.ContainsGenericParameters));
@@ -104,8 +104,8 @@ public sealed class OpenClosingTests {
 
         var types = host.Services.GetRequiredService<AppTypes>();
 
-        Assert.That(types.Implementations(typeof(CommandHandler<,>)).Select(h => h.Service),
-            Does.Contain(typeof(CommandHandler<ChangeMeterCommand<Pressure>, string>)));
+        Assert.That(types.Implementations(typeof(RequestHandler<,>)).Select(h => h.Service),
+            Does.Contain(typeof(RequestHandler<ChangeMeterRequest<Pressure>, string>)));
     }
 
     [TestCase(typeof(MarkedStruct), true)]
@@ -188,7 +188,7 @@ public sealed class OpenClosingTests {
         await using var scope = host.Services.CreateAsyncScope();
 
         var put = await scope.ServiceProvider.GetRequiredService<IBus>()
-            .Publish(new PutCommand<Score>(3), default);
+            .Publish(new PutRequest<Score>(3), default);
 
         Assert.That(put.Value, Is.EqualTo(3));
     }
@@ -199,7 +199,7 @@ public sealed class OpenClosingTests {
         await using var scope = host.Services.CreateAsyncScope();
 
         var put = await scope.ServiceProvider.GetRequiredService<IBus>()
-            .Publish(new PutCommand<Score>(-1), default);
+            .Publish(new PutRequest<Score>(-1), default);
 
         Assert.That(put.Error, Is.EqualTo(TillErrors.Negative));
     }
@@ -210,7 +210,7 @@ public sealed class OpenClosingTests {
         await using var scope = host.Services.CreateAsyncScope();
 
         var put = await scope.ServiceProvider.GetRequiredService<IBus>()
-            .Publish(new PutCommand<Coin>(5), default);
+            .Publish(new PutRequest<Coin>(5), default);
 
         Assert.That(put.Value, Is.EqualTo(5));
     }
@@ -252,7 +252,7 @@ public sealed class OpenClosingTests {
     public void A_nested_module_registration_gives_the_implementation_closed_over_the_inner_type() {
         using var host = TillApp().Build();
 
-        var entry = host.Services.GetRequiredService<IEntry<PutCommand<Score>>>();
+        var entry = host.Services.GetRequiredService<IEntry<PutRequest<Score>>>();
 
         Assert.That(entry.Entry, Is.EqualTo(typeof(Entry<Score>)));
     }
@@ -300,7 +300,7 @@ public sealed class OpenClosingTests {
         await using var scope = host.Services.CreateAsyncScope();
 
         var swap = await scope.ServiceProvider.GetRequiredService<IBus>()
-            .Publish(new SwapCommand<Coin, Gem>(), default);
+            .Publish(new SwapRequest<Coin, Gem>(), default);
 
         Assert.That(swap.Value, Is.EqualTo("Coin->Gem"));
     }
@@ -311,7 +311,7 @@ public sealed class OpenClosingTests {
         await using var scope = host.Services.CreateAsyncScope();
 
         var relay = await scope.ServiceProvider.GetRequiredService<IBus>()
-            .Publish(new RelayCommand<int>(4), default);
+            .Publish(new RelayRequest<int>(4), default);
 
         Assert.That(relay.Value, Is.EqualTo("Int32 4"));
     }
@@ -336,10 +336,10 @@ public sealed class OpenClosingTests {
         await using var scope = host.Services.CreateAsyncScope();
         var sender = scope.ServiceProvider.GetRequiredService<IBus>();
 
-        var result = await sender.Publish(new PickCommand<int>(), default);
+        var result = await sender.Publish(new PickRequest<int>(), default);
 
         Assert.That(result.Error?.Message, Does.Contain(
-            "Till.Slices.Pick.PickHandler<T> cannot close for PickCommand`1: "
+            "Till.Slices.Pick.PickHandler<T> cannot close for PickRequest`1: "
             + "Int32 does not meet the constraints of T: struct, IAmount."));
     }
 
@@ -354,7 +354,7 @@ public sealed class OpenClosingTests {
 
     [Test]
     public void Unify_solves_the_type_parameter_of_a_nested_service() {
-        var closed = OpenGenerics.Unify(typeof(Entry<>), typeof(IEntry<PutCommand<Coin>>));
+        var closed = OpenGenerics.Unify(typeof(Entry<>), typeof(IEntry<PutRequest<Coin>>));
 
         Assert.That(closed, Is.EqualTo(typeof(Entry<Coin>)));
     }

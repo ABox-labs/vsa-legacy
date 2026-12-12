@@ -3,7 +3,7 @@ namespace Composition.Tests;
 using Greet;
 using Umpire.Kernels;
 using Umpire.Messages.Contracts;
-using Umpire.Vsa.Requests;
+using Umpire.Vsa.Commands;
 
 [NonParallelizable]
 public sealed class ConsoleStopTests {
@@ -109,27 +109,27 @@ public sealed class ConsoleStopTests {
 
     public sealed class WaitModule : Module;
 
-    public sealed record WaitRequest : IRequest<WaitResponse>;
+    public sealed record WaitCommand : ICommand<WaitResponse>;
 
     public sealed record WaitResponse : IResponse;
 
-    public sealed class WaitHandler : RequestHandler<WaitRequest, WaitResponse> {
-        public override async Task<Result<WaitResponse>> HandleAsync(IEnvelope<WaitRequest> envelope) {
+    public sealed class WaitHandler : CommandHandler<WaitCommand, WaitResponse> {
+        public override async Task<Result<WaitResponse>> HandleAsync(IEnvelope<WaitCommand> envelope) {
             await Task.Delay(Timeout.Infinite, envelope.Cancellation);
             return new WaitResponse();
         }
     }
 
-    public sealed record ChildRequest : IRequest<ChildResponse>;
+    public sealed record ChildCommand : ICommand<ChildResponse>;
 
     public sealed record ChildResponse(int ExitCode) : IResponse, IExitCode;
 
-    public sealed class ChildHandler : RequestHandler<ChildRequest, ChildResponse> {
+    public sealed class ChildHandler : CommandHandler<ChildCommand, ChildResponse> {
         public const int ExitCode = 7;
 
         public static bool Waiting { get; private set; }
 
-        public override async Task<Result<ChildResponse>> HandleAsync(IEnvelope<ChildRequest> envelope) {
+        public override async Task<Result<ChildResponse>> HandleAsync(IEnvelope<ChildCommand> envelope) {
             Waiting = true;
             try {
                 await Task.Delay(Timeout.Infinite, envelope.Cancellation);
@@ -141,14 +141,14 @@ public sealed class ConsoleStopTests {
         }
     }
 
-    public sealed record HaltRequest : IRequest<WaitResponse>;
+    public sealed record HaltCommand : ICommand<WaitResponse>;
 
-    public sealed class HaltHandler : RequestHandler<HaltRequest, WaitResponse> {
+    public sealed class HaltHandler : CommandHandler<HaltCommand, WaitResponse> {
         public static TestApp<TestConsoleHost>? App { get; set; }
 
         public static bool StopReturned { get; private set; }
 
-        public override Task<Result<WaitResponse>> HandleAsync(IEnvelope<HaltRequest> envelope) {
+        public override Task<Result<WaitResponse>> HandleAsync(IEnvelope<HaltCommand> envelope) {
             StopReturned = false;
             if (!SpinWait.SpinUntil(() => App!.Running is not null, TimeSpan.FromSeconds(10))) {
                 throw new TimeoutException("The run did not return its instance.");
@@ -159,10 +159,10 @@ public sealed class ConsoleStopTests {
         }
     }
 
-    public sealed record AbortRequest : IRequest<WaitResponse>;
+    public sealed record AbortCommand : ICommand<WaitResponse>;
 
-    public sealed class AbortHandler : RequestHandler<AbortRequest, WaitResponse> {
-        public override Task<Result<WaitResponse>> HandleAsync(IEnvelope<AbortRequest> envelope) =>
+    public sealed class AbortHandler : CommandHandler<AbortCommand, WaitResponse> {
+        public override Task<Result<WaitResponse>> HandleAsync(IEnvelope<AbortCommand> envelope) =>
             throw new OperationCanceledException("The operation gave up.");
     }
 }

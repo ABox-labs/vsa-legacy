@@ -8,7 +8,7 @@ static partial class Names {
         ["App", "Views", "Pages", "Home", "Features", "Plugins", "Pack", "Packs", "System", "Microsoft"];
 
     static readonly string[] templateSampleNames =
-        [Templates.App, Templates.Module, Templates.Request, Templates.Command, Templates.Plugin, Templates.Pack];
+        [Templates.App, Templates.Module, Templates.Command, Templates.Request, Templates.Plugin, Templates.Pack];
 
     public static string Check(string name, string kind, IReadOnlyList<string>? forbiddenSuffixes = null) {
         if (!PascalCase().IsMatch(name)) {

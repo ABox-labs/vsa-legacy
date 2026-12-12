@@ -67,22 +67,15 @@ namespace Bus.Tests.Model.M3 {
 
     public sealed class M3Module : Module;
 
-    public sealed record Added(int Value) : ICommand<int>;
-
     public sealed record Rang : IEvent;
 
-    public sealed record Asked(string Text) : IRequest<Answer>;
+    public sealed record Asked(string Text) : ICommand<Answer>;
 
     public sealed record Answer(string Text) : IResponse;
 
     public sealed class AskedResponder : Responder<Asked, Answer> {
         public override Task<Result<Answer>> HandleAsync(IEnvelope<Asked> envelope) =>
             Task.FromResult<Result<Answer>>(new Answer(envelope.Message.Text));
-    }
-
-    public sealed class AddedResponder : Responder<Added, int> {
-        public override Task<Result<int>> HandleAsync(IEnvelope<Added> envelope) =>
-            Task.FromResult<Result<int>>(envelope.Message.Value + 1);
     }
 
     public sealed class RangReaction : Reaction<Rang> {

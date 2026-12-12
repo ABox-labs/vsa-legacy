@@ -14,7 +14,7 @@ using Model.Slices.ExportModel;
 namespace Engine.Tests;
 
 public sealed class CodeTests {
-    static readonly Assembly Engine = typeof(CheckBlockCommand).Assembly;
+    static readonly Assembly Engine = typeof(CheckBlockRequest).Assembly;
 
     static IEnumerable<Type> EngineTypes => Engine.GetTypes().Where(t => !t.IsAbstract && !t.IsInterface);
 
@@ -28,13 +28,13 @@ public sealed class CodeTests {
     [Test]
     public void The_groups_follow_the_order_of_the_operations() {
         Assert.Multiple(() => {
-            Assert.That(BuildAppCommand.Group, Is.EqualTo(1));
-            Assert.That(FindBlocksCommand.Group, Is.EqualTo(3));
-            Assert.That(CheckVersionsCommand.Group, Is.EqualTo(4));
-            Assert.That(LoadAppCommand.Group, Is.EqualTo(5));
-            Assert.That(ExportModelCommand.Group, Is.EqualTo(7));
-            Assert.That(CheckBlockCommand.Group, Is.EqualTo(8));
-            Assert.That(OperationCode.Of(CheckBlockCommand.Group, 1), Is.EqualTo(Umpire.CheckModel.DataCodes.NoModel));
+            Assert.That(BuildAppRequest.Group, Is.EqualTo(1));
+            Assert.That(FindBlocksRequest.Group, Is.EqualTo(3));
+            Assert.That(CheckVersionsRequest.Group, Is.EqualTo(4));
+            Assert.That(LoadAppRequest.Group, Is.EqualTo(5));
+            Assert.That(ExportModelRequest.Group, Is.EqualTo(7));
+            Assert.That(CheckBlockRequest.Group, Is.EqualTo(8));
+            Assert.That(OperationCode.Of(CheckBlockRequest.Group, 1), Is.EqualTo(Umpire.CheckModel.DataCodes.NoModel));
         });
     }
 
@@ -50,33 +50,33 @@ public sealed class CodeTests {
     [Test]
     public void The_LoadApp_codes_are_in_group_05() {
         Assert.Multiple(() => {
-            Assert.That(LoadAppCommand.NoAppAssembly, Is.EqualTo("UMP030501"));
-            Assert.That(LoadAppCommand.NoAppClass, Is.EqualTo("UMP030502"));
-            Assert.That(LoadAppCommand.ManyAppClasses, Is.EqualTo("UMP030503"));
-            Assert.That(LoadAppCommand.NoPackedConstructor, Is.EqualTo("UMP030505"));
-            Assert.That(LoadAppCommand.ManyKernels, Is.EqualTo("UMP030506"));
-            Assert.That(LoadAppCommand.OtherKernel, Is.EqualTo("UMP030507"));
-            Assert.That(LoadAppCommand.ManyDefinitions, Is.EqualTo("UMP030508"));
-            Assert.That(LoadAppCommand.NoDefinition, Is.EqualTo("UMP030509"));
-            Assert.That(LoadAppCommand.MissingAssembly, Is.EqualTo("UMP030510"));
-            Assert.That(LoadAppCommand.IgnoredDefinition, Is.EqualTo("UMP030511"));
-            Assert.That(LoadAppCommand.EmptyDefinitionFolder, Is.EqualTo("UMP030512"));
-            Assert.That(LoadAppCommand.UnloadedDefinition, Is.EqualTo("UMP030513"));
+            Assert.That(LoadAppRequest.NoAppAssembly, Is.EqualTo("UMP030501"));
+            Assert.That(LoadAppRequest.NoAppClass, Is.EqualTo("UMP030502"));
+            Assert.That(LoadAppRequest.ManyAppClasses, Is.EqualTo("UMP030503"));
+            Assert.That(LoadAppRequest.NoPackedConstructor, Is.EqualTo("UMP030505"));
+            Assert.That(LoadAppRequest.ManyKernels, Is.EqualTo("UMP030506"));
+            Assert.That(LoadAppRequest.OtherKernel, Is.EqualTo("UMP030507"));
+            Assert.That(LoadAppRequest.ManyDefinitions, Is.EqualTo("UMP030508"));
+            Assert.That(LoadAppRequest.NoDefinition, Is.EqualTo("UMP030509"));
+            Assert.That(LoadAppRequest.MissingAssembly, Is.EqualTo("UMP030510"));
+            Assert.That(LoadAppRequest.IgnoredDefinition, Is.EqualTo("UMP030511"));
+            Assert.That(LoadAppRequest.EmptyDefinitionFolder, Is.EqualTo("UMP030512"));
+            Assert.That(LoadAppRequest.UnloadedDefinition, Is.EqualTo("UMP030513"));
         });
     }
 
     [Test]
     public void The_codes_of_each_operation_start_with_the_block_and_the_group_of_the_operation() {
         Assert.Multiple(() => {
-            Assert.That(OperationCode.Of(CheckVersionsCommand.Group, 1), Is.EqualTo(VersionCheck.Code));
-            Assert.That(FindBlocksCommand.TwoEntries, Is.EqualTo("UMP030301"));
-            Assert.That(FindBlocksCommand.BadDefinition, Is.EqualTo("UMP030302"));
-            Assert.That(FindBlocksCommand.NoBlock, Is.EqualTo("UMP030303"));
-            Assert.That(FindBlocksCommand.CodeWins, Is.EqualTo("UMP030304"));
-            Assert.That(FindBlocksCommand.NoUmpirePackage, Is.EqualTo("UMP030305"));
-            Assert.That(FindBlocksCommand.NoConfigFile, Is.EqualTo("UMP030306"));
-            Assert.That(FindBlocksCommand.NewerRuntime, Is.EqualTo("UMP030307"));
-            Assert.That(BuildAppCommand.Failed, Is.EqualTo("UMP030101"));
+            Assert.That(OperationCode.Of(CheckVersionsRequest.Group, 1), Is.EqualTo(VersionCheck.Code));
+            Assert.That(FindBlocksRequest.TwoEntries, Is.EqualTo("UMP030301"));
+            Assert.That(FindBlocksRequest.BadDefinition, Is.EqualTo("UMP030302"));
+            Assert.That(FindBlocksRequest.NoBlock, Is.EqualTo("UMP030303"));
+            Assert.That(FindBlocksRequest.CodeWins, Is.EqualTo("UMP030304"));
+            Assert.That(FindBlocksRequest.NoUmpirePackage, Is.EqualTo("UMP030305"));
+            Assert.That(FindBlocksRequest.NoConfigFile, Is.EqualTo("UMP030306"));
+            Assert.That(FindBlocksRequest.NewerRuntime, Is.EqualTo("UMP030307"));
+            Assert.That(BuildAppRequest.Failed, Is.EqualTo("UMP030101"));
             Assert.That(RunCodes.CouldNotRun, Is.EqualTo("UMP030001"));
             Assert.That(RunCodes.Skipped, Is.EqualTo("UMP030002"));
         });
@@ -101,13 +101,13 @@ public sealed class CodeTests {
     [Test]
     public void Each_engine_code_is_different() {
         string[] codes = [
-            VersionCheck.Code, RunCodes.CouldNotRun, RunCodes.Skipped, BuildAppCommand.Failed,
-            FindBlocksCommand.TwoEntries, FindBlocksCommand.BadDefinition, FindBlocksCommand.NoBlock,
-            FindBlocksCommand.CodeWins, FindBlocksCommand.NoUmpirePackage, FindBlocksCommand.NoConfigFile,
-            LoadAppCommand.NoAppAssembly, LoadAppCommand.NoAppClass, LoadAppCommand.ManyAppClasses,
-            LoadAppCommand.NoPackedConstructor, LoadAppCommand.ManyKernels,
-            LoadAppCommand.OtherKernel, LoadAppCommand.ManyDefinitions, LoadAppCommand.NoDefinition, LoadAppCommand.MissingAssembly, LoadAppCommand.IgnoredDefinition, LoadAppCommand.EmptyDefinitionFolder, LoadAppCommand.UnloadedDefinition,
-            FindBlocksCommand.NewerRuntime, FindBlocksCommand.NoDefinitionProject,
+            VersionCheck.Code, RunCodes.CouldNotRun, RunCodes.Skipped, BuildAppRequest.Failed,
+            FindBlocksRequest.TwoEntries, FindBlocksRequest.BadDefinition, FindBlocksRequest.NoBlock,
+            FindBlocksRequest.CodeWins, FindBlocksRequest.NoUmpirePackage, FindBlocksRequest.NoConfigFile,
+            LoadAppRequest.NoAppAssembly, LoadAppRequest.NoAppClass, LoadAppRequest.ManyAppClasses,
+            LoadAppRequest.NoPackedConstructor, LoadAppRequest.ManyKernels,
+            LoadAppRequest.OtherKernel, LoadAppRequest.ManyDefinitions, LoadAppRequest.NoDefinition, LoadAppRequest.MissingAssembly, LoadAppRequest.IgnoredDefinition, LoadAppRequest.EmptyDefinitionFolder, LoadAppRequest.UnloadedDefinition,
+            FindBlocksRequest.NewerRuntime, FindBlocksRequest.NoDefinitionProject,
         ];
 
         Assert.That(codes, Is.Unique.And.All.StartsWith(OperationCode.Prefix));

@@ -3,7 +3,7 @@ namespace Composition.Tests;
 using Umpire.Kernels;
 using Umpire.Messages.Contracts;
 using Umpire.Vsa;
-using Umpire.Vsa.Requests;
+using Umpire.Vsa.Commands;
 
 [NonParallelizable]
 public sealed class LocalHostTests {
@@ -20,21 +20,21 @@ public sealed class LocalHostTests {
 
     [Test]
     public void Send_of_a_request_gives_the_typed_result() {
-        Result<PingResponse> result = Send(new PingRequest("Ann"));
+        Result<PingResponse> result = Send(new PingCommand("Ann"));
 
         Assert.That(result.Value.Text, Is.EqualTo("Hello Ann"));
     }
 
     [Test]
     public async Task SendAsync_of_a_request_gives_the_typed_result() {
-        var result = await app.Host.SendAsync(new PingRequest("Bo"));
+        var result = await app.Host.SendAsync(new PingCommand("Bo"));
 
         Assert.That(result.Value.Text, Is.EqualTo("Hello Bo"));
     }
 
     [Test]
     public void An_error_of_the_handler_is_the_error_of_the_result() {
-        var result = Send(new PingRequest(""));
+        var result = Send(new PingCommand(""));
 
         Assert.That(result.IsSuccess, Is.False);
         Assert.That(result.Error?.Code, Is.EqualTo("ping.name"));
@@ -42,17 +42,17 @@ public sealed class LocalHostTests {
 
     [Test]
     public void A_message_with_no_operation_gives_a_clear_error() {
-        var error = Assert.Throws<InvalidOperationException>(() => Send(new NotARequest()));
+        var error = Assert.Throws<InvalidOperationException>(() => Send(new NotACommand()));
 
         Assert.That(error!.Message, Does.StartWith(
-            $"TestLocalHost does not expose {typeof(NotARequest).FullName}. A host exposes only requests"));
+            $"TestLocalHost does not expose {typeof(NotACommand).FullName}. A host exposes only commands"));
     }
 
     [Test]
     public void Send_before_Start_gives_a_clear_error() {
         var stopped = new LocalApp<TestLocalHost>(new PingModule());
 
-        var error = Assert.Throws<InvalidOperationException>(() => stopped.Host.SendAsync(new PingRequest("Ann")).GetAwaiter().GetResult());
+        var error = Assert.Throws<InvalidOperationException>(() => stopped.Host.SendAsync(new PingCommand("Ann")).GetAwaiter().GetResult());
 
         Assert.That(error!.Message, Is.EqualTo("TestLocalHost does not run. Run the app with this host before Send."));
     }
@@ -66,22 +66,22 @@ public sealed class LocalHostTests {
         app.Stop();
 
         Assert.That(app.State, Is.EqualTo(AppState.Stopped));
-        Assert.Throws<InvalidOperationException>(() => Send(new PingRequest("Ann")));
+        Assert.Throws<InvalidOperationException>(() => Send(new PingCommand("Ann")));
 
         app.Start();
 
-        Assert.That(Send(new PingRequest("Cy")).Value.Text, Is.EqualTo("Hello Cy"));
+        Assert.That(Send(new PingCommand("Cy")).Value.Text, Is.EqualTo("Hello Cy"));
     }
 
     [Test]
     public void A_request_that_derives_from_a_handled_request_goes_to_that_handler() =>
-        Assert.That(Send(new LoudPingRequest("Di")).Value, Is.EqualTo(new PingResponse("Hello Di")));
+        Assert.That(Send(new LoudPingCommand("Di")).Value, Is.EqualTo(new PingResponse("Hello Di")));
 
     [Test]
     public async Task Stop_waits_for_a_send_in_progress() {
         SlowHandler.Entered.Reset();
         SlowHandler.Release.Reset();
-        var send = Task.Run(() => app.Host.SendAsync(new SlowRequest()));
+        var send = Task.Run(() => app.Host.SendAsync(new SlowCommand()));
         Assert.That(SlowHandler.Entered.Wait(TimeSpan.FromSeconds(5)), Is.True);
 
         var stop = Task.Run(app.Stop);
@@ -94,19 +94,19 @@ public sealed class LocalHostTests {
 
     [Test]
     public void Two_sends_share_one_scope() {
-        var first = Send(new ScopeRequest()).Value.Scope;
-        var second = Send(new ScopeRequest()).Value.Scope;
+        var first = Send(new ScopeCommand()).Value.Scope;
+        var second = Send(new ScopeCommand()).Value.Scope;
 
         Assert.That(second, Is.SameAs(first));
     }
 
     [Test]
     public void A_new_run_gets_a_new_scope() {
-        var first = Send(new ScopeRequest()).Value.Scope;
+        var first = Send(new ScopeCommand()).Value.Scope;
         app.Stop();
         app.Start();
 
-        Assert.That(Send(new ScopeRequest()).Value.Scope, Is.Not.SameAs(first));
+        Assert.That(Send(new ScopeCommand()).Value.Scope, Is.Not.SameAs(first));
     }
 
     [Test]
@@ -119,7 +119,7 @@ public sealed class LocalHostTests {
         } finally {
             SynchronizationContext.SetSynchronizationContext(null);
         }
-        var send = Task.Run(() => app.Host.SendAsync(new PingRequest("Ann")));
+        var send = Task.Run(() => app.Host.SendAsync(new PingCommand("Ann")));
         Assert.That(context.Posted.Wait(TimeSpan.FromSeconds(5)), Is.True);
 
         var stop = new Thread(() => {
@@ -170,38 +170,38 @@ public sealed class LocalHostTests {
 
     public sealed record PingResponse(string Text) : IResponse;
 
-    public record PingRequest(string Name) : IRequest<PingResponse>;
+    public record PingCommand(string Name) : ICommand<PingResponse>;
 
-    public sealed record LoudPingRequest(string Name) : PingRequest(Name);
+    public sealed record LoudPingCommand(string Name) : PingCommand(Name);
 
-    public sealed record NotARequest : IMessage<Unit>;
+    public sealed record NotACommand : IMessage<Unit>;
 
-    public sealed record SlowRequest : IRequest<SlowResponse>;
+    public sealed record SlowCommand : ICommand<SlowResponse>;
 
     public sealed record SlowResponse : IResponse;
 
-    public sealed record ScopeRequest : IRequest<ScopeResponse>;
+    public sealed record ScopeCommand : ICommand<ScopeResponse>;
 
     public sealed record ScopeResponse(IServiceProvider Scope) : IResponse;
 
-    public sealed class ScopeHandler : RequestHandler<ScopeRequest, ScopeResponse> {
-        public override Task<Result<ScopeResponse>> HandleAsync(IEnvelope<ScopeRequest> envelope) =>
+    public sealed class ScopeHandler : CommandHandler<ScopeCommand, ScopeResponse> {
+        public override Task<Result<ScopeResponse>> HandleAsync(IEnvelope<ScopeCommand> envelope) =>
             Task.FromResult<Result<ScopeResponse>>(new ScopeResponse(envelope.Services));
     }
 
-    public sealed class SlowHandler :RequestHandler<SlowRequest, SlowResponse> {
+    public sealed class SlowHandler :CommandHandler<SlowCommand, SlowResponse> {
         public static readonly ManualResetEventSlim Entered = new();
         public static readonly ManualResetEventSlim Release = new();
 
-        public override Task<Result<SlowResponse>> HandleAsync(IEnvelope<SlowRequest> envelope) {
+        public override Task<Result<SlowResponse>> HandleAsync(IEnvelope<SlowCommand> envelope) {
             Entered.Set();
             Release.Wait(TimeSpan.FromSeconds(10));
             return Task.FromResult<Result<SlowResponse>>(new SlowResponse());
         }
     }
 
-    public sealed class PingHandler : RequestHandler<PingRequest, PingResponse> {
-        public override Task<Result<PingResponse>> HandleAsync(IEnvelope<PingRequest> envelope) =>
+    public sealed class PingHandler : CommandHandler<PingCommand, PingResponse> {
+        public override Task<Result<PingResponse>> HandleAsync(IEnvelope<PingCommand> envelope) =>
             Task.FromResult<Result<PingResponse>>(envelope.Message.Name.Length == 0
                 ? new Error("ping.name", "Give a name.")
                 : new PingResponse($"Hello {envelope.Message.Name}"));

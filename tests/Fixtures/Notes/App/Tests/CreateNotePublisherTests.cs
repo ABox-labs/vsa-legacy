@@ -12,7 +12,7 @@ public sealed class CreateNotePublisherTests : VsaUnitTest {
 
     [Test]
     public void Failure_of_the_publisher_stops_the_request() =>
-        Assert.ThrowsAsync<TimeoutException>(() => Handle(new CreateNoteRequest(Guid.NewGuid(), "Title")));
+        Assert.ThrowsAsync<TimeoutException>(() => Handle(new CreateNoteCommand(Guid.NewGuid(), "Title")));
 
     protected override void Configure(IServiceCollection services) {
         bus = Mock<IBus>();

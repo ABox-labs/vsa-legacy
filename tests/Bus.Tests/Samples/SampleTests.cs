@@ -32,7 +32,7 @@ public sealed class SampleTests {
 
         var result = await bus.Publish(new FireballHit(9));
 
-        Assert.That(result.Value, Is.EqualTo(new DamageResult(18)));
+        Assert.That(result.Value, Is.EqualTo(new DamageResponse(18)));
         Assert.That(bus.Lines, Is.EqualTo(new[] { "fireball", "log", "summary" }));
     }
 
@@ -75,7 +75,7 @@ public sealed class RecordEvents(Lines lines) : AfterHook<ISample> {
         Log.Done(lines, $"record:{envelope.Message.GetType().Name}");
 }
 
-public sealed record Receipt(int Count);
+public sealed record Receipt(int Count) : IResponse;
 
 public sealed record BuyPack(int Count) : ICommand<Receipt>, ISample;
 
@@ -129,13 +129,13 @@ public sealed class GoldSummary(Lines lines) : AfterHook<IGoldChange> {
     public override Task AfterAsync(IEnvelope<IGoldChange> envelope, IMessageResult outcome) => Log.Done(lines, "summary");
 }
 
-public sealed record DamageResult(int Amount);
+public sealed record DamageResponse(int Amount) : IResponse;
 
 public interface IDamage;
 
 public interface ICritical : IMessage;
 
-public record DamageDealt(int Amount) : ICommand<DamageResult>, IDamage;
+public record DamageDealt(int Amount) : ICommand<DamageResponse>, IDamage;
 
 public sealed record FireballHit(int Amount) : DamageDealt(Amount), ICritical;
 
@@ -143,17 +143,17 @@ public sealed class DamageLog(Lines lines) : Reaction<DamageDealt> {
     public override Task<Result> HandleAsync(IEnvelope<DamageDealt> envelope) => Log.Line(lines, "log");
 }
 
-public sealed class DamageHandler(Lines lines) : Responder<DamageDealt, DamageResult> {
-    public override Task<Result<DamageResult>> HandleAsync(IEnvelope<DamageDealt> envelope) {
+public sealed class DamageHandler(Lines lines) : Responder<DamageDealt, DamageResponse> {
+    public override Task<Result<DamageResponse>> HandleAsync(IEnvelope<DamageDealt> envelope) {
         lines.Add("damage");
-        return Task.FromResult<Result<DamageResult>>(new DamageResult(envelope.Message.Amount));
+        return Task.FromResult<Result<DamageResponse>>(new DamageResponse(envelope.Message.Amount));
     }
 }
 
-public sealed class FireballHandler(Lines lines) : Responder<FireballHit, DamageResult> {
-    public override Task<Result<DamageResult>> HandleAsync(IEnvelope<FireballHit> envelope) {
+public sealed class FireballHandler(Lines lines) : Responder<FireballHit, DamageResponse> {
+    public override Task<Result<DamageResponse>> HandleAsync(IEnvelope<FireballHit> envelope) {
         lines.Add("fireball");
-        return Task.FromResult<Result<DamageResult>>(new DamageResult(envelope.Message.Amount * 2));
+        return Task.FromResult<Result<DamageResponse>>(new DamageResponse(envelope.Message.Amount * 2));
     }
 }
 

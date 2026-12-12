@@ -2,13 +2,13 @@ namespace Umpire.Cli.Features.Scaffold.Slices.Init;
 
 using Umpire.Cli.Features.Scaffold.Domain.Setup;
 using Umpire.Cli.Plugins.Commands.Domain.Shared;
-using Umpire.Cli.Plugins.Commands.Requests;
+using Umpire.Cli.Plugins.Commands.Commands;
 
-sealed class InitHandler : ToolHandler<InitRequest, InitResponse> {
-    protected override Task<InitResponse> Run(InitRequest request, CancellationToken ct) =>
+sealed class InitHandler : ToolHandler<InitCommand, InitResponse> {
+    protected override Task<InitResponse> Run(InitCommand request, CancellationToken ct) =>
         Task.FromResult(new InitResponse(Init(request)));
 
-    static int Init(InitRequest request) {
+    static int Init(InitCommand request) {
         var checkOnly = CheckOnly(request.Check);
         var block = Environment.CurrentDirectory;
         if (Directory.GetFiles(block, "*.csproj") is []) {

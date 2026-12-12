@@ -28,7 +28,7 @@ public sealed class MessageHookTests {
 
 public sealed class HubModule : Module;
 
-public sealed record Crate(int Count);
+public sealed record Crate(int Count) : IResponse;
 
 public interface IBuy;
 

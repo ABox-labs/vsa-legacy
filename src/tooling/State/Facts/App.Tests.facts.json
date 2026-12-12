@@ -67,7 +67,7 @@
         "memberAttribute:'The_module_is_ready' NUnit.Framework.TestAttribute@nunit.framework",
         "use NUnit.Framework.Assert@nunit.framework",
         "use NUnit.Framework.Is@nunit.framework",
-        "use SampleApp.Features.SampleModule.Slices.GetStatus.GetStatusRequest@SampleApp",
+        "use SampleApp.Features.SampleModule.Slices.GetStatus.GetStatusCommand@SampleApp",
         "use SampleApp.Features.SampleModule.Slices.GetStatus.GetStatusResponse@SampleApp",
         "use System.Threading.Tasks.Task`1@System.Runtime",
         "use Umpire.Messages.Contracts.Result`1@Umpire.Messages.Contracts"

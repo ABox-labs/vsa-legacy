@@ -196,7 +196,7 @@ public sealed class AppFilesTests {
     }
 
     [Test]
-    public void AddRequestUsesTheModuleNameFromTheDisk() {
+    public void AddCommandUsesTheModuleNameFromTheDisk() {
         Write("App/Features/Billing/BillingModule.cs", "namespace Billing;");
 
         Assert.That(ModuleFolder.Find(root, "billing"), Is.EqualTo("Billing"));

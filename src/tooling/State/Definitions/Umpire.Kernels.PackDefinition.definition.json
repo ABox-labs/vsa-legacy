@@ -58,9 +58,9 @@
         "folder": "Presenters"
       },
       {
-        "concept": "Requests",
-        "id": "Kernel:Requests",
-        "folder": "Requests"
+        "concept": "Commands",
+        "id": "Kernel:Commands",
+        "folder": "Commands"
       },
       {
         "concept": "Events",
@@ -68,9 +68,9 @@
         "folder": "Events"
       },
       {
-        "concept": "Commands",
-        "id": "Kernel:Commands",
-        "folder": "Commands"
+        "concept": "Requests",
+        "id": "Kernel:Requests",
+        "folder": "Requests"
       },
       {
         "concept": "Views",

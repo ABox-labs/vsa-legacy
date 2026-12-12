@@ -68,7 +68,7 @@
         "expose:public:'LoadAsync()' System.Threading.Tasks.Task@System.Runtime",
         "expose:public:'.ctor(IBus)' Umpire.Messages.Contracts.IBus@Umpire.Messages.Contracts",
         "expose:public:'Load' Umpire.Vsa.Presenters.OpState@Umpire.Vsa",
-        "use SampleApp.Features.SampleModule.Slices.GetStatus.GetStatusRequest",
+        "use SampleApp.Features.SampleModule.Slices.GetStatus.GetStatusCommand",
         "use SampleApp.Features.SampleModule.Slices.GetStatus.GetStatusResponse",
         "use System.Threading.Tasks.Task`1@System.Runtime",
         "use Umpire.Messages.Contracts.Result`1@Umpire.Messages.Contracts"
@@ -83,32 +83,32 @@
       ]
     },
     {
+      "ref": "SampleApp.Features.SampleModule.Slices.GetStatus.GetStatusCommand",
+      "paths": ["Templates/App/Features/SampleModule/Slices/GetStatus/GetStatusCommand.cs"],
+      "tags": ["kind:class", "visibility:public", "sealed", "record"],
+      "relations": [
+        "base System.Object@System.Runtime",
+        "implements System.IEquatable`1@System.Runtime<SampleApp.Features.SampleModule.Slices.GetStatus.GetStatusCommand>",
+        "implements Umpire.Messages.Contracts.ICommand@Umpire.Messages.Contracts",
+        "implements Umpire.Messages.Contracts.ICommand`1@Umpire.Messages.Contracts<SampleApp.Features.SampleModule.Slices.GetStatus.GetStatusResponse>",
+        "implements Umpire.Messages.Contracts.IMessage@Umpire.Messages.Contracts",
+        "implements Umpire.Messages.Contracts.IMessage`1@Umpire.Messages.Contracts<SampleApp.Features.SampleModule.Slices.GetStatus.GetStatusResponse>",
+        "expose:public:'Effect' Umpire.Messages.Contracts.Effect@Umpire.Messages.Contracts",
+        "use SampleApp.Features.SampleModule.Slices.GetStatus.GetStatusCommand",
+        "use SampleApp.Features.SampleModule.Slices.GetStatus.GetStatusResponse"
+      ]
+    },
+    {
       "ref": "SampleApp.Features.SampleModule.Slices.GetStatus.GetStatusHandler",
       "paths": ["Templates/App/Features/SampleModule/Slices/GetStatus/GetStatusHandler.cs"],
       "tags": ["kind:class", "visibility:internal", "sealed"],
       "relations": [
-        "base Umpire.Vsa.Requests.RequestHandler`2@Umpire.Vsa<SampleApp.Features.SampleModule.Slices.GetStatus.GetStatusRequest,SampleApp.Features.SampleModule.Slices.GetStatus.GetStatusResponse>",
+        "base Umpire.Vsa.Commands.CommandHandler`2@Umpire.Vsa<SampleApp.Features.SampleModule.Slices.GetStatus.GetStatusCommand,SampleApp.Features.SampleModule.Slices.GetStatus.GetStatusResponse>",
         "implements Umpire.Messages.Contracts.IBehaviour@Umpire.Messages.Contracts",
         "implements Umpire.Messages.Contracts.IHandler@Umpire.Messages.Contracts",
-        "implements Umpire.Messages.Contracts.IHandler`2@Umpire.Messages.Contracts<SampleApp.Features.SampleModule.Slices.GetStatus.GetStatusRequest,SampleApp.Features.SampleModule.Slices.GetStatus.GetStatusResponse>",
-        "expose:public:'HandleAsync(IEnvelope`1<GetStatusRequest>)' SampleApp.Features.SampleModule.Slices.GetStatus.GetStatusRequest SampleApp.Features.SampleModule.Slices.GetStatus.GetStatusResponse System.Threading.Tasks.Task`1@System.Runtime Umpire.Messages.Contracts.IEnvelope`1@Umpire.Messages.Contracts Umpire.Messages.Contracts.Result`1@Umpire.Messages.Contracts",
+        "implements Umpire.Messages.Contracts.IHandler`2@Umpire.Messages.Contracts<SampleApp.Features.SampleModule.Slices.GetStatus.GetStatusCommand,SampleApp.Features.SampleModule.Slices.GetStatus.GetStatusResponse>",
+        "expose:public:'HandleAsync(IEnvelope`1<GetStatusCommand>)' SampleApp.Features.SampleModule.Slices.GetStatus.GetStatusCommand SampleApp.Features.SampleModule.Slices.GetStatus.GetStatusResponse System.Threading.Tasks.Task`1@System.Runtime Umpire.Messages.Contracts.IEnvelope`1@Umpire.Messages.Contracts Umpire.Messages.Contracts.Result`1@Umpire.Messages.Contracts",
         "use System.Threading.Tasks.Task@System.Runtime"
-      ]
-    },
-    {
-      "ref": "SampleApp.Features.SampleModule.Slices.GetStatus.GetStatusRequest",
-      "paths": ["Templates/App/Features/SampleModule/Slices/GetStatus/GetStatusRequest.cs"],
-      "tags": ["kind:class", "visibility:public", "sealed", "record"],
-      "relations": [
-        "base System.Object@System.Runtime",
-        "implements System.IEquatable`1@System.Runtime<SampleApp.Features.SampleModule.Slices.GetStatus.GetStatusRequest>",
-        "implements Umpire.Messages.Contracts.IMessage@Umpire.Messages.Contracts",
-        "implements Umpire.Messages.Contracts.IMessage`1@Umpire.Messages.Contracts<SampleApp.Features.SampleModule.Slices.GetStatus.GetStatusResponse>",
-        "implements Umpire.Messages.Contracts.IRequest@Umpire.Messages.Contracts",
-        "implements Umpire.Messages.Contracts.IRequest`1@Umpire.Messages.Contracts<SampleApp.Features.SampleModule.Slices.GetStatus.GetStatusResponse>",
-        "expose:public:'Effect' Umpire.Messages.Contracts.Effect@Umpire.Messages.Contracts",
-        "use SampleApp.Features.SampleModule.Slices.GetStatus.GetStatusRequest",
-        "use SampleApp.Features.SampleModule.Slices.GetStatus.GetStatusResponse"
       ]
     },
     {
@@ -126,31 +126,31 @@
       ]
     },
     {
+      "ref": "SampleApp.Features.SampleModule.Slices.SampleAction.SampleActionCommand",
+      "paths": ["Templates/App/Features/SampleModule/Slices/SampleAction/SampleActionCommand.cs"],
+      "tags": ["kind:class", "visibility:public", "sealed", "record"],
+      "relations": [
+        "base System.Object@System.Runtime",
+        "implements System.IEquatable`1@System.Runtime<SampleApp.Features.SampleModule.Slices.SampleAction.SampleActionCommand>",
+        "implements Umpire.Messages.Contracts.ICommand@Umpire.Messages.Contracts",
+        "implements Umpire.Messages.Contracts.ICommand`1@Umpire.Messages.Contracts<SampleApp.Features.SampleModule.Slices.SampleAction.SampleActionResponse>",
+        "implements Umpire.Messages.Contracts.IMessage@Umpire.Messages.Contracts",
+        "implements Umpire.Messages.Contracts.IMessage`1@Umpire.Messages.Contracts<SampleApp.Features.SampleModule.Slices.SampleAction.SampleActionResponse>",
+        "use SampleApp.Features.SampleModule.Slices.SampleAction.SampleActionCommand",
+        "use SampleApp.Features.SampleModule.Slices.SampleAction.SampleActionResponse"
+      ]
+    },
+    {
       "ref": "SampleApp.Features.SampleModule.Slices.SampleAction.SampleActionHandler",
       "paths": ["Templates/App/Features/SampleModule/Slices/SampleAction/SampleActionHandler.cs"],
       "tags": ["kind:class", "visibility:internal", "sealed"],
       "relations": [
-        "base Umpire.Vsa.Requests.RequestHandler`2@Umpire.Vsa<SampleApp.Features.SampleModule.Slices.SampleAction.SampleActionRequest,SampleApp.Features.SampleModule.Slices.SampleAction.SampleActionResponse>",
+        "base Umpire.Vsa.Commands.CommandHandler`2@Umpire.Vsa<SampleApp.Features.SampleModule.Slices.SampleAction.SampleActionCommand,SampleApp.Features.SampleModule.Slices.SampleAction.SampleActionResponse>",
         "implements Umpire.Messages.Contracts.IBehaviour@Umpire.Messages.Contracts",
         "implements Umpire.Messages.Contracts.IHandler@Umpire.Messages.Contracts",
-        "implements Umpire.Messages.Contracts.IHandler`2@Umpire.Messages.Contracts<SampleApp.Features.SampleModule.Slices.SampleAction.SampleActionRequest,SampleApp.Features.SampleModule.Slices.SampleAction.SampleActionResponse>",
-        "expose:public:'HandleAsync(IEnvelope`1<SampleActionRequest>)' SampleApp.Features.SampleModule.Slices.SampleAction.SampleActionRequest SampleApp.Features.SampleModule.Slices.SampleAction.SampleActionResponse System.Threading.Tasks.Task`1@System.Runtime Umpire.Messages.Contracts.IEnvelope`1@Umpire.Messages.Contracts Umpire.Messages.Contracts.Result`1@Umpire.Messages.Contracts",
+        "implements Umpire.Messages.Contracts.IHandler`2@Umpire.Messages.Contracts<SampleApp.Features.SampleModule.Slices.SampleAction.SampleActionCommand,SampleApp.Features.SampleModule.Slices.SampleAction.SampleActionResponse>",
+        "expose:public:'HandleAsync(IEnvelope`1<SampleActionCommand>)' SampleApp.Features.SampleModule.Slices.SampleAction.SampleActionCommand SampleApp.Features.SampleModule.Slices.SampleAction.SampleActionResponse System.Threading.Tasks.Task`1@System.Runtime Umpire.Messages.Contracts.IEnvelope`1@Umpire.Messages.Contracts Umpire.Messages.Contracts.Result`1@Umpire.Messages.Contracts",
         "use System.Threading.Tasks.Task@System.Runtime"
-      ]
-    },
-    {
-      "ref": "SampleApp.Features.SampleModule.Slices.SampleAction.SampleActionRequest",
-      "paths": ["Templates/App/Features/SampleModule/Slices/SampleAction/SampleActionRequest.cs"],
-      "tags": ["kind:class", "visibility:public", "sealed", "record"],
-      "relations": [
-        "base System.Object@System.Runtime",
-        "implements System.IEquatable`1@System.Runtime<SampleApp.Features.SampleModule.Slices.SampleAction.SampleActionRequest>",
-        "implements Umpire.Messages.Contracts.IMessage@Umpire.Messages.Contracts",
-        "implements Umpire.Messages.Contracts.IMessage`1@Umpire.Messages.Contracts<SampleApp.Features.SampleModule.Slices.SampleAction.SampleActionResponse>",
-        "implements Umpire.Messages.Contracts.IRequest@Umpire.Messages.Contracts",
-        "implements Umpire.Messages.Contracts.IRequest`1@Umpire.Messages.Contracts<SampleApp.Features.SampleModule.Slices.SampleAction.SampleActionResponse>",
-        "use SampleApp.Features.SampleModule.Slices.SampleAction.SampleActionRequest",
-        "use SampleApp.Features.SampleModule.Slices.SampleAction.SampleActionResponse"
       ]
     },
     {
@@ -165,31 +165,31 @@
       ]
     },
     {
-      "ref": "SampleApp.Features.SampleModule.Slices.SampleChange.SampleChangeCommand",
-      "paths": ["Templates/App/Features/SampleModule/Slices/SampleChange/SampleChangeCommand.cs"],
-      "tags": ["kind:class", "visibility:public", "sealed", "record"],
-      "relations": [
-        "base System.Object@System.Runtime",
-        "implements System.IEquatable`1@System.Runtime<SampleApp.Features.SampleModule.Slices.SampleChange.SampleChangeCommand>",
-        "implements Umpire.Messages.Contracts.ICommand@Umpire.Messages.Contracts",
-        "implements Umpire.Messages.Contracts.ICommand`1@Umpire.Messages.Contracts<SampleApp.Features.SampleModule.Slices.SampleChange.SampleChangeResult>",
-        "implements Umpire.Messages.Contracts.IMessage@Umpire.Messages.Contracts",
-        "implements Umpire.Messages.Contracts.IMessage`1@Umpire.Messages.Contracts<SampleApp.Features.SampleModule.Slices.SampleChange.SampleChangeResult>",
-        "use SampleApp.Features.SampleModule.Slices.SampleChange.SampleChangeCommand",
-        "use SampleApp.Features.SampleModule.Slices.SampleChange.SampleChangeResult"
-      ]
-    },
-    {
       "ref": "SampleApp.Features.SampleModule.Slices.SampleChange.SampleChangeHandler",
       "paths": ["Templates/App/Features/SampleModule/Slices/SampleChange/SampleChangeHandler.cs"],
       "tags": ["kind:class", "visibility:internal", "sealed"],
       "relations": [
-        "base Umpire.Vsa.Commands.CommandHandler`2@Umpire.Vsa<SampleApp.Features.SampleModule.Slices.SampleChange.SampleChangeCommand,SampleApp.Features.SampleModule.Slices.SampleChange.SampleChangeResult>",
+        "base Umpire.Vsa.Requests.RequestHandler`2@Umpire.Vsa<SampleApp.Features.SampleModule.Slices.SampleChange.SampleChangeRequest,SampleApp.Features.SampleModule.Slices.SampleChange.SampleChangeResult>",
         "implements Umpire.Messages.Contracts.IBehaviour@Umpire.Messages.Contracts",
         "implements Umpire.Messages.Contracts.IHandler@Umpire.Messages.Contracts",
-        "implements Umpire.Messages.Contracts.IHandler`2@Umpire.Messages.Contracts<SampleApp.Features.SampleModule.Slices.SampleChange.SampleChangeCommand,SampleApp.Features.SampleModule.Slices.SampleChange.SampleChangeResult>",
-        "expose:public:'HandleAsync(IEnvelope`1<SampleChangeCommand>)' SampleApp.Features.SampleModule.Slices.SampleChange.SampleChangeCommand SampleApp.Features.SampleModule.Slices.SampleChange.SampleChangeResult System.Threading.Tasks.Task`1@System.Runtime Umpire.Messages.Contracts.IEnvelope`1@Umpire.Messages.Contracts Umpire.Messages.Contracts.Result`1@Umpire.Messages.Contracts",
+        "implements Umpire.Messages.Contracts.IHandler`2@Umpire.Messages.Contracts<SampleApp.Features.SampleModule.Slices.SampleChange.SampleChangeRequest,SampleApp.Features.SampleModule.Slices.SampleChange.SampleChangeResult>",
+        "expose:public:'HandleAsync(IEnvelope`1<SampleChangeRequest>)' SampleApp.Features.SampleModule.Slices.SampleChange.SampleChangeRequest SampleApp.Features.SampleModule.Slices.SampleChange.SampleChangeResult System.Threading.Tasks.Task`1@System.Runtime Umpire.Messages.Contracts.IEnvelope`1@Umpire.Messages.Contracts Umpire.Messages.Contracts.Result`1@Umpire.Messages.Contracts",
         "use System.Threading.Tasks.Task@System.Runtime"
+      ]
+    },
+    {
+      "ref": "SampleApp.Features.SampleModule.Slices.SampleChange.SampleChangeRequest",
+      "paths": ["Templates/App/Features/SampleModule/Slices/SampleChange/SampleChangeRequest.cs"],
+      "tags": ["kind:class", "visibility:public", "sealed", "record"],
+      "relations": [
+        "base System.Object@System.Runtime",
+        "implements System.IEquatable`1@System.Runtime<SampleApp.Features.SampleModule.Slices.SampleChange.SampleChangeRequest>",
+        "implements Umpire.Messages.Contracts.IMessage@Umpire.Messages.Contracts",
+        "implements Umpire.Messages.Contracts.IMessage`1@Umpire.Messages.Contracts<SampleApp.Features.SampleModule.Slices.SampleChange.SampleChangeResult>",
+        "implements Umpire.Vsa.Requests.IRequest@Umpire.Vsa",
+        "implements Umpire.Vsa.Requests.IRequest`1@Umpire.Vsa<SampleApp.Features.SampleModule.Slices.SampleChange.SampleChangeResult>",
+        "use SampleApp.Features.SampleModule.Slices.SampleChange.SampleChangeRequest",
+        "use SampleApp.Features.SampleModule.Slices.SampleChange.SampleChangeResult"
       ]
     },
     {
@@ -214,17 +214,17 @@
       ]
     },
     {
-      "ref": "SampleApp.Plugins.SamplePlugin.Commands.SamplePluginStep`1",
-      "paths": ["Templates/App/Plugins/SamplePlugin/Commands/SamplePluginStep.cs"],
+      "ref": "SampleApp.Plugins.SamplePlugin.Requests.SamplePluginStep`1",
+      "paths": ["Templates/App/Plugins/SamplePlugin/Requests/SamplePluginStep.cs"],
       "tags": ["kind:class", "visibility:public", "abstract", "record"],
       "relations": [
         "base System.Object@System.Runtime",
-        "implements System.IEquatable`1@System.Runtime<SampleApp.Plugins.SamplePlugin.Commands.SamplePluginStep`1>",
-        "implements Umpire.Messages.Contracts.ICommand@Umpire.Messages.Contracts",
-        "implements Umpire.Messages.Contracts.ICommand`1@Umpire.Messages.Contracts",
+        "implements System.IEquatable`1@System.Runtime<SampleApp.Plugins.SamplePlugin.Requests.SamplePluginStep`1>",
         "implements Umpire.Messages.Contracts.IMessage@Umpire.Messages.Contracts",
         "implements Umpire.Messages.Contracts.IMessage`1@Umpire.Messages.Contracts",
-        "use SampleApp.Plugins.SamplePlugin.Commands.SamplePluginStep`1"
+        "implements Umpire.Vsa.Requests.IRequest@Umpire.Vsa",
+        "implements Umpire.Vsa.Requests.IRequest`1@Umpire.Vsa",
+        "use SampleApp.Plugins.SamplePlugin.Requests.SamplePluginStep`1"
       ]
     },
     {

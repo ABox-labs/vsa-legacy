@@ -3,18 +3,18 @@ namespace Umpire.Cli.Features.Scaffold.Slices.NewApp;
 using Umpire.Cli.Features.Scaffold.Domain;
 using Umpire.Cli.Features.Scaffold.Domain.Setup;
 using Umpire.Cli.Plugins.Commands.Domain.Shared;
-using Umpire.Cli.Plugins.Commands.Requests;
+using Umpire.Cli.Plugins.Commands.Commands;
 using Umpire.Files;
 using Umpire.IO;
 
-sealed class NewAppHandler : ToolHandler<NewAppRequest, NewAppResponse> {
+sealed class NewAppHandler : ToolHandler<NewAppCommand, NewAppResponse> {
     internal static IReadOnlyList<TextFile> Files(string name, IReadOnlyList<string> sources, string version) =>
         Plan(name, sources, version).Files;
 
     internal static SetupPlan Plan(string name, IReadOnlyList<string> sources, string version) =>
         SetupTasks.Plan(Context(name, Path.GetFullPath(name), sources, version, central: false));
 
-    protected override Task<NewAppResponse> Run(NewAppRequest request, CancellationToken ct) {
+    protected override Task<NewAppResponse> Run(NewAppCommand request, CancellationToken ct) {
         var name = Names.Check(request.Name, "app");
         var block = Path.GetFullPath(name);
         var version = ToolVersion.Current;

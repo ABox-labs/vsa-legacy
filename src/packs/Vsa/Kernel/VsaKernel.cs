@@ -5,14 +5,14 @@ using Umpire.Kernels;
 using Umpire.Vsa.Commands;
 using Umpire.Vsa.Events;
 using Umpire.Vsa.Infrastructure;
-using Umpire.Vsa.Requests;
 using Umpire.Vsa.Presenters;
+using Umpire.Vsa.Requests;
 
 public class VsaKernel : Kernel {
     protected override void Configure(IServiceCollection services, AppTypes types) {
-        services.AddRequestHandlers();
-        services.AddEventHandlers();
         services.AddCommandHandlers();
+        services.AddEventHandlers();
+        services.AddRequestHandlers();
         services.AddPresenters(types);
         services.AddSingleton(typeof(InMemoryStore<,>));
         services.AddScoped(typeof(IRepository<,>), typeof(InMemoryRepository<,>));

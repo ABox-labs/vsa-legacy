@@ -86,7 +86,7 @@ namespace Bus.Tests.Registration.G6Empty {
 namespace Bus.Tests.OrphanUnseen {
     using Umpire.Messages.Contracts;
 
-    public sealed record Taxed : ICommand<int>;
+    public sealed record Taxed : IMessage<int>;
 
     public sealed record Loaned : IMessage<int>;
 

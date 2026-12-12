@@ -16,9 +16,9 @@ public sealed class UnitBaseAppTests : VsaUnitTest {
 
     [Test]
     public void A_request_with_no_handler_in_the_app_gives_the_error_of_the_local_host() {
-        var error = Assert.ThrowsAsync<InvalidOperationException>(() => Handle(new UnhandledRequest()));
+        var error = Assert.ThrowsAsync<InvalidOperationException>(() => Handle(new UnhandledCommand()));
 
-        Assert.That(error!.Message, Does.StartWith($"UnitTestHost does not expose {typeof(UnhandledRequest).FullName}."));
+        Assert.That(error!.Message, Does.StartWith($"UnitTestHost does not expose {typeof(UnhandledCommand).FullName}."));
     }
 
     [Test]
@@ -44,6 +44,6 @@ public sealed class UnitBaseReplaceTests : VsaUnitTest {
     }
 }
 
-public sealed record UnhandledRequest : IRequest<UnhandledResponse>;
+public sealed record UnhandledCommand : ICommand<UnhandledResponse>;
 
 public sealed record UnhandledResponse : IResponse;

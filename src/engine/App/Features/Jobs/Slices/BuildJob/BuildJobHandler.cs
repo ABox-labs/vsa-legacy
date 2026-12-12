@@ -10,14 +10,14 @@ using Model.Slices.ExportModel;
 using Operations.Domain.Shared;
 using Operations.Infrastructure;
 using Umpire.Messages.Contracts;
-using Umpire.Vsa.Requests;
+using Umpire.Vsa.Commands;
 using Versions.Slices.CheckVersions;
 
 sealed class BuildJobHandler(IBus bus, OperationLog log, RunOptions options)
-    : RequestHandler<BuildJobRequest, BuildJobReport> {
-    public override async Task<Result<BuildJobReport>> HandleAsync(IEnvelope<BuildJobRequest> envelope) {
+    : CommandHandler<BuildJobCommand, BuildJobReport> {
+    public override async Task<Result<BuildJobReport>> HandleAsync(IEnvelope<BuildJobCommand> envelope) {
         var given = envelope.Message;
-        BuildJobRequest job;
+        BuildJobCommand job;
         CheckSettings settings;
         try {
             job = given with { Mode = ReportModes.Of(given.Mode, given.Folder) };
@@ -39,15 +39,15 @@ sealed class BuildJobHandler(IBus bus, OperationLog log, RunOptions options)
             "The mode is Warn, so each finding of this run is a warning. Set umpire.check.mode = \"Error\".")]
         : [];
 
-    async Task Check(BuildJobRequest job, CancellationToken ct) {
+    async Task Check(BuildJobCommand job, CancellationToken ct) {
         var project = job.Project.Length > 0 ? job.Project : job.Folder;
-        var used = await Block(job, new FindBlocksCommand(project, job.Bin, job.Block, LibraryRoot: job.LibraryRoot), ct);
+        var used = await Block(job, new FindBlocksRequest(project, job.Bin, job.Block, LibraryRoot: job.LibraryRoot), ct);
         foreach (var folder in used) {
-            await Block(job, new FindBlocksCommand(folder, job.Bin, "", IsUsed: true), ct);
+            await Block(job, new FindBlocksRequest(folder, job.Bin, "", IsUsed: true), ct);
         }
     }
 
-    async Task<IReadOnlyList<string>> Block(BuildJobRequest job, FindBlocksCommand find, CancellationToken ct) {
+    async Task<IReadOnlyList<string>> Block(BuildJobCommand job, FindBlocksRequest find, CancellationToken ct) {
         var blocks = await bus.Publish(find, ct);
         if (!blocks.IsSuccess) {
             return [];
@@ -59,23 +59,23 @@ sealed class BuildJobHandler(IBus bus, OperationLog log, RunOptions options)
         return tree.Used;
     }
 
-    async Task Check(BuildJobRequest job, FindBlocksCommand find, FindBlocksResult found, CancellationToken ct) {
+    async Task Check(BuildJobCommand job, FindBlocksRequest find, FindBlocksResult found, CancellationToken ct) {
         var tree = found.Blocks;
-        var versions = await bus.Publish(new CheckVersionsCommand(tree.Current.Folder, job.Bin), ct);
+        var versions = await bus.Publish(new CheckVersionsRequest(tree.Current.Folder, job.Bin), ct);
         var app = versions.IsSuccess
-            ? await bus.Publish(new LoadAppCommand(tree, found.Bin, job.Skip, find.IsUsed), ct)
-            : log.Skip<LoadAppCommand, AppInput>();
+            ? await bus.Publish(new LoadAppRequest(tree, found.Bin, job.Skip, find.IsUsed), ct)
+            : log.Skip<LoadAppRequest, AppInput>();
         var state = options.StateOf(tree.Current.Folder);
         var export = app.IsSuccess
-            ? await bus.Publish(new ExportModelCommand(app.Value, state, job.Mode!.Value), ct)
-            : log.Skip<ExportModelCommand, ExportModelResult>();
+            ? await bus.Publish(new ExportModelRequest(app.Value, state, job.Mode!.Value), ct)
+            : log.Skip<ExportModelRequest, ExportModelResult>();
         if (export.IsSuccess) {
             var projects = found.ProjectsToCheck(find.IsUsed, app.Value.Projects);
-            await bus.Publish(new CheckBlockCommand(
+            await bus.Publish(new CheckBlockRequest(
                 tree.Current.Folder, export.Value.State, job.Mode, projects, tree.InnerFolders, export.Value.Definition,
                 Bin: job.Bin), ct);
         } else {
-            log.Skip<CheckBlockCommand, CheckBlockResult>();
+            log.Skip<CheckBlockRequest, CheckBlockResult>();
         }
     }
 }

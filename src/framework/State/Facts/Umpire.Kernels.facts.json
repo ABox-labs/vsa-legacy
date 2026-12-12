@@ -644,7 +644,7 @@
         "use System.String@netstandard",
         "use System.Threading.SynchronizationContext@netstandard",
         "use Umpire.Kernels.HostWork",
-        "use Umpire.Messages.Contracts.IRequest@Umpire.Messages.Contracts",
+        "use Umpire.Messages.Contracts.ICommand@Umpire.Messages.Contracts",
         "use Umpire.Messages.Handlers.Bus",
         "use Umpire.Messages.Handlers.ScopeContext",
         "use Umpire.Messages.Handlers.ScopeRouting"
@@ -2138,6 +2138,18 @@
       ]
     },
     {
+      "ref": "Umpire.Serialization.CommandConverter",
+      "paths": ["Kernel/Serialization/CommandConverter.cs"],
+      "tags": ["kind:class", "visibility:internal", "sealed"],
+      "relations": [
+        "base Umpire.Serialization.Converter`1<Umpire.Messages.Contracts.ICommand@Umpire.Messages.Contracts>",
+        "expose:public:'Candidates(SerializerContext)' System.Collections.Generic.IEnumerable`1@netstandard System.Type@netstandard Umpire.Serialization.SerializerContext",
+        "expose:public:'.ctor(HandledMessages)' Umpire.Messages.Handlers.HandledMessages",
+        "use System.Linq.Enumerable@netstandard",
+        "use Umpire.Messages.Contracts.ICommand@Umpire.Messages.Contracts"
+      ]
+    },
+    {
       "ref": "Umpire.Serialization.Converter",
       "paths": ["Kernel/Serialization/Converter.cs"],
       "tags": ["kind:class", "visibility:internal", "abstract"],
@@ -2282,18 +2294,6 @@
         "use System.Reflection.MemberInfo@netstandard",
         "use System.Text.Json.Nodes.JsonObject@System.Text.Json",
         "use Umpire.Serialization.SerializerJson"
-      ]
-    },
-    {
-      "ref": "Umpire.Serialization.RequestConverter",
-      "paths": ["Kernel/Serialization/RequestConverter.cs"],
-      "tags": ["kind:class", "visibility:internal", "sealed"],
-      "relations": [
-        "base Umpire.Serialization.Converter`1<Umpire.Messages.Contracts.IRequest@Umpire.Messages.Contracts>",
-        "expose:public:'Candidates(SerializerContext)' System.Collections.Generic.IEnumerable`1@netstandard System.Type@netstandard Umpire.Serialization.SerializerContext",
-        "expose:public:'.ctor(HandledMessages)' Umpire.Messages.Handlers.HandledMessages",
-        "use System.Linq.Enumerable@netstandard",
-        "use Umpire.Messages.Contracts.IRequest@Umpire.Messages.Contracts"
       ]
     },
     {
@@ -2488,11 +2488,11 @@
         "use System.Collections.Generic.IEnumerable`1@netstandard",
         "use System.Type@netstandard",
         "use Umpire.Messages.Handlers.HandledMessages",
+        "use Umpire.Serialization.CommandConverter",
         "use Umpire.Serialization.Converter",
         "use Umpire.Serialization.IFormat",
         "use Umpire.Serialization.ISerializer",
         "use Umpire.Serialization.JsonFormat",
-        "use Umpire.Serialization.RequestConverter",
         "use Umpire.Serialization.Serializer"
       ]
     },

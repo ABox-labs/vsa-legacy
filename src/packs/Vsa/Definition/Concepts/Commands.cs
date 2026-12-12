@@ -10,7 +10,7 @@ public record Commands : Layer {
     }
 
     public record Contracts : Contract {
-        public override IReadOnlyList<Type> OfTypes => [typeof(ICommand<>)];
+        public override IReadOnlyList<Type> OfTypes => [typeof(ICommand<>), typeof(IResponse)];
     }
 
     public record Handlers : Handler {

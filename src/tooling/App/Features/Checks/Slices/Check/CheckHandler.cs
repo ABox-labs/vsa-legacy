@@ -1,13 +1,13 @@
 namespace Umpire.Cli.Features.Checks.Slices.Check;
 
 using Umpire.Cli.Plugins.Commands.Domain.Shared;
-using Umpire.Cli.Plugins.Commands.Requests;
+using Umpire.Cli.Plugins.Commands.Commands;
 using Umpire.Cli.Plugins.Commands.Infrastructure;
 
-sealed class CheckHandler : ToolHandler<CheckRequest, CheckResponse> {
+sealed class CheckHandler : ToolHandler<CheckCommand, CheckResponse> {
     static readonly string[] configurations = ["Debug", "Release"];
 
-    protected override async Task<CheckResponse> Run(CheckRequest request, CancellationToken ct) {
+    protected override async Task<CheckResponse> Run(CheckCommand request, CancellationToken ct) {
         var block = RootProject.AppOfCurrentFolder();
         var configuration = request.Configuration;
         if (configuration is not null && !configurations.Contains(configuration, StringComparer.OrdinalIgnoreCase)) {
@@ -21,7 +21,7 @@ sealed class CheckHandler : ToolHandler<CheckRequest, CheckResponse> {
         return new CheckResponse(exitCode);
     }
 
-    static IReadOnlyList<string> BuildArguments(string project, CheckRequest request) {
+    static IReadOnlyList<string> BuildArguments(string project, CheckCommand request) {
         string[] configuration = request.Configuration is { } name ? ["-c", name] : [];
         string[] mode = request.Mode is { } value ? [$"-p:UmpireCheckMode={value}"] : [];
         return ["build", project, "-nologo", "-tl:off", "-p:UmpireCheck=true", $"-p:UmpireCheckProject={project}",

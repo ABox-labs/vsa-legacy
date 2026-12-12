@@ -1,10 +1,10 @@
 namespace Umpire.Cli.Features.Tool.Slices.Help;
 
 using Umpire.Cli.Plugins.Commands.Domain.Shared;
-using Umpire.Cli.Plugins.Commands.Requests;
+using Umpire.Cli.Plugins.Commands.Commands;
 using Umpire.Kernels;
 
-sealed class HelpHandler(AppTypes types) : ToolHandler<HelpRequest, HelpResponse> {
+sealed class HelpHandler(AppTypes types) : ToolHandler<HelpCommand, HelpResponse> {
     internal static string Usage(IReadOnlyList<CommandForm> commands) {
         var listed = commands.Where(command => command.Listed).OrderBy(command => command.Order).ToList();
         var width = listed.Max(command => command.Usage.Length) + 3;
@@ -12,7 +12,7 @@ sealed class HelpHandler(AppTypes types) : ToolHandler<HelpRequest, HelpResponse
         return $"Usage:{Environment.NewLine}{string.Join(Environment.NewLine, lines)}";
     }
 
-    protected override Task<HelpResponse> Run(HelpRequest request, CancellationToken ct) {
+    protected override Task<HelpResponse> Run(HelpCommand request, CancellationToken ct) {
         var commands = CommandForms.Of(types.Declared()).Select(form => form.Form).ToList();
         if (request.Args is not ([] or ["-h" or "--help" or "help"])) {
             throw new UmpireException($"Unknown command: {string.Join(' ', request.Args)}"

@@ -4,7 +4,6 @@ using CodeCheck.Slices.CheckCode;
 using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.CSharp.Testing;
 using Microsoft.CodeAnalysis.Testing;
-using Umpire.Messages.Contracts;
 using UmpireEngine;
 
 sealed class AllRulesTest : CSharpAnalyzerTest<EngineAnalyzer, DefaultVerifier>;
@@ -39,10 +38,10 @@ static class Analyzer {
         if (generated is not null) {
             test.TestState.Sources.Add(("Items.g.cs", generated));
         }
-        Type[] layers = [typeof(Umpire.Messages.Contracts.IMessage<>), typeof(Umpire.Messages.Contracts.IRequest<>), typeof(Umpire.Vsa.Events.IntegrationEvent),
+        Type[] layers = [typeof(Umpire.Messages.Contracts.IMessage<>), typeof(Umpire.Messages.Contracts.ICommand<>), typeof(Umpire.Vsa.Events.IntegrationEvent),
             typeof(Umpire.Vsa.Events.IntegrationEventHandler<>), typeof(Umpire.Messages.Contracts.IResponse), typeof(Umpire.Vsa.Presenters.Presenter), typeof(Umpire.Kernels.Module), typeof(Umpire.Vsa.VsaKernel),
-            typeof(Microsoft.Extensions.DependencyInjection.IServiceCollection), typeof(Umpire.Vsa.Commands.CommandHandler<,>),
-            typeof(Umpire.Messages.Contracts.IHandler), typeof(Umpire.Messages.Contracts.ICommand<>),
+            typeof(Microsoft.Extensions.DependencyInjection.IServiceCollection), typeof(Umpire.Vsa.Requests.RequestHandler<,>),
+            typeof(Umpire.Messages.Contracts.IHandler), typeof(Umpire.Vsa.Requests.IRequest<>),
             typeof(Umpire.Vsa.Definition.VsaDefinition), typeof(Umpire.Kernels.PackDefinition), typeof(Umpire.Architecture.Definition)];
         foreach (var type in layers) {
             test.TestState.AdditionalReferences.Add(MetadataReference.CreateFromFile(type.Assembly.Location));
@@ -69,81 +68,81 @@ public sealed class RecordPayloadRuleTests {
 
     [Test]
     public Task Sealed_records_pass() => Analyzer.Verify($$"""
-        public sealed record GetItems : Umpire.Messages.Contracts.IRequest<Items> { {{Route}} }
+        public sealed record GetItems : Umpire.Messages.Contracts.ICommand<Items> { {{Route}} }
         public sealed record Items(int Count) : Umpire.Messages.Contracts.IResponse;
         """);
 
     [Test]
-    public Task Request_class_fails() => Analyzer.Verify($$"""
-        public sealed class {|#0:GetItems|} : Umpire.Messages.Contracts.IRequest<Items> { {{Route}} }
+    public Task Command_class_fails() => Analyzer.Verify($$"""
+        public sealed class {|#0:GetItems|} : Umpire.Messages.Contracts.ICommand<Items> { {{Route}} }
         public sealed record Items(int Count) : Umpire.Messages.Contracts.IResponse;
-        """, Analyzer.Diagnostic(new RecordPayloadRule(), 0, "GetItems", "a request"));
+        """, Analyzer.Diagnostic(new RecordPayloadRule(), 0, "GetItems", "a command"));
 
     [Test]
     public Task Abstract_request_base_passes() => Analyzer.Verify($$"""
-        public abstract record TestRequest<TResponse> : Umpire.Messages.Contracts.IRequest<TResponse>
+        public abstract record TestCommand<TResponse> : Umpire.Messages.Contracts.ICommand<TResponse>
             where TResponse : Umpire.Messages.Contracts.IResponse;
-        public sealed record GetItems : TestRequest<Items> { {{Route}} }
+        public sealed record GetItems : TestCommand<Items> { {{Route}} }
         public sealed record Items(int Count) : Umpire.Messages.Contracts.IResponse;
         """);
 
     [Test]
     public Task Records_that_are_not_sealed_pass() => Analyzer.Verify($$"""
-        public record GetItems : Umpire.Messages.Contracts.IRequest<Items> { {{Route}} }
+        public record GetItems : Umpire.Messages.Contracts.ICommand<Items> { {{Route}} }
         public record Items(int Count) : Umpire.Messages.Contracts.IResponse;
         """);
 
     [Test]
-    public Task Request_that_derives_from_a_concrete_request_passes() => Analyzer.Verify($$"""
-        public record GetItems : Umpire.Messages.Contracts.IRequest<Items> { {{Route}} }
+    public Task Command_that_derives_from_a_concrete_request_passes() => Analyzer.Verify($$"""
+        public record GetItems : Umpire.Messages.Contracts.ICommand<Items> { {{Route}} }
         public sealed record GetRecentItems(int Days) : GetItems;
         public sealed record Items(int Count) : Umpire.Messages.Contracts.IResponse;
         """);
 
     [Test]
     public Task Response_class_of_a_derived_request_is_reported_one_time() => Analyzer.Verify($$"""
-        public record GetItems : Umpire.Messages.Contracts.IRequest<Items> { {{Route}} }
+        public record GetItems : Umpire.Messages.Contracts.ICommand<Items> { {{Route}} }
         public sealed record GetRecentItems(int Days) : GetItems;
         public sealed class {|#0:Items|} : Umpire.Messages.Contracts.IResponse { }
         """, Analyzer.Diagnostic(new RecordPayloadRule(), 0, "Items", "the response of GetItems"));
 
     [Test]
     public Task Record_struct_request_passes() => Analyzer.Verify($$"""
-        public readonly record struct GetItems : Umpire.Messages.Contracts.IRequest<Items> { {{Route}} }
+        public readonly record struct GetItems : Umpire.Messages.Contracts.ICommand<Items> { {{Route}} }
         public sealed record Items(int Count) : Umpire.Messages.Contracts.IResponse;
         """);
 
     [Test]
     public Task Struct_request_fails() => Analyzer.Verify($$"""
-        public struct {|#0:GetItems|} : Umpire.Messages.Contracts.IRequest<Items> { {{Route}} }
+        public struct {|#0:GetItems|} : Umpire.Messages.Contracts.ICommand<Items> { {{Route}} }
         public sealed record Items(int Count) : Umpire.Messages.Contracts.IResponse;
-        """, Analyzer.Diagnostic(new RecordPayloadRule(), 0, "GetItems", "a request"));
+        """, Analyzer.Diagnostic(new RecordPayloadRule(), 0, "GetItems", "a command"));
 
     [Test]
     public Task Concrete_request_of_an_abstract_base_that_is_not_sealed_passes() => Analyzer.Verify($$"""
-        public abstract record TestRequest<TResponse> : Umpire.Messages.Contracts.IRequest<TResponse>
+        public abstract record TestCommand<TResponse> : Umpire.Messages.Contracts.ICommand<TResponse>
             where TResponse : Umpire.Messages.Contracts.IResponse;
-        public record GetItems : TestRequest<Items> { {{Route}} }
+        public record GetItems : TestCommand<Items> { {{Route}} }
         public sealed record Items(int Count) : Umpire.Messages.Contracts.IResponse;
         """);
 
     [Test]
     public Task Response_of_a_request_with_an_abstract_base_is_checked() => Analyzer.Verify($$"""
-        public abstract record TestRequest<TResponse> : Umpire.Messages.Contracts.IRequest<TResponse>
+        public abstract record TestCommand<TResponse> : Umpire.Messages.Contracts.ICommand<TResponse>
             where TResponse : Umpire.Messages.Contracts.IResponse;
-        public sealed record GetItems : TestRequest<Items> { {{Route}} }
+        public sealed record GetItems : TestCommand<Items> { {{Route}} }
         public sealed class {|#0:Items|} : Umpire.Messages.Contracts.IResponse { }
         """, Analyzer.Diagnostic(new RecordPayloadRule(), 0, "Items", "the response of GetItems"));
 
     [Test]
     public Task Response_class_fails() => Analyzer.Verify($$"""
-        public sealed record GetItems : Umpire.Messages.Contracts.IRequest<Items> { {{Route}} }
+        public sealed record GetItems : Umpire.Messages.Contracts.ICommand<Items> { {{Route}} }
         public sealed class {|#0:Items|} : Umpire.Messages.Contracts.IResponse { }
         """, Analyzer.Diagnostic(new RecordPayloadRule(), 0, "Items", "the response of GetItems"));
 
     [Test]
     public Task Response_class_in_generated_code_is_not_reported() => Analyzer.VerifyWithGenerated($$"""
-        public sealed record GetItems : Umpire.Messages.Contracts.IRequest<Items> { {{Route}} }
+        public sealed record GetItems : Umpire.Messages.Contracts.ICommand<Items> { {{Route}} }
         """, """
         // <auto-generated/>
         public sealed class Items : Umpire.Messages.Contracts.IResponse { }
@@ -151,31 +150,31 @@ public sealed class RecordPayloadRuleTests {
 
     [Test]
     public Task Rule_option_turns_off_the_response_check() => Analyzer.Verify($$"""
-        public sealed record GetItems : Umpire.Messages.Contracts.IRequest<Items> { {{Route}} }
+        public sealed record GetItems : Umpire.Messages.Contracts.ICommand<Items> { {{Route}} }
         public sealed class Items : Umpire.Messages.Contracts.IResponse { }
         """, "umpire.UMP010201.check_responses = false");
 
     [Test]
     public Task Rule_option_wins_over_the_global_option() => Analyzer.Verify($$"""
-        public sealed record GetItems : Umpire.Messages.Contracts.IRequest<Items> { {{Route}} }
+        public sealed record GetItems : Umpire.Messages.Contracts.ICommand<Items> { {{Route}} }
         public sealed class {|#0:Items|} : Umpire.Messages.Contracts.IResponse { }
         """, "umpire.check_responses = false\numpire.UMP010201.check_responses = true", Analyzer.Diagnostic(new RecordPayloadRule(), 0, "Items", "the response of GetItems"));
 
     [Test]
     public Task Rule_with_severity_none_reports_nothing() => Analyzer.Verify($$"""
-        public sealed class GetItems : Umpire.Messages.Contracts.IRequest<Items> { {{Route}} }
+        public sealed class GetItems : Umpire.Messages.Contracts.ICommand<Items> { {{Route}} }
         public record Items(int Count) : Umpire.Messages.Contracts.IResponse;
         """, "dotnet_diagnostic.UMP010201.severity = none");
 
     [Test]
     public Task Umpire_severity_none_turns_off_the_rule() => Analyzer.Verify($$"""
-        public sealed class GetItems : Umpire.Messages.Contracts.IRequest<Items> { {{Route}} }
+        public sealed class GetItems : Umpire.Messages.Contracts.ICommand<Items> { {{Route}} }
         public record Items(int Count) : Umpire.Messages.Contracts.IResponse;
         """, "umpire.UMP010201.severity = none");
 
     [Test]
     public Task Umpire_severity_sets_the_severity_of_the_finding() => Analyzer.Verify($$"""
-        public sealed record GetItems : Umpire.Messages.Contracts.IRequest<Items> { {{Route}} }
+        public sealed record GetItems : Umpire.Messages.Contracts.ICommand<Items> { {{Route}} }
         public sealed class {|#0:Items|} : Umpire.Messages.Contracts.IResponse { }
         """, "umpire.UMP010201.severity = error",
         Analyzer.Diagnostic(new RecordPayloadRule(), 0, "Items", "the response of GetItems")

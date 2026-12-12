@@ -5,7 +5,7 @@ namespace Bus.Tests.Flow.Paths.ObjectPublish {
 
     public sealed class ObjectPublishModule : Module;
 
-    public sealed record Hit : ICommand<int>;
+    public sealed record Hit : IMessage<int>;
 
     public sealed record Scored : IMessage;
 
@@ -100,9 +100,11 @@ namespace Bus.Tests.Flow.Paths.CommandRoute {
 
     public sealed class CommandRouteModule : Module;
 
-    public sealed record Feinted : ICommand<int>;
+    public sealed record Feinted : ICommand<Score>;
 
-    public sealed record Changed : ICommand<int>;
+    public sealed record Changed : ICommand<Score>;
+
+    public sealed record Score(int Value) : IResponse;
 
     public sealed class FeintRunner(Lines lines) : IRunner {
         public Task RunAsync(Envelope envelope, Func<Envelope, Task> run) {
@@ -118,12 +120,12 @@ namespace Bus.Tests.Flow.Paths.CommandRoute {
         }
     }
 
-    public sealed class FeintedResponder : Responder<Feinted, int> {
-        public override Task<Result<int>> HandleAsync(IEnvelope<Feinted> envelope) => Task.FromResult<Result<int>>(1);
+    public sealed class FeintedResponder : Responder<Feinted, Score> {
+        public override Task<Result<Score>> HandleAsync(IEnvelope<Feinted> envelope) => Task.FromResult<Result<Score>>(new Score(1));
     }
 
-    public sealed class ChangedResponder : Responder<Changed, int> {
-        public override Task<Result<int>> HandleAsync(IEnvelope<Changed> envelope) => Task.FromResult<Result<int>>(2);
+    public sealed class ChangedResponder : Responder<Changed, Score> {
+        public override Task<Result<Score>> HandleAsync(IEnvelope<Changed> envelope) => Task.FromResult<Result<Score>>(new Score(2));
     }
 }
 
@@ -181,7 +183,7 @@ namespace Bus.Tests.Flow.Paths.Tapped {
 
     public sealed class TappedModule : Module;
 
-    public sealed record Tapped : ICommand<int>;
+    public sealed record Tapped : IMessage<int>;
 
     public sealed class TappedOutcome(Lines lines) : AfterHook<Tapped> {
         public override TriggerScope? Scope => TriggerScope.EachPublish;

@@ -5,10 +5,10 @@ using Model.Infrastructure;
 using Operations.Domain.Shared;
 using Umpire.CheckModel;
 using Umpire.Messages.Contracts;
-using Umpire.Vsa.Commands;
+using Umpire.Vsa.Requests;
 
 sealed class CheckCompilationHandler(CompileChecks compile, IEnumerable<ArchCheck> checks)
-    : CommandHandler<CheckCompilationCommand, CheckCompilationResult> {
+    : RequestHandler<CheckCompilationRequest, CheckCompilationResult> {
     const string DataTitle = "The data of the check model";
 
     static readonly IReadOnlyList<string> dataIds = [
@@ -22,7 +22,7 @@ sealed class CheckCompilationHandler(CompileChecks compile, IEnumerable<ArchChec
         .. dataIds.Select(id => new FindingCode(id, DataTitle, AtEnd: true)),
     ];
 
-    public override Task<Result<CheckCompilationResult>> HandleAsync(IEnvelope<CheckCompilationCommand> envelope) {
+    public override Task<Result<CheckCompilationResult>> HandleAsync(IEnvelope<CheckCompilationRequest> envelope) {
         var command = envelope.Message;
         if (command.Stage == CompileStage.Load) {
             return Task.FromResult<Result<CheckCompilationResult>>(new CheckCompilationResult([], false) { Codes = Codes });

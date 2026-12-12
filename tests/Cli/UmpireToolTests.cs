@@ -35,7 +35,7 @@ public sealed class UmpireToolTests {
     [CancelAfter(600_000)]
     public async Task ScaffoldedAppBuildsAndRuns(CancellationToken ct) {
         var app = AppWithBilling();
-        Tool(app, "add", "command", "CloseInvoice", "-m", "Billing").EnsureSuccess();
+        Tool(app, "add", "request", "CloseInvoice", "-m", "Billing").EnsureSuccess();
         Assert.That(Directory.GetFiles(Path.Combine(app, "App", "Features"), "*.csproj", SearchOption.AllDirectories), Is.Empty);
         Tool(app, "add", "plugin", "Game").EnsureSuccess();
 
@@ -57,15 +57,15 @@ public sealed class UmpireToolTests {
     public void AddDoesNotWriteOverAFileAndNeedsAnExistingModule() {
         var app = AppWithBilling();
 
-        var again = Tool(app, "add", "request", "CreateInvoice", "-m", "Billing");
+        var again = Tool(app, "add", "command", "CreateInvoice", "-m", "Billing");
         Assert.That(again.Succeeded, Is.False);
         Assert.That(again.Output, Does.Contain("does not write over a file"));
 
-        var command = Tool(app, "add", "command", "ChangeLimit", "-m", "Billing");
+        var command = Tool(app, "add", "request", "ChangeLimit", "-m", "Billing");
         Assert.That(command.Succeeded, Is.False);
         Assert.That(command.Output, Does.Contain("does not write over a file"));
 
-        var unknown = Tool(app, "add", "command", "ChangeLimit", "-m", "Shipping");
+        var unknown = Tool(app, "add", "request", "ChangeLimit", "-m", "Shipping");
         Assert.That(unknown.Succeeded, Is.False);
         Assert.That(unknown.Output, Does.Contain("The module Shipping does not exist"));
     }
@@ -128,9 +128,9 @@ public sealed class UmpireToolTests {
                     rules.For<Slice>().Uses<Domain.Shared>();
                     rules.For<Infrastructure>().Uses<Domain>();
                     rules.For<Handler>().Uses<Contract>();
-                    rules.For<Requests.Handlers>().Uses<Requests.Contracts>();
-                    rules.For<Events.Handlers>().Uses<Events.Contracts>();
                     rules.For<Commands.Handlers>().Uses<Commands.Contracts>();
+                    rules.For<Events.Handlers>().Uses<Events.Contracts>();
+                    rules.For<Requests.Handlers>().Uses<Requests.Contracts>();
                 }
             }
             """);
@@ -171,8 +171,8 @@ public sealed class UmpireToolTests {
     string AppWithBilling() {
         var app = NewApp();
         Tool(app, "add", "module", "Billing").EnsureSuccess();
-        Tool(app, "add", "request", "CreateInvoice", "-m", "Billing").EnsureSuccess();
-        Tool(app, "add", "command", "ChangeLimit", "-m", "Billing").EnsureSuccess();
+        Tool(app, "add", "command", "CreateInvoice", "-m", "Billing").EnsureSuccess();
+        Tool(app, "add", "request", "ChangeLimit", "-m", "Billing").EnsureSuccess();
         return app;
     }
 

@@ -1,7 +1,7 @@
 namespace Operations.Infrastructure;
 
 static class OperationNames {
-    const string Suffix = "Command";
+    const string Suffix = "Request";
 
     public static string Of(object step) => Of(step.GetType());
 

@@ -45,7 +45,7 @@ public sealed class StateSourcesTests {
     public async Task The_engine_finds_the_block_of_Notes_from_its_facts_with_no_pdb_source() {
         Module[] modules = [.. RunEngineTests.EngineModules().Where(m => m is not PdbSourcesModule)];
 
-        var found = await EngineTestApp.Publish(new FindBlocksCommand(Notes, AppContext.BaseDirectory, Notes), modules);
+        var found = await EngineTestApp.Publish(new FindBlocksRequest(Notes, AppContext.BaseDirectory, Notes), modules);
 
         Assert.That(found.Value.Blocks.Current.Folder, Is.EqualTo(Notes).IgnoreCase);
         Assert.That(found.Value.Bin.AppDlls(Notes, []).Select(d => d.Name), Is.EquivalentTo(new[] { "Notes" }));

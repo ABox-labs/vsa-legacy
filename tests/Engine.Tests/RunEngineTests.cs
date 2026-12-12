@@ -14,7 +14,7 @@ using LoadApp;
 using Model;
 using Microsoft.Extensions.DependencyInjection;
 using Operations;
-using Operations.Requests;
+using Operations.Commands;
 using Operations.Domain.Shared;
 using Operations.Infrastructure;
 using Versions;
@@ -196,8 +196,8 @@ public sealed class RunEngineTests {
         var result = await Run(block: Repo.Path("tests", "Fixtures", "ShellApp"));
 
         string[] loadAppCodes = [
-            LoadApp.Slices.LoadApp.LoadAppCommand.NoAppAssembly, LoadApp.Slices.LoadApp.LoadAppCommand.NoAppClass,
-            LoadApp.Slices.LoadApp.LoadAppCommand.ManyAppClasses, LoadApp.Slices.LoadApp.LoadAppCommand.ManyKernels,
+            LoadApp.Slices.LoadApp.LoadAppRequest.NoAppAssembly, LoadApp.Slices.LoadApp.LoadAppRequest.NoAppClass,
+            LoadApp.Slices.LoadApp.LoadAppRequest.ManyAppClasses, LoadApp.Slices.LoadApp.LoadAppRequest.ManyKernels,
         ];
         Assert.That(result.Lines.Where(line => loadAppCodes.Any(line.Contains)), Is.Empty, string.Join(Environment.NewLine, result.Lines));
         Assert.That(result.Lines, Has.None.EqualTo(RulesSkipped), string.Join(Environment.NewLine, result.Lines));
@@ -209,8 +209,8 @@ public sealed class RunEngineTests {
         var result = await Run(block: Repo.Path("tests", "Fixtures", "OpenHost"));
 
         string[] loadAppCodes = [
-            LoadApp.Slices.LoadApp.LoadAppCommand.NoAppAssembly, LoadApp.Slices.LoadApp.LoadAppCommand.NoAppClass,
-            LoadApp.Slices.LoadApp.LoadAppCommand.ManyAppClasses, LoadApp.Slices.LoadApp.LoadAppCommand.ManyKernels,
+            LoadApp.Slices.LoadApp.LoadAppRequest.NoAppAssembly, LoadApp.Slices.LoadApp.LoadAppRequest.NoAppClass,
+            LoadApp.Slices.LoadApp.LoadAppRequest.ManyAppClasses, LoadApp.Slices.LoadApp.LoadAppRequest.ManyKernels,
         ];
         Assert.That(result.Lines.Where(line => loadAppCodes.Any(line.Contains)), Is.Empty, string.Join(Environment.NewLine, result.Lines));
         Assert.That(result.Lines, Has.None.EqualTo(RulesSkipped), string.Join(Environment.NewLine, result.Lines));
@@ -280,7 +280,7 @@ public sealed class RunEngineTests {
             using var scope = services.CreateScope();
 
             var result = await scope.ServiceProvider.GetRequiredService<IBus>()
-                .Publish(new BuildJobRequest(
+                .Publish(new BuildJobCommand(
                     Project: "", Bin: bin, Block: Notes, Mode: ReportMode.Error, Findings: FindingsOf(bin, Notes)));
 
             Assert.That(result.Error, Is.Null, result.Error?.Message);
@@ -321,12 +321,12 @@ public sealed class RunEngineTests {
         using var fixture = EngineFixture.ForFolder(folder);
         var findings = FindingsOf(output, folder);
         if (build) {
-            var check = new CheckJobRequest(
+            var check = new CheckJobCommand(
                 folder, output, declared, mode, FailFast: failFast, Skip: skip, IgnoredFolders: ignoredFolders,
                 ProjectChecks: projectChecks, Findings: findings);
             return (await EngineTestApp.Publish(check)).Value;
         }
-        var request = new BuildJobRequest(
+        var request = new BuildJobCommand(
             folder, output, declared, mode, FailFast: failFast, Skip: skip, IgnoredFolders: ignoredFolders,
             ProjectChecks: projectChecks, Findings: findings);
         return (await EngineTestApp.Publish(request)).Value;

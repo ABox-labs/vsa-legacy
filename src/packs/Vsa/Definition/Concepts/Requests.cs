@@ -1,7 +1,6 @@
 namespace Umpire.Vsa.Definition;
 
 using Umpire.Architecture;
-using Umpire.Messages.Contracts;
 using Umpire.Vsa.Requests;
 
 public record Requests : Layer {
@@ -10,7 +9,7 @@ public record Requests : Layer {
     }
 
     public record Contracts : Contract {
-        public override IReadOnlyList<Type> OfTypes => [typeof(IRequest<>), typeof(IResponse)];
+        public override IReadOnlyList<Type> OfTypes => [typeof(IRequest<>)];
     }
 
     public record Handlers : Handler {

@@ -5,5 +5,5 @@ using Umpire.Vsa.Presenters;
 using VsaApp.Features.Shop.Slices.Refund;
 
 sealed class ShopPresenter(IBus bus) : Presenter(bus) {
-    static async Task Refund(IBus sender) => await sender.Publish(new RefundRequest());
+    static async Task Refund(IBus sender) => await sender.Publish(new RefundCommand());
 }

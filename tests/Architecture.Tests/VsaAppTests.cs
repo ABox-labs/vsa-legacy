@@ -13,7 +13,7 @@ public sealed class VsaAppTests {
         Shop + "Domain/Shared/Price.cs(3): error UMP020303",
         Shop + "Domain/Shared/Price.cs(15): error UMP020303",
         Shop + "Domain/Shared/Slot.cs(3): error UMP020303",
-        Shop + "Slices/Sell/SellRequest.cs(5): error UMP020303",
+        Shop + "Slices/Sell/SellCommand.cs(5): error UMP020303",
         Shop + "Slices/Sell/SellResponse.cs(5): error UMP020303",
     ];
 
@@ -23,7 +23,7 @@ public sealed class VsaAppTests {
     public void A_host_that_names_a_module_root_in_a_fixed_list_gives_no_finding() =>
         Assert.That(Findings, Has.None.Contains("App/Host/FixedHost.cs"));
 
-    [TestCase(Shop + "Slices/Sell/SellRequest.cs", "UMP020303", "it is not record or abstract")]
+    [TestCase(Shop + "Slices/Sell/SellCommand.cs", "UMP020303", "it is not record or abstract")]
     [TestCase(Shop + "Slices/Sell/SellResponse.cs", "UMP020303", "it is not record or abstract")]
     [TestCase(Shop + "Domain/Shared/Price.cs", "UMP020303", "Price is in Domain.Shared (App/Features/Shop/Domain/Shared), but it is not immutable (Count, Changed, Amount can change)")]
     [TestCase(Shop + "Domain/Shared/Price.cs", "UMP020303", "Tag is in Domain.Shared (App/Features/Shop/Domain/Shared), but it is not immutable (Text can change)")]
@@ -48,8 +48,8 @@ public sealed class VsaAppTests {
     }
 
     [TestCase("GetNoteValidator", "Slice.Validators")]
-    [TestCase("TitleCheck", "Requests.Handlers")]
-    [TestCase("ShortTitleCheck", "Requests.Handlers")]
+    [TestCase("TitleCheck", "Commands.Handlers")]
+    [TestCase("ShortTitleCheck", "Commands.Handlers")]
     public void A_type_in_a_slice_binds_to_its_part(string type, string part) {
         var placement = VsaMap.Value.Named(type).Instance!;
 

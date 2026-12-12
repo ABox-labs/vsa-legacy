@@ -1,7 +1,7 @@
 namespace UmpireEngine;
 
 using Facts.Infrastructure;
-using Operations.Requests;
+using Operations.Commands;
 using Operations.Domain.Shared;
 using Microsoft.Extensions.DependencyInjection;
 using Umpire.Hosts.Console;
@@ -38,7 +38,7 @@ public sealed class EngineConsoleHost : ConsoleHost {
 
     protected override bool Exposes(Type request) {
         for (var type = request; type is not null; type = type.BaseType) {
-            if (type.IsGenericType && type.GetGenericTypeDefinition() == typeof(JobRequest<>)) {
+            if (type.IsGenericType && type.GetGenericTypeDefinition() == typeof(JobCommand<>)) {
                 return true;
             }
         }

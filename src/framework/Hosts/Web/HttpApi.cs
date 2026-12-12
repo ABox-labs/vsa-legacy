@@ -25,11 +25,11 @@ static class HttpApi {
             return Results.Problem(title: "value.not_valid", detail: e.Message, statusCode: StatusCodes.Status400BadRequest);
         }
         var serializer = http.RequestServices.GetRequiredService<ISerializer>();
-        var type = serializer.Find<IRequest>(name);
+        var type = serializer.Find<ICommand>(name);
         if ((type.Error ?? Admit(http, type.Value)) is { } refused) {
             return Problem(refused);
         }
-        var request = serializer.FromJson<IRequest>(new Serialized(name, values));
+        var request = serializer.FromJson<ICommand>(new Serialized(name, values));
         if (request.Error is { } notValid) {
             return Problem(notValid);
         }

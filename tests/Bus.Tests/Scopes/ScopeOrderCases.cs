@@ -51,28 +51,30 @@ namespace Bus.Tests.Scopes.Order.Hum {
 
     public sealed class HumModule : Module;
 
-    public sealed record Hum : ICommand<int>;
+    public sealed record Hum : ICommand<Hummed>;
 
-    public sealed class HumPublish(Lines lines) : AfterHook<Hum, int> {
+    public sealed record Hummed(int Value) : IResponse;
+
+    public sealed class HumPublish(Lines lines) : AfterHook<Hum, Hummed> {
         public override TriggerScope? Scope => TriggerScope.EachPublish;
 
-        public override Task AfterAsync(IEnvelope<Hum> envelope, Result<int> outcome) {
+        public override Task AfterAsync(IEnvelope<Hum> envelope, Result<Hummed> outcome) {
             lines.Add($"publish:{(outcome.IsSuccess ? "Success" : outcome.Error!.Code)}");
             return Task.CompletedTask;
         }
     }
 
-    public sealed class HumPipe(Lines lines) : AfterHook<Hum, int> {
+    public sealed class HumPipe(Lines lines) : AfterHook<Hum, Hummed> {
         public override TriggerScope? Scope => TriggerScope.EachPipeline;
 
-        public override Task AfterAsync(IEnvelope<Hum> envelope, Result<int> outcome) {
+        public override Task AfterAsync(IEnvelope<Hum> envelope, Result<Hummed> outcome) {
             lines.Add($"pipe:{(outcome.IsSuccess ? "Success" : outcome.Error!.Code)}");
             return Task.CompletedTask;
         }
     }
 
-    public sealed class HumTyped(Lines lines) : AfterHook<Hum, int> {
-        public override Task AfterAsync(IEnvelope<Hum> envelope, Result<int> outcome) {
+    public sealed class HumTyped(Lines lines) : AfterHook<Hum, Hummed> {
+        public override Task AfterAsync(IEnvelope<Hum> envelope, Result<Hummed> outcome) {
             lines.Add($"typed:{(outcome.IsSuccess ? "Success" : outcome.Error!.Code)}");
             return Task.CompletedTask;
         }
@@ -85,12 +87,12 @@ namespace Bus.Tests.Scopes.Order.Hum {
         }
     }
 
-    public sealed class HumResponder(Lines lines) : Responder<Hum, int> {
+    public sealed class HumResponder(Lines lines) : Responder<Hum, Hummed> {
         public override int Priority => 1;
 
-        public override Task<Result<int>> HandleAsync(IEnvelope<Hum> envelope) {
+        public override Task<Result<Hummed>> HandleAsync(IEnvelope<Hum> envelope) {
             lines.Add("responder");
-            return Task.FromResult<Result<int>>(7);
+            return Task.FromResult<Result<Hummed>>(new Hummed(7));
         }
     }
 

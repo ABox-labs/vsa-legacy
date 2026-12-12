@@ -17,7 +17,7 @@ The editor and the build run the first group in each consumer project. The build
 
 | ID | Level | Rule |
 |---|---|---|
-| `UMP010201` | Analyzers | Requests and responses are records. A record that is not sealed passes, so a request can derive from another request. An abstract request base is not checked. Option: `check_responses`. A team that wants sealed payloads states it in its definition with the `Sealed` and `Record` traits. |
+| `UMP010201` | Analyzers | Commands and responses are records. A record that is not sealed passes, so a command can derive from another command. An abstract command base is not checked. Option: `check_responses`. A team that wants sealed payloads states it in its definition with the `Sealed` and `Record` traits. |
 | `UMP010001` | Analyzers | Each option of each running rule has a valid value: from the config, or the default of its rule. |
 | `UMP010002` | Analyzers | The `.umpireconfig` file of the block is valid TOML. Else the Umpire rules do not run. |
 | `UMP010003` | Analyzers | The analyzer entry loads the engine and each DLL that it needs. Else the Umpire rules do not run. |
@@ -45,24 +45,24 @@ Retired analyzer IDs: `UMP010202`, `UMP010203`, `UMP010204`, `UMP010205`, `UMP01
 
 | Rule | Line | Code |
 |---|---|---|
-| A request and a response of a feature is a record (a class or a struct) or an abstract class | `For<Requests.Contracts>().Under<Feature>().Are(Trait.Record \| Trait.Abstract)` | `UMP020303` |
-| An event handler uses no request and no response | `For<Events.Handlers>().Denies<Requests.Contracts>()` | Not checked |
+| A command and a response of a feature is a record (a class or a struct) or an abstract class | `For<Commands.Contracts>().Under<Feature>().Are(Trait.Record \| Trait.Abstract)` | `UMP020303` |
+| An event handler uses no command and no response | `For<Events.Handlers>().Denies<Commands.Contracts>()` | Not checked |
 | A `Domain.Shared` type is immutable | `For<Domain.Shared>().Are<Immutable>()` | `UMP020303` |
-| A presenter implements `IIntegrationEventHandler<TEvent>` of the kernel | `For<Presenters>().Uses<Requests>().And<Events>().Under<Kernel>()` | Not checked |
+| A presenter implements `IIntegrationEventHandler<TEvent>` of the kernel | `For<Presenters>().Uses<Commands>().And<Events>().Under<Kernel>()` | Not checked |
 
 A presenter also does not use `Pipelines`: no rule lets `Presenters` use `KernelParts.Messages` (the bus of the kernel). `IBus` is in `MessagesParts.Contracts`, so each layer that publishes uses it. The old rule "a presenter does not publish events" was a rule on the type of the publisher. With one bus, it comes back later as a rule on the creation of event types. The marker `IHandler<T>` is in `MessagesParts.Contracts`, so a presenter can implement an event handler interface.
 
 `UMP010201` also runs, because the record line does not read these cases:
 
-- A request or a response of a plugin module, or of a module kind of a pack variant that does not derive from `Feature`.
-- A request or a response in `Slices/Shared/`.
-- A nested request or a nested response.
+- A command or a response of a plugin module, or of a module kind of a pack variant that does not derive from `Feature`.
+- A command or a response in `Slices/Shared/`.
+- A nested command or a nested response.
 
-The option `check_responses` is only for `UMP010201`. The record line always checks a response of a feature, and it does not permit an interface that derives from `IRequest<TResponse>` or `IResponse`.
+The option `check_responses` is only for `UMP010201`. The record line always checks a response of a feature, and it does not permit an interface that derives from `ICommand<TResponse>` or `IResponse`.
 
 The deny lines check the part of the used type:
 
-- A request type in `Slices/Shared/` is in the part `Slice.Shared`. The deny lines do not read it.
+- A command type in `Slices/Shared/` is in the part `Slice.Shared`. The deny lines do not read it.
 - The last rule wins. Add `.Under<Feature>()` to an app line, or write the deny line again after it.
 
 ### Rules between the kernel layers
@@ -71,9 +71,9 @@ The deny lines check the part of the used type:
 
 | Kernel part | Kernel parts that it uses |
 |---|---|
-| `Domain`, `Requests`, `Events`, `Commands` | None |
+| `Domain`, `Commands`, `Events`, `Requests` | None |
 | `Infrastructure` | `Domain` |
-| `Presenters` | `Requests`, `Events` |
+| `Presenters` | `Commands`, `Events` |
 | `Views` | `Presenters` and the parts that `Presenters` uses |
 | The top of the kernel (`VsaKernel`) | Each kernel part |
 
@@ -101,7 +101,7 @@ A plugin module has the layers of a module and the folder layout of the framewor
 | A plugin module uses no feature module | Not checked |
 | The `Domain` of a plugin module uses no `Domain` of another plugin module | Not checked |
 | A module class uses the plugin modules | Not checked |
-| `Infrastructure` uses the message kind parts `Requests`, `Events` and `Commands` (the pipeline step bases of the kernel and of a plugin module), not their role parts | Not checked |
+| `Infrastructure` uses the message kind parts `Commands`, `Events` and `Requests` (the pipeline step bases of the kernel and of a plugin module), not their role parts | Not checked |
 | A module has exactly one module class (`For<Module>(Depth.Self).HasTypes<Umpire.Kernels.Module>().Exactly(1)`) | The host at startup, for two module classes |
 | A plugin layer uses the same layer of another plugin module (the plugin group is open) | Permitted |
 
@@ -139,7 +139,7 @@ All Umpire analyzer rules are rules of the code check operation of the engine. T
 compiler (Roslyn 4.10 or later)
  └─ EngineAnalyzer: compilation start, each file, each named type, compilation end
      └─ CompileApp: EngineApp on a CompileHost, composed one time for each compiler process (static Lazy)
-         └─ host.SendAsync(CompileJobRequest): the compile job
+         └─ host.SendAsync(CompileJobCommand): the compile job
              ├─ CheckCode: the code rules (CodeRule) on the facts of one file or one type
              └─ CheckCompilation: the type checks of the check model (only with a state folder)
 ```
@@ -148,7 +148,7 @@ compiler (Roslyn 4.10 or later)
 |---|---|---|
 | `Start` | The project facts: the `.umpireconfig` text, the rules that the compiler turns off, the build properties | `UMP010001`, `UMP010002`, `UMP030801` (reported at the end) |
 | `File` | The facts of one source file: the lines, the comments, the types, the members, the methods, the base calls | The format findings (`UMP0101xx`) |
-| `Type` | The facts of one named type: its name, its kind, its request and response | `UMP010201` and the type findings of the check model (`UMP02xxxx`) |
+| `Type` | The facts of one named type: its name, its kind, its command and response | `UMP010201` and the type findings of the check model (`UMP02xxxx`) |
 | `End` | Compile errors (only for a project of the check model) | The data findings of the check model (`UMP0308xx`) |
 
 The entry gives two facts through fact sources (`CompileHost`): the pack selection (`PackSource`, `PackSelection`) and the facts of the check model (`ModelSource`, `CompileFacts`). The engine asks for them only when a rule needs them. The entry composes the app with a fixed module list (`FixedModules`) and with no module settings, because the compiler folder is not the folder of an app. It does no file I/O of its own: the engine reads the state of the check model.
@@ -163,7 +163,7 @@ public sealed class RecordPayloadRule : VsaRule {
 
     public override IReadOnlyList<RuleOption> Options { get; } = [RuleOption.Bool(CheckResponsesKey, true)];
 
-    public override string Title => "Requests and responses are records";
+    public override string Title => "Commands and responses are records";
 
     public override string Message => "{0} is {1}. Make it a record.";
 
@@ -286,15 +286,15 @@ The VSA definition has these count and match lines. No check examines them. S1 t
 | ID | Rule | Line | Code |
 |---|---|---|---|
 | S1 | A slice has at least one handler or hook | `For<Slice>().Has<Handler>(Depth.Self).AtLeast(1)` | Not checked |
-| S2 | The handlers of one slice are of one kind. A hook is a kind | `For<Slice>().Has<Handler>(Depth.Self).OfOneKind()`. It counts 4 kinds: `Requests.Handlers`, `Events.Handlers`, `Commands.Handlers`, `Hooks` | Not checked |
-| S3a | A request handler handles a request of its own slice | `part.Add<Requests.Handlers>().Takes<Requests.Contracts>().InSame<Slice>()` in `Slice.Define` | Not checked |
-| S3b | Each request and each response of a feature has exactly one handler | `For<Requests.Contracts>().Has<Requests.Handlers>(Depth.Self).Exactly(1)` | Not checked |
-| S3c, S3d | The same two lines for the commands | `Commands.Handlers`, `Commands.Contracts` | Not checked |
+| S2 | The handlers of one slice are of one kind. A hook is a kind | `For<Slice>().Has<Handler>(Depth.Self).OfOneKind()`. It counts 4 kinds: `Commands.Handlers`, `Events.Handlers`, `Requests.Handlers`, `Hooks` | Not checked |
+| S3a | A command handler handles a command of its own slice | `part.Add<Commands.Handlers>().Takes<Commands.Contracts>().InSame<Slice>()` in `Slice.Define` | Not checked |
+| S3b | Each command and each response of a feature has exactly one handler | `For<Commands.Contracts>().Has<Commands.Handlers>(Depth.Self).Exactly(1)` | Not checked |
+| S3c, S3d | The same two lines for the requests | `Requests.Handlers`, `Requests.Contracts` | Not checked |
 | M1 | Each module has exactly one module class | `For<Module>(Depth.Self).HasTypes<Umpire.Kernels.Module>().Exactly(1)`, in the record `Module` | The host at startup, for two module classes |
 
-An event has zero or more handlers, so it has no line. S3d counts `Commands.Handlers` with `Depth.Self`, so a hook does not count. A command result follows its command, so it does not count. S3a-d are slice rules (implicit `Under<Slice>()`), so they do not check a plugin module: a plugin has no slice, and its base commands have no handler. So a plugin request with two handlers, or a plugin command with no handler, gives no finding.
+An event has zero or more handlers, so it has no line. S3d counts `Requests.Handlers` with `Depth.Self`, so a hook does not count. A request result follows its request, so it does not count. S3a-d are slice rules (implicit `Under<Slice>()`), so they do not check a plugin module: a plugin has no slice, and its base requests have no handler. So a plugin command with two handlers, or a plugin request with no handler, gives no finding.
 
-The hooks have one part with no message kind: `Hooks` (`BeforeHook<>`, `AfterHook<>`), because a hook base fits each message kind. The part has `NameEndsWith("Hook")`, so the name of a hook ends with `Hook`. A hook uses each handler part (`Hooks.Uses<Handler>()`). In a slice, the part `Hooks` is a sibling of the handler parts in the slice folder. In a plugin module, the part `Hooks` has its own folder `Hooks/`. The folder `Commands/` is the part `Commands`, and its role parts `Commands.Contracts` and `Commands.Handlers` are its children in the same folder (`InParentFolder()`). Each role part binds by its base type. The events and the requests have the same form. In the kernel, each kind folder is one part (`Requests`, `Events`, `Commands`) with no role parts, because the kernel drops the base types of its parts.
+The hooks have one part with no message kind: `Hooks` (`BeforeHook<>`, `AfterHook<>`), because a hook base fits each message kind. The part has `NameEndsWith("Hook")`, so the name of a hook ends with `Hook`. A hook uses each handler part (`Hooks.Uses<Handler>()`). In a slice, the part `Hooks` is a sibling of the handler parts in the slice folder. In a plugin module, the part `Hooks` has its own folder `Hooks/`. The folder `Requests/` is the part `Requests`, and its role parts `Requests.Contracts` and `Requests.Handlers` are its children in the same folder (`InParentFolder()`). Each role part binds by its base type. The events and the commands have the same form. In the kernel, each kind folder is one part (`Commands`, `Events`, `Requests`) with no role parts, because the kernel drops the base types of its parts.
 
 A validator (`Validator<T>`) in a slice is the optional part `Slice.Validators`, next to the handler. No part uses it: the pipeline finds it by type. It uses the kernel and plugin handlers and contracts, the contracts of its own slice, `Slice.Shared` of its feature, `Domain` (internal) and `Domain.Shared`. It does not use the infrastructure or the contracts of another slice. It is not a handler, so S1 and S2 do not count it.
 
@@ -302,18 +302,18 @@ A validator (`Validator<T>`) in a slice is the optional part `Slice.Validators`,
 
 ## Unit: `VsaUnitTest`
 
-The test starts the app on a `LocalHost`, with no HTTP and no database. `Handle` sends a request with `host.SendAsync(request)`, so the request goes through the operation of the app, its pipeline and its validators. A host does not expose a command, so `Send` runs the command handler with the services of the started app.
+The test starts the app on a `LocalHost`, with no HTTP and no database. `Handle` sends a command with `host.SendAsync(request)`, so the command goes through the operation of the app, its pipeline and its validators. A host does not expose a request, so `Send` runs the request handler with the services of the started app.
 
 ```mermaid
 flowchart LR
     T[Test] -->|Handle| L[UnitTestApp on LocalHost]
-    L --> O[Operation of the request]
-    O --> H[Request handler]
-    T -->|Send| C[Command handler]
+    L --> O[Operation of the command]
+    O --> H[Command handler]
+    T -->|Send| C[Request handler]
     C --> S[Services of the app]
 ```
 
-The app of a test is `UnitTestApp<VsaKernel>`, an `App<VsaKernel>` that runs on a `UnitTestHost`, and `UnitTestHost` is a `LocalHost`. The class has an open kernel, so the rule engine does not count it as a check entry of `Umpire.Testing`. Before each test, the base makes new test services with the default fakes and calls `Configure`. At the first `Handle`, `Send`, `Provider`, `Events` or `Repository` call, the base starts the app. The composition installs the core, the kernel and the modules, then the test services. A test service replaces each service of the app with the same service type. An open generic test service, for example `IRepository<,>`, also replaces each closed form of it. After each test, the base stops the app. `LocalHost` makes one scope for each request, so a test reads a singleton from `Provider`, not a scoped service of the request.
+The app of a test is `UnitTestApp<VsaKernel>`, an `App<VsaKernel>` that runs on a `UnitTestHost`, and `UnitTestHost` is a `LocalHost`. The class has an open kernel, so the rule engine does not count it as a check entry of `Umpire.Testing`. Before each test, the base makes new test services with the default fakes and calls `Configure`. At the first `Handle`, `Send`, `Provider`, `Events` or `Repository` call, the base starts the app. The composition installs the core, the kernel and the modules, then the test services. A test service replaces each service of the app with the same service type. An open generic test service, for example `IRepository<,>`, also replaces each closed form of it. After each test, the base stops the app. `LocalHost` makes one scope for each command, so a test reads a singleton from `Provider`, not a scoped service of the command.
 
 `Modules` gives the modules of the app. The default is `ScannedModules`: the modules in the DLLs of the test output, with no test assembly. A test class that must use other modules overrides it, for example `new FixedModules(new GoodModule())`.
 
@@ -328,7 +328,7 @@ public sealed class CreateNotePublisherTests : VsaUnitTest {
 
     [Test]
     public void Failure_of_the_publisher_stops_the_request() =>
-        Assert.ThrowsAsync<TimeoutException>(() => Handle(new CreateNoteRequest(author, "Title")));
+        Assert.ThrowsAsync<TimeoutException>(() => Handle(new CreateNoteCommand(author, "Title")));
 }
 ```
 
@@ -339,9 +339,9 @@ public sealed class CreateNotePublisherTests : VsaUnitTest {
 | `ILogger<T>` | Logging with no output | `services.AddLogging(...)` (the test base has ASP.NET Core) |
 | Other services | None | `Mock<T>()` |
 
-`Handle` needs the request handler in a module of the app, else the `LocalHost` stops with "does not expose" the request. `Send` finds the one handler in the assembly of the command. If the handler sends other commands, add `Mock<IBus>()` in `Configure`, and give the result of each command.
+`Handle` needs the command handler in a module of the app, else the `LocalHost` stops with "does not expose" the command. `Send` finds the one handler in the assembly of the request. If the handler sends other requests, add `Mock<IBus>()` in `Configure`, and give the result of each request.
 
-If the test host cannot make a service of a reaction (for example an event handler), `Publish` gives a fault result, not a throw. If it cannot make a service of a responder (a request or command handler), the exception goes to the caller, unless the pipeline has `ThrowStop.LocalRun`.
+If the test host cannot make a service of a reaction (for example an event handler), `Publish` gives a fault result, not a throw. If it cannot make a service of a responder (a command or request handler), the exception goes to the caller, unless the pipeline has `ThrowStop.LocalRun`.
 
 The reaction `RecordEvents` makes four differences between a unit test and the app (`tests/Rules.Tests/LampTests.cs`):
 

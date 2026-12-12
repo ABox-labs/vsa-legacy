@@ -17,8 +17,8 @@ public interface IBus {
 |---|---|---|
 | `IMessage` | Umpire.Messages.Contracts | A message with no response. `Publish` returns `Result` |
 | `IMessage<TResponse>` | Umpire.Messages.Contracts | A message with one response. `Publish` returns `Result<TResponse>` |
-| `ICommand`, `ICommand<TResult>` | Umpire.Messages.Contracts | A command: `ICommand` is the marker, `ICommand<TResult>` is an `IMessage<TResult>` |
-| `IRequest`, `IRequest<TResponse>`, `IResponse` | Umpire.Messages.Contracts | A request. `TResponse` is an `IResponse` |
+| `IRequest`, `IRequest<TResult>` | Umpire.Vsa (`Requests/`) | A request: `IRequest` is the marker, `IRequest<TResult>` is an `IMessage<TResult>` |
+| `ICommand`, `ICommand<TResponse>`, `IResponse` | Umpire.Messages.Contracts | A command. `TResponse` is an `IResponse` |
 | `IEvent` | Umpire.Messages.Contracts | An event: an `IMessage` |
 | `IntegrationEvent` | Umpire.Vsa (`Events/`) | The VSA event: an abstract record that is an `IEvent` |
 
@@ -52,14 +52,14 @@ A behaviour is a class that the bus runs for a message. Each kind implements `IB
 | After hook | `AfterHook<TMessage>`, `AfterHook<TMessage, TResponse>` | Gets the message and its outcome. Returns nothing |
 
 - A handler with a response is a responder. A handler with no response is a reaction.
-- A behaviour of a type runs for each message that is that type: `AfterHook<ArenaCommand<int>, int>` sees each move, and `AfterHook<StrikeCommand, int>` sees only strikes.
+- A behaviour of a type runs for each message that is that type: `AfterHook<ArenaRequest<int>, int>` sees each move, and `AfterHook<StrikeRequest, int>` sees only strikes.
 - The type scan finds each concrete behaviour of the app: the bases have `[AutoRegister]`. Open generic behaviours close for each message, with a check of their constraints.
 - The name of a hook ends with `Hook`. A hook binds to the part `Hooks` of the definition. Module code uses only the bases, not `IBeforeCall` or `IAfterCall`.
 - `Scope` and `Priority` of a behaviour are constant. The bus reads them one time for each pipeline and message type, from the first instance.
 
 ```csharp
-sealed class ArmorHook : BeforeHook<StrikeCommand> {
-    public override Task<StrikeCommand> BeforeAsync(IEnvelope<StrikeCommand> envelope) =>
+sealed class ArmorHook : BeforeHook<StrikeRequest> {
+    public override Task<StrikeRequest> BeforeAsync(IEnvelope<StrikeRequest> envelope) =>
         Task.FromResult(envelope.Message with { Damage = Math.Max(0, envelope.Message.Damage - 1) });
 }
 ```
@@ -85,13 +85,13 @@ sealed class ArmorHook : BeforeHook<StrikeCommand> {
 
 | Handler base | Project | Contract |
 |---|---|---|
-| `CommandHandler<TCommand, TResult>` | Umpire.Vsa | `IHandler<TCommand, TResult>` |
-| `RequestHandler<TRequest, TResponse>` | Umpire.Vsa | `IHandler<TRequest, TResponse>` |
+| `RequestHandler<TRequest, TResult>` | Umpire.Vsa | `IHandler<TRequest, TResult>` |
+| `CommandHandler<TCommand, TResponse>` | Umpire.Vsa | `IHandler<TCommand, TResponse>` |
 | `IntegrationEventHandler<TEvent>`, `IIntegrationEventHandler<TEvent>` | Umpire.Vsa | `IHandler<TEvent>` |
 
 ```csharp
-sealed class StrikeHandler : CommandHandler<StrikeCommand, int> {
-    public override Task<Result<int>> HandleAsync(IEnvelope<StrikeCommand> envelope) =>
+sealed class StrikeHandler : RequestHandler<StrikeRequest, int> {
+    public override Task<Result<int>> HandleAsync(IEnvelope<StrikeRequest> envelope) =>
         Task.FromResult<Result<int>>(envelope.Message.Damage);
 }
 
@@ -109,13 +109,13 @@ sealed class RangHandler(RingLog log) : IntegrationEventHandler<Rang> {
 
 #### Open handlers
 
-The message closes an open handler. For `AskConfirm : JsCommand<bool>`, the bus reads `bool` from the base chain and closes `JsCommandHandler<bool>`, with a check of the constraints. Open validators and open hooks close the same way.
+The message closes an open handler. For `AskConfirm : JsRequest<bool>`, the bus reads `bool` from the base chain and closes `JsRequestHandler<bool>`, with a check of the constraints. Open validators and open hooks close the same way.
 
-- The open class can have more than one type parameter, and its message type can nest them, for example `PutHandler<T> : CommandHandler<Put<T>, int>`. `OpenGenerics.Unify` solves the parameters.
+- The open class can have more than one type parameter, and its message type can nest them, for example `PutHandler<T> : RequestHandler<Put<T>, int>`. `OpenGenerics.Unify` solves the parameters.
 - If a type parameter of the handler is not in its message type, the start stops.
 - A message can implement one generic interface two times, for example `IWrap<int>` and `IWrap<string>`. Then an open handler of `IWrap<T>` closes for each one.
 - If a message does not meet a constraint of the open handler, the error names the handler, the message and the constraint.
-- In Unity (IL2CPP), the `[AutoClose]` types make the closed types exist at build time (`docs/composition.md`). The JS commands are in `docs/js-interop.md`.
+- In Unity (IL2CPP), the `[AutoClose]` types make the closed types exist at build time (`docs/composition.md`). The JS requests are in `docs/js-interop.md`.
 
 ## Pipelines
 
@@ -162,8 +162,8 @@ The bus makes a default pipeline of `IMessage` with no filter. It takes each han
 
 | Pipeline | Type | Filter | Settings |
 |---|---|---|---|
-| Requests | `IRequest<>` | None | None |
 | Commands | `ICommand<>` | None | None |
+| Requests | `IRequest<>` | None | None |
 | Events | `IntegrationEvent` | None: a catch | None |
 | Presenters | `IntegrationEvent` | `Where<IBehaviour, Presenter>()` | `.AcrossScopes()` |
 
@@ -265,7 +265,7 @@ Each envelope gets the next `Id` of one counter of the process. Domain code does
 ```csharp
 public sealed class ArenaModule : Module {
     protected override void Configure(IServiceCollection services) =>
-        services.AddPipeline(new PipelineBuilder(typeof(ArenaCommand<>)));
+        services.AddPipeline(new PipelineBuilder(typeof(ArenaRequest<>)));
 }
 ```
 
@@ -302,9 +302,9 @@ A `Publish` task completes when its own message has run. Runners that keep a mes
 
 | Project | Types |
 |---|---|
-| Umpire.Messages.Contracts | `IMessage`, `IMessage<T>`, `ICommand`, `IRequest`, `IEvent`, `IBus`, `IBehaviour`, `IHandler`, `TriggerScope`, `IEnvelope`, `Envelope`, `EnvelopeState`, `EnvelopeStage`, `Result`, `Result<T>`, `Error`, `Unit`, `IMessageResult` |
+| Umpire.Messages.Contracts | `IMessage`, `IMessage<T>`, `ICommand`, `IEvent`, `IBus`, `IBehaviour`, `IHandler`, `TriggerScope`, `IEnvelope`, `Envelope`, `EnvelopeState`, `EnvelopeStage`, `Result`, `Result<T>`, `Error`, `Unit`, `IMessageResult` |
 | Umpire.Kernels (`src/framework/Kernel/Messages/`, namespace Umpire.Messages.Handlers) | `PipelineBuilder`, `Pipeline`, `Pipelines`, `ScopeContext`, `MessageChecks`, `ThrowStop`, `IRunner`, `InlineRunner`, `Validator<T>`, `BeforeHook<T>`, `AfterHook<T>`, `AfterHook<TMessage, TResponse>`, `IValidation`, `IBeforeCall`, `IAfterCall`, `AddPipeline`, `AddBus` |
-| Umpire.Vsa (`Commands/`, `Requests/`, `Events/`, `Presenters/`) | The handler bases, `IntegrationEvent`, and the pipelines of each kind |
+| Umpire.Vsa (`Requests/`, `Commands/`, `Events/`, `Presenters/`) | The handler bases, `IRequest`, `IntegrationEvent`, and the pipelines of each kind |
 
 The bus is in the kernel, in `src/framework/Kernel/Messages/`, with the folders `Bus/`, `Pipeline/`, `Runners/`, `Stages/` and `Envelopes/`. In a definition, the bus is the part `KernelParts.Messages` of the record `Core`. The core registers the bus (`AddBus`): `Pipelines` (one for the app), the scoped `IBus` and the scoped `ScopeContext`. The bus reads `AppTypes` from the services to find the behaviours. All these projects target `netstandard2.0`, for Unity and for the compiler.
 

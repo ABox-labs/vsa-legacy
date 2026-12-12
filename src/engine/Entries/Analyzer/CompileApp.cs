@@ -8,13 +8,13 @@ using Umpire.Kernels;
 static class CompileApp {
     static readonly Lazy<CompileHost> Running = new(Start, LazyThreadSafetyMode.ExecutionAndPublication);
 
-    public static CompileJobReport Send(CompileJobRequest request, CancellationToken cancellation) {
+    public static CompileJobReport Send(CompileJobCommand request, CancellationToken cancellation) {
         var result = Running.Value.SendAsync(request, cancellation).GetAwaiter().GetResult();
         return result.IsSuccess ? result.Value : throw new InvalidOperationException($"{result.Error!.Code}: {result.Error.Message}");
     }
 
     public static IReadOnlyList<FindingCode> Codes() =>
-        Send(new CompileJobRequest(CompileProject.None, CompileStage.Load), CancellationToken.None).Codes;
+        Send(new CompileJobCommand(CompileProject.None, CompileStage.Load), CancellationToken.None).Codes;
 
     public static bool IsLoadFailure(Exception e) => e switch {
         FileNotFoundException or FileLoadException or BadImageFormatException or TypeLoadException or MissingMemberException => true,

@@ -3,7 +3,7 @@ using Umpire.Cli.Features.Scaffold.Domain;
 using Umpire.Cli.Features.Scaffold.Slices.NewApp;
 using Umpire.Cli.Features.Tool.Slices.Help;
 using Umpire.Cli.Host;
-using Umpire.Cli.Plugins.Commands.Requests;
+using Umpire.Cli.Plugins.Commands.Commands;
 using Umpire.Cli.Plugins.Commands.Domain.Shared;
 
 namespace Cli.Tests;
@@ -11,14 +11,14 @@ namespace Cli.Tests;
 [NonParallelizable]
 public sealed class CommandTests {
     [Test]
-    public void EachToolRequestIsASealedRecordWithAFormInTheList() {
+    public void EachToolCommandIsASealedRecordWithAFormInTheList() {
         var requests = typeof(ToolHost).Assembly.GetTypes()
-            .Where(t => t.GetInterfaces().Any(i => i.IsGenericType && i.GetGenericTypeDefinition() == typeof(IToolRequest<,>)))
+            .Where(t => t.GetInterfaces().Any(i => i.IsGenericType && i.GetGenericTypeDefinition() == typeof(IToolCommand<,>)))
             .ToList();
 
         Assert.That(requests, Is.Not.Empty);
         Assert.That(requests, Has.All.Matches<Type>(t => t.IsSealed && t.GetMethod("<Clone>$") is not null));
-        Assert.That(requests, Has.All.Matches<Type>(t => t.Name.EndsWith("Request", StringComparison.Ordinal)));
+        Assert.That(requests, Has.All.Matches<Type>(t => t.Name.EndsWith("Command", StringComparison.Ordinal)));
         Assert.That(Tool.Commands.Forms, Has.Count.EqualTo(requests.Count));
     }
 
@@ -40,15 +40,15 @@ public sealed class CommandTests {
         Assert.That(usage, Does.Contain("umpire --version").And.Not.Contain("umpire help"));
     }
 
-    [TestCase("add", "request", "X", "-m", "A", "-m", "B")]
+    [TestCase("add", "command", "X", "-m", "A", "-m", "B")]
     [TestCase("update", "--version", "1.0.0", "--version", "2.0.0")]
     public void AnOptionWithOneValueRejectsTwo(params string[] args) =>
         Assert.That(() => Tool.Run(args), Throws.TypeOf<UmpireException>().With.Message.Contain("one time only"));
 
     [Test]
     public void ARequiredOptionIsChecked() =>
-        Assert.That(() => RunInAnApp(["add", "command", "ChangeLimit"]),
-            Throws.TypeOf<UmpireException>().With.Message.Contain("Give the module: umpire add command <Name> -m <Module>"));
+        Assert.That(() => RunInAnApp(["add", "request", "ChangeLimit"]),
+            Throws.TypeOf<UmpireException>().With.Message.Contain("Give the module: umpire add request <Name> -m <Module>"));
 
     [Test]
     public void TestStopsWhenTheAppHasNoTestProject() =>
@@ -72,21 +72,21 @@ public sealed class CommandTests {
 
     [Test]
     public void ASourceCanBeGivenManyTimes() {
-        var input = CommandInput.Parse(NewAppRequest.Form, ["Hello", "--source", "a", "--source", "b"]);
+        var input = CommandInput.Parse(NewAppCommand.Form, ["Hello", "--source", "a", "--source", "b"]);
 
         Assert.That(input.Name, Is.EqualTo("Hello"));
-        Assert.That(input.All(NewAppRequest.SourceOption), Is.EqualTo(new[] { "a", "b" }));
+        Assert.That(input.All(NewAppCommand.SourceOption), Is.EqualTo(new[] { "a", "b" }));
     }
 
     [TestCase("add", "module", "bad")]
-    [TestCase("add", "request", "bad")]
-    [TestCase("add", "command", "bad", "-m", "Billing")]
+    [TestCase("add", "command", "bad")]
+    [TestCase("add", "request", "bad", "-m", "Billing")]
     public void AnInvalidNameStopsBeforeTheBlockFolderAndTheOptions(params string[] args) =>
         Assert.That(() => RunOutsideAnApp(args), Throws.TypeOf<UmpireException>().With.Message.Contain("is not valid"));
 
     [Test]
     public void AValidNameOutsideAnAppStopsAtTheBlockFolder() =>
-        Assert.That(() => RunOutsideAnApp(["add", "request", "CreateInvoice"]),
+        Assert.That(() => RunOutsideAnApp(["add", "command", "CreateInvoice"]),
             Throws.TypeOf<UmpireException>().With.Message.Contain("not in an Umpire app"));
 
     [Test]
@@ -134,7 +134,7 @@ public sealed class CommandTests {
 
     [Test]
     public void ASliceKindHasNoFolderCheck() =>
-        Assert.That(() => AddKind.Request.EnsureFree("no-folder", "Shop"), Throws.Nothing);
+        Assert.That(() => AddKind.Command.EnsureFree("no-folder", "Shop"), Throws.Nothing);
 
     static int RunOutsideAnApp(string[] args) => RunInFolder(args, app: null);
 

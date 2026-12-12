@@ -6,7 +6,6 @@ using Operations.Domain.Shared;
 using StateHelpers;
 using Umpire.CheckModel;
 using Umpire.Config;
-using Umpire.Messages.Contracts;
 using UmpireEngine;
 
 [Parallelizable(ParallelScope.Self)]
@@ -131,7 +130,7 @@ public sealed class ModelJobTests {
     static string FactsFileOf(string block) =>
         new StateLayout(Path.Combine(block, RootConfig.DefaultStatePath)).FactsFile("Sample", null, null);
     static async Task<ConsoleOutput> Run(string block, string state = "", ReportMode? mode = null) {
-        var check = new CheckJobRequest(block, block, block, mode, Model: true, State: state);
+        var check = new CheckJobCommand(block, block, block, mode, Model: true, State: state);
         return ConsoleReport.Of((await EngineTestApp.Publish(check)).Value);
     }
 }

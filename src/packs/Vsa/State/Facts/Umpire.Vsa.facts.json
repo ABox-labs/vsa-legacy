@@ -56,6 +56,7 @@
         "use System.Threading.Tasks.Task`1@netstandard",
         "use Umpire.Messages.Contracts.ICommand`1@Umpire.Messages.Contracts",
         "use Umpire.Messages.Contracts.IEnvelope`1@Umpire.Messages.Contracts",
+        "use Umpire.Messages.Contracts.IResponse@Umpire.Messages.Contracts",
         "use Umpire.Messages.Contracts.Result`1@Umpire.Messages.Contracts",
         "use Umpire.Messages.Contracts.TriggerScope@Umpire.Messages.Contracts"
       ]
@@ -388,15 +389,30 @@
       ]
     },
     {
+      "ref": "Umpire.Vsa.Requests.IRequest",
+      "paths": ["Kernel/Requests/IRequest.cs"],
+      "tags": ["kind:interface", "visibility:public", "abstract"]
+    },
+    {
+      "ref": "Umpire.Vsa.Requests.IRequest`1",
+      "paths": ["Kernel/Requests/IRequest.cs"],
+      "tags": ["kind:interface", "visibility:public", "abstract"],
+      "relations": [
+        "implements Umpire.Messages.Contracts.IMessage@Umpire.Messages.Contracts",
+        "implements Umpire.Messages.Contracts.IMessage`1@Umpire.Messages.Contracts",
+        "implements Umpire.Vsa.Requests.IRequest"
+      ]
+    },
+    {
       "ref": "Umpire.Vsa.Requests.RequestHandlerServiceCollectionExtensions",
       "paths": ["Kernel/Requests/RequestHandlerServiceCollectionExtensions.cs"],
       "tags": ["kind:class", "visibility:public", "static"],
       "relations": [
         "base System.Object@netstandard",
         "expose:public:'AddRequestHandlers(IServiceCollection)' Microsoft.Extensions.DependencyInjection.IServiceCollection@Microsoft.Extensions.DependencyInjection.Abstractions",
-        "use Umpire.Messages.Contracts.IRequest`1@Umpire.Messages.Contracts",
         "use Umpire.Messages.Handlers.PipelineBuilder@Umpire.Kernels",
-        "use Umpire.Messages.Handlers.PipelineServiceCollectionExtensions@Umpire.Kernels"
+        "use Umpire.Messages.Handlers.PipelineServiceCollectionExtensions@Umpire.Kernels",
+        "use Umpire.Vsa.Requests.IRequest`1"
       ]
     },
     {
@@ -411,10 +427,9 @@
         "attribute Umpire.Markers.AutoRegisterAttribute@Umpire.Kernels",
         "use System.Threading.Tasks.Task`1@netstandard",
         "use Umpire.Messages.Contracts.IEnvelope`1@Umpire.Messages.Contracts",
-        "use Umpire.Messages.Contracts.IRequest`1@Umpire.Messages.Contracts",
-        "use Umpire.Messages.Contracts.IResponse@Umpire.Messages.Contracts",
         "use Umpire.Messages.Contracts.Result`1@Umpire.Messages.Contracts",
-        "use Umpire.Messages.Contracts.TriggerScope@Umpire.Messages.Contracts"
+        "use Umpire.Messages.Contracts.TriggerScope@Umpire.Messages.Contracts",
+        "use Umpire.Vsa.Requests.IRequest`1"
       ]
     },
     {

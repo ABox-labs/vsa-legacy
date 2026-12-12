@@ -38,7 +38,7 @@ public class ConsoleHost : AppHost {
 
     protected override IServiceProvider BuildProvider(IServiceCollection services) {
         var provider = base.BuildProvider(services);
-        request = RequestOf(provider);
+        request = CommandOf(provider);
         return provider;
     }
 
@@ -53,15 +53,15 @@ public class ConsoleHost : AppHost {
         work = HostWork.Run(() => Run(services, selected, stop));
     }
 
-    protected virtual Result<object> RequestOf(IServiceProvider provider) {
+    protected virtual Result<object> CommandOf(IServiceProvider provider) {
         var key = CommandLine.KeyOf(Args);
         var serializer = provider.GetRequiredService<ISerializer>();
-        var type = serializer.Find<IRequest>(key, Exposes);
+        var type = serializer.Find<ICommand>(key, Exposes);
         if (type.Error is { } error) {
-            throw new InvalidOperationException($"Name one request on the command line: {error.Message}");
+            throw new InvalidOperationException($"Name one command on the command line: {error.Message}");
         }
         var values = CommandLine.ValuesOf(provider.GetRequiredService<HostArguments>());
-        var read = serializer.FromJson<IRequest>(new Serialized(key, values), Exposes);
+        var read = serializer.FromJson<ICommand>(new Serialized(key, values), Exposes);
         if (read.Error is { } notValid) {
             return notValid;
         }

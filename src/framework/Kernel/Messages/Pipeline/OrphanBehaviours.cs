@@ -1,7 +1,6 @@
 namespace Umpire.Messages.Handlers;
 
 using Umpire.Kernels;
-using Umpire.Messages.Contracts;
 using Umpire.Utility;
 
 sealed class OrphanBehaviours(AppTypes types, IReadOnlyList<Pipeline> pipelines, IReadOnlyList<Type> known) {
