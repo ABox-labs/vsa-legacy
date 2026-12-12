@@ -4,9 +4,9 @@ extern alias testing;
 
 using Umpire.Architecture;
 using Umpire.Messages.Contracts;
+using Umpire.Vsa.Commands;
 using Umpire.Vsa.Definition;
 using Umpire.Vsa.Requests;
-using Umpire.Vsa.Commands;
 using testing::Umpire.Architecture;
 
 public sealed class ArchitectureTestBaseTests : ArchitectureTest<VsaDefinition> {

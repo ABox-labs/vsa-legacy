@@ -30,9 +30,9 @@ To make a first app and fix a first rule error, see [getting-started.md](getting
 | Definition | The architecture of a block, in each form: C# class, definition data, record, folder and project | `Definition`, `DefinitionData`, the root record `Definition` |
 | Operation | An outside input in one shape: a name and a JSON object. It knows no host and no command type. The core converts each operation into a command | `Operation(string Name, JsonObject Values)` |
 | Command | A message from outside the app to its inside. A host sends it, typed or from an operation. It has one handler and one response | `ICommand<T>` |
-| Request | A VSA message from one module to another, with one handler and a response. No host sends it | `IRequest<T>` |
+| Request | A VSA message from one module to another, with one handler and a result of any type. No host sends it | `IRequest<T>` |
 | Message | The base of all bus messages: commands, requests and events | `IMessage<TResponse>` |
-| Response | The type that a command or a request returns. Architecture rules can limit which types implement it | `IResponse` |
+| Response | The type that a command returns. Architecture rules can limit which types implement it | `IResponse` |
 
 ### Rule kinds
 

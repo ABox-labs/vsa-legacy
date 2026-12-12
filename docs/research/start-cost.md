@@ -11,7 +11,7 @@ Status: research, 2026-11-28. No code change. The measurement code was throwaway
 | `umpire-engine` with no job word (no app run, `UMP030401`) | 130 ms | not split | not applicable |
 | `umpire-engine jobs build` on paths that do not exist (each operation fails fast) | 290 ms | about 270 ms | 19 ms |
 | `umpire-engine jobs build` on Notes, full check | 1 200 ms | about 270 ms | not measured |
-| Notes on a host with `PingRequest` (in-process harness) | about 150 ms | about 149 ms | 0.9 ms |
+| Notes on a host with `PingCommand` (in-process harness) | about 150 ms | about 149 ms | 0.9 ms |
 
 The result:
 

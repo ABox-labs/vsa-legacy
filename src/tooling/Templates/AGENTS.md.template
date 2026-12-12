@@ -18,23 +18,23 @@ The app has one root project. A module, a slice or a plugin needs no project: ad
 
 Each namespace starts with `SampleApp` and follows the folders under `App/`, for example `SampleApp.Features.Billing.Slices.CreateInvoice`. The app class and `Program.cs` keep the namespace `SampleApp.Host` for now (tracker item V15). Put the `using` directives inside the namespace. Then a VSA type wins over a namespace of the app with the same name, for example `App` or `Views`. This is a guideline, not an enforced rule. If the file is inside the namespace of the concept records, put some `using` directives outside the namespace. If that is not enough, add an alias inside the namespace.
 
-Write the input of a request or a command, and the output of its response or result, as record parameters. Each module class registers the services of its module in `protected override void Configure`, for example its repository. The kernel gives an in-memory repository for each entity. To keep the entities in JSON files, write `services.AddJsonRepository<Order, OrderId>("Data/Orders", id => id.Value.ToString());` (a relative folder starts at the current directory of the process), or register your own adapter: `services.AddScoped<IRepository<Order, OrderId>, OrderRepository>();`.
+Write the input of a command or a request, and the output of its response or result, as record parameters. Each module class registers the services of its module in `protected override void Configure`, for example its repository. The kernel gives an in-memory repository for each entity. To keep the entities in JSON files, write `services.AddJsonRepository<Order, OrderId>("Data/Orders", id => id.Value.ToString());` (a relative folder starts at the current directory of the process), or register your own adapter: `services.AddScoped<IRepository<Order, OrderId>, OrderRepository>();`.
 
-A command goes from one module to another module. It has one handler and one result. A module sends it with `IBus.Publish(command)`. The command is `<Name>Request`, its result `<Name>Result` and its handler `<Name>Handler`, in `Slices/<Name>/`.
+A request goes from one module to another module. It has one handler and one result. A module sends it with `IBus.Publish(request)`. The request is `<Name>Request`, its result `<Name>Result` and its handler `<Name>Handler`, in `Slices/<Name>/`.
 
-`Domain/Shared/` is the published domain of a module. Other modules read its types, for example the keys in a command. A type there is immutable and holds data only, with no methods. `UMP020303` checks that it is immutable. The rest of `Domain/` stays private to the module. A published domain uses only its own module. The messages, handlers and presenters of a module can use the published domain of all modules.
+`Domain/Shared/` is the published domain of a module. Other modules read its types, for example the keys in a request. A type there is immutable and holds data only, with no methods. `UMP020303` checks that it is immutable. The rest of `Domain/` stays private to the module. A published domain uses only its own module. The messages, handlers and presenters of a module can use the published domain of all modules.
 
-A plugin module is for base types of the app, as the framework is the base of each layer: for example a command base in `App/Plugins/Game/Requests/GameStep.cs`. A plugin module has the layout of the framework: one folder for each message kind (`Commands/`, `Events/`, `Requests/`) with the contract bases and the handler bases of that kind, one folder for each other layer, and no `Slices/`. Each layer of each module can use the same layer of each plugin module. A plugin module never uses a module. Its module class inherits `Module` or `Module<TSettings>`, as the module class of a feature module does. The host configures all modules in ordinal order of name, and it loads the plugin modules through the modules.
+A plugin module is for base types of the app, as the framework is the base of each layer: for example a request base in `App/Plugins/Game/Requests/GameStep.cs`. A plugin module has the layout of the framework: one folder for each message kind (`Commands/`, `Events/`, `Requests/`) with the contract bases and the handler bases of that kind, one folder for each other layer, and no `Slices/`. Each layer of each module can use the same layer of each plugin module. A plugin module never uses a module. Its module class inherits `Module` or `Module<TSettings>`, as the module class of a feature module does. The host configures all modules in ordinal order of name, and it loads the plugin modules through the modules.
 
 ## Commands
 
 Use the `umpire` tool to add code. It writes only new files, and it does not write over a file. Write the version of the Umpire packages in `SampleApp.csproj` in place of `<version>`, for example `<PackageReference Include="Umpire.Web" Version="1.2.3" />` gives `1.2.3`.
 
 ```bash
-dotnet tool exec Umpire.Cli@<version> -y -- add module <Name>               # the module class, a status request and a page
-dotnet tool exec Umpire.Cli@<version> -y -- add request <Name> -m <Module>  # a request, its response and its handler
-dotnet tool exec Umpire.Cli@<version> -y -- add command <Name> -m <Module>  # a command, its result and its handler
-dotnet tool exec Umpire.Cli@<version> -y -- add plugin <Name>               # a plugin module with a base command
+dotnet tool exec Umpire.Cli@<version> -y -- add module <Name>               # the module class, a status command and a page
+dotnet tool exec Umpire.Cli@<version> -y -- add request <Name> -m <Module>  # a request, its result and its handler
+dotnet tool exec Umpire.Cli@<version> -y -- add command <Name> -m <Module>  # a command, its response and its handler
+dotnet tool exec Umpire.Cli@<version> -y -- add plugin <Name>               # a plugin module with a base request
 dotnet tool exec Umpire.Cli@<version> -y -- doctor                          # the tool and the Umpire packages have one version
 dotnet tool exec Umpire.Cli@<version> -y -- test                            # the tests of each *.Tests project
 ```
@@ -53,7 +53,7 @@ To update Umpire, run `update` with the new version of the tool, for example `do
 
 ## Core principles
 
-- **Organize by slice, not by layer.** Each slice is one folder, `Slices/<Slice>/`, with its request, response, events and handler. A slice has one kind of handler.
+- **Organize by slice, not by layer.** Each slice is one folder, `Slices/<Slice>/`, with its command, response, events and handler. A slice has one kind of handler.
 - **Modules are independent.** A module uses another module only through its contracts and its published domain.
 - **Keep shared code small.** Share code only when two or more slices need it.
 - **No comments in C# code** (`UMP010106`). Put the information in a name: a type, a member, a variable or a test.
