@@ -3,7 +3,7 @@ namespace Umpire.Messages.Handlers;
 using Umpire.Kernels;
 using Umpire.Utility;
 
-sealed class OrphanBehaviours(AppTypes types, IReadOnlyList<Pipeline> pipelines, IReadOnlyList<Type> known) {
+sealed class OrphanBehaviours(TypesOf types, IReadOnlyList<Pipeline> pipelines, IReadOnlyList<Type> known) {
     const string KeepDefault = "- To keep the default pipeline: remove services.WithoutDefaultPipeline().";
 
     static readonly Type[] DefaultBases = [typeof(Validator<>), typeof(BeforeHook<>), typeof(AfterHook<>)];
@@ -22,8 +22,8 @@ sealed class OrphanBehaviours(AppTypes types, IReadOnlyList<Pipeline> pipelines,
 
     IEnumerable<ServiceImplementation> Found() =>
         DefaultBases.Concat(pipelines.SelectMany(p => BasesOf(p.Definition))).Distinct()
-            .SelectMany(types.Implementations)
-            .Where(found => MessageScan.InModule(types, found.Implementation))
+            .SelectMany(types.Of)
+            .Where(found => !found.Implementation.IsGenericTypeDefinition && types.Scope.InNamespaces(found.Implementation))
             .GroupBy(found => found.Implementation)
             .Select(group => group.First());
 

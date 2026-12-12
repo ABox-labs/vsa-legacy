@@ -10,10 +10,10 @@ sealed class Core(HostArguments arguments) : Kernel {
     protected override void Configure(IServiceCollection services, AppTypes types) {
         services.TryAddSingleton(arguments);
         services.AddSingleton(types);
+        services.AddTypeScan(types.Scope);
         services.TryAddSingleton<AppStop>();
         services.TryAddSingleton(_ => MessageChecks.From(UmpireConfig.In(AppContext.BaseDirectory)));
         services.AddBus();
         services.AddSerializer(types);
-        AutoRegistration.Add(services, types);
     }
 }

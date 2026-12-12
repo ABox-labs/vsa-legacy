@@ -19,6 +19,6 @@ sealed record ScopeLists(
         List<ScopedType> all = [.. first.Concat(second.Where(s => !first.Any(f => f.Type == s.Type)))];
         return [.. all
             .OrderByDescending(s => s.Priority)
-            .ThenByDescending(s => all.Count(other => MessageTypes.IsNarrower(s.Message, other.Message)))];
+            .ThenByDescending(s => MessageTypes.Nearness(s.Message, all.Select(other => other.Message)))];
     }
 }

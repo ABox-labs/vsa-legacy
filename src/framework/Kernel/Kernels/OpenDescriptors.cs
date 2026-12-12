@@ -8,6 +8,8 @@ using Umpire.Messages.Handlers;
 sealed class OpenDescriptors {
     readonly IServiceCollection services;
     readonly AppTypes types;
+    readonly TypeRegistrations? registrations;
+    readonly IReadOnlyList<Type> openRegistered;
     readonly List<ServiceDescriptor> open;
     readonly List<IDispatchClose> dispatch;
     readonly HashSet<ServiceDescriptor> closedSome = new(ByReference.Instance);
@@ -18,6 +20,8 @@ sealed class OpenDescriptors {
     OpenDescriptors(IServiceCollection services, AppTypes types, HashSet<ServiceDescriptor> kernelServices) {
         this.services = services;
         this.types = types;
+        registrations = TypesOf.In(services)?.Registrations;
+        openRegistered = registrations?.Open() ?? [];
         open = [.. services.Where(d => !kernelServices.Contains(d) && IsOpen(d) && !IsOfMicrosoftExtensions(d))];
         dispatch = DispatchClosesOf(services);
         foreach (var descriptor in services) {
@@ -71,7 +75,7 @@ sealed class OpenDescriptors {
             .StartsWith("Microsoft.Extensions.", StringComparison.Ordinal);
 
     static ServicePair? Pair(ServiceDescriptor descriptor) =>
-        AutoRegistration.ImplementationOf(descriptor) is { ContainsGenericParameters: false } implementation
+        TypeRegistrations.ImplementationOf(descriptor) is { ContainsGenericParameters: false } implementation
         && !descriptor.ServiceType.ContainsGenericParameters
             ? new ServicePair(descriptor.ServiceType, implementation)
             : null;
@@ -112,13 +116,12 @@ sealed class OpenDescriptors {
     }
 
     void CloseOverDeclaredMessages() {
-        foreach (var definition in types.OpenRegistered()) {
+        foreach (var definition in openRegistered) {
             foreach (var shape in DispatchShapesOf(definition, dispatch).Distinct()) {
                 foreach (var message in types.Declared().Where(m => MessageTypes.Reaches(m, shape.Message))) {
-                    foreach (var closed in OpenGenerics.ForMessage(definition, shape.Pattern, message)
+                    foreach (var closed in OpenGenerics.ForArgument(definition, shape.Pattern, message)
                         .Where(closed => !IsRegistered(closed))) {
-                        AutoRegistration.AddClosed(services, closed);
-                        queue.Enqueue(closed);
+                        AddRegistered(closed);
                     }
                 }
             }
@@ -149,14 +152,23 @@ sealed class OpenDescriptors {
                 Add(source, service, implementation);
             }
         }
-        foreach (var openClass in types.OpenRegistered()) {
+        foreach (var openClass in openRegistered) {
             if (OpenGenerics.Unify(openClass, service) is { } closed
-                && (closed == service || MarkedTypes.ServicesOf(closed).Contains(service))
+                && (closed == service || registrations!.ServicesOf(closed).Any(found => found.Service == service))
                 && !IsRegistered(closed)) {
-                AutoRegistration.AddClosed(services, closed);
-                queue.Enqueue(closed);
+                AddRegistered(closed);
             }
         }
+    }
+
+    void AddRegistered(Type closed) {
+        var registered = registrations!.ServicesOf(closed);
+        if (registered.Count == 0) {
+            return;
+        }
+        TypeRegistrations.Add(services, closed, registered[0].Lifetime,
+            registered.Where(found => known.Add(new ServicePair(found.Service, closed))));
+        queue.Enqueue(closed);
     }
 
     void Add(ServiceDescriptor source, Type service, Type implementation) {
@@ -177,14 +189,14 @@ sealed class OpenDescriptors {
         var closedDefinitions = new HashSet<Type>(services
             .Where(d => !d.IsKeyedService && d.ServiceType.IsConstructedGenericType)
             .Select(d => d.ServiceType.GetGenericTypeDefinition()));
-        var unclosed = types.OpenRegistered().FirstOrDefault(definition =>
+        var unclosed = openRegistered.FirstOrDefault(definition =>
             !closedDefinitions.Contains(definition) && !DispatchShapesOf(definition, dispatch).Any());
         if (unclosed is not null) {
             var parameters = string.Join(", ", unclosed.GetGenericArguments().Select(p => p.Name));
             throw new InvalidOperationException(
                 $"{OpenGenerics.NameOf(unclosed)} has no type argument. "
                 + $"Mark a type that meets the constraints of {parameters} with [AutoClose], "
-                + "or remove [AutoRegister].");
+                + "or remove the AddTypesOf call of its base.");
         }
     }
 

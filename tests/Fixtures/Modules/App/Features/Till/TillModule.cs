@@ -7,6 +7,8 @@ using Umpire.Kernels;
 
 public sealed class TillModule : Module {
     protected override void Configure(IServiceCollection services) {
+        services.AddTypesOf(typeof(ICounter<>));
+        services.AddTypesOf(typeof(IExchange<,>));
         services.AddSingleton<TillLog>();
         services.AddSingleton<Register>();
         services.AddSingleton(typeof(IStock<>), typeof(Stock<>));

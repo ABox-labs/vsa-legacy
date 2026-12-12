@@ -1,10 +1,8 @@
 namespace Umpire.Vsa.Events;
 
-using Umpire.Markers;
 using Umpire.Messages.Contracts;
 using Umpire.Vsa.Events;
 
-[AutoRegister]
 public abstract class IntegrationEventHandler<TEvent> : IIntegrationEventHandler<TEvent> where TEvent : IntegrationEvent {
     public TriggerScope? Scope => TriggerScope.EachPublish;
 

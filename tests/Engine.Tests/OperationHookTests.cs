@@ -15,7 +15,7 @@ public sealed class OperationHookTests {
         var calls = new HookCalls();
         using var services = new ServiceCollection()
             .AddSingleton(calls)
-            .AddSingleton(new AppTypes(new FixedModules(new OperationHooksModule(calls))))
+            .AddTypeScan(new AppTypes(new FixedModules(new OperationHooksModule(calls))).Scope)
             .BuildServiceProvider();
         var pipeline = new PipelineBuilder(typeof(JobOperation<>)).Build(services);
 

@@ -15,7 +15,7 @@ public sealed class AppTypesTests {
         var roots = new AppTypes(null).Roots;
 
         Assert.That(roots.Select(root => root.Name), Is.EqualTo(new[] {
-            "Answers", "Bare", "Battle", "Cached", "Cards", "Echo", "Gauges", "JsInterop", "Resources", "Shelf", "Signals",
+            "Answers", "Bare", "Battle", "Cards", "Echo", "Gauges", "JsInterop", "Resources", "Shelf", "Signals",
             "Toolbox", "Twin",
         }));
     }
@@ -93,22 +93,25 @@ public sealed class AppTypesTests {
     }
 
     [Test]
-    public void RegisteredAlsoFindsTheMarkedClassesInTheAssemblyOfTheAppClass() {
-        var withApp = new AppTypes(new FixedModules(new ShelfModule()), typeof(BellPresenter).Assembly)
-            .Registered();
-        var withoutApp = new AppTypes(new FixedModules(new ShelfModule())).Registered();
+    public void TheTypeScopeAlsoHoldsTheAssemblyOfTheAppClass() {
+        var withApp = Presenters(new AppTypes(new FixedModules(new ShelfModule()), typeof(BellPresenter).Assembly));
+        var withoutApp = Presenters(new AppTypes(new FixedModules(new ShelfModule())));
 
         Assert.That(withApp, Does.Contain(typeof(BellPresenter)).And.Contain(typeof(ShelfPresenter)));
         Assert.That(withoutApp, Does.Not.Contain(typeof(BellPresenter)));
     }
 
     [Test]
-    public void RegisteredAndConcreteTypesOfReadTheSameAssemblies() {
+    public void TheTypeScopeAndConcreteTypesOfReadTheSameAssemblies() {
         var types = new AppTypes(new FixedModules(new ShelfModule()), typeof(BellPresenter).Assembly);
 
-        Assert.That(types.ConcreteTypesOf(typeof(Presenter)),
-            Is.EquivalentTo(types.Registered().Where(type => type.IsSubclassOf(typeof(Presenter)))));
+        Assert.That(types.ConcreteTypesOf(typeof(Presenter)), Is.EquivalentTo(Presenters(types)));
     }
+
+    static IEnumerable<Type> Presenters(AppTypes types) =>
+        new TypesOf(types.Scope).Of(typeof(Presenter))
+            .Select(found => found.Implementation)
+            .Where(type => !type.IsGenericTypeDefinition);
 
     [Test]
     public void RootWithNoEmptyConstructorIsAnError() {

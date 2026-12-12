@@ -9,7 +9,7 @@ using Umpire.Utility;
 public sealed class Pipeline {
     readonly IServiceProvider services;
     readonly IRunner runner;
-    readonly AppTypes? types;
+    readonly TypesOf? types;
     readonly ConcurrentDictionary<Type, MessageRoute> routes = new();
     readonly ConcurrentDictionary<HandlerKey, IHandleCall> calls = new();
     readonly ConcurrentDictionary<Type, OwnPlan> ownPlans = new();
@@ -19,7 +19,7 @@ public sealed class Pipeline {
     internal Pipeline(PipelineDefinition definition, IServiceProvider services) {
         Definition = definition;
         this.services = services;
-        types = services.GetService<AppTypes>();
+        types = services.GetService<TypesOf>();
         runner = CreateRunner(definition, services);
     }
 
@@ -126,7 +126,7 @@ public sealed class Pipeline {
     IEnumerable<Type> Scanned() =>
         Definition.HandlerBases.Count > 0 ? Definition.HandlerBases.SelectMany(HandlersDerivedFrom)
         : types is null || Definition.Handlers.Count > 0 ? []
-        : MessageScan.Handlers(types);
+        : MessageTypes.HandlersIn(types);
 
     IEnumerable<Type> HandlersDerivedFrom(Type handlerBase) =>
         types is null
@@ -134,7 +134,7 @@ public sealed class Pipeline {
                 $"Where<IHandler>({handlerBase.Name}) needs the module types, and these services have none. "
                 + "Build the pipeline from the services of an Umpire app, "
                 + "or list the handlers with Handlers(typeof(...)).")
-            : MessageScan.Handlers(types).Where(h => MessageTypes.DerivesFrom(h, handlerBase));
+            : MessageTypes.HandlersIn(types).Where(h => MessageTypes.DerivesFrom(h, handlerBase));
 
     static Type[] NearestFirst(IEnumerable<ServiceImplementation> found, Type message) =>
         [.. MessageTypes.NearestPerDefinition(
@@ -147,15 +147,15 @@ public sealed class Pipeline {
 
     static Type MessageOf(ServiceImplementation found) => found.Service.GetGenericArguments()[0];
 
-    IReadOnlyList<ServiceImplementation> Found(Type genericBase) =>
-        types?.Implementations(genericBase) ?? [];
-
-    IEnumerable<ServiceImplementation> FoundFor(Type genericBase, Type message) =>
-        Found(genericBase).Concat((types?.OpenImplementations(genericBase) ?? [])
-            .SelectMany(open => ClosedFor(open, genericBase, message)));
+    IEnumerable<ServiceImplementation> FoundFor(Type genericBase, Type message) {
+        var found = types?.Of(genericBase) ?? [];
+        return found.Where(f => !f.Implementation.IsGenericTypeDefinition)
+            .Concat(found.Where(f => f.Implementation.IsGenericTypeDefinition)
+                .SelectMany(open => ClosedFor(open, genericBase, message)));
+    }
 
     static IEnumerable<ServiceImplementation> ClosedFor(ServiceImplementation open, Type genericBase, Type message) =>
-        MessageTypes.Closed(open.Implementation, open.Service.GetGenericArguments()[0], message)
+        OpenGenerics.ForArgument(open.Implementation, open.Service.GetGenericArguments()[0], message)
             .Select(closed => (ClosedBase.Of(closed, genericBase) ?? ClosedBase.InterfaceOf(closed, genericBase)) is { } service
                 ? new ServiceImplementation(service, closed)
                 : null)

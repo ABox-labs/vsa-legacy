@@ -145,7 +145,7 @@ public sealed class ScopeRouterTests {
             pipeline.AcrossScopes();
         }
         var services = new ServiceCollection();
-        services.AddSingleton(new AppTypes(new FixedModules()));
+        services.AddTypeScan(new AppTypes(new FixedModules()).Scope);
         services.AddSingleton<Arrived>();
         services.AddSingleton<Gate>();
         services.AddScoped<ScopeName>();

@@ -11,7 +11,7 @@ public sealed class AcrossScopesTests {
     [Test]
     public async Task F6_AcrossScopes_runs_the_local_run_again_in_each_joined_scope_with_its_hooks() {
         using var services = new ServiceCollection()
-            .AddSingleton(new AppTypes(new FixedModules(new AcrossModule())))
+            .AddTypeScan(new AppTypes(new FixedModules(new AcrossModule())).Scope)
             .AddSingleton<Lines>()
             .AddSingleton(new HookCount(3))
             .AddScoped<ScopeName>()

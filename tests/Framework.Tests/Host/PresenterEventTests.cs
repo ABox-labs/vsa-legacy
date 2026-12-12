@@ -1,7 +1,6 @@
 namespace Framework.Tests.Host;
 
 using System.Collections.Concurrent;
-using Cached;
 using Gauges;
 using Gauges.Domain.Shared;
 using Gauges.Presenters;
@@ -58,15 +57,6 @@ public sealed class PresenterEventTests {
 
         Assert.That(scope.ServiceProvider.GetRequiredService<GaugePresenter<Fuel>>().Last, Is.EqualTo(7));
         Assert.That(scope.ServiceProvider.GetRequiredService<GaugePresenter<Heat>>().Last, Is.EqualTo(7));
-    }
-
-    [Test]
-    public void APresenterWithALifetimeOtherThanScopedStopsTheStart() {
-        var start = WebApps.OnTestServer(new CachedModule());
-
-        Assert.That(() => start.Registrations(),
-            Throws.InvalidOperationException.With.Message.Contains("Cached.Presenters.CachedPresenter")
-                .And.Message.Contains("Singleton"));
     }
 
     [Test]

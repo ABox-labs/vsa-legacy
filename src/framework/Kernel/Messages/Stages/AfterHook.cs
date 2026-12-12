@@ -1,9 +1,7 @@
 namespace Umpire.Messages.Handlers;
 
-using Umpire.Markers;
 using Umpire.Messages.Contracts;
 
-[AutoRegister]
 public abstract class AfterHook<TMessage> : IAfterCall where TMessage : class {
     public virtual TriggerScope? Scope => null;
 

@@ -13,7 +13,7 @@ public class VsaKernel : Kernel {
         services.AddCommandHandlers();
         services.AddEventHandlers();
         services.AddRequestHandlers();
-        services.AddPresenters(types);
+        services.AddPresenters();
         services.AddSingleton(typeof(InMemoryStore<,>));
         services.AddScoped(typeof(IRepository<,>), typeof(InMemoryRepository<,>));
     }

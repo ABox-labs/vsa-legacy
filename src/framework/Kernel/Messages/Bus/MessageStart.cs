@@ -6,7 +6,7 @@ using Umpire.Kernels;
 
 static class MessageStart {
     internal static void Check(IServiceProvider services) {
-        if (services.GetService<Pipelines>() is not { } hub || services.GetService<AppTypes>() is null) {
+        if (services.GetService<Pipelines>() is not { } hub || services.GetService<TypesOf>() is null) {
             return;
         }
         var checks = services.GetService<MessageChecks>() ?? new MessageChecks();
