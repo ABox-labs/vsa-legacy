@@ -43,7 +43,7 @@ public sealed class StateSourcesTests {
 
     [Test]
     public async Task The_engine_finds_the_block_of_Notes_from_its_facts_with_no_pdb_source() {
-        Module[] modules = [.. RunEngineTests.EngineModules().Where(m => m is not PdbSourcesModule)];
+        var modules = RunEngineTests.EngineModules();
 
         var found = await EngineTestApp.Publish(new FindBlocksRequest(Notes, AppContext.BaseDirectory, Notes), modules);
 

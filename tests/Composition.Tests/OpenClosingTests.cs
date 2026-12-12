@@ -24,7 +24,7 @@ using Umpire.Messages.Contracts;
 
 public sealed class OpenClosingTests {
     [Test]
-    public async Task An_open_command_handler_handles_each_key_that_meets_its_constraints() {
+    public async Task An_open_request_handler_handles_each_key_that_meets_its_constraints() {
         using var host = MetersApp().Build();
         await using var scope = host.Services.CreateAsyncScope();
         var sender = scope.ServiceProvider.GetRequiredService<IBus>();
@@ -160,7 +160,7 @@ public sealed class OpenClosingTests {
     }
 
     [Test]
-    public async Task An_open_command_handler_of_a_nested_message_handles_the_auto_close_type() {
+    public async Task An_open_request_handler_of_a_nested_message_handles_the_auto_close_type() {
         using var host = TillApp().Build();
         await using var scope = host.Services.CreateAsyncScope();
 
@@ -182,7 +182,7 @@ public sealed class OpenClosingTests {
     }
 
     [Test]
-    public async Task The_dispatch_closes_an_open_command_handler_for_a_struct_with_no_attribute() {
+    public async Task The_dispatch_closes_an_open_request_handler_for_a_struct_with_no_attribute() {
         using var host = TillApp().Build();
         await using var scope = host.Services.CreateAsyncScope();
 

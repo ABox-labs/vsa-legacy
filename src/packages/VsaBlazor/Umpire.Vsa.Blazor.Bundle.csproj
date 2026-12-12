@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Umpire.Vsa.Blazor.dll: the views and the JsInterop plugin of the VSA pack. A web app references it. The views need
+       the VSA kernel, so the package depends on Umpire.Vsa. The source project has the name Umpire.Vsa.Blazor, and a
+       solution cannot hold two projects with one name, so this project has the name Umpire.Vsa.Blazor.Bundle. -->
+  <PropertyGroup>
+    <TargetFramework>net9.0</TargetFramework>
+    <AssemblyName>Umpire.Vsa.Blazor</AssemblyName>
+    <PackageId>Umpire.Vsa.Blazor</PackageId>
+    <Description>The Umpire VSA views and the JsInterop plugin for Blazor.</Description>
+  </PropertyGroup>
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+  </ItemGroup>
+</Project>

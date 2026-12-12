@@ -19,14 +19,10 @@
       </Parts>
     </UmpireBundle>
     <UmpireBundle Include="Umpire.Vsa" ProjectFile="$(_UmpireBundleDir)Vsa/Umpire.Vsa.Kernel.csproj" DependsOn="Umpire"
-                  PackDefinition="Umpire.Vsa.Definition">
-      <Parts>
-        $(_UmpireBundleSrc)packs/Vsa/Kernel/Umpire.Vsa.csproj;
-        $(_UmpireBundleSrc)packs/Vsa/Plugins/JsInterop/Requests/Umpire.Vsa.Plugins.JsInterop.Contracts.csproj
-      </Parts>
-    </UmpireBundle>
+                  PackDefinition="Umpire.Vsa.Definition" Parts="$(_UmpireBundleSrc)packs/Vsa/Kernel/Umpire.Vsa.csproj" />
     <UmpireBundle Include="Umpire.Definition" ProjectFile="$(_UmpireBundleDir)Definition/Umpire.Definition.csproj" DependsOn="Umpire">
       <Parts>
+        $(_UmpireBundleSrc)libraries/Tags/Umpire.Tags.csproj;
         $(_UmpireBundleSrc)architecture/Umpire.Architecture.csproj;
         $(_UmpireBundleSrc)check/Umpire.Check.csproj;
         $(_UmpireBundleSrc)framework/Kernel/Definition/Umpire.Kernels.Definition.csproj
@@ -34,13 +30,10 @@
     </UmpireBundle>
     <UmpireBundle Include="Umpire.Vsa.Definition" ProjectFile="$(_UmpireBundleDir)VsaDefinition/Umpire.Vsa.Definition.Bundle.csproj"
                   DependsOn="Umpire.Definition;Umpire.Vsa" Parts="$(_UmpireBundleSrc)packs/Vsa/Definition/Umpire.Vsa.Definition.csproj" />
-    <UmpireBundle Include="Umpire.Web" ProjectFile="$(_UmpireBundleDir)Web/Umpire.Web.csproj" DependsOn="Umpire.Vsa">
-      <Parts>
-        $(_UmpireBundleSrc)framework/Hosts/Web/Umpire.Hosts.Web.csproj;
-        $(_UmpireBundleSrc)packs/Vsa/Kernel/Views/Umpire.Vsa.Views.csproj;
-        $(_UmpireBundleSrc)packs/Vsa/Plugins/JsInterop/Umpire.Vsa.Plugins.JsInterop.csproj
-      </Parts>
-    </UmpireBundle>
+    <UmpireBundle Include="Umpire.Web" ProjectFile="$(_UmpireBundleDir)Web/Umpire.Web.csproj" DependsOn="Umpire"
+                  Parts="$(_UmpireBundleSrc)framework/Hosts/Web/Umpire.Hosts.Web.csproj" />
+    <UmpireBundle Include="Umpire.Vsa.Blazor" ProjectFile="$(_UmpireBundleDir)VsaBlazor/Umpire.Vsa.Blazor.Bundle.csproj" DependsOn="Umpire.Vsa"
+                  Parts="$(_UmpireBundleSrc)packs/Vsa/Blazor/Umpire.Vsa.Blazor.csproj" />
     <UmpireBundle Include="Umpire.Console" ProjectFile="$(_UmpireBundleDir)Console/Umpire.Console.csproj" DependsOn="Umpire"
                   Parts="$(_UmpireBundleSrc)framework/Hosts/Console/Umpire.Hosts.Console.csproj" />
     <UmpireBundle Include="Umpire.Binding" ProjectFile="$(_UmpireBundleDir)Binding/Umpire.Binding.csproj" DependsOn="Umpire"

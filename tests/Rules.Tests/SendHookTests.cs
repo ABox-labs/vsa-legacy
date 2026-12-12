@@ -10,7 +10,7 @@ public sealed class SendHookTests : VsaUnitTest {
     protected override IModuleProvider Modules => new FixedModules(new PayModule());
 
     [Test]
-    public async Task F7_a_test_send_runs_the_validators_and_the_hooks_of_its_command_around_the_handler() {
+    public async Task F7_a_test_send_runs_the_validators_and_the_hooks_of_its_request_around_the_handler() {
         var result = await Send(new PayRequest(2));
 
         Assert.That(result.Value, Is.EqualTo(4));

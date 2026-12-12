@@ -1,0 +1,20 @@
+{
+  "version": 11,
+  "id": {"project": "Lib"},
+  "projectFile": "App/Lib/App/Host/Lib.csproj",
+  "references": ["System.Runtime"],
+  "types": [
+    {
+      "ref": "Lib.Host.LibNote",
+      "paths": ["App/Lib/App/Host/LibNote.cs"],
+      "tags": ["kind:class", "visibility:public", "sealed", "record"],
+      "relations": [
+        "base System.Object@System.Runtime",
+        "implements System.IEquatable`1@System.Runtime<Lib.Host.LibNote>",
+        "expose:public:'.ctor(String)' System.String@System.Runtime",
+        "expose:public:'Text' System.String@System.Runtime",
+        "use Lib.Host.LibNote"
+      ]
+    }
+  ]
+}

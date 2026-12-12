@@ -12,12 +12,12 @@ public static class PortableProjects {
         "Umpire.Kernels",
         "Umpire.Kernels.Definition",
         "Umpire.Messages.Contracts",
+        "Umpire.Tags",
         "Umpire.Types",
         "Umpire.Vsa",
         "Umpire.Vsa.Definition",
         "Umpire.Vsa.Definition.Bundle",
         "Umpire.Vsa.Kernel",
-        "Umpire.Vsa.Plugins.JsInterop.Contracts",
     ];
 
     public static readonly string[] OtherNetstandard20Projects = [

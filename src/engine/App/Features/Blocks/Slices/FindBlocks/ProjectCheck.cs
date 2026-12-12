@@ -28,6 +28,6 @@ static class ProjectCheck {
             $"The project {project.File} has no Umpire package, so it does not get the Umpire build. Add a "
             + "PackageReference to an Umpire package, for example "
             + "<PackageReference Include=\"Umpire.Vsa\" Version=\"<version>\" />, "
-            + "or Umpire.Web for a web project.",
+            + "or Umpire.Web and Umpire.Vsa.Blazor for a VSA web project.",
             project.File);
 }

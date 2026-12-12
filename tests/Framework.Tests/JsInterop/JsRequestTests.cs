@@ -12,19 +12,19 @@ using Umpire.Vsa.Plugins.JsInterop.Requests;
 public sealed class JsRequestTests {
     const string Url = "https://example.test/";
 
-    [TestCaseSource(nameof(NativeCommands))]
-    public async Task A_command_with_no_value_calls_its_function_with_its_arguments(
-        IRequest<Unit> command, string function, object?[] arguments) {
+    [TestCaseSource(nameof(NativeRequests))]
+    public async Task A_request_with_no_value_calls_its_function_with_its_arguments(
+        IRequest<Unit> request, string function, object?[] arguments) {
         var js = new FakeJsRuntime();
 
-        var result = await PublishAsync(js, command);
+        var result = await PublishAsync(js, request);
 
         Assert.That(result.IsSuccess, Is.True, result.Error?.Message);
         Assert.That(js.Calls, Is.EqualTo(new[] { new JsCall(function, arguments) }));
     }
 
     [Test]
-    public async Task A_command_with_a_value_returns_the_value_of_its_function() {
+    public async Task A_request_with_a_value_returns_the_value_of_its_function() {
         var js = new FakeJsRuntime { Value = true };
 
         var result = await PublishAsync(js, new AskConfirm("Delete the note?"));
@@ -34,7 +34,7 @@ public sealed class JsRequestTests {
     }
 
     [Test]
-    public async Task A_command_with_a_nullable_value_returns_null() {
+    public async Task A_request_with_a_nullable_value_returns_null() {
         var result = await PublishAsync(new FakeJsRuntime(), new ReadLocal("theme"));
 
         Assert.That(result.IsSuccess, Is.True, result.Error?.Message);
@@ -42,7 +42,7 @@ public sealed class JsRequestTests {
     }
 
     [Test]
-    public async Task An_app_command_closes_the_open_handler() {
+    public async Task An_app_request_closes_the_open_handler() {
         var js = new FakeJsRuntime { Value = 3 };
 
         var result = await PublishAsync(js, new CountItems("ul"));
@@ -97,7 +97,7 @@ public sealed class JsRequestTests {
     }
 
     [Test]
-    public async Task An_app_with_no_JsInterop_plugin_has_no_handler_for_a_JS_command() {
+    public async Task An_app_with_no_JsInterop_plugin_has_no_handler_for_a_JS_request() {
         using var app = await WebApps.OnTestServer().Start();
         await using var scope = app.Services.CreateAsyncScope();
 
@@ -108,7 +108,7 @@ public sealed class JsRequestTests {
         Assert.That(result.Error?.Message, Does.Contain("CopyText has no handler"));
     }
 
-    static IEnumerable<TestCaseData> NativeCommands() {
+    static IEnumerable<TestCaseData> NativeRequests() {
         yield return new TestCaseData(new CopyText("note"), "navigator.clipboard.writeText", new object?[] { "note" })
             .SetArgDisplayNames(nameof(CopyText));
         yield return new TestCaseData(new OpenTab(Url), "open", new object?[] { Url, OpenTab.NewTab, OpenTab.NoOpener })
@@ -117,12 +117,12 @@ public sealed class JsRequestTests {
             new object?[] { "theme", "dark" }).SetArgDisplayNames(nameof(WriteLocal));
     }
 
-    static async Task<Result<TResult>> PublishAsync<TResult>(FakeJsRuntime js, IRequest<TResult> command) {
+    static async Task<Result<TResult>> PublishAsync<TResult>(FakeJsRuntime js, IRequest<TResult> request) {
         using var app = await WebApps.OnTestServer(new JsInteropPlugin())
             .With(services => services.AddScoped<IJSRuntime>(_ => js))
             .Start();
         await using var scope = app.Services.CreateAsyncScope();
-        return await scope.ServiceProvider.GetRequiredService<IBus>().Publish(command, default);
+        return await scope.ServiceProvider.GetRequiredService<IBus>().Publish(request, default);
     }
 
     public sealed record CountItems(string Selector) : JsRequest<int> {

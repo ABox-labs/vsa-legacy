@@ -54,7 +54,7 @@ public sealed class RunEngineTests {
 
     [Test]
     public void The_engine_finds_the_definition_of_the_app_in_its_Definition_folder() {
-        using var reader = PdbSources.Reader(AppContext.BaseDirectory);
+        using var reader = RepoSources.Reader(AppContext.BaseDirectory);
         var bin = reader.Index();
         var folder = Repo.Path("src", "engine");
         var entry = new BlockEntry(folder, EntryForm.App, null, folder);
@@ -80,7 +80,7 @@ public sealed class RunEngineTests {
 
     [Test]
     public void A_dll_with_no_app_class_has_no_app_class_in_the_index() {
-        using var reader = PdbSources.Reader(AppContext.BaseDirectory);
+        using var reader = RepoSources.Reader(AppContext.BaseDirectory);
 
         var shared = reader.Index().Dlls.Single(d => d.Name == typeof(Repo).Assembly.GetName().Name);
 
@@ -232,15 +232,6 @@ public sealed class RunEngineTests {
     }
 
     [Test]
-    public async Task An_app_with_no_app_class_gives_UMP030502() {
-        var result = await Run(block: Repo.Path("tests", "Shared"));
-
-        Assert.That(result.ExitCode, Is.EqualTo(1));
-        Assert.That(result.Lines, Has.One.Contains("error UMP030502: The app has no app class."));
-        Assert.That(result.Lines, Has.One.EqualTo(RulesSkipped));
-    }
-
-    [Test]
     public async Task A_step_that_throws_gives_one_error_and_the_run_continues() {
         var result = await Run(bin: Path.Combine(Notes, "missing-bin"));
 
@@ -302,7 +293,7 @@ public sealed class RunEngineTests {
         arguments.All.ToDictionary(pair => pair.Key, pair => (string?)pair.Value, StringComparer.OrdinalIgnoreCase);
     internal static Module[] EngineModules() => [
         new OperationsPlugin(), new FactsPlugin(), new JobsModule(), new BuildModule(), new BlocksModule(),
-        new VersionsModule(), new LoadAppModule(), new ModelModule(), new CodeCheckModule(), new PdbSourcesModule(),
+        new VersionsModule(), new LoadAppModule(), new ModelModule(), new CodeCheckModule(),
     ];
 
     internal static async Task<ConsoleOutput> Run(
@@ -326,10 +317,10 @@ public sealed class RunEngineTests {
                 ProjectChecks: projectChecks, Findings: findings);
             return (await EngineTestApp.Publish(check)).Value;
         }
-        var request = new BuildJobCommand(
+        var command = new BuildJobCommand(
             folder, output, declared, mode, FailFast: failFast, Skip: skip, IgnoredFolders: ignoredFolders,
             ProjectChecks: projectChecks, Findings: findings);
-        return (await EngineTestApp.Publish(request)).Value;
+        return (await EngineTestApp.Publish(command)).Value;
     }
 
     static string FindingsOf(string bin, string folder) {

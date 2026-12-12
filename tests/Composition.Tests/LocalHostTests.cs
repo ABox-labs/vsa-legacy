@@ -19,14 +19,14 @@ public sealed class LocalHostTests {
     public void StopApp() => app.Stop();
 
     [Test]
-    public void Send_of_a_request_gives_the_typed_result() {
+    public void Send_of_a_command_gives_the_typed_result() {
         Result<PingResponse> result = Send(new PingCommand("Ann"));
 
         Assert.That(result.Value.Text, Is.EqualTo("Hello Ann"));
     }
 
     [Test]
-    public async Task SendAsync_of_a_request_gives_the_typed_result() {
+    public async Task SendAsync_of_a_command_gives_the_typed_result() {
         var result = await app.Host.SendAsync(new PingCommand("Bo"));
 
         Assert.That(result.Value.Text, Is.EqualTo("Hello Bo"));
@@ -74,7 +74,7 @@ public sealed class LocalHostTests {
     }
 
     [Test]
-    public void A_request_that_derives_from_a_handled_request_goes_to_that_handler() =>
+    public void A_command_that_derives_from_a_handled_command_goes_to_that_handler() =>
         Assert.That(Send(new LoudPingCommand("Di")).Value, Is.EqualTo(new PingResponse("Hello Di")));
 
     [Test]

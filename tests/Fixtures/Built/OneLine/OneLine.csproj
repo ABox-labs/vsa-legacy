@@ -6,6 +6,7 @@
   </PropertyGroup>
   <ItemGroup>
     <PackageReference Include="Umpire.Web" />
+    <PackageReference Include="Umpire.Vsa.Blazor" />
     <PackageReference Include="Umpire.Engine" PrivateAssets="all" />
   </ItemGroup>
 </Project>
