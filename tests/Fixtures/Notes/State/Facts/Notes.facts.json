@@ -452,7 +452,7 @@
         "use Microsoft.AspNetCore.Components.Web.PageTitle@Microsoft.AspNetCore.Components.Web",
         "use Notes.Views.Panels.NoteForm",
         "use Notes.Views.Panels.NoteList",
-        "use Umpire.Vsa.Views.PresenterComponent`1@Umpire.Vsa.Views"
+        "use Umpire.Vsa.Views.PresenterComponent`1@Umpire.Vsa.Blazor"
       ]
     },
     {
@@ -460,7 +460,7 @@
       "paths": ["Views/Panels/NoteForm.razor"],
       "tags": ["kind:class", "visibility:public", "partial", "mutable:members:'title'"],
       "relations": [
-        "base Umpire.Vsa.Views.PresenterComponent`1@Umpire.Vsa.Views<Notes.Features.Notebook.Presenters.NotebookPresenter>",
+        "base Umpire.Vsa.Views.PresenterComponent`1@Umpire.Vsa.Blazor<Notes.Features.Notebook.Presenters.NotebookPresenter>",
         "implements Microsoft.AspNetCore.Components.IComponent@Microsoft.AspNetCore.Components",
         "implements Microsoft.AspNetCore.Components.IHandleAfterRender@Microsoft.AspNetCore.Components",
         "implements Microsoft.AspNetCore.Components.IHandleEvent@Microsoft.AspNetCore.Components",
@@ -483,7 +483,7 @@
       "paths": ["Views/Panels/NoteList.razor"],
       "tags": ["kind:class", "visibility:public", "partial"],
       "relations": [
-        "base Umpire.Vsa.Views.PresenterComponent`1@Umpire.Vsa.Views<Notes.Features.Notebook.Presenters.NotebookPresenter>",
+        "base Umpire.Vsa.Views.PresenterComponent`1@Umpire.Vsa.Blazor<Notes.Features.Notebook.Presenters.NotebookPresenter>",
         "implements Microsoft.AspNetCore.Components.IComponent@Microsoft.AspNetCore.Components",
         "implements Microsoft.AspNetCore.Components.IHandleAfterRender@Microsoft.AspNetCore.Components",
         "implements Microsoft.AspNetCore.Components.IHandleEvent@Microsoft.AspNetCore.Components",
@@ -598,13 +598,13 @@
       ]
     },
     {
-      "ref": "Umpire.Vsa.Views.PresenterComponent`1@Umpire.Vsa.Views",
+      "ref": "Umpire.Vsa.Views.PresenterComponent`1@Umpire.Vsa.Blazor",
       "relations": [
-        "base Umpire.Vsa.Views.PresenterWatcher@Umpire.Vsa.Views"
+        "base Umpire.Vsa.Views.PresenterWatcher@Umpire.Vsa.Blazor"
       ]
     },
     {
-      "ref": "Umpire.Vsa.Views.PresenterWatcher@Umpire.Vsa.Views",
+      "ref": "Umpire.Vsa.Views.PresenterWatcher@Umpire.Vsa.Blazor",
       "relations": [
         "base Microsoft.AspNetCore.Components.ComponentBase@Microsoft.AspNetCore.Components"
       ]
