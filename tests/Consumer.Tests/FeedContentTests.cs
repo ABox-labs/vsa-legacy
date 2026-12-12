@@ -36,6 +36,7 @@ public sealed class FeedContentTests {
     [TestCase("Umpire.Definition", "netstandard2.0")]
     [TestCase("Umpire.Vsa.Definition", "netstandard2.0")]
     [TestCase("Umpire.Web", "net9.0")]
+    [TestCase("Umpire.Vsa.Blazor", "net9.0")]
     [TestCase("Umpire.Console", "net8.0")]
     [TestCase("Umpire.Binding", "netstandard2.0")]
     [TestCase("Umpire.Testing", "net8.0")]
@@ -69,10 +70,14 @@ public sealed class FeedContentTests {
         Assert.That(Dependencies("Umpire"), Has.None.StartsWith("Umpire.Vsa").And.None.Contains("Definition"));
 
     [Test]
+    public void The_web_package_depends_on_the_core_and_on_no_pack() =>
+        Assert.That(Dependencies("Umpire.Web"), Has.Member("Umpire").And.None.StartsWith("Umpire.Vsa"));
+
+    [Test]
     public void The_VSA_package_depends_on_the_core_and_on_no_definition_package() =>
         Assert.That(Dependencies("Umpire.Vsa"), Has.Member("Umpire").And.None.Contains("Definition"));
 
-    [TestCase("Umpire.Web")]
+    [TestCase("Umpire.Vsa.Blazor")]
     [TestCase("Umpire.Testing")]
     [TestCase("Umpire.Vsa.Definition")]
     public void A_package_with_VSA_code_depends_on_the_VSA_package(string package) =>
@@ -90,10 +95,12 @@ public sealed class FeedContentTests {
     [TestCase("Umpire.Vsa", "Umpire.Messages")]
     [TestCase("Umpire.Vsa", "Umpire.Vsa.Definition")]
     [TestCase("Umpire.Vsa", "Umpire.Vsa.Views")]
+    [TestCase("Umpire.Web", "Umpire.Vsa")]
     public void A_runtime_DLL_holds_no_namespace_of_another_package(string package, string space) =>
         Assert.That(Namespaces(package), Has.None.EqualTo(space).And.None.StartsWith(space + "."));
 
     [TestCase("Umpire.Web", "lib/net9.0/Umpire.Web.dll")]
+    [TestCase("Umpire.Vsa.Blazor", "lib/net9.0/Umpire.Vsa.Blazor.dll")]
     [TestCase("Umpire.Console", "lib/net8.0/Umpire.Console.dll")]
     [TestCase("Umpire.Binding", "lib/netstandard2.0/Umpire.Binding.dll")]
     [TestCase("Umpire.Testing", "lib/net8.0/Umpire.Testing.dll")]
@@ -143,7 +150,7 @@ public sealed class FeedContentTests {
     static IReadOnlyList<string> Namespaces(string package) {
         using var nupkg = ZipFile.OpenRead(Path.Combine(LocalFeed.Path, $"{package}.{LocalFeed.Version}.nupkg"));
         using var stream = new MemoryStream();
-        using (var dll = nupkg.GetEntry($"lib/netstandard2.0/{package}.dll")!.Open()) {
+        using (var dll = nupkg.Entries.Single(entry => entry.FullName.StartsWith("lib/", StringComparison.Ordinal) && entry.Name == $"{package}.dll").Open()) {
             dll.CopyTo(stream);
         }
         stream.Position = 0;

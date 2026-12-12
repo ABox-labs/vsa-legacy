@@ -447,6 +447,7 @@ public sealed class BlocksTests {
 
         Assert.That(findings.Select(f => $"{f.Code} {f.File} {f.Severity}"),
             Is.EqualTo(new[] { "UMP030305 C:/a/B/B.csproj Warning" }));
+        Assert.That(findings.Single().Message, Does.Contain("Umpire.Web and Umpire.Vsa.Blazor"));
     }
 
     [Test]
