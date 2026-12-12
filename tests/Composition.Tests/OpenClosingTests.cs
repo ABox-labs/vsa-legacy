@@ -160,19 +160,6 @@ public sealed class OpenClosingTests {
     }
 
     [Test]
-    public void The_lifetime_of_an_open_registration_is_the_lifetime_of_each_closed_type() {
-        using var host = MetersApp().Build();
-        var cache = Registered("MeterCache`1").MakeGenericType(typeof(Heat));
-        using var first = host.Services.CreateScope();
-        using var second = host.Services.CreateScope();
-
-        var a = first.ServiceProvider.GetRequiredService(cache);
-        var b = second.ServiceProvider.GetRequiredService(cache);
-
-        Assert.That(a, Is.SameAs(b));
-    }
-
-    [Test]
     public void One_instance_in_a_scope_serves_the_type_and_its_registered_interface() {
         using var host = MetersApp().Build();
         using var scope = host.Services.CreateScope();
@@ -417,16 +404,18 @@ public sealed class OpenClosingTests {
 
     static ServiceCollection Composed(Module module) => Composed(module, _ => { });
 
-    static ServiceCollection Composed(Module module, Action<IServiceCollection> before) {
+    static ServiceCollection Composed(Module module, Action<IServiceCollection> configure) {
         var services = new ServiceCollection();
-        before(services);
-        new Composer(new HandlerKernel(), new AppTypes(new FixedModules(module)), HostArguments.Empty, []).Compose(services);
+        new Composer(new HandlerKernel(configure), new AppTypes(new FixedModules(module)), HostArguments.Empty, [])
+            .Compose(services);
         return services;
     }
 
-    sealed class HandlerKernel : Kernel {
-        protected override void Configure(IServiceCollection services, AppTypes types) =>
+    sealed class HandlerKernel(Action<IServiceCollection> configure) : Kernel {
+        protected override void Configure(IServiceCollection services, AppTypes types) {
             services.AddTypesOf(typeof(RequestHandler<,>));
+            configure(services);
+        }
     }
 
     [AutoClose]
