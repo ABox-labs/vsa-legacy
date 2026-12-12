@@ -28,7 +28,7 @@ public sealed class LayeredDefinition : Definition {
 
 public sealed class LayeredAppTests {
     static readonly Lazy<CheckedApp> LayeredMap =
-        new(() => FixtureApps.Load(new LayeredDefinition(), AppContext.BaseDirectory, FixtureApps.Block("LayeredApp")));
+        new(() => FixtureApps.Load(new LayeredDefinition(), FixtureApps.Block("LayeredApp")));
 
     [Test]
     public void The_engine_checks_an_architecture_with_no_VSA_type_and_finds_nothing() {

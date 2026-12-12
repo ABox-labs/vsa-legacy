@@ -12,7 +12,7 @@ public sealed class ArchitectureTestEngineTests : ArchitectureTest<VsaDefinition
     static readonly string Block = FixtureApps.Block("VsaApp");
 
     static readonly Lazy<CheckedApp> Check =
-        new(() => FixtureApps.Load(new VsaDefinition(), AppContext.BaseDirectory, Block));
+        new(() => FixtureApps.Load(new VsaDefinition(), Block));
 
     static readonly Assembly App = Assembly.Load("VsaApp");
 

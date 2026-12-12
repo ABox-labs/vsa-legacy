@@ -1,0 +1,32 @@
+{
+  "version": 11,
+  "id": {"project": "OpenHost"},
+  "projectFile": "OpenHost.csproj",
+  "references": ["System.Runtime", "Umpire.Vsa"],
+  "types": [
+    {
+      "ref": "OpenHost.OpenHostApp`1",
+      "paths": ["App/OpenHostApp.cs"],
+      "tags": ["kind:class", "visibility:public"],
+      "relations": [
+        "base Umpire.Kernels.App`1@Umpire.Kernels<Umpire.Vsa.VsaKernel@Umpire.Vsa>",
+        "implements Umpire.Kernels.IApp@Umpire.Kernels",
+        "implements Umpire.Kernels.IAppEntry`1@Umpire.Kernels<Umpire.Vsa.VsaKernel@Umpire.Vsa>",
+        "use Umpire.Kernels.AppHost@Umpire.Kernels",
+        "use Umpire.Vsa.VsaKernel@Umpire.Vsa"
+      ]
+    },
+    {
+      "ref": "Umpire.Kernels.App@Umpire.Kernels",
+      "relations": [
+        "base System.Object@System.Runtime"
+      ]
+    },
+    {
+      "ref": "Umpire.Kernels.App`1@Umpire.Kernels",
+      "relations": [
+        "base Umpire.Kernels.App@Umpire.Kernels"
+      ]
+    }
+  ]
+}

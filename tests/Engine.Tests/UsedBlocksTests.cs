@@ -23,7 +23,7 @@ public sealed class UsedBlocksTests {
     static BinIndex Index {
         get {
             if (index is null) {
-                using var reader = PdbSources.Reader(AppContext.BaseDirectory);
+                using var reader = RepoSources.Reader(AppContext.BaseDirectory);
                 index = reader.Index();
             }
             return index;

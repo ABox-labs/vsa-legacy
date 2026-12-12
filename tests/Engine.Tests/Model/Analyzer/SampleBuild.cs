@@ -39,13 +39,13 @@ sealed class SampleBuild : IDisposable {
     public string[] FactsFiles => Directory.Exists(Layout.Facts)
         ? [.. Directory.GetFiles(Layout.Facts).Where(f => f != FactsFileOf(SampleState.DefinitionProject))]
         : [];
-    public Dictionary<string, string> Options { get; } = new() { ["build_property.UmpireSaveFacts"] = "true" };
+    public Dictionary<string, string> Options { get; } = new() { [BuildProperties.SaveFacts] = "true" };
     public List<AdditionalText> AdditionalFiles { get; } = [];
 
     public string Config(string text) {
         var file = Write(UmpireConfigFile, text);
         if (!AdditionalFiles.Any(f => f.Path == file)) {
-            AdditionalFiles.Add(new SampleFile(file));
+            AdditionalFiles.Add(new AdditionalFile(file));
         }
         return file;
     }
@@ -92,7 +92,7 @@ sealed class SampleBuild : IDisposable {
             sourceReferenceResolver: RelativePaths ? new SourceFileResolver([], Block) : null));
 
     public IReadOnlyList<Diagnostic> Analyze(Compilation compilation) {
-        var options = new AnalyzerOptions([.. AdditionalFiles], new SampleOptions(Options));
+        var options = new AnalyzerOptions([.. AdditionalFiles], new BuildProperties(Options));
         var run = compilation.WithAnalyzers([new EngineAnalyzer()], options);
         var diagnostics = run.GetAnalyzerDiagnosticsAsync().GetAwaiter().GetResult();
         Assert.That(diagnostics.Where(d => d.Id == "AD0001"), Is.Empty);
@@ -104,25 +104,4 @@ sealed class SampleBuild : IDisposable {
     public static ProjectFacts Read(string file) => FactsText.Read(File.ReadAllText(file));
 
     public void Dispose() => temp.Dispose();
-
-    sealed class SampleFile(string path) : AdditionalText {
-        public override string Path { get; } = path;
-
-        public override SourceText GetText(CancellationToken cancellationToken = default) => SourceText.From(File.ReadAllText(Path));
-    }
-
-    sealed class SampleOptions(IReadOnlyDictionary<string, string> values) : AnalyzerConfigOptionsProvider {
-        public override AnalyzerConfigOptions GlobalOptions { get; } = new SampleConfig(values);
-
-        public override AnalyzerConfigOptions GetOptions(SyntaxTree tree) => GlobalOptions;
-
-        public override AnalyzerConfigOptions GetOptions(AdditionalText textFile) => GlobalOptions;
-    }
-
-    sealed class SampleConfig(IReadOnlyDictionary<string, string> values) : AnalyzerConfigOptions {
-        public override bool TryGetValue(string key, out string value) {
-            value = values.GetValueOrDefault(key) ?? "";
-            return values.ContainsKey(key);
-        }
-    }
 }

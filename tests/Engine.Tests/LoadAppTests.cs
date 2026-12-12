@@ -18,7 +18,7 @@ public sealed class LoadAppTests {
 
     [Test]
     public void The_definition_of_a_pack_entry_has_the_kernel_of_the_pack_architecture() {
-        using var reader = PdbSources.Reader(AppContext.BaseDirectory);
+        using var reader = RepoSources.Reader(AppContext.BaseDirectory);
         var packs = Repo.Path("src", "packs", "Vsa");
         var entry = reader.Index().Entries.First(e => Same(e.Folder, packs) && e.Packed is not null);
 
@@ -269,11 +269,9 @@ public sealed class LoadAppTests {
                 .Where(file => Path.GetFileNameWithoutExtension(file) != assembly)) {
                 File.Copy(file, Path.Combine(bin, Path.GetFileName(file)));
             }
-            foreach (var file in new[] { dll, Path.ChangeExtension(dll, ".pdb") }) {
-                File.Copy(Path.Combine(AppContext.BaseDirectory, file), Path.Combine(bin, file));
-            }
+            File.Copy(Path.Combine(AppContext.BaseDirectory, dll), Path.Combine(bin, dll));
 
-            using var reader = PdbSources.Reader(bin);
+            using var reader = RepoSources.Reader(bin);
             var unloaded = reader.Index().Dlls.Single(d => d.Name == Path.GetFileNameWithoutExtension(dll)).Unloaded;
 
             var found = unloaded.Single(u => u.Type.FullName == type);
@@ -319,7 +317,7 @@ public sealed class LoadAppTests {
 
     [Test]
     public async Task The_dlls_to_check_have_each_shared_dll_that_the_block_references_with_no_external_name() {
-        using var reader = PdbSources.Reader(AppContext.BaseDirectory);
+        using var reader = RepoSources.Reader(AppContext.BaseDirectory);
         var bin = reader.Index();
         var kernel = Repo.Path("src", "framework", "Kernel");
         var entry = bin.Entries.Single(e => Same(e.Folder, kernel) && e.Form == EntryForm.Metadata);

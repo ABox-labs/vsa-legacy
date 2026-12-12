@@ -1,0 +1,94 @@
+{
+  "data": {
+    "version": 10,
+    "name": "AlphaDefinition",
+    "tags": ["permission:deny"],
+    "types": [
+      "Spike.Alpha.Definition.AlphaDefinition@Spike.Alpha",
+      "Spike.Alpha.Definition.AlphaParts+A1@Spike.Alpha",
+      "Spike.Alpha.Definition.AlphaParts+A2@Spike.Alpha",
+      "Spike.Alpha.Definition.AlphaParts+Store@Spike.Alpha",
+      "Spike.Bravo.Definition.BravoDefinition+B1@Spike.Bravo",
+      "Spike.Bravo.Definition.BravoDefinition+Plugin@Spike.Bravo",
+      "Spike.Bravo.Definition.Zulu@Spike.Bravo",
+      "Spike.Bravo.Definition.Zulu+Z1@Spike.Bravo",
+      "Spike.Bravo.Definition.Zulu+Z2@Spike.Bravo",
+      "Umpire.Architecture.Blocks.App@Umpire.Architecture",
+      "Umpire.Architecture.Blocks.Definition@Umpire.Architecture"
+    ],
+    "parts": [
+      {
+        "concept": "App",
+        "id": "App",
+        "tags": ["block"]
+      },
+      {
+        "concept": "A1",
+        "id": "App:AlphaParts.A1",
+        "folder": "A1"
+      },
+      {
+        "concept": "Zulu",
+        "id": "App:Zulu",
+        "tags": ["block"],
+        "folder": "Zulu"
+      },
+      {
+        "concept": "Z1",
+        "id": "App:Zulu:Zulu.Z1",
+        "folder": "Z1"
+      },
+      {
+        "concept": "Z2",
+        "id": "App:Zulu:Zulu.Z2",
+        "folder": "Z2"
+      },
+      {
+        "concept": "A2",
+        "id": "App:AlphaParts.A2",
+        "folder": "A2"
+      },
+      {
+        "concept": "Store",
+        "id": "App:AlphaParts.A2:AlphaParts.Store",
+        "folder": "Store"
+      },
+      {
+        "concept": "Plugin",
+        "id": "App:{BravoDefinition.Plugin}",
+        "tags": ["group", "block"],
+        "folder": "Plugins"
+      },
+      {
+        "concept": "B1",
+        "id": "App:{BravoDefinition.Plugin}:BravoDefinition.B1",
+        "folder": "B1"
+      },
+      {
+        "concept": "Definition",
+        "id": "Definition",
+        "tags": ["block"],
+        "folder": "Definition"
+      }
+    ],
+    "rules": [
+      {
+        "selection": "Z2 under:Zulu",
+        "verb": "use Z1"
+      },
+      {
+        "selection": "A2",
+        "verb": "use A1 Store"
+      },
+      {
+        "selection": "A1",
+        "verb": "use Zulu B1"
+      },
+      {
+        "selection": "Plugin",
+        "verb": "use A1 Zulu"
+      }
+    ]
+  },
+  "id": "Spike.Alpha.Definition.AlphaDefinition"
+}

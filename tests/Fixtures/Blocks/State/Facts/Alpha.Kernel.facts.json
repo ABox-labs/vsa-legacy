@@ -1,0 +1,40 @@
+{
+  "version": 11,
+  "id": {"project": "Alpha.Kernel"},
+  "projectFile": "App/Packs/Alpha/Kernel/Alpha.Kernel.csproj",
+  "references": ["System.Runtime"],
+  "types": [
+    {
+      "ref": "Blocks.Packs.Alpha.Kernel.AlphaKernel",
+      "paths": ["App/Packs/Alpha/Kernel/AlphaKernel.cs"],
+      "tags": ["kind:class", "visibility:public"],
+      "relations": [
+        "base Umpire.Vsa.VsaKernel@Umpire.Vsa"
+      ]
+    },
+    {
+      "ref": "Blocks.Packs.Alpha.Kernel.Domain.AlphaNote",
+      "paths": ["App/Packs/Alpha/Kernel/Domain/AlphaNote.cs"],
+      "tags": ["kind:class", "visibility:public", "sealed", "record"],
+      "relations": [
+        "base System.Object@System.Runtime",
+        "implements System.IEquatable`1@System.Runtime<Blocks.Packs.Alpha.Kernel.Domain.AlphaNote>",
+        "expose:public:'.ctor(String)' System.String@System.Runtime",
+        "expose:public:'Text' System.String@System.Runtime",
+        "use Blocks.Packs.Alpha.Kernel.Domain.AlphaNote"
+      ]
+    },
+    {
+      "ref": "Umpire.Kernels.Kernel@Umpire.Kernels",
+      "relations": [
+        "base System.Object@System.Runtime"
+      ]
+    },
+    {
+      "ref": "Umpire.Vsa.VsaKernel@Umpire.Vsa",
+      "relations": [
+        "base Umpire.Kernels.Kernel@Umpire.Kernels"
+      ]
+    }
+  ]
+}
