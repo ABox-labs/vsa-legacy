@@ -5,7 +5,7 @@ The worker does the tasks of one lane, in order. Each task is one pull request i
 ## Do
 
 - Start the first task from the trunk. Start each next task on the branch of the task before it.
-- Do all edits of the task. Run only the test projects that the change touches.
+- Do all edits of the task. Run only the test projects that the change touches. Use the filter of the inner loop (`docs/testing.md`): it runs no `Package` and no `Build` test. The full set of the merger runs those tests.
 - Push, and open the pull request into the trunk. Tell the orchestrator. Start the next task at once: do not wait for the review.
 - When the orchestrator gives you the decided findings of a review, do all of them in one round, on the branch of that pull request. Run the touched test projects. Merge the correction up into each branch above it in the lane. Then send the orchestrator one reply for the round.
 - Do not send a message for each finding, change or file. If a decided finding cannot be done as the orchestrator says, write it in the same reply, with the reason.

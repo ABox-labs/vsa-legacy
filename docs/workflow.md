@@ -83,7 +83,7 @@ STATE: wait for <session>
 
 ## Non-goals
 
-- No full set by a worker. Reason: 3 to 5 full sets at the same time on one machine make each one 2.5 to 5 times slower, and a full set after each round repeats the same tests.
+- No full set by a worker. Reason: 3 to 5 full sets at the same time on one machine make each one 2 to 3.5 times slower, and a full set after each round repeats the same tests.
 - No conflict resolution during the work. Reason: a later task of a lane often changes the same lines again, and each early merge starts a new test run.
 - No local gate script. Reason: a script that is not a gate of `docs/testing.md` adds its own faults, and they stop work.
 - No list of files or lines in a task text. Reason: each error in the list becomes a question or a review finding.
