@@ -66,7 +66,7 @@ public sealed class SerializerTests {
     }
 
     [Test]
-    public void A_handler_of_an_abstract_request_makes_each_derived_request_a_candidate() {
+    public void A_handler_of_an_abstract_command_makes_each_derived_command_a_candidate() {
         var circle = Serializer().FromJson<ICommand>(new Serialized("circle", """{"radius": 2}"""));
 
         Assert.That(circle.Value, Is.EqualTo(new CircleCommand(2)));

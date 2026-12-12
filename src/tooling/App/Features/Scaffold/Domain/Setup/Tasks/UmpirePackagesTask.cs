@@ -9,6 +9,7 @@ sealed class UmpirePackagesTask : SetupTask {
     const string NetSdk = "Microsoft.NET.Sdk";
     const string NetWebSdk = "Microsoft.NET.Sdk.Web";
     const string WebPackage = "Umpire.Web";
+    const string BlazorPackage = "Umpire.Vsa.Blazor";
     const string VsaPackage = "Umpire.Vsa";
     const string EnginePackage = "Umpire.Engine";
     const string DefaultTarget = "net10.0";
@@ -71,12 +72,11 @@ sealed class UmpirePackagesTask : SetupTask {
             .Where(element => element.Name.LocalName == "PackageReference")
             .Select(element => (string?)element.Attribute("Include") ?? "")
             .ToHashSet(StringComparer.OrdinalIgnoreCase);
-        var hasPack = ids.Contains(VersionSlots.CorePackage) || ids.Contains(WebPackage)
-            || (!web && ids.Contains(VsaPackage));
-        return [
-            .. hasPack ? Array.Empty<string>() : [web ? WebPackage : VsaPackage],
-            .. ids.Contains(EnginePackage) ? Array.Empty<string>() : [EnginePackage],
-        ];
+        string[] packs = ids.Contains(VersionSlots.CorePackage) ? []
+            : web ? [WebPackage, BlazorPackage]
+            : ids.Contains(WebPackage) || ids.Contains(VsaPackage) ? []
+            : [VsaPackage];
+        return [.. packs.Append(EnginePackage).Where(id => !ids.Contains(id))];
     }
 
     static bool IsTarget(XElement element) => element.Name.LocalName is "TargetFramework" or "TargetFrameworks";

@@ -1,0 +1,250 @@
+{
+  "version": 11,
+  "id": {"project": "Umpire.Vsa.Blazor"},
+  "projectFile": "Blazor/Umpire.Vsa.Blazor.csproj",
+  "references": [
+    "Microsoft.Extensions.DependencyInjection.Abstractions",
+    "Microsoft.JSInterop",
+    "System.Collections",
+    "System.ComponentModel",
+    "System.Linq",
+    "System.Runtime",
+    "Umpire.Messages.Contracts"
+  ],
+  "types": [
+    {
+      "ref": "Microsoft.AspNetCore.Components.ComponentBase@Microsoft.AspNetCore.Components",
+      "relations": [
+        "base System.Object@System.Runtime"
+      ]
+    },
+    {
+      "ref": "Microsoft.AspNetCore.Components.EditorRequiredAttribute@Microsoft.AspNetCore.Components",
+      "relations": [
+        "base System.Attribute@System.Runtime"
+      ]
+    },
+    {
+      "ref": "Microsoft.AspNetCore.Components.ParameterAttribute@Microsoft.AspNetCore.Components",
+      "relations": [
+        "base System.Attribute@System.Runtime"
+      ]
+    },
+    {
+      "ref": "Umpire.Kernels.Module@Umpire.Kernels",
+      "relations": [
+        "base System.Object@System.Runtime"
+      ]
+    },
+    {
+      "ref": "Umpire.Vsa.Plugins.JsInterop.JsInteropPlugin",
+      "paths": ["Blazor/JsInterop/JsInteropPlugin.cs"],
+      "tags": ["kind:class", "visibility:public", "sealed"],
+      "relations": [
+        "base Umpire.Kernels.Module@Umpire.Kernels"
+      ]
+    },
+    {
+      "ref": "Umpire.Vsa.Plugins.JsInterop.Requests.AskConfirm",
+      "paths": ["Blazor/JsInterop/Requests/AskConfirm.cs"],
+      "tags": ["kind:class", "visibility:public", "sealed", "record"],
+      "relations": [
+        "base Umpire.Vsa.Plugins.JsInterop.Requests.JsRequest`1<System.Boolean@System.Runtime>",
+        "implements System.IEquatable`1@System.Runtime<Umpire.Vsa.Plugins.JsInterop.Requests.AskConfirm>",
+        "implements System.IEquatable`1@System.Runtime<Umpire.Vsa.Plugins.JsInterop.Requests.JsRequest`1,System.Boolean@System.Runtime>",
+        "implements Umpire.Messages.Contracts.IMessage@Umpire.Messages.Contracts",
+        "implements Umpire.Messages.Contracts.IMessage`1@Umpire.Messages.Contracts<System.Boolean@System.Runtime>",
+        "implements Umpire.Vsa.Requests.IRequest@Umpire.Vsa",
+        "implements Umpire.Vsa.Requests.IRequest`1@Umpire.Vsa<System.Boolean@System.Runtime>",
+        "expose:public:'Arguments' System.Object@System.Runtime",
+        "expose:public:'.ctor(String)' System.String@System.Runtime",
+        "expose:public:'Function' System.String@System.Runtime",
+        "expose:public:'Text' System.String@System.Runtime",
+        "use System.Boolean@System.Runtime",
+        "use Umpire.Vsa.Plugins.JsInterop.Requests.AskConfirm"
+      ]
+    },
+    {
+      "ref": "Umpire.Vsa.Plugins.JsInterop.Requests.CopyText",
+      "paths": ["Blazor/JsInterop/Requests/CopyText.cs"],
+      "tags": ["kind:class", "visibility:public", "sealed", "record"],
+      "relations": [
+        "base Umpire.Vsa.Plugins.JsInterop.Requests.JsRequest`1<Umpire.Messages.Contracts.Unit@Umpire.Messages.Contracts>",
+        "implements System.IEquatable`1@System.Runtime<Umpire.Vsa.Plugins.JsInterop.Requests.CopyText>",
+        "implements System.IEquatable`1@System.Runtime<Umpire.Vsa.Plugins.JsInterop.Requests.JsRequest`1,Umpire.Messages.Contracts.Unit@Umpire.Messages.Contracts>",
+        "implements Umpire.Messages.Contracts.IMessage@Umpire.Messages.Contracts",
+        "implements Umpire.Messages.Contracts.IMessage`1@Umpire.Messages.Contracts<Umpire.Messages.Contracts.Unit@Umpire.Messages.Contracts>",
+        "implements Umpire.Vsa.Requests.IRequest@Umpire.Vsa",
+        "implements Umpire.Vsa.Requests.IRequest`1@Umpire.Vsa<Umpire.Messages.Contracts.Unit@Umpire.Messages.Contracts>",
+        "expose:public:'Arguments' System.Object@System.Runtime",
+        "expose:public:'.ctor(String)' System.String@System.Runtime",
+        "expose:public:'Function' System.String@System.Runtime",
+        "expose:public:'Text' System.String@System.Runtime",
+        "use Umpire.Messages.Contracts.Unit@Umpire.Messages.Contracts",
+        "use Umpire.Vsa.Plugins.JsInterop.Requests.CopyText"
+      ]
+    },
+    {
+      "ref": "Umpire.Vsa.Plugins.JsInterop.Requests.JsRequestHandler`1",
+      "paths": ["Blazor/JsInterop/Requests/JsRequestHandler.cs"],
+      "tags": ["kind:class", "visibility:public", "sealed"],
+      "relations": [
+        "base Umpire.Vsa.Requests.RequestHandler`2@Umpire.Vsa<Umpire.Vsa.Plugins.JsInterop.Requests.JsRequest`1>",
+        "implements Umpire.Messages.Contracts.IBehaviour@Umpire.Messages.Contracts",
+        "implements Umpire.Messages.Contracts.IHandler@Umpire.Messages.Contracts",
+        "implements Umpire.Messages.Contracts.IHandler`2@Umpire.Messages.Contracts<Umpire.Vsa.Plugins.JsInterop.Requests.JsRequest`1>",
+        "expose:internal:'InvokeAsync(IJSRuntime,JsRequest`1<TResult>,CancellationToken)' Microsoft.JSInterop.IJSRuntime@Microsoft.JSInterop System.Threading.CancellationToken@System.Runtime System.Threading.Tasks.Task`1@System.Runtime Umpire.Vsa.Plugins.JsInterop.Requests.JsRequest`1",
+        "expose:internal:'IsJsFailure(Exception,CancellationToken)' System.Boolean@System.Runtime System.Exception@System.Runtime System.Threading.CancellationToken@System.Runtime",
+        "expose:public:'.ctor(IServiceProvider)' System.IServiceProvider@System.ComponentModel",
+        "expose:public:'FailedCode' System.String@System.Runtime",
+        "expose:public:'NoRuntimeCode' System.String@System.Runtime",
+        "expose:public:'NotReadyCode' System.String@System.Runtime",
+        "expose:public:'HandleAsync(IEnvelope`1<JsRequest`1<TResult>>)' System.Threading.Tasks.Task`1@System.Runtime Umpire.Messages.Contracts.IEnvelope`1@Umpire.Messages.Contracts Umpire.Messages.Contracts.Result`1@Umpire.Messages.Contracts Umpire.Vsa.Plugins.JsInterop.Requests.JsRequest`1",
+        "use Microsoft.Extensions.DependencyInjection.ServiceProviderServiceExtensions@Microsoft.Extensions.DependencyInjection.Abstractions",
+        "use Microsoft.JSInterop.JSDisconnectedException@Microsoft.JSInterop",
+        "use Microsoft.JSInterop.JSException@Microsoft.JSInterop",
+        "use Microsoft.JSInterop.JSRuntimeExtensions@Microsoft.JSInterop",
+        "use System.InvalidOperationException@System.Runtime",
+        "use System.Object@System.Runtime",
+        "use System.OperationCanceledException@System.Runtime",
+        "use System.Reflection.MemberInfo@System.Runtime",
+        "use System.Threading.Tasks.ValueTask@System.Runtime",
+        "use System.Threading.Tasks.ValueTask`1@System.Runtime",
+        "use System.Type@System.Runtime",
+        "use Umpire.Messages.Contracts.Error@Umpire.Messages.Contracts",
+        "use Umpire.Messages.Contracts.IEnvelope@Umpire.Messages.Contracts",
+        "use Umpire.Messages.Contracts.Unit@Umpire.Messages.Contracts"
+      ]
+    },
+    {
+      "ref": "Umpire.Vsa.Plugins.JsInterop.Requests.JsRequest`1",
+      "paths": ["Blazor/JsInterop/Requests/JsRequest.cs"],
+      "tags": ["kind:class", "visibility:public", "abstract", "record"],
+      "relations": [
+        "base System.Object@System.Runtime",
+        "implements System.IEquatable`1@System.Runtime<Umpire.Vsa.Plugins.JsInterop.Requests.JsRequest`1>",
+        "implements Umpire.Messages.Contracts.IMessage@Umpire.Messages.Contracts",
+        "implements Umpire.Messages.Contracts.IMessage`1@Umpire.Messages.Contracts",
+        "implements Umpire.Vsa.Requests.IRequest@Umpire.Vsa",
+        "implements Umpire.Vsa.Requests.IRequest`1@Umpire.Vsa",
+        "expose:public:'Arguments' System.Object@System.Runtime",
+        "expose:public:'Function' System.String@System.Runtime",
+        "use Umpire.Vsa.Plugins.JsInterop.Requests.JsRequest`1"
+      ]
+    },
+    {
+      "ref": "Umpire.Vsa.Plugins.JsInterop.Requests.OpenTab",
+      "paths": ["Blazor/JsInterop/Requests/OpenTab.cs"],
+      "tags": ["kind:class", "visibility:public", "sealed", "record"],
+      "relations": [
+        "base Umpire.Vsa.Plugins.JsInterop.Requests.JsRequest`1<Umpire.Messages.Contracts.Unit@Umpire.Messages.Contracts>",
+        "implements System.IEquatable`1@System.Runtime<Umpire.Vsa.Plugins.JsInterop.Requests.JsRequest`1,Umpire.Messages.Contracts.Unit@Umpire.Messages.Contracts>",
+        "implements System.IEquatable`1@System.Runtime<Umpire.Vsa.Plugins.JsInterop.Requests.OpenTab>",
+        "implements Umpire.Messages.Contracts.IMessage@Umpire.Messages.Contracts",
+        "implements Umpire.Messages.Contracts.IMessage`1@Umpire.Messages.Contracts<Umpire.Messages.Contracts.Unit@Umpire.Messages.Contracts>",
+        "implements Umpire.Vsa.Requests.IRequest@Umpire.Vsa",
+        "implements Umpire.Vsa.Requests.IRequest`1@Umpire.Vsa<Umpire.Messages.Contracts.Unit@Umpire.Messages.Contracts>",
+        "expose:public:'Arguments' System.Object@System.Runtime",
+        "expose:public:'.ctor(String)' System.String@System.Runtime",
+        "expose:public:'Function' System.String@System.Runtime",
+        "expose:public:'NewTab' System.String@System.Runtime",
+        "expose:public:'NoOpener' System.String@System.Runtime",
+        "expose:public:'Url' System.String@System.Runtime",
+        "use Umpire.Messages.Contracts.Unit@Umpire.Messages.Contracts",
+        "use Umpire.Vsa.Plugins.JsInterop.Requests.OpenTab"
+      ]
+    },
+    {
+      "ref": "Umpire.Vsa.Plugins.JsInterop.Requests.ReadLocal",
+      "paths": ["Blazor/JsInterop/Requests/ReadLocal.cs"],
+      "tags": ["kind:class", "visibility:public", "sealed", "record"],
+      "relations": [
+        "base Umpire.Vsa.Plugins.JsInterop.Requests.JsRequest`1<System.String@System.Runtime>",
+        "implements System.IEquatable`1@System.Runtime<Umpire.Vsa.Plugins.JsInterop.Requests.JsRequest`1,System.String@System.Runtime>",
+        "implements System.IEquatable`1@System.Runtime<Umpire.Vsa.Plugins.JsInterop.Requests.ReadLocal>",
+        "implements Umpire.Messages.Contracts.IMessage@Umpire.Messages.Contracts",
+        "implements Umpire.Messages.Contracts.IMessage`1@Umpire.Messages.Contracts<System.String@System.Runtime>",
+        "implements Umpire.Vsa.Requests.IRequest@Umpire.Vsa",
+        "implements Umpire.Vsa.Requests.IRequest`1@Umpire.Vsa<System.String@System.Runtime>",
+        "expose:public:'Arguments' System.Object@System.Runtime",
+        "expose:public:'.ctor(String)' System.String@System.Runtime",
+        "expose:public:'Function' System.String@System.Runtime",
+        "expose:public:'Key' System.String@System.Runtime",
+        "use Umpire.Vsa.Plugins.JsInterop.Requests.ReadLocal"
+      ]
+    },
+    {
+      "ref": "Umpire.Vsa.Plugins.JsInterop.Requests.WriteLocal",
+      "paths": ["Blazor/JsInterop/Requests/WriteLocal.cs"],
+      "tags": ["kind:class", "visibility:public", "sealed", "record"],
+      "relations": [
+        "base Umpire.Vsa.Plugins.JsInterop.Requests.JsRequest`1<Umpire.Messages.Contracts.Unit@Umpire.Messages.Contracts>",
+        "implements System.IEquatable`1@System.Runtime<Umpire.Vsa.Plugins.JsInterop.Requests.JsRequest`1,Umpire.Messages.Contracts.Unit@Umpire.Messages.Contracts>",
+        "implements System.IEquatable`1@System.Runtime<Umpire.Vsa.Plugins.JsInterop.Requests.WriteLocal>",
+        "implements Umpire.Messages.Contracts.IMessage@Umpire.Messages.Contracts",
+        "implements Umpire.Messages.Contracts.IMessage`1@Umpire.Messages.Contracts<Umpire.Messages.Contracts.Unit@Umpire.Messages.Contracts>",
+        "implements Umpire.Vsa.Requests.IRequest@Umpire.Vsa",
+        "implements Umpire.Vsa.Requests.IRequest`1@Umpire.Vsa<Umpire.Messages.Contracts.Unit@Umpire.Messages.Contracts>",
+        "expose:public:'Arguments' System.Object@System.Runtime",
+        "expose:public:'.ctor(String,String)' System.String@System.Runtime",
+        "expose:public:'Function' System.String@System.Runtime",
+        "expose:public:'Key' System.String@System.Runtime",
+        "expose:public:'Value' System.String@System.Runtime",
+        "use Umpire.Messages.Contracts.Unit@Umpire.Messages.Contracts",
+        "use Umpire.Vsa.Plugins.JsInterop.Requests.WriteLocal"
+      ]
+    },
+    {
+      "ref": "Umpire.Vsa.Requests.RequestHandler`2@Umpire.Vsa",
+      "relations": [
+        "base System.Object@System.Runtime"
+      ]
+    },
+    {
+      "ref": "Umpire.Vsa.Views.PresenterComponent`1",
+      "paths": ["Kernel/Views/PresenterComponent.cs"],
+      "tags": ["kind:class", "visibility:public", "abstract", "mutable:members:'Presenter'"],
+      "relations": [
+        "base Umpire.Vsa.Views.PresenterWatcher",
+        "implements Microsoft.AspNetCore.Components.IComponent@Microsoft.AspNetCore.Components",
+        "implements Microsoft.AspNetCore.Components.IHandleAfterRender@Microsoft.AspNetCore.Components",
+        "implements Microsoft.AspNetCore.Components.IHandleEvent@Microsoft.AspNetCore.Components",
+        "implements System.IDisposable@System.Runtime",
+        "expose:public:'OnParametersSet()' System.Void@System.Runtime",
+        "memberAttribute:'Presenter' Microsoft.AspNetCore.Components.EditorRequiredAttribute@Microsoft.AspNetCore.Components",
+        "memberAttribute:'Presenter' Microsoft.AspNetCore.Components.ParameterAttribute@Microsoft.AspNetCore.Components",
+        "use Umpire.Vsa.Presenters.Presenter@Umpire.Vsa"
+      ]
+    },
+    {
+      "ref": "Umpire.Vsa.Views.PresenterWatcher",
+      "paths": ["Kernel/Views/PresenterWatcher.cs"],
+      "tags": [
+        "kind:class",
+        "visibility:public",
+        "abstract",
+        "mutable:members:'watched':'disposed'"
+      ],
+      "relations": [
+        "base Microsoft.AspNetCore.Components.ComponentBase@Microsoft.AspNetCore.Components",
+        "implements Microsoft.AspNetCore.Components.IComponent@Microsoft.AspNetCore.Components",
+        "implements Microsoft.AspNetCore.Components.IHandleAfterRender@Microsoft.AspNetCore.Components",
+        "implements Microsoft.AspNetCore.Components.IHandleEvent@Microsoft.AspNetCore.Components",
+        "implements System.IDisposable@System.Runtime",
+        "expose:internal:'disposed' System.Boolean@System.Runtime",
+        "expose:public:'Dispose(Boolean)' System.Boolean@System.Runtime System.Void@System.Runtime",
+        "expose:internal:'OnChanged()' System.Void@System.Runtime",
+        "expose:internal:'Unwatch()' System.Void@System.Runtime",
+        "expose:public:'Watch(Presenter[])' System.Void@System.Runtime Umpire.Vsa.Presenters.Presenter@Umpire.Vsa",
+        "expose:internal:'watched' Umpire.Vsa.Presenters.Presenter@Umpire.Vsa",
+        "use System.Collections.Generic.ReferenceEqualityComparer@System.Collections",
+        "use System.Collections.IEnumerable@System.Runtime",
+        "use System.Exception@System.Runtime",
+        "use System.GC@System.Runtime",
+        "use System.Linq.Enumerable@System.Linq",
+        "use System.Object@System.Runtime",
+        "use System.Threading.Tasks.Task@System.Runtime"
+      ]
+    }
+  ]
+}

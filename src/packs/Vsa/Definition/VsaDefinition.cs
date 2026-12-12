@@ -7,6 +7,7 @@ using Umpire.Kernels.Blocks;
 using Core = Umpire.Kernels.Blocks.Core;
 using DefinitionRoot = Umpire.Architecture.Blocks.Definition;
 using MessagesComponent = Umpire.Kernels.MessagesComponent;
+using UmpireDll = Umpire.Kernels.UmpireDll;
 using MessagesParts = Umpire.Kernels.MessagesParts;
 
 public class VsaDefinition<TKernel> : Umpire.Kernels.Definition<TKernel> where TKernel : VsaKernel {
@@ -61,20 +62,20 @@ public class VsaDefinition<TKernel> : Umpire.Kernels.Definition<TKernel> where T
         rules.For<Handler>().Under<Feature>()
             .Uses<Requests.Contracts>(Boundary.Open).And<Events.Contracts>(Boundary.Open);
 
-        rules.For<Module>(Depth.Self).Uses<Kernel>().And<MessagesComponent>().And<MessagesParts.Handlers>().And<UmpireLibraries>().And<Plugin>(Access.Internal);
+        rules.For<Module>(Depth.Self).Uses<Kernel>().And<MessagesComponent>().And<MessagesParts.Handlers>().And<UmpireDll>().And<Plugin>(Access.Internal);
         rules.For<Module>(Depth.Self).Denies<Plugin>(Depth.Self);
         rules.For<Feature>(Depth.Self).Uses<Feature>(Access.Internal);
         rules.For<Module>(Depth.Self).Uses<Module.Settings>(Access.Public).InSame<Module>();
-        rules.For<Module.Settings>().Uses<Kernel>().And<MessagesComponent>().And<MessagesParts.Handlers>().And<UmpireLibraries>();
+        rules.For<Module.Settings>().Uses<Kernel>().And<MessagesComponent>().And<MessagesParts.Handlers>().And<UmpireDll>();
         rules.For<Module.Settings>().Uses<Module>(Access.Internal).InSame<Module>();
-        rules.For<Host>().Uses<Kernel>(Depth.Self).And<Core>().And<UmpireLibraries>();
+        rules.For<Host>().Uses<Kernel>(Depth.Self).And<Core>().And<UmpireDll>();
         rules.For<Views>().Uses<Presenters>();
         rules.For<Views>().Uses<Hosts>().Under<Kernel>();
-        rules.For<Views>().Uses<UmpireLibraries>();
+        rules.For<Views>().Uses<UmpireDll>();
         rules.For<Host>().Uses<Pack>();
-        rules.For<App>(Depth.Self).Uses<Host>().And<DefinitionRoot>().And<Kernel>(Depth.Self).And<Core>().And<UmpireLibraries>()
+        rules.For<App>(Depth.Self).Uses<Host>().And<DefinitionRoot>().And<Kernel>(Depth.Self).And<Core>().And<UmpireDll>()
             .And<Pack>();
-        rules.For<DefinitionRoot>().Uses<Core>().And<UmpireLibraries>();
+        rules.For<DefinitionRoot>().Uses<Core>().And<UmpireDll>();
         rules.For<Host>().Uses<DefinitionRoot>();
         rules.For<Host>().Uses<Module>(Depth.Self);
         rules.For<Feature>().And<Plugin>().Uses<Pack>();

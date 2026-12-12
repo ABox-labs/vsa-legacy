@@ -30,6 +30,6 @@ public sealed class ExportModelTests {
     }
     static BlockTree Tree(string block) => new(new BlockEntry(block, EntryForm.App, null, block), []);
 
-    static Task<Umpire.Messages.Contracts.Result<ExportModelResult>> Send(ExportModelRequest command) =>
-        EngineTestApp.Publish(command);
+    static Task<Umpire.Messages.Contracts.Result<ExportModelResult>> Send(ExportModelRequest request) =>
+        EngineTestApp.Publish(request);
 }

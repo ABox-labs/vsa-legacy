@@ -1,6 +1,6 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <!-- The VSA kernel: VsaKernel, the contract and handler bases of each message kind (Commands/, Events/,
-       Requests/) and each other layer base (Domain/, Infrastructure/, Presenters/). The views (Views/) need ASP.NET Core, so they are a project of their own. The library
+       Requests/) and each other layer base (Domain/, Infrastructure/, Presenters/). The views (Views/) need ASP.NET Core, so the project Umpire.Vsa.Blazor (../Blazor/) compiles them. The library
        Umpire.Messages holds the message bus, and a module project uses the bus types, for example
        Validator<T>, so the reference to Umpire.Messages is not private. -->
   <PropertyGroup>
