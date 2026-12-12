@@ -68,7 +68,17 @@ public sealed class RunTests {
     }
 
     [Test]
-    public async Task Run_a_cancelled_publish_stops_the_next_handlers() {
+    public async Task Run_a_publish_with_no_cancel_runs_each_handler_that_reads_the_token() {
+        await using var bus = TestBus.Start(new RunModule(), new PipelineBuilder<Halt>());
+
+        var result = await bus.Publish(new Halt());
+
+        Assert.That(result.IsSuccess, Is.True);
+        Assert.That(bus.Lines, Is.EqualTo(new[] { "first", "later" }));
+    }
+
+    [Test]
+    public async Task Run_the_token_of_a_cancelled_publish_reaches_the_envelope_and_stops_the_next_handlers() {
         await using var bus = TestBus.Start(new RunModule(), new PipelineBuilder<Halt>());
         using var cancelled = new CancellationTokenSource();
         await cancelled.CancelAsync();
@@ -220,7 +230,8 @@ public sealed class HaltFirst(Lines lines) : Reaction<Halt> {
 
     public override Task<Result> HandleAsync(IEnvelope<Halt> envelope) {
         lines.Add("first");
-        throw new OperationCanceledException();
+        envelope.Cancellation.ThrowIfCancellationRequested();
+        return Task.FromResult(Result.Success);
     }
 }
 
