@@ -4,6 +4,7 @@ using Tests.Shared;
 namespace EngineCore.Tests;
 
 using System.Text;
+using CheckModel.Tests;
 using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.CSharp;
 using Microsoft.CodeAnalysis.Diagnostics;
@@ -13,6 +14,8 @@ using UmpireEngine;
 sealed class ProjectFolder : IDisposable {
     const string ConfigFile = ".umpireconfig";
     const string AnalyzerFailure = "AD0001";
+
+    static readonly Dictionary<string, string> SaveFacts = new() { [BuildProperties.SaveFacts] = "true" };
 
     static readonly MetadataReference[] references = [.. Compilations.References(Compilations.PlatformFiles()
         .Append(typeof(Umpire.Kernels.Module).Assembly.Location)
@@ -44,7 +47,7 @@ sealed class ProjectFolder : IDisposable {
         var compilation = CSharpCompilation.Create(assemblyName, trees, references,
             new CSharpCompilationOptions(OutputKind.DynamicallyLinkedLibrary, nullableContextOptions: NullableContextOptions.Enable));
         var errors = compilation.GetDiagnostics().Where(d => d.Severity == DiagnosticSeverity.Error).ToList();
-        var options = new AnalyzerOptions([new ConfigText(config)], new SaveFactsOptions());
+        var options = new AnalyzerOptions([new AdditionalFile(config)], new BuildProperties(SaveFacts));
         var failures = compilation.WithAnalyzers([new EngineAnalyzer()], options)
             .GetAnalyzerDiagnosticsAsync().GetAwaiter().GetResult().Where(d => d.Id == AnalyzerFailure);
         if (errors.Concat(failures).ToList() is { Count: > 0 } problems) {
@@ -53,27 +56,4 @@ sealed class ProjectFolder : IDisposable {
     }
 
     public void Dispose() => TempFolder.Delete(Root);
-
-    sealed class ConfigText(string path) : AdditionalText {
-        public override string Path { get; } = path;
-
-        public override SourceText GetText(CancellationToken cancellationToken = default) => SourceText.From(File.ReadAllText(Path));
-    }
-
-    sealed class SaveFactsOptions : AnalyzerConfigOptionsProvider {
-        public override AnalyzerConfigOptions GlobalOptions { get; } = new SaveFacts();
-
-        public override AnalyzerConfigOptions GetOptions(SyntaxTree tree) => GlobalOptions;
-
-        public override AnalyzerConfigOptions GetOptions(AdditionalText textFile) => GlobalOptions;
-    }
-
-    sealed class SaveFacts : AnalyzerConfigOptions {
-        const string SaveProperty = "build_property.UmpireSaveFacts";
-
-        public override bool TryGetValue(string key, out string value) {
-            value = key == SaveProperty ? "true" : "";
-            return key == SaveProperty;
-        }
-    }
 }

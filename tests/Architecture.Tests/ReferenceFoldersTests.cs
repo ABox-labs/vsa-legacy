@@ -34,8 +34,8 @@ public sealed class ReferenceFoldersTests {
     public void DeleteTheProject() => project.Dispose();
 
     [Test]
-    public void The_loader_reads_the_facts_file_of_each_compile() {
-        Assert.That(map.Projects, Is.EquivalentTo(new[] { "Assembly-CSharp", "Game.Modules" }));
+    public void The_model_has_the_types_of_each_compile() {
+        Assert.That(map.Types.Select(t => t.Project).Distinct(), Is.EquivalentTo(new[] { "Assembly-CSharp", "Game.Modules" }));
     }
 
     [TestCase("Notes.NotesModule", "Feature", "Notes")]

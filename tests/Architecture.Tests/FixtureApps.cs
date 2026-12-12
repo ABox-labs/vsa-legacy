@@ -59,7 +59,7 @@ static class FixtureApps {
             Selected = definition.GetType().FullName,
         };
         var setup = ExportModelHandler.Setup(options?.References ?? [], checkConfig, configured.BadKeys).ToList();
-        return new CheckedApp(state, input, projects, setup);
+        return new CheckedApp(state, input, setup);
     }
 
     public static string Line(Finding finding) {

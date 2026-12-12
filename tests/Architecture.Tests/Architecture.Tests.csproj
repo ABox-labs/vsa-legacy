@@ -12,6 +12,7 @@
     <Compile Include="$(RepoRoot)tests/Engine.Tests/Model/StateText.cs" Link="StateText.cs" />
     <Compile Include="$(RepoRoot)tests/Engine.Tests/Model/ModelChecks.cs" Link="ModelChecks.cs" />
     <Compile Include="$(RepoRoot)tests/Engine.Tests/Model/TypeChains.cs" Link="TypeChains.cs" />
+    <Compile Include="$(RepoRoot)tests/Engine.Tests/Model/Analyzer/AnalyzerInputs.cs" Link="AnalyzerInputs.cs" />
   </ItemGroup>
   <ItemGroup>
     <PackageReference Include="Microsoft.CodeAnalysis.CSharp" />

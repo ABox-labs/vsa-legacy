@@ -7,9 +7,8 @@ using Finding = Operations.Domain.Shared.Finding;
 sealed class CheckedApp {
     readonly Lazy<IReadOnlyList<Finding>> findings;
 
-    public CheckedApp(StateBlock state, StateInput input, IReadOnlyList<string> projects, IReadOnlyList<Finding> setup) {
+    public CheckedApp(StateBlock state, StateInput input, IReadOnlyList<Finding> setup) {
         State = state;
-        Projects = projects;
         App = StateModel.Load(state.Files, input);
         var files = SourceTypes.Of(App.Model.Inputs.Facts).Local.ToDictionary(t => t.Ref, t => t.File);
         Types = [.. App.Model.Types.Select(t => new CheckedType(
@@ -22,8 +21,6 @@ sealed class CheckedApp {
     }
 
     public StateBlock State { get; }
-
-    public IReadOnlyList<string> Projects { get; }
 
     public CheckInput App { get; }
 
