@@ -1,0 +1,35 @@
+{
+  "version": 11,
+  "id": {"project": "Beta.Definition"},
+  "projectFile": "App/Packs/Beta/Definition/Beta.Definition.csproj",
+  "references": ["Beta.Kernel", "System.Runtime"],
+  "types": [
+    {
+      "ref": "Blocks.Packs.Beta.Definition.BetaDefinition",
+      "paths": ["App/Packs/Beta/Definition/BetaDefinition.cs"],
+      "tags": ["kind:class", "visibility:public", "sealed"],
+      "relations": [
+        "base Umpire.Vsa.Definition.VsaDefinition`1@Umpire.Vsa.Definition<Blocks.Packs.Beta.Kernel.BetaKernel@Beta.Kernel>",
+        "use Blocks.Packs.Beta.Kernel.BetaKernel@Beta.Kernel"
+      ]
+    },
+    {
+      "ref": "Umpire.Architecture.Definition@Umpire.Architecture",
+      "relations": [
+        "base System.Object@System.Runtime"
+      ]
+    },
+    {
+      "ref": "Umpire.Kernels.Definition`1@Umpire.Kernels.Definition",
+      "relations": [
+        "base Umpire.Architecture.Definition@Umpire.Architecture"
+      ]
+    },
+    {
+      "ref": "Umpire.Vsa.Definition.VsaDefinition`1@Umpire.Vsa.Definition",
+      "relations": [
+        "base Umpire.Kernels.Definition`1@Umpire.Kernels.Definition"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,74 @@
+{
+  "version": 11,
+  "id": {"project": "Blocks.Definition"},
+  "projectFile": "Definition/Blocks.Definition.csproj",
+  "references": ["System.Runtime", "Umpire.Vsa"],
+  "types": [
+    {
+      "ref": "Blocks.Host.BlocksDefinition",
+      "paths": ["Definition/BlocksDefinition.cs"],
+      "tags": ["kind:class", "visibility:public", "sealed"],
+      "relations": [
+        "base Umpire.Vsa.Definition.VsaDefinition@Umpire.Vsa.Definition<Umpire.Vsa.VsaKernel@Umpire.Vsa>",
+        "expose:public:'Define(Part,Part)' System.Void@System.Runtime Umpire.Architecture.Part@Umpire.Architecture",
+        "use Blocks.Host.LibPlace",
+        "use Blocks.Host.ToolPlace",
+        "use Umpire.Vsa.VsaKernel@Umpire.Vsa"
+      ]
+    },
+    {
+      "ref": "Blocks.Host.LibPlace",
+      "paths": ["Definition/LibPlace.cs"],
+      "tags": ["kind:class", "visibility:public", "sealed", "record"],
+      "relations": [
+        "base Umpire.Architecture.Concept@Umpire.Architecture",
+        "implements System.IEquatable`1@System.Runtime<Blocks.Host.LibPlace>",
+        "implements System.IEquatable`1@System.Runtime<Umpire.Architecture.Concept@Umpire.Architecture>",
+        "expose:public:'Folder' System.String@System.Runtime",
+        "use Blocks.Host.LibPlace"
+      ]
+    },
+    {
+      "ref": "Blocks.Host.ToolPlace",
+      "paths": ["Definition/ToolPlace.cs"],
+      "tags": ["kind:class", "visibility:public", "sealed", "record"],
+      "relations": [
+        "base Umpire.Architecture.Concept@Umpire.Architecture",
+        "implements System.IEquatable`1@System.Runtime<Blocks.Host.ToolPlace>",
+        "implements System.IEquatable`1@System.Runtime<Umpire.Architecture.Concept@Umpire.Architecture>",
+        "expose:public:'Folder' System.String@System.Runtime",
+        "use Blocks.Host.ToolPlace"
+      ]
+    },
+    {
+      "ref": "Umpire.Architecture.Concept@Umpire.Architecture",
+      "relations": [
+        "base System.Object@System.Runtime"
+      ]
+    },
+    {
+      "ref": "Umpire.Architecture.Definition@Umpire.Architecture",
+      "relations": [
+        "base System.Object@System.Runtime"
+      ]
+    },
+    {
+      "ref": "Umpire.Kernels.Definition`1@Umpire.Kernels.Definition",
+      "relations": [
+        "base Umpire.Architecture.Definition@Umpire.Architecture"
+      ]
+    },
+    {
+      "ref": "Umpire.Vsa.Definition.VsaDefinition@Umpire.Vsa.Definition",
+      "relations": [
+        "base Umpire.Vsa.Definition.VsaDefinition`1@Umpire.Vsa.Definition"
+      ]
+    },
+    {
+      "ref": "Umpire.Vsa.Definition.VsaDefinition`1@Umpire.Vsa.Definition",
+      "relations": [
+        "base Umpire.Kernels.Definition`1@Umpire.Kernels.Definition"
+      ]
+    }
+  ]
+}

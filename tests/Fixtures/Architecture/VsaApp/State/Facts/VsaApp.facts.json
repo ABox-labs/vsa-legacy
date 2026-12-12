@@ -1,0 +1,745 @@
+{
+  "version": 11,
+  "id": {"project": "VsaApp"},
+  "projectFile": "VsaApp.csproj",
+  "references": [
+    "Microsoft.Extensions.DependencyInjection.Abstractions",
+    "System.ComponentModel",
+    "System.Linq",
+    "Umpire.Messages.Contracts"
+  ],
+  "types": [
+    {
+      "ref": "System.Enum@System.Runtime",
+      "relations": [
+        "base System.ValueType@System.Runtime"
+      ]
+    },
+    {
+      "ref": "Umpire.Kernels.AppHost@Umpire.Kernels",
+      "relations": [
+        "base System.Object@System.Runtime"
+      ]
+    },
+    {
+      "ref": "Umpire.Kernels.Module@Umpire.Kernels",
+      "relations": [
+        "base System.Object@System.Runtime"
+      ]
+    },
+    {
+      "ref": "Umpire.Kernels.Module`1@Umpire.Kernels",
+      "relations": [
+        "base Umpire.Kernels.Module@Umpire.Kernels"
+      ]
+    },
+    {
+      "ref": "Umpire.Messages.Handlers.Validator`1@Umpire.Kernels",
+      "relations": [
+        "base System.Object@System.Runtime"
+      ]
+    },
+    {
+      "ref": "Umpire.Vsa.Commands.CommandHandler`2@Umpire.Vsa",
+      "relations": [
+        "base System.Object@System.Runtime"
+      ]
+    },
+    {
+      "ref": "Umpire.Vsa.Events.IntegrationEvent@Umpire.Vsa",
+      "relations": [
+        "base System.Object@System.Runtime"
+      ]
+    },
+    {
+      "ref": "Umpire.Vsa.Events.IntegrationEventHandler`1@Umpire.Vsa",
+      "relations": [
+        "base System.Object@System.Runtime"
+      ]
+    },
+    {
+      "ref": "Umpire.Vsa.Presenters.Presenter@Umpire.Vsa",
+      "relations": [
+        "base System.Object@System.Runtime"
+      ]
+    },
+    {
+      "ref": "Umpire.Vsa.Requests.RequestHandler`2@Umpire.Vsa",
+      "relations": [
+        "base System.Object@System.Runtime"
+      ]
+    },
+    {
+      "ref": "VsaApp.Features.Notebook.Contracts.StrayContract",
+      "paths": ["App/Features/Notebook/Contracts/StrayContract.cs"],
+      "tags": ["kind:class", "visibility:public", "sealed", "record"],
+      "relations": [
+        "base System.Object@System.Runtime",
+        "implements System.IEquatable`1@System.Runtime<VsaApp.Features.Notebook.Contracts.StrayContract>",
+        "use VsaApp.Features.Notebook.Contracts.StrayContract"
+      ]
+    },
+    {
+      "ref": "VsaApp.Features.Notebook.Domain.Note",
+      "paths": ["App/Features/Notebook/Domain/Note.cs"],
+      "tags": ["kind:class", "visibility:public", "sealed", "record"],
+      "relations": [
+        "base System.Object@System.Runtime",
+        "implements System.IEquatable`1@System.Runtime<VsaApp.Features.Notebook.Domain.Note>",
+        "expose:public:'.ctor(String)' System.String@System.Runtime",
+        "expose:public:'Title' System.String@System.Runtime",
+        "use VsaApp.Features.Notebook.Domain.Note"
+      ]
+    },
+    {
+      "ref": "VsaApp.Features.Notebook.NotebookModule",
+      "paths": ["App/Features/Notebook/NotebookModule.cs"],
+      "tags": ["kind:class", "visibility:public", "sealed"],
+      "relations": [
+        "base Umpire.Kernels.Module@Umpire.Kernels"
+      ]
+    },
+    {
+      "ref": "VsaApp.Features.Notebook.Slices.Archive.ArchiveHandler",
+      "paths": ["App/Features/Notebook/Slices/Archive/ArchiveHandler.cs"],
+      "tags": ["kind:class", "visibility:internal", "sealed"],
+      "relations": [
+        "base Umpire.Vsa.Requests.RequestHandler`2@Umpire.Vsa<VsaApp.Features.Notebook.Slices.Archive.ArchiveRequest,VsaApp.Features.Notebook.Slices.Archive.ArchiveResult>",
+        "implements Umpire.Messages.Contracts.IBehaviour@Umpire.Messages.Contracts",
+        "implements Umpire.Messages.Contracts.IHandler@Umpire.Messages.Contracts",
+        "implements Umpire.Messages.Contracts.IHandler`2@Umpire.Messages.Contracts<VsaApp.Features.Notebook.Slices.Archive.ArchiveRequest,VsaApp.Features.Notebook.Slices.Archive.ArchiveResult>",
+        "expose:public:'HandleAsync(IEnvelope`1<ArchiveRequest>)' System.Threading.Tasks.Task`1@System.Runtime Umpire.Messages.Contracts.IEnvelope`1@Umpire.Messages.Contracts Umpire.Messages.Contracts.Result`1@Umpire.Messages.Contracts VsaApp.Features.Notebook.Slices.Archive.ArchiveRequest VsaApp.Features.Notebook.Slices.Archive.ArchiveResult",
+        "use System.Threading.Tasks.Task@System.Runtime"
+      ]
+    },
+    {
+      "ref": "VsaApp.Features.Notebook.Slices.Archive.ArchiveRequest",
+      "paths": ["App/Features/Notebook/Slices/Archive/ArchiveRequest.cs"],
+      "tags": ["kind:class", "visibility:public", "sealed", "record"],
+      "relations": [
+        "base System.Object@System.Runtime",
+        "implements System.IEquatable`1@System.Runtime<VsaApp.Features.Notebook.Slices.Archive.ArchiveRequest>",
+        "implements Umpire.Messages.Contracts.IMessage@Umpire.Messages.Contracts",
+        "implements Umpire.Messages.Contracts.IMessage`1@Umpire.Messages.Contracts<VsaApp.Features.Notebook.Slices.Archive.ArchiveResult>",
+        "implements Umpire.Vsa.Requests.IRequest@Umpire.Vsa",
+        "implements Umpire.Vsa.Requests.IRequest`1@Umpire.Vsa<VsaApp.Features.Notebook.Slices.Archive.ArchiveResult>",
+        "expose:public:'.ctor(String)' System.String@System.Runtime",
+        "expose:public:'Title' System.String@System.Runtime",
+        "use VsaApp.Features.Notebook.Slices.Archive.ArchiveRequest",
+        "use VsaApp.Features.Notebook.Slices.Archive.ArchiveResult"
+      ]
+    },
+    {
+      "ref": "VsaApp.Features.Notebook.Slices.Archive.ArchiveResult",
+      "paths": ["App/Features/Notebook/Slices/Archive/ArchiveResult.cs"],
+      "tags": ["kind:class", "visibility:public", "sealed", "record"],
+      "relations": [
+        "base System.Object@System.Runtime",
+        "implements System.IEquatable`1@System.Runtime<VsaApp.Features.Notebook.Slices.Archive.ArchiveResult>",
+        "expose:public:'.ctor(Boolean)' System.Boolean@System.Runtime",
+        "expose:public:'Archived' System.Boolean@System.Runtime",
+        "use VsaApp.Features.Notebook.Slices.Archive.ArchiveResult"
+      ]
+    },
+    {
+      "ref": "VsaApp.Features.Notebook.Slices.Count.CountAgainHandler",
+      "paths": ["App/Features/Notebook/Slices/Count/CountAgainHandler.cs"],
+      "tags": ["kind:class", "visibility:internal", "sealed"],
+      "relations": [
+        "base Umpire.Vsa.Commands.CommandHandler`2@Umpire.Vsa<VsaApp.Features.Notebook.Slices.Count.CountCommand,VsaApp.Features.Notebook.Slices.Count.CountResponse>",
+        "implements Umpire.Messages.Contracts.IBehaviour@Umpire.Messages.Contracts",
+        "implements Umpire.Messages.Contracts.IHandler@Umpire.Messages.Contracts",
+        "implements Umpire.Messages.Contracts.IHandler`2@Umpire.Messages.Contracts<VsaApp.Features.Notebook.Slices.Count.CountCommand,VsaApp.Features.Notebook.Slices.Count.CountResponse>",
+        "expose:public:'HandleAsync(IEnvelope`1<CountCommand>)' System.Threading.Tasks.Task`1@System.Runtime Umpire.Messages.Contracts.IEnvelope`1@Umpire.Messages.Contracts Umpire.Messages.Contracts.Result`1@Umpire.Messages.Contracts VsaApp.Features.Notebook.Slices.Count.CountCommand VsaApp.Features.Notebook.Slices.Count.CountResponse",
+        "use System.Threading.Tasks.Task@System.Runtime"
+      ]
+    },
+    {
+      "ref": "VsaApp.Features.Notebook.Slices.Count.CountCommand",
+      "paths": ["App/Features/Notebook/Slices/Count/CountCommand.cs"],
+      "tags": ["kind:class", "visibility:public", "sealed", "record"],
+      "relations": [
+        "base System.Object@System.Runtime",
+        "implements System.IEquatable`1@System.Runtime<VsaApp.Features.Notebook.Slices.Count.CountCommand>",
+        "implements Umpire.Messages.Contracts.ICommand@Umpire.Messages.Contracts",
+        "implements Umpire.Messages.Contracts.ICommand`1@Umpire.Messages.Contracts<VsaApp.Features.Notebook.Slices.Count.CountResponse>",
+        "implements Umpire.Messages.Contracts.IMessage@Umpire.Messages.Contracts",
+        "implements Umpire.Messages.Contracts.IMessage`1@Umpire.Messages.Contracts<VsaApp.Features.Notebook.Slices.Count.CountResponse>",
+        "expose:public:'Effect' Umpire.Messages.Contracts.Effect@Umpire.Messages.Contracts",
+        "use VsaApp.Features.Notebook.Slices.Count.CountCommand",
+        "use VsaApp.Features.Notebook.Slices.Count.CountResponse"
+      ]
+    },
+    {
+      "ref": "VsaApp.Features.Notebook.Slices.Count.CountHandler",
+      "paths": ["App/Features/Notebook/Slices/Count/CountHandler.cs"],
+      "tags": ["kind:class", "visibility:internal", "sealed"],
+      "relations": [
+        "base Umpire.Vsa.Commands.CommandHandler`2@Umpire.Vsa<VsaApp.Features.Notebook.Slices.Count.CountCommand,VsaApp.Features.Notebook.Slices.Count.CountResponse>",
+        "implements Umpire.Messages.Contracts.IBehaviour@Umpire.Messages.Contracts",
+        "implements Umpire.Messages.Contracts.IHandler@Umpire.Messages.Contracts",
+        "implements Umpire.Messages.Contracts.IHandler`2@Umpire.Messages.Contracts<VsaApp.Features.Notebook.Slices.Count.CountCommand,VsaApp.Features.Notebook.Slices.Count.CountResponse>",
+        "expose:public:'HandleAsync(IEnvelope`1<CountCommand>)' System.Threading.Tasks.Task`1@System.Runtime Umpire.Messages.Contracts.IEnvelope`1@Umpire.Messages.Contracts Umpire.Messages.Contracts.Result`1@Umpire.Messages.Contracts VsaApp.Features.Notebook.Slices.Count.CountCommand VsaApp.Features.Notebook.Slices.Count.CountResponse",
+        "use System.Threading.Tasks.Task@System.Runtime"
+      ]
+    },
+    {
+      "ref": "VsaApp.Features.Notebook.Slices.Count.CountResponse",
+      "paths": ["App/Features/Notebook/Slices/Count/CountResponse.cs"],
+      "tags": ["kind:class", "visibility:public", "sealed", "record"],
+      "relations": [
+        "base System.Object@System.Runtime",
+        "implements System.IEquatable`1@System.Runtime<VsaApp.Features.Notebook.Slices.Count.CountResponse>",
+        "implements Umpire.Messages.Contracts.IResponse@Umpire.Messages.Contracts",
+        "expose:public:'.ctor(Int32)' System.Int32@System.Runtime",
+        "expose:public:'Notes' System.Int32@System.Runtime",
+        "use VsaApp.Features.Notebook.Slices.Count.CountResponse"
+      ]
+    },
+    {
+      "ref": "VsaApp.Features.Notebook.Slices.GetNote.GetNoteCommand",
+      "paths": ["App/Features/Notebook/Slices/GetNote/GetNoteCommand.cs"],
+      "tags": ["kind:class", "visibility:public", "sealed", "record"],
+      "relations": [
+        "base System.Object@System.Runtime",
+        "implements System.IEquatable`1@System.Runtime<VsaApp.Features.Notebook.Slices.GetNote.GetNoteCommand>",
+        "implements Umpire.Messages.Contracts.ICommand@Umpire.Messages.Contracts",
+        "implements Umpire.Messages.Contracts.ICommand`1@Umpire.Messages.Contracts<VsaApp.Features.Notebook.Slices.GetNote.GetNoteResponse>",
+        "implements Umpire.Messages.Contracts.IMessage@Umpire.Messages.Contracts",
+        "implements Umpire.Messages.Contracts.IMessage`1@Umpire.Messages.Contracts<VsaApp.Features.Notebook.Slices.GetNote.GetNoteResponse>",
+        "expose:public:'.ctor(String)' System.String@System.Runtime",
+        "expose:public:'Title' System.String@System.Runtime",
+        "expose:public:'Effect' Umpire.Messages.Contracts.Effect@Umpire.Messages.Contracts",
+        "use VsaApp.Features.Notebook.Slices.GetNote.GetNoteCommand",
+        "use VsaApp.Features.Notebook.Slices.GetNote.GetNoteResponse"
+      ]
+    },
+    {
+      "ref": "VsaApp.Features.Notebook.Slices.GetNote.GetNoteHandler",
+      "paths": ["App/Features/Notebook/Slices/GetNote/GetNoteHandler.cs"],
+      "tags": ["kind:class", "visibility:internal", "sealed"],
+      "relations": [
+        "base Umpire.Vsa.Commands.CommandHandler`2@Umpire.Vsa<VsaApp.Features.Notebook.Slices.GetNote.GetNoteCommand,VsaApp.Features.Notebook.Slices.GetNote.GetNoteResponse>",
+        "implements Umpire.Messages.Contracts.IBehaviour@Umpire.Messages.Contracts",
+        "implements Umpire.Messages.Contracts.IHandler@Umpire.Messages.Contracts",
+        "implements Umpire.Messages.Contracts.IHandler`2@Umpire.Messages.Contracts<VsaApp.Features.Notebook.Slices.GetNote.GetNoteCommand,VsaApp.Features.Notebook.Slices.GetNote.GetNoteResponse>",
+        "expose:public:'.ctor(IEnumerable`1<TitleCheck>)' System.Collections.Generic.IEnumerable`1@System.Runtime VsaApp.Features.Notebook.Slices.GetNote.TitleCheck",
+        "expose:public:'HandleAsync(IEnvelope`1<GetNoteCommand>)' System.Threading.Tasks.Task`1@System.Runtime Umpire.Messages.Contracts.IEnvelope`1@Umpire.Messages.Contracts Umpire.Messages.Contracts.Result`1@Umpire.Messages.Contracts VsaApp.Features.Notebook.Slices.GetNote.GetNoteCommand VsaApp.Features.Notebook.Slices.GetNote.GetNoteResponse",
+        "use System.Linq.Enumerable@System.Linq",
+        "use System.Threading.Tasks.Task@System.Runtime",
+        "use Umpire.Messages.Contracts.Error@Umpire.Messages.Contracts",
+        "use VsaApp.Features.Notebook.Slices.Shared.NoteTitle"
+      ]
+    },
+    {
+      "ref": "VsaApp.Features.Notebook.Slices.GetNote.GetNoteResponse",
+      "paths": ["App/Features/Notebook/Slices/GetNote/GetNoteResponse.cs"],
+      "tags": ["kind:class", "visibility:public", "sealed", "record"],
+      "relations": [
+        "base System.Object@System.Runtime",
+        "implements System.IEquatable`1@System.Runtime<VsaApp.Features.Notebook.Slices.GetNote.GetNoteResponse>",
+        "implements Umpire.Messages.Contracts.IResponse@Umpire.Messages.Contracts",
+        "expose:public:'.ctor(NoteTitle)' VsaApp.Features.Notebook.Slices.Shared.NoteTitle",
+        "expose:public:'Title' VsaApp.Features.Notebook.Slices.Shared.NoteTitle",
+        "use VsaApp.Features.Notebook.Slices.GetNote.GetNoteResponse"
+      ]
+    },
+    {
+      "ref": "VsaApp.Features.Notebook.Slices.GetNote.GetNoteValidator",
+      "paths": ["App/Features/Notebook/Slices/GetNote/GetNoteValidator.cs"],
+      "tags": ["kind:class", "visibility:internal", "sealed"],
+      "relations": [
+        "base Umpire.Messages.Handlers.Validator`1@Umpire.Kernels<VsaApp.Features.Notebook.Slices.GetNote.GetNoteCommand>",
+        "implements Umpire.Messages.Contracts.IBehaviour@Umpire.Messages.Contracts",
+        "implements Umpire.Messages.Handlers.IValidation@Umpire.Kernels",
+        "expose:public:'Validate(IEnvelope`1<GetNoteCommand>)' Umpire.Messages.Contracts.Error@Umpire.Messages.Contracts Umpire.Messages.Contracts.IEnvelope`1@Umpire.Messages.Contracts VsaApp.Features.Notebook.Slices.GetNote.GetNoteCommand",
+        "use System.String@System.Runtime"
+      ]
+    },
+    {
+      "ref": "VsaApp.Features.Notebook.Slices.GetNote.ShortTitleCheck",
+      "paths": ["App/Features/Notebook/Slices/GetNote/ShortTitleCheck.cs"],
+      "tags": ["kind:class", "visibility:internal", "sealed"],
+      "relations": [
+        "base VsaApp.Features.Notebook.Slices.GetNote.TitleCheck",
+        "expose:public:'Passes(NoteTitle)' System.Boolean@System.Runtime VsaApp.Features.Notebook.Slices.Shared.NoteTitle",
+        "use System.String@System.Runtime"
+      ]
+    },
+    {
+      "ref": "VsaApp.Features.Notebook.Slices.GetNote.TitleCheck",
+      "paths": ["App/Features/Notebook/Slices/GetNote/TitleCheck.cs"],
+      "tags": ["kind:class", "visibility:internal", "abstract"],
+      "relations": [
+        "base System.Object@System.Runtime",
+        "expose:public:'Passes(NoteTitle)' System.Boolean@System.Runtime VsaApp.Features.Notebook.Slices.Shared.NoteTitle"
+      ]
+    },
+    {
+      "ref": "VsaApp.Features.Notebook.Slices.LooseRecord",
+      "paths": ["App/Features/Notebook/Slices/LooseRecord.cs"],
+      "tags": ["kind:class", "visibility:public", "sealed", "record"],
+      "relations": [
+        "base System.Object@System.Runtime",
+        "implements System.IEquatable`1@System.Runtime<VsaApp.Features.Notebook.Slices.LooseRecord>",
+        "use VsaApp.Features.Notebook.Slices.LooseRecord"
+      ]
+    },
+    {
+      "ref": "VsaApp.Features.Notebook.Slices.Peek.PeekCommand",
+      "paths": ["App/Features/Notebook/Slices/Peek/PeekCommand.cs"],
+      "tags": ["kind:class", "visibility:public", "sealed", "record"],
+      "relations": [
+        "base System.Object@System.Runtime",
+        "implements System.IEquatable`1@System.Runtime<VsaApp.Features.Notebook.Slices.Peek.PeekCommand>",
+        "implements Umpire.Messages.Contracts.ICommand@Umpire.Messages.Contracts",
+        "implements Umpire.Messages.Contracts.ICommand`1@Umpire.Messages.Contracts<VsaApp.Features.Notebook.Slices.Peek.PeekResponse>",
+        "implements Umpire.Messages.Contracts.IMessage@Umpire.Messages.Contracts",
+        "implements Umpire.Messages.Contracts.IMessage`1@Umpire.Messages.Contracts<VsaApp.Features.Notebook.Slices.Peek.PeekResponse>",
+        "expose:public:'Handler' System.Type@System.Runtime",
+        "expose:public:'Effect' Umpire.Messages.Contracts.Effect@Umpire.Messages.Contracts",
+        "use VsaApp.Features.Notebook.Slices.Peek.PeekCommand",
+        "use VsaApp.Features.Notebook.Slices.Peek.PeekHandler",
+        "use VsaApp.Features.Notebook.Slices.Peek.PeekResponse"
+      ]
+    },
+    {
+      "ref": "VsaApp.Features.Notebook.Slices.Peek.PeekHandler",
+      "paths": ["App/Features/Notebook/Slices/Peek/PeekHandler.cs"],
+      "tags": ["kind:class", "visibility:internal", "sealed"],
+      "relations": [
+        "base Umpire.Vsa.Commands.CommandHandler`2@Umpire.Vsa<VsaApp.Features.Notebook.Slices.Peek.PeekCommand,VsaApp.Features.Notebook.Slices.Peek.PeekResponse>",
+        "implements Umpire.Messages.Contracts.IBehaviour@Umpire.Messages.Contracts",
+        "implements Umpire.Messages.Contracts.IHandler@Umpire.Messages.Contracts",
+        "implements Umpire.Messages.Contracts.IHandler`2@Umpire.Messages.Contracts<VsaApp.Features.Notebook.Slices.Peek.PeekCommand,VsaApp.Features.Notebook.Slices.Peek.PeekResponse>",
+        "expose:public:'HandleAsync(IEnvelope`1<PeekCommand>)' System.Threading.Tasks.Task`1@System.Runtime Umpire.Messages.Contracts.IEnvelope`1@Umpire.Messages.Contracts Umpire.Messages.Contracts.Result`1@Umpire.Messages.Contracts VsaApp.Features.Notebook.Slices.Peek.PeekCommand VsaApp.Features.Notebook.Slices.Peek.PeekResponse",
+        "use System.Threading.Tasks.Task@System.Runtime"
+      ]
+    },
+    {
+      "ref": "VsaApp.Features.Notebook.Slices.Peek.PeekResponse",
+      "paths": ["App/Features/Notebook/Slices/Peek/PeekResponse.cs"],
+      "tags": ["kind:class", "visibility:public", "sealed", "record"],
+      "relations": [
+        "base System.Object@System.Runtime",
+        "implements System.IEquatable`1@System.Runtime<VsaApp.Features.Notebook.Slices.Peek.PeekResponse>",
+        "implements Umpire.Messages.Contracts.IResponse@Umpire.Messages.Contracts",
+        "use VsaApp.Features.Notebook.Slices.Peek.PeekResponse"
+      ]
+    },
+    {
+      "ref": "VsaApp.Features.Notebook.Slices.Ping.PingCommand",
+      "paths": ["App/Features/Notebook/Slices/Ping/PingCommand.cs"],
+      "tags": ["kind:class", "visibility:public", "sealed", "record"],
+      "relations": [
+        "base System.Object@System.Runtime",
+        "implements System.IEquatable`1@System.Runtime<VsaApp.Features.Notebook.Slices.Ping.PingCommand>",
+        "implements Umpire.Messages.Contracts.ICommand@Umpire.Messages.Contracts",
+        "implements Umpire.Messages.Contracts.ICommand`1@Umpire.Messages.Contracts<VsaApp.Features.Notebook.Slices.Ping.PingResponse>",
+        "implements Umpire.Messages.Contracts.IMessage@Umpire.Messages.Contracts",
+        "implements Umpire.Messages.Contracts.IMessage`1@Umpire.Messages.Contracts<VsaApp.Features.Notebook.Slices.Ping.PingResponse>",
+        "expose:public:'Effect' Umpire.Messages.Contracts.Effect@Umpire.Messages.Contracts",
+        "use VsaApp.Features.Notebook.Slices.Ping.PingCommand",
+        "use VsaApp.Features.Notebook.Slices.Ping.PingResponse"
+      ]
+    },
+    {
+      "ref": "VsaApp.Features.Notebook.Slices.Ping.PingResponse",
+      "paths": ["App/Features/Notebook/Slices/Ping/PingResponse.cs"],
+      "tags": ["kind:class", "visibility:public", "sealed", "record"],
+      "relations": [
+        "base System.Object@System.Runtime",
+        "implements System.IEquatable`1@System.Runtime<VsaApp.Features.Notebook.Slices.Ping.PingResponse>",
+        "implements Umpire.Messages.Contracts.IResponse@Umpire.Messages.Contracts",
+        "use VsaApp.Features.Notebook.Slices.Ping.PingResponse"
+      ]
+    },
+    {
+      "ref": "VsaApp.Features.Notebook.Slices.ReadNote.ReadNoteCommand",
+      "paths": ["App/Features/Notebook/Slices/ReadNote/ReadNoteCommand.cs"],
+      "tags": ["kind:class", "visibility:public", "sealed", "record"],
+      "relations": [
+        "base System.Object@System.Runtime",
+        "implements System.IEquatable`1@System.Runtime<VsaApp.Features.Notebook.Slices.ReadNote.ReadNoteCommand>",
+        "implements Umpire.Messages.Contracts.ICommand@Umpire.Messages.Contracts",
+        "implements Umpire.Messages.Contracts.ICommand`1@Umpire.Messages.Contracts<VsaApp.Features.Notebook.Slices.ReadNote.ReadNoteResponse>",
+        "implements Umpire.Messages.Contracts.IMessage@Umpire.Messages.Contracts",
+        "implements Umpire.Messages.Contracts.IMessage`1@Umpire.Messages.Contracts<VsaApp.Features.Notebook.Slices.ReadNote.ReadNoteResponse>",
+        "expose:public:'Effect' Umpire.Messages.Contracts.Effect@Umpire.Messages.Contracts",
+        "use VsaApp.Features.Notebook.Slices.ReadNote.ReadNoteCommand",
+        "use VsaApp.Features.Notebook.Slices.ReadNote.ReadNoteResponse"
+      ]
+    },
+    {
+      "ref": "VsaApp.Features.Notebook.Slices.ReadNote.ReadNoteHandler",
+      "paths": ["App/Features/Notebook/Slices/ReadNote/ReadNoteHandler.cs"],
+      "tags": ["kind:class", "visibility:internal", "sealed"],
+      "relations": [
+        "base VsaApp.Features.Notebook.Slices.ReadNote.ReadNoteHandlerBase",
+        "implements Umpire.Messages.Contracts.IBehaviour@Umpire.Messages.Contracts",
+        "implements Umpire.Messages.Contracts.IHandler@Umpire.Messages.Contracts",
+        "implements Umpire.Messages.Contracts.IHandler`2@Umpire.Messages.Contracts<VsaApp.Features.Notebook.Slices.ReadNote.ReadNoteCommand,VsaApp.Features.Notebook.Slices.ReadNote.ReadNoteResponse>",
+        "use VsaApp.Features.Notebook.Slices.ReadNote.ReadNoteCommand",
+        "use VsaApp.Features.Notebook.Slices.ReadNote.ReadNoteResponse"
+      ]
+    },
+    {
+      "ref": "VsaApp.Features.Notebook.Slices.ReadNote.ReadNoteHandlerBase",
+      "paths": ["App/Features/Notebook/Slices/ReadNote/ReadNoteHandlerBase.cs"],
+      "tags": ["kind:class", "visibility:internal", "abstract"],
+      "relations": [
+        "base Umpire.Vsa.Commands.CommandHandler`2@Umpire.Vsa<VsaApp.Features.Notebook.Slices.ReadNote.ReadNoteCommand,VsaApp.Features.Notebook.Slices.ReadNote.ReadNoteResponse>",
+        "implements Umpire.Messages.Contracts.IBehaviour@Umpire.Messages.Contracts",
+        "implements Umpire.Messages.Contracts.IHandler@Umpire.Messages.Contracts",
+        "implements Umpire.Messages.Contracts.IHandler`2@Umpire.Messages.Contracts<VsaApp.Features.Notebook.Slices.ReadNote.ReadNoteCommand,VsaApp.Features.Notebook.Slices.ReadNote.ReadNoteResponse>",
+        "expose:public:'HandleAsync(IEnvelope`1<ReadNoteCommand>)' System.Threading.Tasks.Task`1@System.Runtime Umpire.Messages.Contracts.IEnvelope`1@Umpire.Messages.Contracts Umpire.Messages.Contracts.Result`1@Umpire.Messages.Contracts VsaApp.Features.Notebook.Slices.ReadNote.ReadNoteCommand VsaApp.Features.Notebook.Slices.ReadNote.ReadNoteResponse",
+        "use System.Threading.Tasks.Task@System.Runtime"
+      ]
+    },
+    {
+      "ref": "VsaApp.Features.Notebook.Slices.ReadNote.ReadNoteResponse",
+      "paths": ["App/Features/Notebook/Slices/ReadNote/ReadNoteResponse.cs"],
+      "tags": ["kind:class", "visibility:public", "sealed", "record"],
+      "relations": [
+        "base System.Object@System.Runtime",
+        "implements System.IEquatable`1@System.Runtime<VsaApp.Features.Notebook.Slices.ReadNote.ReadNoteResponse>",
+        "implements Umpire.Messages.Contracts.IResponse@Umpire.Messages.Contracts",
+        "use VsaApp.Features.Notebook.Slices.ReadNote.ReadNoteResponse"
+      ]
+    },
+    {
+      "ref": "VsaApp.Features.Notebook.Slices.Shared.NoteTitle",
+      "paths": ["App/Features/Notebook/Slices/Shared/NoteTitle.cs"],
+      "tags": ["kind:class", "visibility:public", "sealed", "record"],
+      "relations": [
+        "base System.Object@System.Runtime",
+        "implements System.IEquatable`1@System.Runtime<VsaApp.Features.Notebook.Slices.Shared.NoteTitle>",
+        "expose:public:'.ctor(String)' System.String@System.Runtime",
+        "expose:public:'Value' System.String@System.Runtime",
+        "use VsaApp.Features.Notebook.Slices.Shared.NoteTitle"
+      ]
+    },
+    {
+      "ref": "VsaApp.Features.Settled.SettledModule",
+      "paths": ["App/Features/Settled/SettledModule.cs"],
+      "tags": ["kind:class", "visibility:public", "sealed"],
+      "relations": [
+        "base Umpire.Kernels.Module`1@Umpire.Kernels<VsaApp.Features.Settled.SettledSettings>",
+        "expose:public:'Configure(IServiceCollection,SettledSettings)' Microsoft.Extensions.DependencyInjection.IServiceCollection@Microsoft.Extensions.DependencyInjection.Abstractions System.Void@System.Runtime VsaApp.Features.Settled.SettledSettings",
+        "use Microsoft.Extensions.DependencyInjection.ServiceCollectionServiceExtensions@Microsoft.Extensions.DependencyInjection.Abstractions",
+        "use System.IServiceProvider@System.ComponentModel",
+        "use VsaApp.Features.Settled.SettledModule+Part"
+      ]
+    },
+    {
+      "ref": "VsaApp.Features.Settled.SettledModule+Part",
+      "paths": ["App/Features/Settled/SettledModule.cs"],
+      "tags": ["kind:class", "visibility:public", "sealed", "record"],
+      "relations": [
+        "base System.Object@System.Runtime",
+        "implements System.IEquatable`1@System.Runtime<VsaApp.Features.Settled.SettledModule+Part>",
+        "expose:public:'.ctor(String)' System.String@System.Runtime",
+        "expose:public:'Name' System.String@System.Runtime",
+        "use VsaApp.Features.Settled.SettledModule+Part"
+      ]
+    },
+    {
+      "ref": "VsaApp.Features.Settled.SettledSettings",
+      "paths": ["App/Features/Settled/SettledSettings.cs"],
+      "tags": ["kind:class", "visibility:public", "sealed", "mutable:members:'Name'"],
+      "relations": [
+        "base System.Object@System.Runtime",
+        "expose:public:'Name' System.String@System.Runtime"
+      ]
+    },
+    {
+      "ref": "VsaApp.Features.Shop.Domain.Shared.Amount",
+      "paths": ["App/Features/Shop/Domain/Shared/Amount.cs"],
+      "tags": ["kind:class", "visibility:public", "sealed", "record"],
+      "relations": [
+        "base System.Object@System.Runtime",
+        "implements System.IEquatable`1@System.Runtime<VsaApp.Features.Shop.Domain.Shared.Amount>",
+        "expose:public:'Doubled' System.Collections.Generic.IReadOnlyList`1@System.Runtime System.Int32@System.Runtime",
+        "expose:public:'Parts' System.Collections.Generic.IReadOnlyList`1@System.Runtime System.Int32@System.Runtime",
+        "expose:internal:'Steps' System.Int32@System.Runtime",
+        "expose:public:'.ctor(Int32)' System.Int32@System.Runtime",
+        "expose:public:'Max' System.Int32@System.Runtime",
+        "expose:public:'Value' System.Int32@System.Runtime",
+        "expose:public:'None' VsaApp.Features.Shop.Domain.Shared.Amount",
+        "use System.Linq.Enumerable@System.Linq"
+      ]
+    },
+    {
+      "ref": "VsaApp.Features.Shop.Domain.Shared.Amount+Kind",
+      "paths": ["App/Features/Shop/Domain/Shared/Amount.cs"],
+      "tags": ["kind:enum", "visibility:public", "sealed"],
+      "relations": [
+        "base System.Enum@System.Runtime",
+        "implements System.IComparable@System.Runtime",
+        "implements System.IConvertible@System.Runtime",
+        "implements System.IFormattable@System.Runtime",
+        "implements System.ISpanFormattable@System.Runtime",
+        "expose:public:'Gross' VsaApp.Features.Shop.Domain.Shared.Amount+Kind",
+        "expose:public:'Net' VsaApp.Features.Shop.Domain.Shared.Amount+Kind"
+      ]
+    },
+    {
+      "ref": "VsaApp.Features.Shop.Domain.Shared.Amount+Rate",
+      "paths": ["App/Features/Shop/Domain/Shared/Amount.cs"],
+      "tags": ["kind:struct", "visibility:public", "sealed", "record", "read-only"],
+      "relations": [
+        "base System.ValueType@System.Runtime",
+        "implements System.IEquatable`1@System.Runtime<VsaApp.Features.Shop.Domain.Shared.Amount+Rate>",
+        "expose:public:'.ctor(Int32)' System.Int32@System.Runtime",
+        "expose:public:'Percent' System.Int32@System.Runtime",
+        "use VsaApp.Features.Shop.Domain.Shared.Amount+Rate"
+      ]
+    },
+    {
+      "ref": "VsaApp.Features.Shop.Domain.Shared.Discount",
+      "paths": ["App/Features/Shop/Domain/Shared/Discount.cs"],
+      "tags": ["kind:class", "visibility:public", "sealed"],
+      "relations": [
+        "base System.Object@System.Runtime",
+        "expose:public:'.ctor(Int32)' System.Int32@System.Runtime",
+        "expose:public:'Of(Int32)' System.Int32@System.Runtime"
+      ]
+    },
+    {
+      "ref": "VsaApp.Features.Shop.Domain.Shared.Price",
+      "paths": ["App/Features/Shop/Domain/Shared/Price.cs"],
+      "tags": [
+        "kind:class",
+        "visibility:public",
+        "sealed",
+        "mutable:members:'Count':'Changed':'Amount'"
+      ],
+      "relations": [
+        "base System.Object@System.Runtime",
+        "expose:public:'Changed' System.Action@System.Runtime",
+        "expose:public:'Amount' System.Int32@System.Runtime",
+        "expose:public:'Count' System.Int32@System.Runtime",
+        "expose:public:'Decimals' System.Int32@System.Runtime",
+        "expose:public:'Currency' System.String@System.Runtime",
+        "expose:public:'Change()' System.Void@System.Runtime",
+        "expose:public:'Free' VsaApp.Features.Shop.Domain.Shared.Price"
+      ]
+    },
+    {
+      "ref": "VsaApp.Features.Shop.Domain.Shared.Price+Tag",
+      "paths": ["App/Features/Shop/Domain/Shared/Price.cs"],
+      "tags": ["kind:class", "visibility:public", "sealed", "mutable:members:'Text'"],
+      "relations": [
+        "base System.Object@System.Runtime",
+        "expose:public:'Text' System.String@System.Runtime"
+      ]
+    },
+    {
+      "ref": "VsaApp.Features.Shop.Domain.Shared.Slot",
+      "paths": ["App/Features/Shop/Domain/Shared/Slot.cs"],
+      "tags": ["kind:struct", "visibility:public", "sealed", "record", "mutable:members:'Index'"],
+      "relations": [
+        "base System.ValueType@System.Runtime",
+        "implements System.IEquatable`1@System.Runtime<VsaApp.Features.Shop.Domain.Shared.Slot>",
+        "expose:public:'.ctor(Int32)' System.Int32@System.Runtime",
+        "expose:public:'Index' System.Int32@System.Runtime",
+        "use VsaApp.Features.Shop.Domain.Shared.Slot"
+      ]
+    },
+    {
+      "ref": "VsaApp.Features.Shop.Presenters.ShopPresenter",
+      "paths": ["App/Features/Shop/Presenters/ShopPresenter.cs"],
+      "tags": ["kind:class", "visibility:internal", "sealed"],
+      "relations": [
+        "base Umpire.Vsa.Presenters.Presenter@Umpire.Vsa",
+        "implements System.IDisposable@System.Runtime",
+        "expose:internal:'Refund(IBus)' System.Threading.Tasks.Task@System.Runtime Umpire.Messages.Contracts.IBus@Umpire.Messages.Contracts",
+        "expose:public:'.ctor(IBus)' Umpire.Messages.Contracts.IBus@Umpire.Messages.Contracts",
+        "use System.Threading.Tasks.Task`1@System.Runtime",
+        "use Umpire.Messages.Contracts.Result`1@Umpire.Messages.Contracts",
+        "use VsaApp.Features.Shop.Slices.Refund.RefundCommand",
+        "use VsaApp.Features.Shop.Slices.Refund.RefundResponse"
+      ]
+    },
+    {
+      "ref": "VsaApp.Features.Shop.ShopModule",
+      "paths": ["App/Features/Shop/ShopModule.cs"],
+      "tags": ["kind:class", "visibility:public", "sealed"],
+      "relations": [
+        "base Umpire.Kernels.Module@Umpire.Kernels"
+      ]
+    },
+    {
+      "ref": "VsaApp.Features.Shop.Slices.LogSale.LogSaleHandler",
+      "paths": ["App/Features/Shop/Slices/LogSale/LogSaleHandler.cs"],
+      "tags": ["kind:class", "visibility:internal", "sealed"],
+      "relations": [
+        "base Umpire.Vsa.Events.IntegrationEventHandler`1@Umpire.Vsa<VsaApp.Features.Shop.Slices.Sell.Sold>",
+        "implements Umpire.Messages.Contracts.IBehaviour@Umpire.Messages.Contracts",
+        "implements Umpire.Messages.Contracts.IHandler@Umpire.Messages.Contracts",
+        "implements Umpire.Messages.Contracts.IHandler`1@Umpire.Messages.Contracts<VsaApp.Features.Shop.Slices.Sell.Sold>",
+        "implements Umpire.Vsa.Events.IIntegrationEventHandler`1@Umpire.Vsa<VsaApp.Features.Shop.Slices.Sell.Sold>",
+        "expose:public:'HandleAsync(IEnvelope`1<Sold>)' System.Threading.Tasks.Task`1@System.Runtime Umpire.Messages.Contracts.IEnvelope`1@Umpire.Messages.Contracts Umpire.Messages.Contracts.Result@Umpire.Messages.Contracts VsaApp.Features.Shop.Slices.Sell.Sold",
+        "use System.Threading.Tasks.Task@System.Runtime"
+      ]
+    },
+    {
+      "ref": "VsaApp.Features.Shop.Slices.Refund.RefundCommand",
+      "paths": ["App/Features/Shop/Slices/Refund/RefundCommand.cs"],
+      "tags": ["kind:class", "visibility:public", "sealed", "record"],
+      "relations": [
+        "base System.Object@System.Runtime",
+        "implements System.IEquatable`1@System.Runtime<VsaApp.Features.Shop.Slices.Refund.RefundCommand>",
+        "implements Umpire.Messages.Contracts.ICommand@Umpire.Messages.Contracts",
+        "implements Umpire.Messages.Contracts.ICommand`1@Umpire.Messages.Contracts<VsaApp.Features.Shop.Slices.Refund.RefundResponse>",
+        "implements Umpire.Messages.Contracts.IMessage@Umpire.Messages.Contracts",
+        "implements Umpire.Messages.Contracts.IMessage`1@Umpire.Messages.Contracts<VsaApp.Features.Shop.Slices.Refund.RefundResponse>",
+        "expose:public:'Effect' Umpire.Messages.Contracts.Effect@Umpire.Messages.Contracts",
+        "use VsaApp.Features.Shop.Slices.Refund.RefundCommand",
+        "use VsaApp.Features.Shop.Slices.Refund.RefundResponse"
+      ]
+    },
+    {
+      "ref": "VsaApp.Features.Shop.Slices.Refund.RefundHandler",
+      "paths": ["App/Features/Shop/Slices/Refund/RefundHandler.cs"],
+      "tags": ["kind:class", "visibility:internal", "sealed"],
+      "relations": [
+        "base Umpire.Vsa.Commands.CommandHandler`2@Umpire.Vsa<VsaApp.Features.Shop.Slices.Refund.RefundCommand,VsaApp.Features.Shop.Slices.Refund.RefundResponse>",
+        "implements Umpire.Messages.Contracts.IBehaviour@Umpire.Messages.Contracts",
+        "implements Umpire.Messages.Contracts.IHandler@Umpire.Messages.Contracts",
+        "implements Umpire.Messages.Contracts.IHandler`2@Umpire.Messages.Contracts<VsaApp.Features.Shop.Slices.Refund.RefundCommand,VsaApp.Features.Shop.Slices.Refund.RefundResponse>",
+        "expose:public:'HandleAsync(IEnvelope`1<RefundCommand>)' System.Threading.Tasks.Task`1@System.Runtime Umpire.Messages.Contracts.IEnvelope`1@Umpire.Messages.Contracts Umpire.Messages.Contracts.Result`1@Umpire.Messages.Contracts VsaApp.Features.Shop.Slices.Refund.RefundCommand VsaApp.Features.Shop.Slices.Refund.RefundResponse",
+        "use System.Threading.Tasks.Task@System.Runtime"
+      ]
+    },
+    {
+      "ref": "VsaApp.Features.Shop.Slices.Refund.RefundResponse",
+      "paths": ["App/Features/Shop/Slices/Refund/RefundResponse.cs"],
+      "tags": ["kind:struct", "visibility:public", "sealed", "record", "read-only"],
+      "relations": [
+        "base System.ValueType@System.Runtime",
+        "implements System.IEquatable`1@System.Runtime<VsaApp.Features.Shop.Slices.Refund.RefundResponse>",
+        "implements Umpire.Messages.Contracts.IResponse@Umpire.Messages.Contracts",
+        "expose:public:'.ctor(Int32)' System.Int32@System.Runtime",
+        "expose:public:'Amount' System.Int32@System.Runtime",
+        "use VsaApp.Features.Shop.Slices.Refund.RefundResponse"
+      ]
+    },
+    {
+      "ref": "VsaApp.Features.Shop.Slices.Sell.SellCommand",
+      "paths": ["App/Features/Shop/Slices/Sell/SellCommand.cs"],
+      "tags": ["kind:class", "visibility:public", "sealed"],
+      "relations": [
+        "base System.Object@System.Runtime",
+        "implements Umpire.Messages.Contracts.ICommand@Umpire.Messages.Contracts",
+        "implements Umpire.Messages.Contracts.ICommand`1@Umpire.Messages.Contracts<VsaApp.Features.Shop.Slices.Sell.SellResponse>",
+        "implements Umpire.Messages.Contracts.IMessage@Umpire.Messages.Contracts",
+        "implements Umpire.Messages.Contracts.IMessage`1@Umpire.Messages.Contracts<VsaApp.Features.Shop.Slices.Sell.SellResponse>",
+        "expose:public:'Effect' Umpire.Messages.Contracts.Effect@Umpire.Messages.Contracts",
+        "use VsaApp.Features.Shop.Slices.Sell.SellResponse"
+      ]
+    },
+    {
+      "ref": "VsaApp.Features.Shop.Slices.Sell.SellHandler",
+      "paths": ["App/Features/Shop/Slices/Sell/SellHandler.cs"],
+      "tags": ["kind:class", "visibility:internal", "sealed"],
+      "relations": [
+        "base Umpire.Vsa.Commands.CommandHandler`2@Umpire.Vsa<VsaApp.Features.Shop.Slices.Sell.SellCommand,VsaApp.Features.Shop.Slices.Sell.SellResponse>",
+        "implements Umpire.Messages.Contracts.IBehaviour@Umpire.Messages.Contracts",
+        "implements Umpire.Messages.Contracts.IHandler@Umpire.Messages.Contracts",
+        "implements Umpire.Messages.Contracts.IHandler`2@Umpire.Messages.Contracts<VsaApp.Features.Shop.Slices.Sell.SellCommand,VsaApp.Features.Shop.Slices.Sell.SellResponse>",
+        "expose:public:'HandleAsync(IEnvelope`1<SellCommand>)' System.Threading.Tasks.Task`1@System.Runtime Umpire.Messages.Contracts.IEnvelope`1@Umpire.Messages.Contracts Umpire.Messages.Contracts.Result`1@Umpire.Messages.Contracts VsaApp.Features.Shop.Slices.Sell.SellCommand VsaApp.Features.Shop.Slices.Sell.SellResponse",
+        "expose:public:'.ctor(IBus)' Umpire.Messages.Contracts.IBus@Umpire.Messages.Contracts",
+        "use System.Threading.CancellationToken@System.Runtime",
+        "use Umpire.Messages.Contracts.Result@Umpire.Messages.Contracts",
+        "use VsaApp.Features.Shop.Slices.Sell.Sold"
+      ]
+    },
+    {
+      "ref": "VsaApp.Features.Shop.Slices.Sell.SellResponse",
+      "paths": ["App/Features/Shop/Slices/Sell/SellResponse.cs"],
+      "tags": ["kind:class", "visibility:public", "sealed"],
+      "relations": [
+        "base System.Object@System.Runtime",
+        "implements Umpire.Messages.Contracts.IResponse@Umpire.Messages.Contracts"
+      ]
+    },
+    {
+      "ref": "VsaApp.Features.Shop.Slices.Sell.Sold",
+      "paths": ["App/Features/Shop/Slices/Sell/Sold.cs"],
+      "tags": ["kind:class", "visibility:public", "sealed", "record"],
+      "relations": [
+        "base Umpire.Vsa.Events.IntegrationEvent@Umpire.Vsa",
+        "implements System.IEquatable`1@System.Runtime<Umpire.Vsa.Events.IntegrationEvent@Umpire.Vsa>",
+        "implements System.IEquatable`1@System.Runtime<VsaApp.Features.Shop.Slices.Sell.Sold>",
+        "implements Umpire.Messages.Contracts.IEvent@Umpire.Messages.Contracts",
+        "implements Umpire.Messages.Contracts.IMessage@Umpire.Messages.Contracts",
+        "use VsaApp.Features.Shop.Slices.Sell.Sold"
+      ]
+    },
+    {
+      "ref": "VsaApp.Features.Twin.TwinModule",
+      "paths": ["App/Features/Twin/TwinModule.cs"],
+      "tags": ["kind:class", "visibility:public", "sealed"],
+      "relations": [
+        "base Umpire.Kernels.Module@Umpire.Kernels"
+      ]
+    },
+    {
+      "ref": "VsaApp.Host.FixedHost",
+      "paths": ["App/Host/FixedHost.cs"],
+      "tags": ["kind:class", "visibility:public", "sealed"],
+      "relations": [
+        "base Umpire.Kernels.AppHost@Umpire.Kernels",
+        "implements System.IDisposable@System.Runtime",
+        "expose:public:'Modules()' Umpire.Kernels.FixedModules@Umpire.Kernels",
+        "use VsaApp.Features.Notebook.NotebookModule"
+      ]
+    },
+    {
+      "ref": "VsaApp.Plugins.Clock.ClockPlugin",
+      "paths": ["App/Plugins/Clock/ClockPlugin.cs"],
+      "tags": ["kind:class", "visibility:public", "sealed"],
+      "relations": [
+        "base Umpire.Kernels.Module@Umpire.Kernels"
+      ]
+    },
+    {
+      "ref": "VsaApp.Plugins.Clock.Infrastructure.ClockSource",
+      "paths": ["App/Plugins/Clock/Infrastructure/ClockSource.cs"],
+      "tags": ["kind:class", "visibility:public", "sealed"],
+      "relations": [
+        "base System.Object@System.Runtime",
+        "expose:public:'Now' System.DateTime@System.Runtime"
+      ]
+    },
+    {
+      "ref": "VsaApp.Plugins.Tools.Infrastructure.ToolClock",
+      "paths": ["App/Plugins/Tools/Infrastructure/ToolClock.cs"],
+      "tags": ["kind:class", "visibility:public", "sealed"],
+      "relations": [
+        "base System.Object@System.Runtime",
+        "expose:public:'Now' System.DateTime@System.Runtime",
+        "expose:public:'.ctor(ClockSource)' VsaApp.Plugins.Clock.Infrastructure.ClockSource"
+      ]
+    },
+    {
+      "ref": "VsaApp.Plugins.Tools.Slices.Run.RunStep",
+      "paths": ["App/Plugins/Tools/Slices/Run/RunStep.cs"],
+      "tags": ["kind:class", "visibility:public", "sealed", "record"],
+      "relations": [
+        "base System.Object@System.Runtime",
+        "implements System.IEquatable`1@System.Runtime<VsaApp.Plugins.Tools.Slices.Run.RunStep>",
+        "use VsaApp.Plugins.Tools.Slices.Run.RunStep"
+      ]
+    },
+    {
+      "ref": "VsaApp.Plugins.Tools.ToolsPlugin",
+      "paths": ["App/Plugins/Tools/ToolsPlugin.cs"],
+      "tags": ["kind:class", "visibility:public", "sealed"],
+      "relations": [
+        "base Umpire.Kernels.Module@Umpire.Kernels"
+      ]
+    }
+  ]
+}
