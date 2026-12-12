@@ -5,16 +5,16 @@ using Operations.Domain.Shared;
 using Operations.Infrastructure;
 using Umpire.CheckModel;
 using Umpire.Messages.Contracts;
-using Umpire.Vsa.Commands;
+using Umpire.Vsa.Requests;
 
 // The check reads only State/: the definition files and the facts. It makes the block settings from .umpireconfig at
 // each run. First it deletes each facts file whose project file does not exist (the clean step).
 sealed class CheckBlockHandler(IEnumerable<ArchCheck> checks, RunOptions options)
-    : CommandHandler<CheckBlockCommand, CheckBlockResult> {
-    public override Task<Result<CheckBlockResult>> HandleAsync(IEnvelope<CheckBlockCommand> envelope) =>
+    : RequestHandler<CheckBlockRequest, CheckBlockResult> {
+    public override Task<Result<CheckBlockResult>> HandleAsync(IEnvelope<CheckBlockRequest> envelope) =>
         Task.FromResult<Result<CheckBlockResult>>(Check(envelope.Message));
 
-    CheckBlockResult Check(CheckBlockCommand command) {
+    CheckBlockResult Check(CheckBlockRequest command) {
         var block = Path.GetFullPath(command.Block);
         Report report;
         try {

@@ -25,7 +25,7 @@ public sealed class LoadAppTests {
         var definition = LoadAppHandler.Definition(new BlockTree(entry, []), [], [], new AppLoader(AppContext.BaseDirectory));
 
         Assert.That(new ResolvedDefinition(definition.Value).Parts.Select(p => p.Path),
-            Does.Contain("Kernel/Domain").And.Contain("Kernel/Commands"));
+            Does.Contain("Kernel/Domain").And.Contain("Kernel/Requests"));
     }
 
     [Test]
@@ -323,7 +323,7 @@ public sealed class LoadAppTests {
         var bin = reader.Index();
         var kernel = Repo.Path("src", "framework", "Kernel");
         var entry = bin.Entries.Single(e => Same(e.Folder, kernel) && e.Form == EntryForm.Metadata);
-        var command = new LoadAppCommand(new BlockTree(entry, []), bin, "");
+        var command = new LoadAppRequest(new BlockTree(entry, []), bin, "");
         using var services = new ServiceCollection().BuildServiceProvider();
 
         var input = (await new LoadAppHandler(new RunOptions(), new DefinitionSource()).HandleAsync(Envelope.For(command, services))).Value;

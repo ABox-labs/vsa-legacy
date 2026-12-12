@@ -1,6 +1,6 @@
 namespace Jobs.Slices.CompileJob;
 
-using Operations.Requests;
+using Operations.Commands;
 using Operations.Domain.Shared;
 
 public sealed record CompileJobReport(ReportMode Mode, IReadOnlyList<Finding> Findings, bool InModel, bool ChecksTypes)

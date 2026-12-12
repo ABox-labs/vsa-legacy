@@ -14,9 +14,9 @@ public sealed class NotesArchitectureTests : VsaArchitectureTest {
 
     [Test]
     public void A_request_binds_to_the_request_contracts_of_its_slice() {
-        var place = At<CreateNoteRequest>(Slice("Notebook", "CreateNote"));
+        var place = At<CreateNoteCommand>(Slice("Notebook", "CreateNote"));
 
-        Assert.That(place.Part, Is.EqualTo("Requests.Contracts"));
+        Assert.That(place.Part, Is.EqualTo("Commands.Contracts"));
         Assert.That(place.Values["Slice"], Is.EqualTo("CreateNote"));
     }
 

@@ -96,13 +96,13 @@ The .NET SDK reads these two properties only before its own props: from `Directo
 | Domain | `Umpire.Vsa` (`Domain/`) | Yes |
 | Contracts (`IMessage`, `Envelope`, `Result`) | `Umpire.Messages.Contracts` | Yes |
 | Handler pipeline | `Umpire.Kernels` (namespace `Umpire.Messages.Handlers`) | Yes |
-| Contracts and handlers, commands and events | `Umpire.Vsa` (`Commands/`, `Events/`) | Yes |
+| Contracts and handlers, requests and events | `Umpire.Vsa` (`Requests/`, `Events/`) | Yes |
 | Infrastructure | `Umpire.Vsa` (`Infrastructure/`) | Yes |
 | Kernel (`App`, `AppHost`, `Module`) | `Umpire.Kernels` | Yes |
 | The `.umpireconfig` reader | `Umpire.Config` (its own TOML reader, no package dependency) | Yes. `Get<T>` binds the settings with reflection on the public properties |
 | Kernel top | `Umpire.Vsa` (`VsaKernel.cs`) | Yes, without presenters. `VsaKernel` is here |
-| Contracts, requests | `Umpire.Messages.Contracts` (core) | Yes. `IRequest` declares no `Group` and no `Name`, because `netstandard2.0` has no static abstract member. A request can declare them as static members, and the converter reads them by reflection |
-| Handlers, requests | `Umpire.Vsa` (`Requests/`) | Yes |
+| Contracts, commands | `Umpire.Messages.Contracts` (core) | Yes. `ICommand` declares no `Group` and no `Name`, because `netstandard2.0` has no static abstract member. A command can declare them as static members, and the converter reads them by reflection |
+| Handlers, commands | `Umpire.Vsa` (`Commands/`) | Yes |
 | Presenters | `Umpire.Vsa` (`Presenters/`) | Yes |
 | Architecture definition | `Umpire.Architecture`, `Umpire.Check`, `Umpire.Kernels.Definition`, `Umpire.Vsa.Definition` | Only for a definition: no runtime type names them. The packages `Umpire.Definition` and `Umpire.Vsa.Definition` hold them |
 | The core: the kernel, the config reader and the messages, in one DLL | `Umpire` (`src/packages/Umpire/`) | Yes. Unity vendors this DLL, not the projects above |
@@ -111,7 +111,7 @@ The .NET SDK reads these two properties only before its own props: from `Directo
 
 ## Rules for the netstandard2.0 target
 
-The bundles `Umpire`, `Umpire.Vsa`, `Umpire.Definition`, `Umpire.Vsa.Definition` and `Umpire.Binding` and eleven framework projects target only `netstandard2.0`: Umpire.Architecture, Umpire.Check, Umpire.Components.Binding, Umpire.Config, Umpire.Kernels, Umpire.Kernels.Definition, Umpire.Messages.Contracts, Umpire.Types, Umpire.Vsa, Umpire.Vsa.Definition and Umpire.Vsa.Plugins.JsInterop.Contracts (`tests/Framework.Tests/Unity/PortableProjects.cs`). Each project file states its own target framework. They have one build for Unity, for .NET apps, for the engine and for the compiler: the engine loads the definition of an app, and a record of a `net8.0` build and of a `netstandard2.0` build have different methods (#301). A module defines a request, a command, an event or a presenter one time, and the same code works on all hosts. Only the transports (Umpire.Hosts.Web, Umpire.Vsa.Views) need ASP.NET Core. The target of each other package is in "Runtime targets" in `docs/requirements.md`.
+The bundles `Umpire`, `Umpire.Vsa`, `Umpire.Definition`, `Umpire.Vsa.Definition` and `Umpire.Binding` and eleven framework projects target only `netstandard2.0`: Umpire.Architecture, Umpire.Check, Umpire.Components.Binding, Umpire.Config, Umpire.Kernels, Umpire.Kernels.Definition, Umpire.Messages.Contracts, Umpire.Types, Umpire.Vsa, Umpire.Vsa.Definition and Umpire.Vsa.Plugins.JsInterop.Contracts (`tests/Framework.Tests/Unity/PortableProjects.cs`). Each project file states its own target framework. They have one build for Unity, for .NET apps, for the engine and for the compiler: the engine loads the definition of an app, and a record of a `net8.0` build and of a `netstandard2.0` build have different methods (#301). A module defines a command, a request, an event or a presenter one time, and the same code works on all hosts. Only the transports (Umpire.Hosts.Web, Umpire.Vsa.Views) need ASP.NET Core. The target of each other package is in "Runtime targets" in `docs/requirements.md`.
 
 - In these projects, use only APIs of `netstandard2.0` and the 8.0 `Microsoft.Extensions` packages.
 - Do not use default interface methods, `Index` or `Range`: `netstandard2.0` does not support them.
@@ -154,7 +154,7 @@ The Umpire DLLs do not reference `Microsoft.Extensions.Configuration`, `Logging`
 
 | Item | What can occur | What vsa-unity examines |
 |---|---|---|
-| A handler call with a struct type argument | The pipeline closes one handler call for each pair of message and response at run time with `MakeGenericType` (`HandleCalls`). Each event closes it over `Unit`, a struct, and an `ICommand<int>` command closes it over `int`. On an IL2CPP player, a call with a struct type argument can fail. Accepted for now | A player with an event and an `ICommand<int>` command, before a Unity release |
+| A handler call with a struct type argument | The pipeline closes one handler call for each pair of message and response at run time with `MakeGenericType` (`HandleCalls`). Each event closes it over `Unit`, a struct, and an `IRequest<int>` request closes it over `int`. On an IL2CPP player, a call with a struct type argument can fail. Accepted for now | A player with an event and an `IRequest<int>` request, before a Unity release |
 | The settings of a module | `UmpireConfigSettings` binds the settings of a module with reflection on the public setters (#388). Under IL2CPP stripping, a removed setter is skipped with no error | A player build with module settings, at the next consumer update |
 | The archive paths | The release archive has the folders `runtime/netstandard2.0/` and `definition/netstandard2.0/` (`docs/consumers.md`) | The paths that vsa-unity reads |
 

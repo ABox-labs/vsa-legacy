@@ -20,14 +20,14 @@ public sealed class AppStartTests {
     }
 
     [Test]
-    public async Task AppWithAModuleWithoutRequestHandlersStarts() {
+    public async Task AppWithAModuleWithoutCommandHandlersStarts() {
         using var app = await WebApps.OnTestServer(new ShelfModule()).Start();
 
         Assert.That(Endpoints(app).OfType<RouteEndpoint>().Select(e => e.RoutePattern.RawText), Is.EqualTo(new[] { "/api/{**name}" }));
     }
 
     [Test]
-    public async Task AppMapsOneRouteForAllRequests() {
+    public async Task AppMapsOneRouteForAllCommands() {
         using var app = await WebApps.OnTestServer(new AnswersModule()).Start();
 
         var route = Endpoints(app).OfType<RouteEndpoint>().Single();

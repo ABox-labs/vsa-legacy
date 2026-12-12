@@ -11,7 +11,6 @@ using Signals;
 using Signals.Presenters;
 using Signals.Slices.Ring;
 using Umpire.Kernels;
-using Umpire.Vsa.Commands;
 using Umpire.Vsa.Events;
 using Umpire.Vsa.Presenters;
 using Umpire.Messages.Contracts;
@@ -23,7 +22,7 @@ public sealed class ComposeTests {
         await using var scope = provider.CreateAsyncScope();
 
         var result = await scope.ServiceProvider.GetRequiredService<IBus>()
-            .Publish(new PayCostCommand(new Cost(ResourceKeys.Mana.Name, 3)), default);
+            .Publish(new PayCostRequest(new Cost(ResourceKeys.Mana.Name, 3)), default);
 
         Assert.That(result.Value, Is.EqualTo(new PayCostResult(true, 7)));
     }

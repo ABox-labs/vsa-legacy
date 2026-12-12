@@ -74,8 +74,8 @@ namespace Bus.Tests.Flow {
             var changed = await bus.Publish(new Changed());
             var feinted = await bus.Publish(new Feinted());
 
-            Assert.That(changed.Value, Is.EqualTo(2));
-            Assert.That(feinted.Value, Is.EqualTo(1));
+            Assert.That(changed.Value, Is.EqualTo(new Score(2)));
+            Assert.That(feinted.Value, Is.EqualTo(new Score(1)));
             Assert.That(bus.Lines, Is.EqualTo(new[] { "command:Changed", "feint:Feinted" }));
         }
 

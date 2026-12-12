@@ -4,12 +4,12 @@ using Build.Domain.Shared;
 using Build.Infrastructure;
 using Operations.Domain.Shared;
 using Umpire.Messages.Contracts;
-using Umpire.Vsa.Commands;
+using Umpire.Vsa.Requests;
 
-sealed class BuildAppHandler : CommandHandler<BuildAppCommand, BuildAppResult> {
+sealed class BuildAppHandler : RequestHandler<BuildAppRequest, BuildAppResult> {
     const int ShownLines = 20;
 
-    public override async Task<Result<BuildAppResult>> HandleAsync(IEnvelope<BuildAppCommand> envelope) {
+    public override async Task<Result<BuildAppResult>> HandleAsync(IEnvelope<BuildAppRequest> envelope) {
         var project = envelope.Message.Project;
         var configuration = BuildConfiguration.Of(envelope.Message.Bin);
         var build = await DotnetBuild.RunAsync(project, configuration, envelope.Cancellation);
@@ -20,7 +20,7 @@ sealed class BuildAppHandler : CommandHandler<BuildAppCommand, BuildAppResult> {
         var shown = findings.Any(f => f.Severity == FindingSeverity.Error)
             ? ""
             : "\n" + string.Join("\n", build.Lines.TakeLast(ShownLines));
-        var failed = new Finding(BuildAppCommand.Failed, FindingSeverity.Error,
+        var failed = new Finding(BuildAppRequest.Failed, FindingSeverity.Error,
             $"The build of {project} failed with exit code {build.ExitCode}.{shown}");
         return new BuildAppResult([.. findings, failed], Failed: true);
     }

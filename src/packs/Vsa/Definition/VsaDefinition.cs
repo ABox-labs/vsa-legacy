@@ -20,7 +20,7 @@ public class VsaDefinition<TKernel> : Umpire.Kernels.Definition<TKernel> where T
 
     protected override void Define(Part root, Part kernel) {
         kernel.Add<Domain>().And<Infrastructure>().And<Presenters>();
-        kernel.Add<Requests>().And<Events>().And<Commands>();
+        kernel.Add<Commands>().And<Events>().And<Requests>();
         kernel.Add<Views>();
         root.AddBlock<MessagesComponent>();
         root.Add<Host>();
@@ -33,25 +33,25 @@ public class VsaDefinition<TKernel> : Umpire.Kernels.Definition<TKernel> where T
         rules.For<Kernel>().Uses<Kernel>();
         rules.For<Domain>().Uses<Domain.Shared>();
         rules.For<Infrastructure>().Uses<Domain>();
-        rules.For<Infrastructure>().Uses<Requests>().And<Events>().And<Commands>()
+        rules.For<Infrastructure>().Uses<Commands>().And<Events>().And<Requests>()
             .And<KernelParts.Messages>().And<MessagesParts.Contracts>();
         rules.For<Contract>().Uses<MessagesParts.Contracts>();
-        rules.For<Requests>().And<Events>().And<Commands>().Under<Kernel>().Uses<MessagesParts.Contracts>();
+        rules.For<Commands>().And<Events>().And<Requests>().Under<Kernel>().Uses<MessagesParts.Contracts>();
         rules.For<Handler>().Uses<KernelParts.Messages>();
         rules.For<Presenters>().Uses<Contract>().And<MessagesParts.Contracts>()
-            .And<Requests.Contracts>(Access.Internal).And<Events.Contracts>(Access.Internal).And<Domain.Shared>(Access.Internal)
+            .And<Commands.Contracts>(Access.Internal).And<Events.Contracts>(Access.Internal).And<Domain.Shared>(Access.Internal)
             .And<Slice.Shared>(Access.Internal);
-        rules.For<Presenters>().Uses<Requests>().And<Events>().Under<Kernel>();
+        rules.For<Presenters>().Uses<Commands>().And<Events>().Under<Kernel>();
         rules.For<Contract>().Uses<Contract>().And<MessagesParts.Contracts>().And<Domain.Shared>().And<Slice.Shared>();
         rules.For<Slice.Shared>().Uses<MessagesParts.Contracts>().And<Domain.Shared>().And<Slice.Shared>();
-        rules.For<Contract>().And<Slice.Shared>().Uses<Requests>().And<Events>().And<Commands>().Under<Kernel>();
+        rules.For<Contract>().And<Slice.Shared>().Uses<Commands>().And<Events>().And<Requests>().Under<Kernel>();
         rules.For<Slice.Shared>().Uses<Contract>().Under<Plugin>();
         rules.For<Handler>()
             .Uses<Handler>().And<Contract>().And<KernelParts.Messages>().And<MessagesParts.Contracts>()
             .And<Slice.Shared>()
             .And<Domain>(Access.Internal).And<Infrastructure>(Access.Internal);
-        rules.For<Handler>().Uses<Requests>().And<Events>().And<Commands>().Under<Kernel>();
-        rules.For<Requests.Handlers>().Uses<Requests.Contracts>();
+        rules.For<Handler>().Uses<Commands>().And<Events>().And<Requests>().Under<Kernel>();
+        rules.For<Commands.Handlers>().Uses<Commands.Contracts>();
         rules.For<Hooks>().Uses<Handler>();
 
         rules.For<Plugin>().Denies<Feature>();
@@ -60,7 +60,7 @@ public class VsaDefinition<TKernel> : Umpire.Kernels.Definition<TKernel> where T
         rules.For<Feature>().Uses<Domain.Shared>().InOther<Feature>();
         rules.For<Presenters>().And<Feature>(Depth.Self).Under<Feature>().Uses<Domain.Shared>(Access.Internal).InOther<Feature>();
         rules.For<Handler>().Under<Feature>()
-            .Uses<Commands.Contracts>(Boundary.Open).And<Events.Contracts>(Boundary.Open);
+            .Uses<Requests.Contracts>(Boundary.Open).And<Events.Contracts>(Boundary.Open);
 
         rules.For<Module>(Depth.Self).Uses<Kernel>().And<MessagesComponent>().And<KernelParts.Messages>().And<UmpireLibraries>().And<Plugin>(Access.Internal);
         rules.For<Module>(Depth.Self).Denies<Plugin>(Depth.Self);
@@ -83,18 +83,18 @@ public class VsaDefinition<TKernel> : Umpire.Kernels.Definition<TKernel> where T
         KernelRules(rules);
         BusRules(rules);
 
-        rules.For<Events.Handlers>().Denies<Requests.Contracts>();
-        rules.For<Requests.Contracts>().Under<Feature>().Are(Trait.Record | Trait.Abstract);
+        rules.For<Events.Handlers>().Denies<Commands.Contracts>();
+        rules.For<Commands.Contracts>().Under<Feature>().Are(Trait.Record | Trait.Abstract);
         rules.For<Domain.Shared>().Are<Immutable>();
     }
 
     static void KernelRules(RuleBook rules) {
         rules.For<Domain>().And<Infrastructure>().And<Presenters>().And<Views>()
-            .And<Requests>().And<Events>().And<Commands>().Under<Kernel>()
+            .And<Commands>().And<Events>().And<Requests>().Under<Kernel>()
             .Denies<Domain>().And<Infrastructure>().And<Presenters>().And<Views>()
-            .And<Requests>().And<Events>().And<Commands>().Under<Kernel>();
+            .And<Commands>().And<Events>().And<Requests>().Under<Kernel>();
         rules.For<Infrastructure>().Under<Kernel>().Uses<Domain>().Under<Kernel>();
-        rules.For<Presenters>().And<Views>().Under<Kernel>().Uses<Requests>().And<Events>().Under<Kernel>();
+        rules.For<Presenters>().And<Views>().Under<Kernel>().Uses<Commands>().And<Events>().Under<Kernel>();
         rules.For<Views>().Under<Kernel>().Uses<Presenters>().Under<Kernel>();
     }
 
@@ -104,6 +104,6 @@ public class VsaDefinition<TKernel> : Umpire.Kernels.Definition<TKernel> where T
         rules.For<KernelParts.Messages>().Denies<Kernel>(Depth.Self);
         rules.For<KernelParts.Messages>()
             .Denies<Domain>().And<Infrastructure>().And<Presenters>().And<Views>()
-            .And<Requests>().And<Events>().And<Commands>().Under<Kernel>();
+            .And<Commands>().And<Events>().And<Requests>().Under<Kernel>();
     }
 }

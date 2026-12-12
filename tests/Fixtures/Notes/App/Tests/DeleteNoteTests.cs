@@ -10,7 +10,7 @@ public sealed class DeleteNoteTests : VsaUnitTest {
         var note = Note.Create(new AuthorId(Guid.NewGuid()), "Old note");
         Repository<Note, NoteId>().With(note);
 
-        var result = await Handle(new DeleteNoteRequest(note.Id.Value));
+        var result = await Handle(new DeleteNoteCommand(note.Id.Value));
 
         Assert.That(result.IsSuccess, Is.True);
         Assert.That(Repository<Note, NoteId>().Saved, Is.Empty);
@@ -19,7 +19,7 @@ public sealed class DeleteNoteTests : VsaUnitTest {
 
     [Test]
     public async Task Unknown_note_fails() {
-        var result = await Handle(new DeleteNoteRequest(Guid.NewGuid()));
+        var result = await Handle(new DeleteNoteCommand(Guid.NewGuid()));
 
         Assert.That(result.Error?.Code, Is.EqualTo("notes.not_found"));
     }

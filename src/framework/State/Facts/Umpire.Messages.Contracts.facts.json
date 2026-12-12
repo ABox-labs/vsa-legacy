@@ -176,7 +176,8 @@
       "relations": [
         "implements Umpire.Messages.Contracts.ICommand",
         "implements Umpire.Messages.Contracts.IMessage",
-        "implements Umpire.Messages.Contracts.IMessage`1"
+        "implements Umpire.Messages.Contracts.IMessage`1",
+        "use Umpire.Messages.Contracts.IResponse"
       ]
     },
     {
@@ -279,22 +280,6 @@
       "tags": ["kind:interface", "visibility:public", "abstract"],
       "relations": [
         "implements Umpire.Messages.Contracts.IMessage"
-      ]
-    },
-    {
-      "ref": "Umpire.Messages.Contracts.IRequest",
-      "paths": ["Components/Messages/Contracts/IRequest.cs"],
-      "tags": ["kind:interface", "visibility:public", "abstract"]
-    },
-    {
-      "ref": "Umpire.Messages.Contracts.IRequest`1",
-      "paths": ["Components/Messages/Contracts/IRequest.cs"],
-      "tags": ["kind:interface", "visibility:public", "abstract"],
-      "relations": [
-        "implements Umpire.Messages.Contracts.IMessage",
-        "implements Umpire.Messages.Contracts.IMessage`1",
-        "implements Umpire.Messages.Contracts.IRequest",
-        "use Umpire.Messages.Contracts.IResponse"
       ]
     },
     {

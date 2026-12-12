@@ -1,5 +1,5 @@
 using Jobs.Slices.BuildJob;
-using Operations.Requests;
+using Operations.Commands;
 using Operations.Domain.Shared;
 using Umpire.CheckModel;
 

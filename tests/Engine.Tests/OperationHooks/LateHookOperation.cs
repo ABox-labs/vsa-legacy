@@ -1,14 +1,14 @@
 namespace Probes;
 
-using Operations.Commands;
+using Operations.Requests;
 using Operations.Domain.Shared;
 using Umpire.Messages.Contracts;
 using Umpire.Messages.Handlers;
-using Umpire.Vsa.Commands;
+using Umpire.Vsa.Requests;
 
 public sealed record LateHookOperation : JobOperation<int>;
 
-public sealed class LateHookOperationHandler : CommandHandler<LateHookOperation, int> {
+public sealed class LateHookOperationHandler : RequestHandler<LateHookOperation, int> {
     public override Task<Result<int>> HandleAsync(IEnvelope<LateHookOperation> envelope) => Task.FromResult<Result<int>>(1);
 }
 

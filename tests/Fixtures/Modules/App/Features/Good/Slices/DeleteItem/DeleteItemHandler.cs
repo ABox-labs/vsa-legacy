@@ -1,9 +1,9 @@
 namespace Good.Slices.DeleteItem;
 
 using Umpire.Messages.Contracts;
-using Umpire.Vsa.Requests;
+using Umpire.Vsa.Commands;
 
-sealed class DeleteItemHandler : RequestHandler<DeleteItemRequest, DeleteItemResponse> {
-    public override Task<Result<DeleteItemResponse>> HandleAsync(IEnvelope<DeleteItemRequest> envelope) =>
+sealed class DeleteItemHandler : CommandHandler<DeleteItemCommand, DeleteItemResponse> {
+    public override Task<Result<DeleteItemResponse>> HandleAsync(IEnvelope<DeleteItemCommand> envelope) =>
         Task.FromResult<Result<DeleteItemResponse>>(new DeleteItemResponse(envelope.Message.Id));
 }

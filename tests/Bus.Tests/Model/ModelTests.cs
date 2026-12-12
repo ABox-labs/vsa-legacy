@@ -51,19 +51,16 @@ namespace Bus.Tests.Model {
         }
 
         [Test]
-        public async Task M3_a_command_and_a_request_have_a_response_and_an_event_is_a_message_with_no_response() {
+        public async Task M3_a_command_has_a_response_and_an_event_is_a_message_with_no_response() {
             await using var bus = TestBus.Start(new M3Module());
 
-            Result<int> added = await bus.Publish(new Added(2));
             Result<Answer> asked = await bus.Publish(new Asked("two"));
             Result rang = await bus.Publish(new Rang());
 
-            Assert.That(typeof(IMessage<int>).IsAssignableFrom(typeof(Added)), Is.True);
             Assert.That(typeof(IMessage<Answer>).IsAssignableFrom(typeof(Asked)), Is.True);
             Assert.That(asked.Value, Is.EqualTo(new Answer("two")));
             Assert.That(typeof(IMessage).IsAssignableFrom(typeof(Rang)), Is.True);
             Assert.That(typeof(Rang).GetInterfaces().Where(i => i.IsGenericType && i.GetGenericTypeDefinition() == typeof(IMessage<>)), Is.Empty);
-            Assert.That(added.Value, Is.EqualTo(3));
             Assert.That(rang.IsSuccess, Is.True);
         }
 

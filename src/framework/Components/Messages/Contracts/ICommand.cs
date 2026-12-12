@@ -2,4 +2,4 @@ namespace Umpire.Messages.Contracts;
 
 public interface ICommand;
 
-public interface ICommand<TResult> : ICommand, IMessage<TResult>;
+public interface ICommand<TResponse> : ICommand, IMessage<TResponse> where TResponse : IResponse;

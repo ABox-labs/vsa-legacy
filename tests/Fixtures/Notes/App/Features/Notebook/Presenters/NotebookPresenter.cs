@@ -19,10 +19,10 @@ public sealed class NotebookPresenter(IBus bus)
     public Task LoadAsync() => Run(Load, Refresh);
 
     public Task CreateAsync(string title) => Run(Create, async () =>
-        (await Bus.Publish(new CreateNoteRequest(SampleAuthor, title))).Error);
+        (await Bus.Publish(new CreateNoteCommand(SampleAuthor, title))).Error);
 
     public Task DeleteAsync(Guid id) => Run(Delete, async () =>
-        (await Bus.Publish(new DeleteNoteRequest(id))).Error);
+        (await Bus.Publish(new DeleteNoteCommand(id))).Error);
 
     public Task<Result> HandleAsync(IEnvelope<NoteCreated> envelope) {
         var created = envelope.Message;
@@ -36,7 +36,7 @@ public sealed class NotebookPresenter(IBus bus)
     }
 
     async Task<Error?> Refresh() {
-        var listed = await Bus.Publish(new ListNotesRequest());
+        var listed = await Bus.Publish(new ListNotesCommand());
         if (listed.IsSuccess) {
             Notes = [.. listed.Value.Notes.Select(NoteItem.From)];
         }

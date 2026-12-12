@@ -1,6 +1,6 @@
 # Scaffolding: the umpire tool
 
-The `umpire` tool (package `Umpire.Cli`) writes new apps, modules, plugin modules, requests and commands from templates. The templates are one compilable app in this repository, so `Umpire.slnx` builds them as normal code (`dotnet run solution.cs` makes `Umpire.slnx`). The tool and the Umpire packages have one version. The rule engine checks it on each build (`UMP030401`), `umpire doctor` runs the same check, and `umpire update` moves all to the latest version.
+The `umpire` tool (package `Umpire.Cli`) writes new apps, modules, plugin modules, commands and requests from templates. The templates are one compilable app in this repository, so `Umpire.slnx` builds them as normal code (`dotnet run solution.cs` makes `Umpire.slnx`). The tool and the Umpire packages have one version. The rule engine checks it on each build (`UMP030401`), `umpire doctor` runs the same check, and `umpire update` moves all to the latest version.
 
 To make a first app and fix a first rule error, see [getting-started.md](getting-started.md).
 
@@ -10,10 +10,10 @@ To make a first app and fix a first rule error, see [getting-started.md](getting
 |---|---|---|
 | `new app <Name>` | The root project `<Name>.csproj`, `App/` (`Program.cs`, `<Name>App.cs`, `Features/`, `Plugins/`, `Tests/`), `Views/`, then the setup files of `init` | None |
 | `init [--source <feed>] [--check true]` | Each missing setup file | Each setup file that has no Umpire setup: it adds the missing entry, element or line. See "Setup tasks" |
-| `add module <Name>` | Module root, published domain, status request, presenter, page, unit test | None |
-| `add request <Name> -m <Module>` | Request, response, handler | None |
-| `add command <Name> -m <Module>` | Command, result, handler | None |
-| `add plugin <Name>` | Plugin root (inherits `Module`), `Commands/` with the base command `<Name>Step<TResult>` | None |
+| `add module <Name>` | Module root, published domain, status command, presenter, page, unit test | None |
+| `add command <Name> -m <Module>` | Command, response, handler | None |
+| `add request <Name> -m <Module>` | Request, result, handler | None |
+| `add plugin <Name>` | Plugin root (inherits `Module`), `Requests/` with the base request `<Name>Step<TResult>` | None |
 | `add pack <Name>` | In `App/Packs/<Name>/`: the kernel project `Kernel/` (`<Name>Kernel`) and the definition project `Definition/` (`<Name>Definition`). See `pack-variants.md` | None |
 | `test [-c <configuration>]` | None | None. It runs `dotnet run --project` for each project of the app whose name ends with `.Tests`, so it needs no `test` entry in `global.json` |
 | `check [-c <Debug\|Release>] [--mode <Warn\|Error>]` | None | None. It builds the app, and the check of the build runs the rule engine of the app. See "The check of an app" |
@@ -24,18 +24,18 @@ Rules for all commands:
 
 - A name is a PascalCase C# identifier. Names that start with `VSA` are forbidden. These names are also forbidden, because they break the build: `App`, `Views`, `Pages`, `Home`, `Features`, `Plugins`, `Pack`, `Packs`, `System`, `Microsoft`.
 - A name cannot contain a template name (`SampleApp`, `SampleModule`, `SampleAction`, `SampleChange`, `SamplePlugin`, `SamplePack`).
-- A request name cannot end with `Request`, `Response` or `Handler`. A command name cannot end with `Command`, `Result` or `Handler`.
-- `add request -m` and `add command -m` use the module name as its folder has it, so `-m billing` gives `Billing`.
+- A command name cannot end with `Command`, `Response` or `Handler`. A request name cannot end with `Request`, `Result` or `Handler`.
+- `add command -m` and `add request -m` use the module name as its folder has it, so `-m billing` gives `Billing`.
 - An option that takes one value stops the command if you give it two times, for example `-m A -m B`.
 - Each command writes only new files, except `init` and `update`. `init` adds the missing setup to existing files, and `update` changes only the Umpire versions.
 - Each command writes all files or no files, except `init` and `update`. If one file exists, the command stops and writes nothing. For `new app`, this includes each setup file of `init`, also a file that already has the full setup.
-- `add request` and `add command` stop if the module does not exist.
+- `add command` and `add request` stop if the module does not exist.
 - `add module` stops if `App/Plugins/<Name>/` exists, and `add plugin` stops if `App/Features/<Name>/` exists: the two would have the same module name.
 - `add pack` stops if `App/Packs/<Name>/` exists.
 - `new app` writes a `nuget.config` that gets the Umpire packages from GitHub Packages, with no token: the token is in the user NuGet config (see "Feed access" in `docs/consumers.md`). Each `--source` replaces that feed, for example a local folder.
 - `new app` writes a `Directory.Build.props` with `UseArtifactsOutput` and `ArtifactsPath`, so all build output goes to `artifacts/` in the app folder. No `bin/` or `obj/` folder is next to the code. A folder whose name ends with `~` is not source: the rule engine and `umpire init` do not read it. To use another folder, change `ArtifactsPath`.
 - `new app` writes a `.gitignore` for the build folders and the local files (`artifacts/`, `bin/`, `obj/`, `TestResults/`, `*.user`, `.vs/`).
-- The app has one root project. A module, a request, a command and a plugin add only source files, and the root project compiles them.
+- The app has one root project. A module, a command, a request and a plugin add only source files, and the root project compiles them.
 
 ## The tool is an app
 
@@ -44,22 +44,22 @@ The tool is a VSA app with a console host, in `src/tooling/`. `App/Program.cs` i
 | Part | Type | Job |
 |---|---|---|
 | App class | `UmpireTool : App<VsaKernel>` | The lifecycle. The tests run it on a `LocalHost` |
-| Host | `ToolHost : ConsoleHost` (`App/Host/`) | Converts the command line into the request of one command |
-| Commands | `ToolCommands` (`App/Host/`) | The forms of the requests, the selection, and the values of the command line |
-| Plugin | `App/Plugins/Commands/` | `IToolRequest<TSelf>`, `IChildProcessRequest`, `ToolResponse`, `ToolHandler<,>`, `CommandForm`, `CommandOption`, `CommandInput`, `UmpireException`, `Dotnet`, `ChildProcess` |
+| Host | `ToolHost : ConsoleHost` (`App/Host/`) | Converts the command line into the `ICommand` of one tool command |
+| Commands | `ToolCommands` (`App/Host/`) | The forms of the commands, the selection, and the values of the command line |
+| Plugin | `App/Plugins/Commands/` | `IToolCommand<TSelf>`, `IChildProcessCommand`, `ToolResponse`, `ToolHandler<,>`, `CommandForm`, `CommandOption`, `CommandInput`, `UmpireException`, `Dotnet`, `ChildProcess` |
 | Modules | `App/Features/` | `Tool` (help, version), `Scaffold` (new app, init, add), `Checks` (test, check), `Versions` (doctor, update) |
 
 ```mermaid
 flowchart LR
     A[Command line] --> H[ToolHost]
     H -->|form| V[Values: the name and the options of the form]
-    V -->|serializer| R[Request]
+    V -->|serializer| R[Command]
     R --> X[Bus and handler]
 ```
 
-Each request declares its `CommandForm` (the words, the summary, the place in the usage, the name and the options). `ToolCommands` selects the form and parses the line with `CommandInput`: the name goes in the value `name`, and each option goes in a value with its long name (`--configuration` gives `Configuration`, `--dry-run` gives `DryRun`; an option with only a short name uses that name; an option with `Many` gives a list). The serializer binds the values to the parameters of the request, so a parameter has the long name of its option. An error of the line gives an error result. A form selects the command line that starts with its words. The form of `version` selects only `--version`. A command line that no form selects goes to `help`, and `help` gives the error with the usage. The base handler `ToolHandler<,>` changes an `UmpireException` into the error `umpire: <message>` with exit code 1. Another exception gives `umpire: ` and the full exception text, with exit code 1. An error of the command line (for example no name) gives the same form. The tool uses no module settings (no settings provider).
+Each command declares its `CommandForm` (the words, the summary, the place in the usage, the name and the options). `ToolCommands` selects the form and parses the line with `CommandInput`: the name goes in the value `name`, and each option goes in a value with its long name (`--configuration` gives `Configuration`, `--dry-run` gives `DryRun`; an option with only a short name uses that name; an option with `Many` gives a list). The serializer binds the values to the parameters of the command, so a parameter has the long name of its option. An error of the line gives an error result. A form selects the command line that starts with its words. The form of `version` selects only `--version`. A command line that no form selects goes to `help`, and `help` gives the error with the usage. The base handler `ToolHandler<,>` changes an `UmpireException` into the error `umpire: <message>` with exit code 1. Another exception gives `umpire: ` and the full exception text, with exit code 1. An error of the command line (for example no name) gives the same form. The tool uses no module settings (no settings provider).
 
-After Ctrl+C or SIGTERM, `umpire test` and `umpire check` give the exit code of their child process (`IChildProcessRequest`, `ConsoleHost.CancelsOnSignal`). The signal cancels the operation. The tool sends SIGTERM to the child (not on Windows, where Ctrl+C reaches the child directly), waits for it up to 10 seconds (`Dotnet.StopTime`), then kills the child and its process tree. After a signal, the tool starts no new child. If `umpire test` stops before its last test project, it gives the exit code of the last child, or 130 if that code is 0. Each other console app keeps exit code 0 after a signal.
+After Ctrl+C or SIGTERM, `umpire test` and `umpire check` give the exit code of their child process (`IChildProcessCommand`, `ConsoleHost.CancelsOnSignal`). The signal cancels the operation. The tool sends SIGTERM to the child (not on Windows, where Ctrl+C reaches the child directly), waits for it up to 10 seconds (`Dotnet.StopTime`), then kills the child and its process tree. After a signal, the tool starts no new child. If `umpire test` stops before its last test project, it gives the exit code of the last child, or 130 if that code is 0. Each other console app keeps exit code 0 after a signal.
 
 ## The check of an app
 
@@ -74,13 +74,13 @@ If the app has no `Umpire.Engine`, or the engine stops, the build gives the erro
 
 ## Add a command
 
-Each command of the tool is one slice in a feature module of `src/tooling/App/Features/`. The help text comes from the forms of the requests.
+Each command of the tool is one slice in a feature module of `src/tooling/App/Features/`. The help text comes from the forms of the commands.
 
 | File | Content |
 |---|---|
-| `<Name>Request.cs` | `sealed record <Name>Request(...) : IRequest<<Name>Response>, IToolRequest<<Name>Request>`, with `static CommandForm Form`. Each parameter has the long name of its option (`Name` for the name). Add `IChildProcessRequest` if the command runs a child process |
+| `<Name>Command.cs` | `sealed record <Name>Command(...) : ICommand<<Name>Response>, IToolCommand<<Name>Command>`, with `static CommandForm Form`. Each parameter has the long name of its option (`Name` for the name). Add `IChildProcessCommand` if the command runs a child process |
 | `<Name>Response.cs` | `sealed record <Name>Response(int ExitCode) : ToolResponse(ExitCode)` |
-| `<Name>Handler.cs` | `sealed class <Name>Handler : ToolHandler<<Name>Request, <Name>Response>`, with `Run(request, ct)` |
+| `<Name>Handler.cs` | `sealed class <Name>Handler : ToolHandler<<Name>Command, <Name>Response>`, with `Run(request, ct)` |
 
 To add a command:
 
@@ -88,7 +88,7 @@ To add a command:
 2. In `From`, read the input with `call.Input(Form)`, then `input.Name`, `input.Value(option)` or `input.All(option)`.
 3. In the handler, for an error for the user, throw `UmpireException`. The tool shows the message and stops with exit code 1. A command in an app finds the app folder with `RootProject.AppOfCurrentFolder()`.
 4. A new module goes in `ToolModules.All()` (`App/Host/`).
-5. Add a test in `tests/Cli`. `CommandTests` makes sure that each request has a form with its own words and its own place. `ToolAppTests` makes sure that the host selects the request of each command line.
+5. Add a test in `tests/Cli`. `CommandTests` makes sure that each command has a form with its own words and its own place. `ToolAppTests` makes sure that the host selects the command of each command line.
 
 A command in an app checks the input in this order: the name, then the app folder, then the required options. The add commands share `AddFiles`, with one `AddKind` value for each kind. `AddFiles.Run` makes the template names in one place. An `AddKind` with a `Folder` is a module kind or a pack: `AddKind.EnsureFree` stops on the app name, a base name, its own folder and the folder of each other module kind. An `AddKind` with no `Folder` is a slice kind: it takes `-m <Module>`.
 
@@ -108,12 +108,12 @@ src/tooling/Templates/
 ├─ App/Program.cs, App/SampleAppApp.cs            new app (SampleAppApp.cs becomes <Name>App.cs)
 ├─ App/Features/SampleModule/**                   add module
 │  ├─ Domain/Shared/SampleModuleKey.cs             add module (the published domain)
-│  ├─ Slices/GetStatus/**                          add module (the status request)
-│  ├─ Slices/SampleAction/**                       add request
-│  └─ Slices/SampleChange/**                       add command
+│  ├─ Slices/GetStatus/**                          add module (the status command)
+│  ├─ Slices/SampleAction/**                       add command
+│  └─ Slices/SampleChange/**                       add request
 ├─ App/Features/.gitkeep                          new app (keeps the empty Features/ folder)
 ├─ App/Packs/SamplePack/**                        add pack (the Kernel and Definition projects)
-├─ App/Plugins/SamplePlugin/**                    add plugin (module class, Commands/SamplePluginStep.cs)
+├─ App/Plugins/SamplePlugin/**                    add plugin (module class, Requests/SamplePluginStep.cs)
 ├─ App/Plugins/.gitkeep                           new app (keeps the empty Plugins/ folder)
 ├─ App/Tests/App.Tests.csproj                     new app
 ├─ App/Tests/SampleModuleStatusTests.cs           add module
@@ -125,8 +125,8 @@ The path of a template file gives its command. The tool uses the first rule that
 
 | Rule | Path | Command | Replaced names |
 |---|---|---|---|
-| 1 | Contains `SampleAction` | `add request` | `SampleAction`, `SampleModule` |
-| 2 | Contains `SampleChange` | `add command` | `SampleChange`, `SampleModule` |
+| 1 | Contains `SampleAction` | `add command` | `SampleAction`, `SampleModule` |
+| 2 | Contains `SampleChange` | `add request` | `SampleChange`, `SampleModule` |
 | 3 | Contains `SamplePlugin` | `add plugin` | `SamplePlugin` |
 | 4 | Contains `SamplePack` | `add pack` | `SamplePack` |
 | 5 | Under `App/Features/SampleModule/`, or file name contains `SampleModule` | `add module` | `SampleModule` |

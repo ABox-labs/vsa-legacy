@@ -54,7 +54,7 @@ namespace Bus.Tests.Registration {
         }
 
         [Test]
-        public async Task R4_with_no_default_pipeline_a_command_with_only_reactions_gives_the_no_responder_text() {
+        public async Task R4_with_no_default_pipeline_a_message_with_a_response_and_only_reactions_gives_the_no_responder_text() {
             await using var bus = TestBus.Start([new G6EmptyModule()], services => services.WithoutDefaultPipeline());
 
             var result = await bus.Publish(new Taxed());

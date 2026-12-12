@@ -1,6 +1,6 @@
 # Getting started
 
-This guide makes a new app, adds a module and a request, and builds it. Then it plants one rule error, reads the finding of the rule engine, and fixes it. Each step has one command or one file edit, and the output that you get.
+This guide makes a new app, adds a module and a command, and builds it. Then it plants one rule error, reads the finding of the rule engine, and fixes it. Each step has one command or one file edit, and the output that you get.
 
 ```mermaid
 flowchart LR
@@ -139,7 +139,7 @@ The first build can take some minutes. The next builds take a few seconds.
 
 The build can also show .NET warnings, for example `IDE0005` (an unused `using`) or `CA1812` (a class that the code does not make). The compiler gives them, not the rule engine. They do not fail the build.
 
-## Add a module and a request
+## Add a module and a command
 
 1. Add the module `Billing`:
 
@@ -147,10 +147,10 @@ The build can also show .NET warnings, for example `IDE0005` (an unused `using`)
    dotnet tool exec Umpire.Cli@<version> -y -- add module Billing
    ```
 
-2. Add the request `CreateInvoice` to the module:
+2. Add the command `CreateInvoice` to the module:
 
    ```bash
-   dotnet tool exec Umpire.Cli@<version> -y -- add request CreateInvoice -m Billing
+   dotnet tool exec Umpire.Cli@<version> -y -- add command CreateInvoice -m Billing
    ```
 
 3. Build again. The engine gives `0 errors`.
@@ -163,13 +163,13 @@ App/Features/Billing/
 ├─ Domain/Shared/BillingKey.cs        published domain: other modules read it
 ├─ Presenters/BillingPresenter.cs
 └─ Slices/
-   ├─ GetStatus/                      a status request: request, response, handler
-   └─ CreateInvoice/                  CreateInvoiceRequest.cs, CreateInvoiceResponse.cs, CreateInvoiceHandler.cs
+   ├─ GetStatus/                      a status command: command, response, handler
+   └─ CreateInvoice/                  CreateInvoiceCommand.cs, CreateInvoiceResponse.cs, CreateInvoiceHandler.cs
 Views/Pages/BillingPage.razor     the page of the module, at /billing
-App/Tests/BillingStatusTests.cs       a unit test of the status request
+App/Tests/BillingStatusTests.cs       a unit test of the status command
 ```
 
-Each slice is one folder with its request, its response and its handler. A slice uses only its own types and `Slices/Shared/`. The tool writes only new files: it never writes over a file.
+Each slice is one folder with its command, its response and its handler. A slice uses only its own types and `Slices/Shared/`. The tool writes only new files: it never writes over a file.
 
 ## Plant and fix a rule error
 

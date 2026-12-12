@@ -26,7 +26,7 @@ public sealed class HeadlessCompositionTests {
 
         var error = Assert.Throws<InvalidOperationException>(() => app.Build());
 
-        Assert.That(error.Message, Does.StartWith("Echo.Slices.Echo.EchoCommand has two nearest responders:"));
+        Assert.That(error.Message, Does.StartWith("Echo.Slices.Echo.EchoRequest has two nearest responders:"));
     }
 
     [Test]
@@ -36,7 +36,7 @@ public sealed class HeadlessCompositionTests {
         var id = Guid.NewGuid();
 
         var response = await scope.ServiceProvider.GetRequiredService<IBus>()
-            .Publish(new GetItemRequest(id, 2, false));
+            .Publish(new GetItemCommand(id, 2, false));
 
         Assert.That(response.Value, Is.EqualTo(new GetItemResponse(id, 2, false)));
     }
@@ -47,7 +47,7 @@ public sealed class HeadlessCompositionTests {
         await using var scope = host.Services.CreateAsyncScope();
         var requests = scope.ServiceProvider.GetRequiredService<IBus>();
 
-        var result = await requests.Publish(new AnswerRequest("answers.not_found"));
+        var result = await requests.Publish(new AnswerCommand("answers.not_found"));
 
         Assert.That(result.IsSuccess, Is.False);
         Assert.That(result.Error, Is.EqualTo(new Error("answers.not_found", "The test error.")));
@@ -60,10 +60,10 @@ public sealed class HeadlessCompositionTests {
         await using var scope = host.Services.CreateAsyncScope();
         var requests = scope.ServiceProvider.GetRequiredService<IBus>();
 
-        var result = await requests.Publish(new ListAllRequest());
+        var result = await requests.Publish(new ListAllCommand());
 
         Assert.That(result.Error?.Code, Is.EqualTo("message.no_handler"));
-        Assert.That(result.Error?.Message, Does.StartWith("Answers.Slices.ListAll.ListAllRequest has no handler"));
+        Assert.That(result.Error?.Message, Does.StartWith("Answers.Slices.ListAll.ListAllCommand has no handler"));
     }
 
     static TestApp App(params Module[] modules) => new(modules);

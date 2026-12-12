@@ -60,17 +60,41 @@
       ]
     },
     {
+      "ref": "Umpire.Cli.Features.Checks.Slices.Check.CheckCommand",
+      "paths": ["App/Features/Checks/Slices/Check/CheckCommand.cs"],
+      "tags": ["kind:class", "visibility:internal", "sealed", "record"],
+      "relations": [
+        "base System.Object@System.Runtime",
+        "implements System.IEquatable`1@System.Runtime<Umpire.Cli.Features.Checks.Slices.Check.CheckCommand>",
+        "implements Umpire.Cli.Plugins.Commands.Commands.IChildProcessCommand`1<Umpire.Cli.Features.Checks.Slices.Check.CheckResponse>",
+        "implements Umpire.Cli.Plugins.Commands.Commands.IToolCommand`2<Umpire.Cli.Features.Checks.Slices.Check.CheckCommand,Umpire.Cli.Features.Checks.Slices.Check.CheckResponse>",
+        "implements Umpire.Messages.Contracts.ICommand@Umpire.Messages.Contracts",
+        "implements Umpire.Messages.Contracts.ICommand`1@Umpire.Messages.Contracts<Umpire.Cli.Features.Checks.Slices.Check.CheckResponse>",
+        "implements Umpire.Messages.Contracts.IMessage@Umpire.Messages.Contracts",
+        "implements Umpire.Messages.Contracts.IMessage`1@Umpire.Messages.Contracts<Umpire.Cli.Features.Checks.Slices.Check.CheckResponse>",
+        "expose:public:'.ctor(String,String)' System.String@System.Runtime",
+        "expose:public:'Configuration' System.String@System.Runtime",
+        "expose:public:'Mode' System.String@System.Runtime",
+        "expose:public:'Form' Umpire.Cli.Plugins.Commands.Domain.Shared.CommandForm",
+        "expose:public:'ConfigurationOption' Umpire.Cli.Plugins.Commands.Domain.Shared.CommandOption",
+        "expose:public:'ModeOption' Umpire.Cli.Plugins.Commands.Domain.Shared.CommandOption",
+        "use System.Collections.Generic.IReadOnlyList`1@System.Runtime",
+        "use Umpire.Cli.Features.Checks.Slices.Check.CheckCommand",
+        "use Umpire.Cli.Features.Checks.Slices.Check.CheckResponse"
+      ]
+    },
+    {
       "ref": "Umpire.Cli.Features.Checks.Slices.Check.CheckHandler",
       "paths": ["App/Features/Checks/Slices/Check/CheckHandler.cs"],
       "tags": ["kind:class", "visibility:internal", "sealed"],
       "relations": [
-        "base Umpire.Cli.Plugins.Commands.Requests.ToolHandler`2<Umpire.Cli.Features.Checks.Slices.Check.CheckRequest,Umpire.Cli.Features.Checks.Slices.Check.CheckResponse>",
+        "base Umpire.Cli.Plugins.Commands.Commands.ToolHandler`2<Umpire.Cli.Features.Checks.Slices.Check.CheckCommand,Umpire.Cli.Features.Checks.Slices.Check.CheckResponse>",
         "implements Umpire.Messages.Contracts.IBehaviour@Umpire.Messages.Contracts",
         "implements Umpire.Messages.Contracts.IHandler@Umpire.Messages.Contracts",
-        "implements Umpire.Messages.Contracts.IHandler`2@Umpire.Messages.Contracts<Umpire.Cli.Features.Checks.Slices.Check.CheckRequest,Umpire.Cli.Features.Checks.Slices.Check.CheckResponse>",
-        "expose:internal:'BuildArguments(String,CheckRequest)' System.Collections.Generic.IReadOnlyList`1@System.Runtime System.String@System.Runtime Umpire.Cli.Features.Checks.Slices.Check.CheckRequest",
+        "implements Umpire.Messages.Contracts.IHandler`2@Umpire.Messages.Contracts<Umpire.Cli.Features.Checks.Slices.Check.CheckCommand,Umpire.Cli.Features.Checks.Slices.Check.CheckResponse>",
+        "expose:internal:'BuildArguments(String,CheckCommand)' System.Collections.Generic.IReadOnlyList`1@System.Runtime System.String@System.Runtime Umpire.Cli.Features.Checks.Slices.Check.CheckCommand",
         "expose:internal:'configurations' System.String@System.Runtime",
-        "expose:public:'Run(CheckRequest,CancellationToken)' System.Threading.CancellationToken@System.Runtime System.Threading.Tasks.Task`1@System.Runtime Umpire.Cli.Features.Checks.Slices.Check.CheckRequest Umpire.Cli.Features.Checks.Slices.Check.CheckResponse",
+        "expose:public:'Run(CheckCommand,CancellationToken)' System.Threading.CancellationToken@System.Runtime System.Threading.Tasks.Task`1@System.Runtime Umpire.Cli.Features.Checks.Slices.Check.CheckCommand Umpire.Cli.Features.Checks.Slices.Check.CheckResponse",
         "use System.Console@System.Console",
         "use System.IO.Path@System.Runtime",
         "use System.Int32@System.Runtime",
@@ -83,37 +107,13 @@
       ]
     },
     {
-      "ref": "Umpire.Cli.Features.Checks.Slices.Check.CheckRequest",
-      "paths": ["App/Features/Checks/Slices/Check/CheckRequest.cs"],
-      "tags": ["kind:class", "visibility:internal", "sealed", "record"],
-      "relations": [
-        "base System.Object@System.Runtime",
-        "implements System.IEquatable`1@System.Runtime<Umpire.Cli.Features.Checks.Slices.Check.CheckRequest>",
-        "implements Umpire.Cli.Plugins.Commands.Requests.IChildProcessRequest`1<Umpire.Cli.Features.Checks.Slices.Check.CheckResponse>",
-        "implements Umpire.Cli.Plugins.Commands.Requests.IToolRequest`2<Umpire.Cli.Features.Checks.Slices.Check.CheckRequest,Umpire.Cli.Features.Checks.Slices.Check.CheckResponse>",
-        "implements Umpire.Messages.Contracts.IMessage@Umpire.Messages.Contracts",
-        "implements Umpire.Messages.Contracts.IMessage`1@Umpire.Messages.Contracts<Umpire.Cli.Features.Checks.Slices.Check.CheckResponse>",
-        "implements Umpire.Messages.Contracts.IRequest@Umpire.Messages.Contracts",
-        "implements Umpire.Messages.Contracts.IRequest`1@Umpire.Messages.Contracts<Umpire.Cli.Features.Checks.Slices.Check.CheckResponse>",
-        "expose:public:'.ctor(String,String)' System.String@System.Runtime",
-        "expose:public:'Configuration' System.String@System.Runtime",
-        "expose:public:'Mode' System.String@System.Runtime",
-        "expose:public:'Form' Umpire.Cli.Plugins.Commands.Domain.Shared.CommandForm",
-        "expose:public:'ConfigurationOption' Umpire.Cli.Plugins.Commands.Domain.Shared.CommandOption",
-        "expose:public:'ModeOption' Umpire.Cli.Plugins.Commands.Domain.Shared.CommandOption",
-        "use System.Collections.Generic.IReadOnlyList`1@System.Runtime",
-        "use Umpire.Cli.Features.Checks.Slices.Check.CheckRequest",
-        "use Umpire.Cli.Features.Checks.Slices.Check.CheckResponse"
-      ]
-    },
-    {
       "ref": "Umpire.Cli.Features.Checks.Slices.Check.CheckResponse",
       "paths": ["App/Features/Checks/Slices/Check/CheckResponse.cs"],
       "tags": ["kind:class", "visibility:internal", "sealed", "record"],
       "relations": [
-        "base Umpire.Cli.Plugins.Commands.Requests.ToolResponse",
+        "base Umpire.Cli.Plugins.Commands.Commands.ToolResponse",
         "implements System.IEquatable`1@System.Runtime<Umpire.Cli.Features.Checks.Slices.Check.CheckResponse>",
-        "implements System.IEquatable`1@System.Runtime<Umpire.Cli.Plugins.Commands.Requests.ToolResponse>",
+        "implements System.IEquatable`1@System.Runtime<Umpire.Cli.Plugins.Commands.Commands.ToolResponse>",
         "implements Umpire.Messages.Contracts.IExitCode@Umpire.Messages.Contracts",
         "implements Umpire.Messages.Contracts.IResponse@Umpire.Messages.Contracts",
         "expose:public:'.ctor(Int32)' System.Int32@System.Runtime",
@@ -121,18 +121,40 @@
       ]
     },
     {
+      "ref": "Umpire.Cli.Features.Checks.Slices.Test.TestCommand",
+      "paths": ["App/Features/Checks/Slices/Test/TestCommand.cs"],
+      "tags": ["kind:class", "visibility:internal", "sealed", "record"],
+      "relations": [
+        "base System.Object@System.Runtime",
+        "implements System.IEquatable`1@System.Runtime<Umpire.Cli.Features.Checks.Slices.Test.TestCommand>",
+        "implements Umpire.Cli.Plugins.Commands.Commands.IChildProcessCommand`1<Umpire.Cli.Features.Checks.Slices.Test.TestResponse>",
+        "implements Umpire.Cli.Plugins.Commands.Commands.IToolCommand`2<Umpire.Cli.Features.Checks.Slices.Test.TestCommand,Umpire.Cli.Features.Checks.Slices.Test.TestResponse>",
+        "implements Umpire.Messages.Contracts.ICommand@Umpire.Messages.Contracts",
+        "implements Umpire.Messages.Contracts.ICommand`1@Umpire.Messages.Contracts<Umpire.Cli.Features.Checks.Slices.Test.TestResponse>",
+        "implements Umpire.Messages.Contracts.IMessage@Umpire.Messages.Contracts",
+        "implements Umpire.Messages.Contracts.IMessage`1@Umpire.Messages.Contracts<Umpire.Cli.Features.Checks.Slices.Test.TestResponse>",
+        "expose:public:'.ctor(String)' System.String@System.Runtime",
+        "expose:public:'Configuration' System.String@System.Runtime",
+        "expose:public:'Form' Umpire.Cli.Plugins.Commands.Domain.Shared.CommandForm",
+        "expose:public:'ConfigurationOption' Umpire.Cli.Plugins.Commands.Domain.Shared.CommandOption",
+        "use System.Collections.Generic.IReadOnlyList`1@System.Runtime",
+        "use Umpire.Cli.Features.Checks.Slices.Test.TestCommand",
+        "use Umpire.Cli.Features.Checks.Slices.Test.TestResponse"
+      ]
+    },
+    {
       "ref": "Umpire.Cli.Features.Checks.Slices.Test.TestHandler",
       "paths": ["App/Features/Checks/Slices/Test/TestHandler.cs"],
       "tags": ["kind:class", "visibility:internal", "sealed"],
       "relations": [
-        "base Umpire.Cli.Plugins.Commands.Requests.ToolHandler`2<Umpire.Cli.Features.Checks.Slices.Test.TestRequest,Umpire.Cli.Features.Checks.Slices.Test.TestResponse>",
+        "base Umpire.Cli.Plugins.Commands.Commands.ToolHandler`2<Umpire.Cli.Features.Checks.Slices.Test.TestCommand,Umpire.Cli.Features.Checks.Slices.Test.TestResponse>",
         "implements Umpire.Messages.Contracts.IBehaviour@Umpire.Messages.Contracts",
         "implements Umpire.Messages.Contracts.IHandler@Umpire.Messages.Contracts",
-        "implements Umpire.Messages.Contracts.IHandler`2@Umpire.Messages.Contracts<Umpire.Cli.Features.Checks.Slices.Test.TestRequest,Umpire.Cli.Features.Checks.Slices.Test.TestResponse>",
+        "implements Umpire.Messages.Contracts.IHandler`2@Umpire.Messages.Contracts<Umpire.Cli.Features.Checks.Slices.Test.TestCommand,Umpire.Cli.Features.Checks.Slices.Test.TestResponse>",
         "expose:internal:'Report(Int32,IReadOnlyList`1<TestHandler+TestRun>,Boolean)' System.Boolean@System.Runtime System.Collections.Generic.IReadOnlyList`1@System.Runtime System.Int32@System.Runtime Umpire.Cli.Features.Checks.Slices.Test.TestHandler+TestRun",
         "expose:internal:'TestProjects(String)' System.Collections.Generic.IReadOnlyList`1@System.Runtime System.String@System.Runtime",
         "expose:internal:'TestProjectEnd' System.String@System.Runtime",
-        "expose:public:'Run(TestRequest,CancellationToken)' System.Threading.CancellationToken@System.Runtime System.Threading.Tasks.Task`1@System.Runtime Umpire.Cli.Features.Checks.Slices.Test.TestRequest Umpire.Cli.Features.Checks.Slices.Test.TestResponse",
+        "expose:public:'Run(TestCommand,CancellationToken)' System.Threading.CancellationToken@System.Runtime System.Threading.Tasks.Task`1@System.Runtime Umpire.Cli.Features.Checks.Slices.Test.TestCommand Umpire.Cli.Features.Checks.Slices.Test.TestResponse",
         "use System.Collections.Generic.IEnumerable`1@System.Runtime",
         "use System.Collections.Generic.IReadOnlyCollection`1@System.Runtime",
         "use System.Collections.Generic.List`1@System.Collections",
@@ -161,35 +183,13 @@
       ]
     },
     {
-      "ref": "Umpire.Cli.Features.Checks.Slices.Test.TestRequest",
-      "paths": ["App/Features/Checks/Slices/Test/TestRequest.cs"],
-      "tags": ["kind:class", "visibility:internal", "sealed", "record"],
-      "relations": [
-        "base System.Object@System.Runtime",
-        "implements System.IEquatable`1@System.Runtime<Umpire.Cli.Features.Checks.Slices.Test.TestRequest>",
-        "implements Umpire.Cli.Plugins.Commands.Requests.IChildProcessRequest`1<Umpire.Cli.Features.Checks.Slices.Test.TestResponse>",
-        "implements Umpire.Cli.Plugins.Commands.Requests.IToolRequest`2<Umpire.Cli.Features.Checks.Slices.Test.TestRequest,Umpire.Cli.Features.Checks.Slices.Test.TestResponse>",
-        "implements Umpire.Messages.Contracts.IMessage@Umpire.Messages.Contracts",
-        "implements Umpire.Messages.Contracts.IMessage`1@Umpire.Messages.Contracts<Umpire.Cli.Features.Checks.Slices.Test.TestResponse>",
-        "implements Umpire.Messages.Contracts.IRequest@Umpire.Messages.Contracts",
-        "implements Umpire.Messages.Contracts.IRequest`1@Umpire.Messages.Contracts<Umpire.Cli.Features.Checks.Slices.Test.TestResponse>",
-        "expose:public:'.ctor(String)' System.String@System.Runtime",
-        "expose:public:'Configuration' System.String@System.Runtime",
-        "expose:public:'Form' Umpire.Cli.Plugins.Commands.Domain.Shared.CommandForm",
-        "expose:public:'ConfigurationOption' Umpire.Cli.Plugins.Commands.Domain.Shared.CommandOption",
-        "use System.Collections.Generic.IReadOnlyList`1@System.Runtime",
-        "use Umpire.Cli.Features.Checks.Slices.Test.TestRequest",
-        "use Umpire.Cli.Features.Checks.Slices.Test.TestResponse"
-      ]
-    },
-    {
       "ref": "Umpire.Cli.Features.Checks.Slices.Test.TestResponse",
       "paths": ["App/Features/Checks/Slices/Test/TestResponse.cs"],
       "tags": ["kind:class", "visibility:internal", "sealed", "record"],
       "relations": [
-        "base Umpire.Cli.Plugins.Commands.Requests.ToolResponse",
+        "base Umpire.Cli.Plugins.Commands.Commands.ToolResponse",
         "implements System.IEquatable`1@System.Runtime<Umpire.Cli.Features.Checks.Slices.Test.TestResponse>",
-        "implements System.IEquatable`1@System.Runtime<Umpire.Cli.Plugins.Commands.Requests.ToolResponse>",
+        "implements System.IEquatable`1@System.Runtime<Umpire.Cli.Plugins.Commands.Commands.ToolResponse>",
         "implements Umpire.Messages.Contracts.IExitCode@Umpire.Messages.Contracts",
         "implements Umpire.Messages.Contracts.IResponse@Umpire.Messages.Contracts",
         "expose:public:'.ctor(Int32)' System.Int32@System.Runtime",
@@ -745,32 +745,17 @@
       ]
     },
     {
-      "ref": "Umpire.Cli.Features.Scaffold.Slices.AddCommand.AddCommandHandler",
-      "paths": ["App/Features/Scaffold/Slices/AddCommand/AddCommandHandler.cs"],
-      "tags": ["kind:class", "visibility:internal", "sealed"],
-      "relations": [
-        "base Umpire.Cli.Plugins.Commands.Requests.ToolHandler`2<Umpire.Cli.Features.Scaffold.Slices.AddCommand.AddCommandRequest,Umpire.Cli.Features.Scaffold.Slices.AddCommand.AddCommandResponse>",
-        "implements Umpire.Messages.Contracts.IBehaviour@Umpire.Messages.Contracts",
-        "implements Umpire.Messages.Contracts.IHandler@Umpire.Messages.Contracts",
-        "implements Umpire.Messages.Contracts.IHandler`2@Umpire.Messages.Contracts<Umpire.Cli.Features.Scaffold.Slices.AddCommand.AddCommandRequest,Umpire.Cli.Features.Scaffold.Slices.AddCommand.AddCommandResponse>",
-        "expose:public:'Run(AddCommandRequest,CancellationToken)' System.Threading.CancellationToken@System.Runtime System.Threading.Tasks.Task`1@System.Runtime Umpire.Cli.Features.Scaffold.Slices.AddCommand.AddCommandRequest Umpire.Cli.Features.Scaffold.Slices.AddCommand.AddCommandResponse",
-        "use System.Threading.Tasks.Task@System.Runtime",
-        "use Umpire.Cli.Features.Scaffold.Domain.AddFiles",
-        "use Umpire.Cli.Features.Scaffold.Domain.AddKind"
-      ]
-    },
-    {
-      "ref": "Umpire.Cli.Features.Scaffold.Slices.AddCommand.AddCommandRequest",
-      "paths": ["App/Features/Scaffold/Slices/AddCommand/AddCommandRequest.cs"],
+      "ref": "Umpire.Cli.Features.Scaffold.Slices.AddCommand.AddCommandCommand",
+      "paths": ["App/Features/Scaffold/Slices/AddCommand/AddCommandCommand.cs"],
       "tags": ["kind:class", "visibility:internal", "sealed", "record"],
       "relations": [
         "base System.Object@System.Runtime",
-        "implements System.IEquatable`1@System.Runtime<Umpire.Cli.Features.Scaffold.Slices.AddCommand.AddCommandRequest>",
-        "implements Umpire.Cli.Plugins.Commands.Requests.IToolRequest`2<Umpire.Cli.Features.Scaffold.Slices.AddCommand.AddCommandRequest,Umpire.Cli.Features.Scaffold.Slices.AddCommand.AddCommandResponse>",
+        "implements System.IEquatable`1@System.Runtime<Umpire.Cli.Features.Scaffold.Slices.AddCommand.AddCommandCommand>",
+        "implements Umpire.Cli.Plugins.Commands.Commands.IToolCommand`2<Umpire.Cli.Features.Scaffold.Slices.AddCommand.AddCommandCommand,Umpire.Cli.Features.Scaffold.Slices.AddCommand.AddCommandResponse>",
+        "implements Umpire.Messages.Contracts.ICommand@Umpire.Messages.Contracts",
+        "implements Umpire.Messages.Contracts.ICommand`1@Umpire.Messages.Contracts<Umpire.Cli.Features.Scaffold.Slices.AddCommand.AddCommandResponse>",
         "implements Umpire.Messages.Contracts.IMessage@Umpire.Messages.Contracts",
         "implements Umpire.Messages.Contracts.IMessage`1@Umpire.Messages.Contracts<Umpire.Cli.Features.Scaffold.Slices.AddCommand.AddCommandResponse>",
-        "implements Umpire.Messages.Contracts.IRequest@Umpire.Messages.Contracts",
-        "implements Umpire.Messages.Contracts.IRequest`1@Umpire.Messages.Contracts<Umpire.Cli.Features.Scaffold.Slices.AddCommand.AddCommandResponse>",
         "expose:public:'.ctor(String,String)' System.String@System.Runtime",
         "expose:public:'MissingModule' System.String@System.Runtime",
         "expose:public:'Module' System.String@System.Runtime",
@@ -778,8 +763,23 @@
         "expose:public:'Form' Umpire.Cli.Plugins.Commands.Domain.Shared.CommandForm",
         "expose:public:'ModuleOption' Umpire.Cli.Plugins.Commands.Domain.Shared.CommandOption",
         "use System.Collections.Generic.IReadOnlyList`1@System.Runtime",
-        "use Umpire.Cli.Features.Scaffold.Slices.AddCommand.AddCommandRequest",
+        "use Umpire.Cli.Features.Scaffold.Slices.AddCommand.AddCommandCommand",
         "use Umpire.Cli.Features.Scaffold.Slices.AddCommand.AddCommandResponse"
+      ]
+    },
+    {
+      "ref": "Umpire.Cli.Features.Scaffold.Slices.AddCommand.AddCommandHandler",
+      "paths": ["App/Features/Scaffold/Slices/AddCommand/AddCommandHandler.cs"],
+      "tags": ["kind:class", "visibility:internal", "sealed"],
+      "relations": [
+        "base Umpire.Cli.Plugins.Commands.Commands.ToolHandler`2<Umpire.Cli.Features.Scaffold.Slices.AddCommand.AddCommandCommand,Umpire.Cli.Features.Scaffold.Slices.AddCommand.AddCommandResponse>",
+        "implements Umpire.Messages.Contracts.IBehaviour@Umpire.Messages.Contracts",
+        "implements Umpire.Messages.Contracts.IHandler@Umpire.Messages.Contracts",
+        "implements Umpire.Messages.Contracts.IHandler`2@Umpire.Messages.Contracts<Umpire.Cli.Features.Scaffold.Slices.AddCommand.AddCommandCommand,Umpire.Cli.Features.Scaffold.Slices.AddCommand.AddCommandResponse>",
+        "expose:public:'Run(AddCommandCommand,CancellationToken)' System.Threading.CancellationToken@System.Runtime System.Threading.Tasks.Task`1@System.Runtime Umpire.Cli.Features.Scaffold.Slices.AddCommand.AddCommandCommand Umpire.Cli.Features.Scaffold.Slices.AddCommand.AddCommandResponse",
+        "use System.Threading.Tasks.Task@System.Runtime",
+        "use Umpire.Cli.Features.Scaffold.Domain.AddFiles",
+        "use Umpire.Cli.Features.Scaffold.Domain.AddKind"
       ]
     },
     {
@@ -787,9 +787,9 @@
       "paths": ["App/Features/Scaffold/Slices/AddCommand/AddCommandResponse.cs"],
       "tags": ["kind:class", "visibility:internal", "sealed", "record"],
       "relations": [
-        "base Umpire.Cli.Plugins.Commands.Requests.ToolResponse",
+        "base Umpire.Cli.Plugins.Commands.Commands.ToolResponse",
         "implements System.IEquatable`1@System.Runtime<Umpire.Cli.Features.Scaffold.Slices.AddCommand.AddCommandResponse>",
-        "implements System.IEquatable`1@System.Runtime<Umpire.Cli.Plugins.Commands.Requests.ToolResponse>",
+        "implements System.IEquatable`1@System.Runtime<Umpire.Cli.Plugins.Commands.Commands.ToolResponse>",
         "implements Umpire.Messages.Contracts.IExitCode@Umpire.Messages.Contracts",
         "implements Umpire.Messages.Contracts.IResponse@Umpire.Messages.Contracts",
         "expose:public:'.ctor(Int32)' System.Int32@System.Runtime",
@@ -797,38 +797,38 @@
       ]
     },
     {
-      "ref": "Umpire.Cli.Features.Scaffold.Slices.AddModule.AddModuleHandler",
-      "paths": ["App/Features/Scaffold/Slices/AddModule/AddModuleHandler.cs"],
-      "tags": ["kind:class", "visibility:internal", "sealed"],
-      "relations": [
-        "base Umpire.Cli.Plugins.Commands.Requests.ToolHandler`2<Umpire.Cli.Features.Scaffold.Slices.AddModule.AddModuleRequest,Umpire.Cli.Features.Scaffold.Slices.AddModule.AddModuleResponse>",
-        "implements Umpire.Messages.Contracts.IBehaviour@Umpire.Messages.Contracts",
-        "implements Umpire.Messages.Contracts.IHandler@Umpire.Messages.Contracts",
-        "implements Umpire.Messages.Contracts.IHandler`2@Umpire.Messages.Contracts<Umpire.Cli.Features.Scaffold.Slices.AddModule.AddModuleRequest,Umpire.Cli.Features.Scaffold.Slices.AddModule.AddModuleResponse>",
-        "expose:public:'Run(AddModuleRequest,CancellationToken)' System.Threading.CancellationToken@System.Runtime System.Threading.Tasks.Task`1@System.Runtime Umpire.Cli.Features.Scaffold.Slices.AddModule.AddModuleRequest Umpire.Cli.Features.Scaffold.Slices.AddModule.AddModuleResponse",
-        "use System.Threading.Tasks.Task@System.Runtime",
-        "use Umpire.Cli.Features.Scaffold.Domain.AddFiles",
-        "use Umpire.Cli.Features.Scaffold.Domain.AddKind"
-      ]
-    },
-    {
-      "ref": "Umpire.Cli.Features.Scaffold.Slices.AddModule.AddModuleRequest",
-      "paths": ["App/Features/Scaffold/Slices/AddModule/AddModuleRequest.cs"],
+      "ref": "Umpire.Cli.Features.Scaffold.Slices.AddModule.AddModuleCommand",
+      "paths": ["App/Features/Scaffold/Slices/AddModule/AddModuleCommand.cs"],
       "tags": ["kind:class", "visibility:internal", "sealed", "record"],
       "relations": [
         "base System.Object@System.Runtime",
-        "implements System.IEquatable`1@System.Runtime<Umpire.Cli.Features.Scaffold.Slices.AddModule.AddModuleRequest>",
-        "implements Umpire.Cli.Plugins.Commands.Requests.IToolRequest`2<Umpire.Cli.Features.Scaffold.Slices.AddModule.AddModuleRequest,Umpire.Cli.Features.Scaffold.Slices.AddModule.AddModuleResponse>",
+        "implements System.IEquatable`1@System.Runtime<Umpire.Cli.Features.Scaffold.Slices.AddModule.AddModuleCommand>",
+        "implements Umpire.Cli.Plugins.Commands.Commands.IToolCommand`2<Umpire.Cli.Features.Scaffold.Slices.AddModule.AddModuleCommand,Umpire.Cli.Features.Scaffold.Slices.AddModule.AddModuleResponse>",
+        "implements Umpire.Messages.Contracts.ICommand@Umpire.Messages.Contracts",
+        "implements Umpire.Messages.Contracts.ICommand`1@Umpire.Messages.Contracts<Umpire.Cli.Features.Scaffold.Slices.AddModule.AddModuleResponse>",
         "implements Umpire.Messages.Contracts.IMessage@Umpire.Messages.Contracts",
         "implements Umpire.Messages.Contracts.IMessage`1@Umpire.Messages.Contracts<Umpire.Cli.Features.Scaffold.Slices.AddModule.AddModuleResponse>",
-        "implements Umpire.Messages.Contracts.IRequest@Umpire.Messages.Contracts",
-        "implements Umpire.Messages.Contracts.IRequest`1@Umpire.Messages.Contracts<Umpire.Cli.Features.Scaffold.Slices.AddModule.AddModuleResponse>",
         "expose:public:'.ctor(String)' System.String@System.Runtime",
         "expose:public:'Name' System.String@System.Runtime",
         "expose:public:'Form' Umpire.Cli.Plugins.Commands.Domain.Shared.CommandForm",
         "use System.Collections.Generic.IReadOnlyList`1@System.Runtime",
-        "use Umpire.Cli.Features.Scaffold.Slices.AddModule.AddModuleRequest",
+        "use Umpire.Cli.Features.Scaffold.Slices.AddModule.AddModuleCommand",
         "use Umpire.Cli.Features.Scaffold.Slices.AddModule.AddModuleResponse"
+      ]
+    },
+    {
+      "ref": "Umpire.Cli.Features.Scaffold.Slices.AddModule.AddModuleHandler",
+      "paths": ["App/Features/Scaffold/Slices/AddModule/AddModuleHandler.cs"],
+      "tags": ["kind:class", "visibility:internal", "sealed"],
+      "relations": [
+        "base Umpire.Cli.Plugins.Commands.Commands.ToolHandler`2<Umpire.Cli.Features.Scaffold.Slices.AddModule.AddModuleCommand,Umpire.Cli.Features.Scaffold.Slices.AddModule.AddModuleResponse>",
+        "implements Umpire.Messages.Contracts.IBehaviour@Umpire.Messages.Contracts",
+        "implements Umpire.Messages.Contracts.IHandler@Umpire.Messages.Contracts",
+        "implements Umpire.Messages.Contracts.IHandler`2@Umpire.Messages.Contracts<Umpire.Cli.Features.Scaffold.Slices.AddModule.AddModuleCommand,Umpire.Cli.Features.Scaffold.Slices.AddModule.AddModuleResponse>",
+        "expose:public:'Run(AddModuleCommand,CancellationToken)' System.Threading.CancellationToken@System.Runtime System.Threading.Tasks.Task`1@System.Runtime Umpire.Cli.Features.Scaffold.Slices.AddModule.AddModuleCommand Umpire.Cli.Features.Scaffold.Slices.AddModule.AddModuleResponse",
+        "use System.Threading.Tasks.Task@System.Runtime",
+        "use Umpire.Cli.Features.Scaffold.Domain.AddFiles",
+        "use Umpire.Cli.Features.Scaffold.Domain.AddKind"
       ]
     },
     {
@@ -836,9 +836,9 @@
       "paths": ["App/Features/Scaffold/Slices/AddModule/AddModuleResponse.cs"],
       "tags": ["kind:class", "visibility:internal", "sealed", "record"],
       "relations": [
-        "base Umpire.Cli.Plugins.Commands.Requests.ToolResponse",
+        "base Umpire.Cli.Plugins.Commands.Commands.ToolResponse",
         "implements System.IEquatable`1@System.Runtime<Umpire.Cli.Features.Scaffold.Slices.AddModule.AddModuleResponse>",
-        "implements System.IEquatable`1@System.Runtime<Umpire.Cli.Plugins.Commands.Requests.ToolResponse>",
+        "implements System.IEquatable`1@System.Runtime<Umpire.Cli.Plugins.Commands.Commands.ToolResponse>",
         "implements Umpire.Messages.Contracts.IExitCode@Umpire.Messages.Contracts",
         "implements Umpire.Messages.Contracts.IResponse@Umpire.Messages.Contracts",
         "expose:public:'.ctor(Int32)' System.Int32@System.Runtime",
@@ -846,38 +846,38 @@
       ]
     },
     {
-      "ref": "Umpire.Cli.Features.Scaffold.Slices.AddPack.AddPackHandler",
-      "paths": ["App/Features/Scaffold/Slices/AddPack/AddPackHandler.cs"],
-      "tags": ["kind:class", "visibility:internal", "sealed"],
-      "relations": [
-        "base Umpire.Cli.Plugins.Commands.Requests.ToolHandler`2<Umpire.Cli.Features.Scaffold.Slices.AddPack.AddPackRequest,Umpire.Cli.Features.Scaffold.Slices.AddPack.AddPackResponse>",
-        "implements Umpire.Messages.Contracts.IBehaviour@Umpire.Messages.Contracts",
-        "implements Umpire.Messages.Contracts.IHandler@Umpire.Messages.Contracts",
-        "implements Umpire.Messages.Contracts.IHandler`2@Umpire.Messages.Contracts<Umpire.Cli.Features.Scaffold.Slices.AddPack.AddPackRequest,Umpire.Cli.Features.Scaffold.Slices.AddPack.AddPackResponse>",
-        "expose:public:'Run(AddPackRequest,CancellationToken)' System.Threading.CancellationToken@System.Runtime System.Threading.Tasks.Task`1@System.Runtime Umpire.Cli.Features.Scaffold.Slices.AddPack.AddPackRequest Umpire.Cli.Features.Scaffold.Slices.AddPack.AddPackResponse",
-        "use System.Threading.Tasks.Task@System.Runtime",
-        "use Umpire.Cli.Features.Scaffold.Domain.AddFiles",
-        "use Umpire.Cli.Features.Scaffold.Domain.AddKind"
-      ]
-    },
-    {
-      "ref": "Umpire.Cli.Features.Scaffold.Slices.AddPack.AddPackRequest",
-      "paths": ["App/Features/Scaffold/Slices/AddPack/AddPackRequest.cs"],
+      "ref": "Umpire.Cli.Features.Scaffold.Slices.AddPack.AddPackCommand",
+      "paths": ["App/Features/Scaffold/Slices/AddPack/AddPackCommand.cs"],
       "tags": ["kind:class", "visibility:internal", "sealed", "record"],
       "relations": [
         "base System.Object@System.Runtime",
-        "implements System.IEquatable`1@System.Runtime<Umpire.Cli.Features.Scaffold.Slices.AddPack.AddPackRequest>",
-        "implements Umpire.Cli.Plugins.Commands.Requests.IToolRequest`2<Umpire.Cli.Features.Scaffold.Slices.AddPack.AddPackRequest,Umpire.Cli.Features.Scaffold.Slices.AddPack.AddPackResponse>",
+        "implements System.IEquatable`1@System.Runtime<Umpire.Cli.Features.Scaffold.Slices.AddPack.AddPackCommand>",
+        "implements Umpire.Cli.Plugins.Commands.Commands.IToolCommand`2<Umpire.Cli.Features.Scaffold.Slices.AddPack.AddPackCommand,Umpire.Cli.Features.Scaffold.Slices.AddPack.AddPackResponse>",
+        "implements Umpire.Messages.Contracts.ICommand@Umpire.Messages.Contracts",
+        "implements Umpire.Messages.Contracts.ICommand`1@Umpire.Messages.Contracts<Umpire.Cli.Features.Scaffold.Slices.AddPack.AddPackResponse>",
         "implements Umpire.Messages.Contracts.IMessage@Umpire.Messages.Contracts",
         "implements Umpire.Messages.Contracts.IMessage`1@Umpire.Messages.Contracts<Umpire.Cli.Features.Scaffold.Slices.AddPack.AddPackResponse>",
-        "implements Umpire.Messages.Contracts.IRequest@Umpire.Messages.Contracts",
-        "implements Umpire.Messages.Contracts.IRequest`1@Umpire.Messages.Contracts<Umpire.Cli.Features.Scaffold.Slices.AddPack.AddPackResponse>",
         "expose:public:'.ctor(String)' System.String@System.Runtime",
         "expose:public:'Name' System.String@System.Runtime",
         "expose:public:'Form' Umpire.Cli.Plugins.Commands.Domain.Shared.CommandForm",
         "use System.Collections.Generic.IReadOnlyList`1@System.Runtime",
-        "use Umpire.Cli.Features.Scaffold.Slices.AddPack.AddPackRequest",
+        "use Umpire.Cli.Features.Scaffold.Slices.AddPack.AddPackCommand",
         "use Umpire.Cli.Features.Scaffold.Slices.AddPack.AddPackResponse"
+      ]
+    },
+    {
+      "ref": "Umpire.Cli.Features.Scaffold.Slices.AddPack.AddPackHandler",
+      "paths": ["App/Features/Scaffold/Slices/AddPack/AddPackHandler.cs"],
+      "tags": ["kind:class", "visibility:internal", "sealed"],
+      "relations": [
+        "base Umpire.Cli.Plugins.Commands.Commands.ToolHandler`2<Umpire.Cli.Features.Scaffold.Slices.AddPack.AddPackCommand,Umpire.Cli.Features.Scaffold.Slices.AddPack.AddPackResponse>",
+        "implements Umpire.Messages.Contracts.IBehaviour@Umpire.Messages.Contracts",
+        "implements Umpire.Messages.Contracts.IHandler@Umpire.Messages.Contracts",
+        "implements Umpire.Messages.Contracts.IHandler`2@Umpire.Messages.Contracts<Umpire.Cli.Features.Scaffold.Slices.AddPack.AddPackCommand,Umpire.Cli.Features.Scaffold.Slices.AddPack.AddPackResponse>",
+        "expose:public:'Run(AddPackCommand,CancellationToken)' System.Threading.CancellationToken@System.Runtime System.Threading.Tasks.Task`1@System.Runtime Umpire.Cli.Features.Scaffold.Slices.AddPack.AddPackCommand Umpire.Cli.Features.Scaffold.Slices.AddPack.AddPackResponse",
+        "use System.Threading.Tasks.Task@System.Runtime",
+        "use Umpire.Cli.Features.Scaffold.Domain.AddFiles",
+        "use Umpire.Cli.Features.Scaffold.Domain.AddKind"
       ]
     },
     {
@@ -885,9 +885,9 @@
       "paths": ["App/Features/Scaffold/Slices/AddPack/AddPackResponse.cs"],
       "tags": ["kind:class", "visibility:internal", "sealed", "record"],
       "relations": [
-        "base Umpire.Cli.Plugins.Commands.Requests.ToolResponse",
+        "base Umpire.Cli.Plugins.Commands.Commands.ToolResponse",
         "implements System.IEquatable`1@System.Runtime<Umpire.Cli.Features.Scaffold.Slices.AddPack.AddPackResponse>",
-        "implements System.IEquatable`1@System.Runtime<Umpire.Cli.Plugins.Commands.Requests.ToolResponse>",
+        "implements System.IEquatable`1@System.Runtime<Umpire.Cli.Plugins.Commands.Commands.ToolResponse>",
         "implements Umpire.Messages.Contracts.IExitCode@Umpire.Messages.Contracts",
         "implements Umpire.Messages.Contracts.IResponse@Umpire.Messages.Contracts",
         "expose:public:'.ctor(Int32)' System.Int32@System.Runtime",
@@ -895,38 +895,38 @@
       ]
     },
     {
-      "ref": "Umpire.Cli.Features.Scaffold.Slices.AddPlugin.AddPluginHandler",
-      "paths": ["App/Features/Scaffold/Slices/AddPlugin/AddPluginHandler.cs"],
-      "tags": ["kind:class", "visibility:internal", "sealed"],
-      "relations": [
-        "base Umpire.Cli.Plugins.Commands.Requests.ToolHandler`2<Umpire.Cli.Features.Scaffold.Slices.AddPlugin.AddPluginRequest,Umpire.Cli.Features.Scaffold.Slices.AddPlugin.AddPluginResponse>",
-        "implements Umpire.Messages.Contracts.IBehaviour@Umpire.Messages.Contracts",
-        "implements Umpire.Messages.Contracts.IHandler@Umpire.Messages.Contracts",
-        "implements Umpire.Messages.Contracts.IHandler`2@Umpire.Messages.Contracts<Umpire.Cli.Features.Scaffold.Slices.AddPlugin.AddPluginRequest,Umpire.Cli.Features.Scaffold.Slices.AddPlugin.AddPluginResponse>",
-        "expose:public:'Run(AddPluginRequest,CancellationToken)' System.Threading.CancellationToken@System.Runtime System.Threading.Tasks.Task`1@System.Runtime Umpire.Cli.Features.Scaffold.Slices.AddPlugin.AddPluginRequest Umpire.Cli.Features.Scaffold.Slices.AddPlugin.AddPluginResponse",
-        "use System.Threading.Tasks.Task@System.Runtime",
-        "use Umpire.Cli.Features.Scaffold.Domain.AddFiles",
-        "use Umpire.Cli.Features.Scaffold.Domain.AddKind"
-      ]
-    },
-    {
-      "ref": "Umpire.Cli.Features.Scaffold.Slices.AddPlugin.AddPluginRequest",
-      "paths": ["App/Features/Scaffold/Slices/AddPlugin/AddPluginRequest.cs"],
+      "ref": "Umpire.Cli.Features.Scaffold.Slices.AddPlugin.AddPluginCommand",
+      "paths": ["App/Features/Scaffold/Slices/AddPlugin/AddPluginCommand.cs"],
       "tags": ["kind:class", "visibility:internal", "sealed", "record"],
       "relations": [
         "base System.Object@System.Runtime",
-        "implements System.IEquatable`1@System.Runtime<Umpire.Cli.Features.Scaffold.Slices.AddPlugin.AddPluginRequest>",
-        "implements Umpire.Cli.Plugins.Commands.Requests.IToolRequest`2<Umpire.Cli.Features.Scaffold.Slices.AddPlugin.AddPluginRequest,Umpire.Cli.Features.Scaffold.Slices.AddPlugin.AddPluginResponse>",
+        "implements System.IEquatable`1@System.Runtime<Umpire.Cli.Features.Scaffold.Slices.AddPlugin.AddPluginCommand>",
+        "implements Umpire.Cli.Plugins.Commands.Commands.IToolCommand`2<Umpire.Cli.Features.Scaffold.Slices.AddPlugin.AddPluginCommand,Umpire.Cli.Features.Scaffold.Slices.AddPlugin.AddPluginResponse>",
+        "implements Umpire.Messages.Contracts.ICommand@Umpire.Messages.Contracts",
+        "implements Umpire.Messages.Contracts.ICommand`1@Umpire.Messages.Contracts<Umpire.Cli.Features.Scaffold.Slices.AddPlugin.AddPluginResponse>",
         "implements Umpire.Messages.Contracts.IMessage@Umpire.Messages.Contracts",
         "implements Umpire.Messages.Contracts.IMessage`1@Umpire.Messages.Contracts<Umpire.Cli.Features.Scaffold.Slices.AddPlugin.AddPluginResponse>",
-        "implements Umpire.Messages.Contracts.IRequest@Umpire.Messages.Contracts",
-        "implements Umpire.Messages.Contracts.IRequest`1@Umpire.Messages.Contracts<Umpire.Cli.Features.Scaffold.Slices.AddPlugin.AddPluginResponse>",
         "expose:public:'.ctor(String)' System.String@System.Runtime",
         "expose:public:'Name' System.String@System.Runtime",
         "expose:public:'Form' Umpire.Cli.Plugins.Commands.Domain.Shared.CommandForm",
         "use System.Collections.Generic.IReadOnlyList`1@System.Runtime",
-        "use Umpire.Cli.Features.Scaffold.Slices.AddPlugin.AddPluginRequest",
+        "use Umpire.Cli.Features.Scaffold.Slices.AddPlugin.AddPluginCommand",
         "use Umpire.Cli.Features.Scaffold.Slices.AddPlugin.AddPluginResponse"
+      ]
+    },
+    {
+      "ref": "Umpire.Cli.Features.Scaffold.Slices.AddPlugin.AddPluginHandler",
+      "paths": ["App/Features/Scaffold/Slices/AddPlugin/AddPluginHandler.cs"],
+      "tags": ["kind:class", "visibility:internal", "sealed"],
+      "relations": [
+        "base Umpire.Cli.Plugins.Commands.Commands.ToolHandler`2<Umpire.Cli.Features.Scaffold.Slices.AddPlugin.AddPluginCommand,Umpire.Cli.Features.Scaffold.Slices.AddPlugin.AddPluginResponse>",
+        "implements Umpire.Messages.Contracts.IBehaviour@Umpire.Messages.Contracts",
+        "implements Umpire.Messages.Contracts.IHandler@Umpire.Messages.Contracts",
+        "implements Umpire.Messages.Contracts.IHandler`2@Umpire.Messages.Contracts<Umpire.Cli.Features.Scaffold.Slices.AddPlugin.AddPluginCommand,Umpire.Cli.Features.Scaffold.Slices.AddPlugin.AddPluginResponse>",
+        "expose:public:'Run(AddPluginCommand,CancellationToken)' System.Threading.CancellationToken@System.Runtime System.Threading.Tasks.Task`1@System.Runtime Umpire.Cli.Features.Scaffold.Slices.AddPlugin.AddPluginCommand Umpire.Cli.Features.Scaffold.Slices.AddPlugin.AddPluginResponse",
+        "use System.Threading.Tasks.Task@System.Runtime",
+        "use Umpire.Cli.Features.Scaffold.Domain.AddFiles",
+        "use Umpire.Cli.Features.Scaffold.Domain.AddKind"
       ]
     },
     {
@@ -934,9 +934,9 @@
       "paths": ["App/Features/Scaffold/Slices/AddPlugin/AddPluginResponse.cs"],
       "tags": ["kind:class", "visibility:internal", "sealed", "record"],
       "relations": [
-        "base Umpire.Cli.Plugins.Commands.Requests.ToolResponse",
+        "base Umpire.Cli.Plugins.Commands.Commands.ToolResponse",
         "implements System.IEquatable`1@System.Runtime<Umpire.Cli.Features.Scaffold.Slices.AddPlugin.AddPluginResponse>",
-        "implements System.IEquatable`1@System.Runtime<Umpire.Cli.Plugins.Commands.Requests.ToolResponse>",
+        "implements System.IEquatable`1@System.Runtime<Umpire.Cli.Plugins.Commands.Commands.ToolResponse>",
         "implements Umpire.Messages.Contracts.IExitCode@Umpire.Messages.Contracts",
         "implements Umpire.Messages.Contracts.IResponse@Umpire.Messages.Contracts",
         "expose:public:'.ctor(Int32)' System.Int32@System.Runtime",
@@ -944,32 +944,17 @@
       ]
     },
     {
-      "ref": "Umpire.Cli.Features.Scaffold.Slices.AddRequest.AddRequestHandler",
-      "paths": ["App/Features/Scaffold/Slices/AddRequest/AddRequestHandler.cs"],
-      "tags": ["kind:class", "visibility:internal", "sealed"],
-      "relations": [
-        "base Umpire.Cli.Plugins.Commands.Requests.ToolHandler`2<Umpire.Cli.Features.Scaffold.Slices.AddRequest.AddRequestRequest,Umpire.Cli.Features.Scaffold.Slices.AddRequest.AddRequestResponse>",
-        "implements Umpire.Messages.Contracts.IBehaviour@Umpire.Messages.Contracts",
-        "implements Umpire.Messages.Contracts.IHandler@Umpire.Messages.Contracts",
-        "implements Umpire.Messages.Contracts.IHandler`2@Umpire.Messages.Contracts<Umpire.Cli.Features.Scaffold.Slices.AddRequest.AddRequestRequest,Umpire.Cli.Features.Scaffold.Slices.AddRequest.AddRequestResponse>",
-        "expose:public:'Run(AddRequestRequest,CancellationToken)' System.Threading.CancellationToken@System.Runtime System.Threading.Tasks.Task`1@System.Runtime Umpire.Cli.Features.Scaffold.Slices.AddRequest.AddRequestRequest Umpire.Cli.Features.Scaffold.Slices.AddRequest.AddRequestResponse",
-        "use System.Threading.Tasks.Task@System.Runtime",
-        "use Umpire.Cli.Features.Scaffold.Domain.AddFiles",
-        "use Umpire.Cli.Features.Scaffold.Domain.AddKind"
-      ]
-    },
-    {
-      "ref": "Umpire.Cli.Features.Scaffold.Slices.AddRequest.AddRequestRequest",
-      "paths": ["App/Features/Scaffold/Slices/AddRequest/AddRequestRequest.cs"],
+      "ref": "Umpire.Cli.Features.Scaffold.Slices.AddRequest.AddRequestCommand",
+      "paths": ["App/Features/Scaffold/Slices/AddRequest/AddRequestCommand.cs"],
       "tags": ["kind:class", "visibility:internal", "sealed", "record"],
       "relations": [
         "base System.Object@System.Runtime",
-        "implements System.IEquatable`1@System.Runtime<Umpire.Cli.Features.Scaffold.Slices.AddRequest.AddRequestRequest>",
-        "implements Umpire.Cli.Plugins.Commands.Requests.IToolRequest`2<Umpire.Cli.Features.Scaffold.Slices.AddRequest.AddRequestRequest,Umpire.Cli.Features.Scaffold.Slices.AddRequest.AddRequestResponse>",
+        "implements System.IEquatable`1@System.Runtime<Umpire.Cli.Features.Scaffold.Slices.AddRequest.AddRequestCommand>",
+        "implements Umpire.Cli.Plugins.Commands.Commands.IToolCommand`2<Umpire.Cli.Features.Scaffold.Slices.AddRequest.AddRequestCommand,Umpire.Cli.Features.Scaffold.Slices.AddRequest.AddRequestResponse>",
+        "implements Umpire.Messages.Contracts.ICommand@Umpire.Messages.Contracts",
+        "implements Umpire.Messages.Contracts.ICommand`1@Umpire.Messages.Contracts<Umpire.Cli.Features.Scaffold.Slices.AddRequest.AddRequestResponse>",
         "implements Umpire.Messages.Contracts.IMessage@Umpire.Messages.Contracts",
         "implements Umpire.Messages.Contracts.IMessage`1@Umpire.Messages.Contracts<Umpire.Cli.Features.Scaffold.Slices.AddRequest.AddRequestResponse>",
-        "implements Umpire.Messages.Contracts.IRequest@Umpire.Messages.Contracts",
-        "implements Umpire.Messages.Contracts.IRequest`1@Umpire.Messages.Contracts<Umpire.Cli.Features.Scaffold.Slices.AddRequest.AddRequestResponse>",
         "expose:public:'.ctor(String,String)' System.String@System.Runtime",
         "expose:public:'MissingModule' System.String@System.Runtime",
         "expose:public:'Module' System.String@System.Runtime",
@@ -977,8 +962,23 @@
         "expose:public:'Form' Umpire.Cli.Plugins.Commands.Domain.Shared.CommandForm",
         "expose:public:'ModuleOption' Umpire.Cli.Plugins.Commands.Domain.Shared.CommandOption",
         "use System.Collections.Generic.IReadOnlyList`1@System.Runtime",
-        "use Umpire.Cli.Features.Scaffold.Slices.AddRequest.AddRequestRequest",
+        "use Umpire.Cli.Features.Scaffold.Slices.AddRequest.AddRequestCommand",
         "use Umpire.Cli.Features.Scaffold.Slices.AddRequest.AddRequestResponse"
+      ]
+    },
+    {
+      "ref": "Umpire.Cli.Features.Scaffold.Slices.AddRequest.AddRequestHandler",
+      "paths": ["App/Features/Scaffold/Slices/AddRequest/AddRequestHandler.cs"],
+      "tags": ["kind:class", "visibility:internal", "sealed"],
+      "relations": [
+        "base Umpire.Cli.Plugins.Commands.Commands.ToolHandler`2<Umpire.Cli.Features.Scaffold.Slices.AddRequest.AddRequestCommand,Umpire.Cli.Features.Scaffold.Slices.AddRequest.AddRequestResponse>",
+        "implements Umpire.Messages.Contracts.IBehaviour@Umpire.Messages.Contracts",
+        "implements Umpire.Messages.Contracts.IHandler@Umpire.Messages.Contracts",
+        "implements Umpire.Messages.Contracts.IHandler`2@Umpire.Messages.Contracts<Umpire.Cli.Features.Scaffold.Slices.AddRequest.AddRequestCommand,Umpire.Cli.Features.Scaffold.Slices.AddRequest.AddRequestResponse>",
+        "expose:public:'Run(AddRequestCommand,CancellationToken)' System.Threading.CancellationToken@System.Runtime System.Threading.Tasks.Task`1@System.Runtime Umpire.Cli.Features.Scaffold.Slices.AddRequest.AddRequestCommand Umpire.Cli.Features.Scaffold.Slices.AddRequest.AddRequestResponse",
+        "use System.Threading.Tasks.Task@System.Runtime",
+        "use Umpire.Cli.Features.Scaffold.Domain.AddFiles",
+        "use Umpire.Cli.Features.Scaffold.Domain.AddKind"
       ]
     },
     {
@@ -986,9 +986,9 @@
       "paths": ["App/Features/Scaffold/Slices/AddRequest/AddRequestResponse.cs"],
       "tags": ["kind:class", "visibility:internal", "sealed", "record"],
       "relations": [
-        "base Umpire.Cli.Plugins.Commands.Requests.ToolResponse",
+        "base Umpire.Cli.Plugins.Commands.Commands.ToolResponse",
         "implements System.IEquatable`1@System.Runtime<Umpire.Cli.Features.Scaffold.Slices.AddRequest.AddRequestResponse>",
-        "implements System.IEquatable`1@System.Runtime<Umpire.Cli.Plugins.Commands.Requests.ToolResponse>",
+        "implements System.IEquatable`1@System.Runtime<Umpire.Cli.Plugins.Commands.Commands.ToolResponse>",
         "implements Umpire.Messages.Contracts.IExitCode@Umpire.Messages.Contracts",
         "implements Umpire.Messages.Contracts.IResponse@Umpire.Messages.Contracts",
         "expose:public:'.ctor(Int32)' System.Int32@System.Runtime",
@@ -996,18 +996,40 @@
       ]
     },
     {
+      "ref": "Umpire.Cli.Features.Scaffold.Slices.Init.InitCommand",
+      "paths": ["App/Features/Scaffold/Slices/Init/InitCommand.cs"],
+      "tags": ["kind:class", "visibility:internal", "sealed", "record"],
+      "relations": [
+        "base System.Object@System.Runtime",
+        "implements System.IEquatable`1@System.Runtime<Umpire.Cli.Features.Scaffold.Slices.Init.InitCommand>",
+        "implements Umpire.Cli.Plugins.Commands.Commands.IToolCommand`2<Umpire.Cli.Features.Scaffold.Slices.Init.InitCommand,Umpire.Cli.Features.Scaffold.Slices.Init.InitResponse>",
+        "implements Umpire.Messages.Contracts.ICommand@Umpire.Messages.Contracts",
+        "implements Umpire.Messages.Contracts.ICommand`1@Umpire.Messages.Contracts<Umpire.Cli.Features.Scaffold.Slices.Init.InitResponse>",
+        "implements Umpire.Messages.Contracts.IMessage@Umpire.Messages.Contracts",
+        "implements Umpire.Messages.Contracts.IMessage`1@Umpire.Messages.Contracts<Umpire.Cli.Features.Scaffold.Slices.Init.InitResponse>",
+        "expose:public:'.ctor(IReadOnlyList`1<String>,String)' System.Collections.Generic.IReadOnlyList`1@System.Runtime System.String@System.Runtime",
+        "expose:public:'Source' System.Collections.Generic.IReadOnlyList`1@System.Runtime System.String@System.Runtime",
+        "expose:public:'Check' System.String@System.Runtime",
+        "expose:public:'Form' Umpire.Cli.Plugins.Commands.Domain.Shared.CommandForm",
+        "expose:public:'CheckOption' Umpire.Cli.Plugins.Commands.Domain.Shared.CommandOption",
+        "expose:public:'SourceOption' Umpire.Cli.Plugins.Commands.Domain.Shared.CommandOption",
+        "use Umpire.Cli.Features.Scaffold.Slices.Init.InitCommand",
+        "use Umpire.Cli.Features.Scaffold.Slices.Init.InitResponse"
+      ]
+    },
+    {
       "ref": "Umpire.Cli.Features.Scaffold.Slices.Init.InitHandler",
       "paths": ["App/Features/Scaffold/Slices/Init/InitHandler.cs"],
       "tags": ["kind:class", "visibility:internal", "sealed"],
       "relations": [
-        "base Umpire.Cli.Plugins.Commands.Requests.ToolHandler`2<Umpire.Cli.Features.Scaffold.Slices.Init.InitRequest,Umpire.Cli.Features.Scaffold.Slices.Init.InitResponse>",
+        "base Umpire.Cli.Plugins.Commands.Commands.ToolHandler`2<Umpire.Cli.Features.Scaffold.Slices.Init.InitCommand,Umpire.Cli.Features.Scaffold.Slices.Init.InitResponse>",
         "implements Umpire.Messages.Contracts.IBehaviour@Umpire.Messages.Contracts",
         "implements Umpire.Messages.Contracts.IHandler@Umpire.Messages.Contracts",
-        "implements Umpire.Messages.Contracts.IHandler`2@Umpire.Messages.Contracts<Umpire.Cli.Features.Scaffold.Slices.Init.InitRequest,Umpire.Cli.Features.Scaffold.Slices.Init.InitResponse>",
+        "implements Umpire.Messages.Contracts.IHandler`2@Umpire.Messages.Contracts<Umpire.Cli.Features.Scaffold.Slices.Init.InitCommand,Umpire.Cli.Features.Scaffold.Slices.Init.InitResponse>",
         "expose:internal:'CheckOnly(String)' System.Boolean@System.Runtime System.String@System.Runtime",
-        "expose:internal:'Init(InitRequest)' System.Int32@System.Runtime Umpire.Cli.Features.Scaffold.Slices.Init.InitRequest",
+        "expose:internal:'Init(InitCommand)' System.Int32@System.Runtime Umpire.Cli.Features.Scaffold.Slices.Init.InitCommand",
         "expose:internal:'Next(String)' System.String@System.Runtime",
-        "expose:public:'Run(InitRequest,CancellationToken)' System.Threading.CancellationToken@System.Runtime System.Threading.Tasks.Task`1@System.Runtime Umpire.Cli.Features.Scaffold.Slices.Init.InitRequest Umpire.Cli.Features.Scaffold.Slices.Init.InitResponse",
+        "expose:public:'Run(InitCommand,CancellationToken)' System.Threading.CancellationToken@System.Runtime System.Threading.Tasks.Task`1@System.Runtime Umpire.Cli.Features.Scaffold.Slices.Init.InitCommand Umpire.Cli.Features.Scaffold.Slices.Init.InitResponse",
         "expose:internal:'ShowByHand(SetupPlan)' System.Void@System.Runtime Umpire.Cli.Features.Scaffold.Domain.Setup.SetupPlan",
         "use System.Collections.Generic.IEnumerable`1@System.Runtime",
         "use System.Console@System.Console",
@@ -1022,35 +1044,13 @@
       ]
     },
     {
-      "ref": "Umpire.Cli.Features.Scaffold.Slices.Init.InitRequest",
-      "paths": ["App/Features/Scaffold/Slices/Init/InitRequest.cs"],
-      "tags": ["kind:class", "visibility:internal", "sealed", "record"],
-      "relations": [
-        "base System.Object@System.Runtime",
-        "implements System.IEquatable`1@System.Runtime<Umpire.Cli.Features.Scaffold.Slices.Init.InitRequest>",
-        "implements Umpire.Cli.Plugins.Commands.Requests.IToolRequest`2<Umpire.Cli.Features.Scaffold.Slices.Init.InitRequest,Umpire.Cli.Features.Scaffold.Slices.Init.InitResponse>",
-        "implements Umpire.Messages.Contracts.IMessage@Umpire.Messages.Contracts",
-        "implements Umpire.Messages.Contracts.IMessage`1@Umpire.Messages.Contracts<Umpire.Cli.Features.Scaffold.Slices.Init.InitResponse>",
-        "implements Umpire.Messages.Contracts.IRequest@Umpire.Messages.Contracts",
-        "implements Umpire.Messages.Contracts.IRequest`1@Umpire.Messages.Contracts<Umpire.Cli.Features.Scaffold.Slices.Init.InitResponse>",
-        "expose:public:'.ctor(IReadOnlyList`1<String>,String)' System.Collections.Generic.IReadOnlyList`1@System.Runtime System.String@System.Runtime",
-        "expose:public:'Source' System.Collections.Generic.IReadOnlyList`1@System.Runtime System.String@System.Runtime",
-        "expose:public:'Check' System.String@System.Runtime",
-        "expose:public:'Form' Umpire.Cli.Plugins.Commands.Domain.Shared.CommandForm",
-        "expose:public:'CheckOption' Umpire.Cli.Plugins.Commands.Domain.Shared.CommandOption",
-        "expose:public:'SourceOption' Umpire.Cli.Plugins.Commands.Domain.Shared.CommandOption",
-        "use Umpire.Cli.Features.Scaffold.Slices.Init.InitRequest",
-        "use Umpire.Cli.Features.Scaffold.Slices.Init.InitResponse"
-      ]
-    },
-    {
       "ref": "Umpire.Cli.Features.Scaffold.Slices.Init.InitResponse",
       "paths": ["App/Features/Scaffold/Slices/Init/InitResponse.cs"],
       "tags": ["kind:class", "visibility:internal", "sealed", "record"],
       "relations": [
-        "base Umpire.Cli.Plugins.Commands.Requests.ToolResponse",
+        "base Umpire.Cli.Plugins.Commands.Commands.ToolResponse",
         "implements System.IEquatable`1@System.Runtime<Umpire.Cli.Features.Scaffold.Slices.Init.InitResponse>",
-        "implements System.IEquatable`1@System.Runtime<Umpire.Cli.Plugins.Commands.Requests.ToolResponse>",
+        "implements System.IEquatable`1@System.Runtime<Umpire.Cli.Plugins.Commands.Commands.ToolResponse>",
         "implements Umpire.Messages.Contracts.IExitCode@Umpire.Messages.Contracts",
         "implements Umpire.Messages.Contracts.IResponse@Umpire.Messages.Contracts",
         "expose:public:'.ctor(Int32)' System.Int32@System.Runtime",
@@ -1058,18 +1058,39 @@
       ]
     },
     {
+      "ref": "Umpire.Cli.Features.Scaffold.Slices.NewApp.NewAppCommand",
+      "paths": ["App/Features/Scaffold/Slices/NewApp/NewAppCommand.cs"],
+      "tags": ["kind:class", "visibility:internal", "sealed", "record"],
+      "relations": [
+        "base System.Object@System.Runtime",
+        "implements System.IEquatable`1@System.Runtime<Umpire.Cli.Features.Scaffold.Slices.NewApp.NewAppCommand>",
+        "implements Umpire.Cli.Plugins.Commands.Commands.IToolCommand`2<Umpire.Cli.Features.Scaffold.Slices.NewApp.NewAppCommand,Umpire.Cli.Features.Scaffold.Slices.NewApp.NewAppResponse>",
+        "implements Umpire.Messages.Contracts.ICommand@Umpire.Messages.Contracts",
+        "implements Umpire.Messages.Contracts.ICommand`1@Umpire.Messages.Contracts<Umpire.Cli.Features.Scaffold.Slices.NewApp.NewAppResponse>",
+        "implements Umpire.Messages.Contracts.IMessage@Umpire.Messages.Contracts",
+        "implements Umpire.Messages.Contracts.IMessage`1@Umpire.Messages.Contracts<Umpire.Cli.Features.Scaffold.Slices.NewApp.NewAppResponse>",
+        "expose:public:'.ctor(String,IReadOnlyList`1<String>)' System.Collections.Generic.IReadOnlyList`1@System.Runtime System.String@System.Runtime",
+        "expose:public:'Source' System.Collections.Generic.IReadOnlyList`1@System.Runtime System.String@System.Runtime",
+        "expose:public:'Name' System.String@System.Runtime",
+        "expose:public:'Form' Umpire.Cli.Plugins.Commands.Domain.Shared.CommandForm",
+        "expose:public:'SourceOption' Umpire.Cli.Plugins.Commands.Domain.Shared.CommandOption",
+        "use Umpire.Cli.Features.Scaffold.Slices.NewApp.NewAppCommand",
+        "use Umpire.Cli.Features.Scaffold.Slices.NewApp.NewAppResponse"
+      ]
+    },
+    {
       "ref": "Umpire.Cli.Features.Scaffold.Slices.NewApp.NewAppHandler",
       "paths": ["App/Features/Scaffold/Slices/NewApp/NewAppHandler.cs"],
       "tags": ["kind:class", "visibility:internal", "sealed"],
       "relations": [
-        "base Umpire.Cli.Plugins.Commands.Requests.ToolHandler`2<Umpire.Cli.Features.Scaffold.Slices.NewApp.NewAppRequest,Umpire.Cli.Features.Scaffold.Slices.NewApp.NewAppResponse>",
+        "base Umpire.Cli.Plugins.Commands.Commands.ToolHandler`2<Umpire.Cli.Features.Scaffold.Slices.NewApp.NewAppCommand,Umpire.Cli.Features.Scaffold.Slices.NewApp.NewAppResponse>",
         "implements Umpire.Messages.Contracts.IBehaviour@Umpire.Messages.Contracts",
         "implements Umpire.Messages.Contracts.IHandler@Umpire.Messages.Contracts",
-        "implements Umpire.Messages.Contracts.IHandler`2@Umpire.Messages.Contracts<Umpire.Cli.Features.Scaffold.Slices.NewApp.NewAppRequest,Umpire.Cli.Features.Scaffold.Slices.NewApp.NewAppResponse>",
+        "implements Umpire.Messages.Contracts.IHandler`2@Umpire.Messages.Contracts<Umpire.Cli.Features.Scaffold.Slices.NewApp.NewAppCommand,Umpire.Cli.Features.Scaffold.Slices.NewApp.NewAppResponse>",
         "expose:internal:'Context(String,String,IReadOnlyList`1<String>,String,Boolean)' System.Boolean@System.Runtime System.Collections.Generic.IReadOnlyList`1@System.Runtime System.String@System.Runtime Umpire.Cli.Features.Scaffold.Domain.Setup.SetupContext",
         "expose:internal:'Files(String,IReadOnlyList`1<String>,String)' System.Collections.Generic.IReadOnlyList`1@System.Runtime System.String@System.Runtime Umpire.Files.TextFile@Umpire.Files",
         "expose:internal:'Plan(String,IReadOnlyList`1<String>,String)' System.Collections.Generic.IReadOnlyList`1@System.Runtime System.String@System.Runtime Umpire.Cli.Features.Scaffold.Domain.Setup.SetupPlan",
-        "expose:public:'Run(NewAppRequest,CancellationToken)' System.Threading.CancellationToken@System.Runtime System.Threading.Tasks.Task`1@System.Runtime Umpire.Cli.Features.Scaffold.Slices.NewApp.NewAppRequest Umpire.Cli.Features.Scaffold.Slices.NewApp.NewAppResponse",
+        "expose:public:'Run(NewAppCommand,CancellationToken)' System.Threading.CancellationToken@System.Runtime System.Threading.Tasks.Task`1@System.Runtime Umpire.Cli.Features.Scaffold.Slices.NewApp.NewAppCommand Umpire.Cli.Features.Scaffold.Slices.NewApp.NewAppResponse",
         "use System.Collections.Generic.Dictionary`2@System.Collections",
         "use System.Collections.Generic.IEnumerable`1@System.Runtime",
         "use System.Console@System.Console",
@@ -1086,34 +1107,13 @@
       ]
     },
     {
-      "ref": "Umpire.Cli.Features.Scaffold.Slices.NewApp.NewAppRequest",
-      "paths": ["App/Features/Scaffold/Slices/NewApp/NewAppRequest.cs"],
-      "tags": ["kind:class", "visibility:internal", "sealed", "record"],
-      "relations": [
-        "base System.Object@System.Runtime",
-        "implements System.IEquatable`1@System.Runtime<Umpire.Cli.Features.Scaffold.Slices.NewApp.NewAppRequest>",
-        "implements Umpire.Cli.Plugins.Commands.Requests.IToolRequest`2<Umpire.Cli.Features.Scaffold.Slices.NewApp.NewAppRequest,Umpire.Cli.Features.Scaffold.Slices.NewApp.NewAppResponse>",
-        "implements Umpire.Messages.Contracts.IMessage@Umpire.Messages.Contracts",
-        "implements Umpire.Messages.Contracts.IMessage`1@Umpire.Messages.Contracts<Umpire.Cli.Features.Scaffold.Slices.NewApp.NewAppResponse>",
-        "implements Umpire.Messages.Contracts.IRequest@Umpire.Messages.Contracts",
-        "implements Umpire.Messages.Contracts.IRequest`1@Umpire.Messages.Contracts<Umpire.Cli.Features.Scaffold.Slices.NewApp.NewAppResponse>",
-        "expose:public:'.ctor(String,IReadOnlyList`1<String>)' System.Collections.Generic.IReadOnlyList`1@System.Runtime System.String@System.Runtime",
-        "expose:public:'Source' System.Collections.Generic.IReadOnlyList`1@System.Runtime System.String@System.Runtime",
-        "expose:public:'Name' System.String@System.Runtime",
-        "expose:public:'Form' Umpire.Cli.Plugins.Commands.Domain.Shared.CommandForm",
-        "expose:public:'SourceOption' Umpire.Cli.Plugins.Commands.Domain.Shared.CommandOption",
-        "use Umpire.Cli.Features.Scaffold.Slices.NewApp.NewAppRequest",
-        "use Umpire.Cli.Features.Scaffold.Slices.NewApp.NewAppResponse"
-      ]
-    },
-    {
       "ref": "Umpire.Cli.Features.Scaffold.Slices.NewApp.NewAppResponse",
       "paths": ["App/Features/Scaffold/Slices/NewApp/NewAppResponse.cs"],
       "tags": ["kind:class", "visibility:internal", "sealed", "record"],
       "relations": [
-        "base Umpire.Cli.Plugins.Commands.Requests.ToolResponse",
+        "base Umpire.Cli.Plugins.Commands.Commands.ToolResponse",
         "implements System.IEquatable`1@System.Runtime<Umpire.Cli.Features.Scaffold.Slices.NewApp.NewAppResponse>",
-        "implements System.IEquatable`1@System.Runtime<Umpire.Cli.Plugins.Commands.Requests.ToolResponse>",
+        "implements System.IEquatable`1@System.Runtime<Umpire.Cli.Plugins.Commands.Commands.ToolResponse>",
         "implements Umpire.Messages.Contracts.IExitCode@Umpire.Messages.Contracts",
         "implements Umpire.Messages.Contracts.IResponse@Umpire.Messages.Contracts",
         "expose:public:'.ctor(Int32)' System.Int32@System.Runtime",
@@ -1121,16 +1121,35 @@
       ]
     },
     {
+      "ref": "Umpire.Cli.Features.Tool.Slices.Help.HelpCommand",
+      "paths": ["App/Features/Tool/Slices/Help/HelpCommand.cs"],
+      "tags": ["kind:class", "visibility:internal", "sealed", "record"],
+      "relations": [
+        "base System.Object@System.Runtime",
+        "implements System.IEquatable`1@System.Runtime<Umpire.Cli.Features.Tool.Slices.Help.HelpCommand>",
+        "implements Umpire.Cli.Plugins.Commands.Commands.IToolCommand`2<Umpire.Cli.Features.Tool.Slices.Help.HelpCommand,Umpire.Cli.Features.Tool.Slices.Help.HelpResponse>",
+        "implements Umpire.Messages.Contracts.ICommand@Umpire.Messages.Contracts",
+        "implements Umpire.Messages.Contracts.ICommand`1@Umpire.Messages.Contracts<Umpire.Cli.Features.Tool.Slices.Help.HelpResponse>",
+        "implements Umpire.Messages.Contracts.IMessage@Umpire.Messages.Contracts",
+        "implements Umpire.Messages.Contracts.IMessage`1@Umpire.Messages.Contracts<Umpire.Cli.Features.Tool.Slices.Help.HelpResponse>",
+        "expose:public:'.ctor(IReadOnlyList`1<String>)' System.Collections.Generic.IReadOnlyList`1@System.Runtime System.String@System.Runtime",
+        "expose:public:'Args' System.Collections.Generic.IReadOnlyList`1@System.Runtime System.String@System.Runtime",
+        "expose:public:'Form' Umpire.Cli.Plugins.Commands.Domain.Shared.CommandForm",
+        "use Umpire.Cli.Features.Tool.Slices.Help.HelpCommand",
+        "use Umpire.Cli.Features.Tool.Slices.Help.HelpResponse"
+      ]
+    },
+    {
       "ref": "Umpire.Cli.Features.Tool.Slices.Help.HelpHandler",
       "paths": ["App/Features/Tool/Slices/Help/HelpHandler.cs"],
       "tags": ["kind:class", "visibility:internal", "sealed"],
       "relations": [
-        "base Umpire.Cli.Plugins.Commands.Requests.ToolHandler`2<Umpire.Cli.Features.Tool.Slices.Help.HelpRequest,Umpire.Cli.Features.Tool.Slices.Help.HelpResponse>",
+        "base Umpire.Cli.Plugins.Commands.Commands.ToolHandler`2<Umpire.Cli.Features.Tool.Slices.Help.HelpCommand,Umpire.Cli.Features.Tool.Slices.Help.HelpResponse>",
         "implements Umpire.Messages.Contracts.IBehaviour@Umpire.Messages.Contracts",
         "implements Umpire.Messages.Contracts.IHandler@Umpire.Messages.Contracts",
-        "implements Umpire.Messages.Contracts.IHandler`2@Umpire.Messages.Contracts<Umpire.Cli.Features.Tool.Slices.Help.HelpRequest,Umpire.Cli.Features.Tool.Slices.Help.HelpResponse>",
+        "implements Umpire.Messages.Contracts.IHandler`2@Umpire.Messages.Contracts<Umpire.Cli.Features.Tool.Slices.Help.HelpCommand,Umpire.Cli.Features.Tool.Slices.Help.HelpResponse>",
         "expose:internal:'Usage(IReadOnlyList`1<CommandForm>)' System.Collections.Generic.IReadOnlyList`1@System.Runtime System.String@System.Runtime Umpire.Cli.Plugins.Commands.Domain.Shared.CommandForm",
-        "expose:public:'Run(HelpRequest,CancellationToken)' System.Threading.CancellationToken@System.Runtime System.Threading.Tasks.Task`1@System.Runtime Umpire.Cli.Features.Tool.Slices.Help.HelpRequest Umpire.Cli.Features.Tool.Slices.Help.HelpResponse",
+        "expose:public:'Run(HelpCommand,CancellationToken)' System.Threading.CancellationToken@System.Runtime System.Threading.Tasks.Task`1@System.Runtime Umpire.Cli.Features.Tool.Slices.Help.HelpCommand Umpire.Cli.Features.Tool.Slices.Help.HelpResponse",
         "expose:public:'.ctor(AppTypes)' Umpire.Kernels.AppTypes@Umpire.Kernels",
         "use System.Collections.Generic.IEnumerable`1@System.Runtime",
         "use System.Collections.Generic.List`1@System.Collections",
@@ -1145,32 +1164,13 @@
       ]
     },
     {
-      "ref": "Umpire.Cli.Features.Tool.Slices.Help.HelpRequest",
-      "paths": ["App/Features/Tool/Slices/Help/HelpRequest.cs"],
-      "tags": ["kind:class", "visibility:internal", "sealed", "record"],
-      "relations": [
-        "base System.Object@System.Runtime",
-        "implements System.IEquatable`1@System.Runtime<Umpire.Cli.Features.Tool.Slices.Help.HelpRequest>",
-        "implements Umpire.Cli.Plugins.Commands.Requests.IToolRequest`2<Umpire.Cli.Features.Tool.Slices.Help.HelpRequest,Umpire.Cli.Features.Tool.Slices.Help.HelpResponse>",
-        "implements Umpire.Messages.Contracts.IMessage@Umpire.Messages.Contracts",
-        "implements Umpire.Messages.Contracts.IMessage`1@Umpire.Messages.Contracts<Umpire.Cli.Features.Tool.Slices.Help.HelpResponse>",
-        "implements Umpire.Messages.Contracts.IRequest@Umpire.Messages.Contracts",
-        "implements Umpire.Messages.Contracts.IRequest`1@Umpire.Messages.Contracts<Umpire.Cli.Features.Tool.Slices.Help.HelpResponse>",
-        "expose:public:'.ctor(IReadOnlyList`1<String>)' System.Collections.Generic.IReadOnlyList`1@System.Runtime System.String@System.Runtime",
-        "expose:public:'Args' System.Collections.Generic.IReadOnlyList`1@System.Runtime System.String@System.Runtime",
-        "expose:public:'Form' Umpire.Cli.Plugins.Commands.Domain.Shared.CommandForm",
-        "use Umpire.Cli.Features.Tool.Slices.Help.HelpRequest",
-        "use Umpire.Cli.Features.Tool.Slices.Help.HelpResponse"
-      ]
-    },
-    {
       "ref": "Umpire.Cli.Features.Tool.Slices.Help.HelpResponse",
       "paths": ["App/Features/Tool/Slices/Help/HelpResponse.cs"],
       "tags": ["kind:class", "visibility:internal", "sealed", "record"],
       "relations": [
-        "base Umpire.Cli.Plugins.Commands.Requests.ToolResponse",
+        "base Umpire.Cli.Plugins.Commands.Commands.ToolResponse",
         "implements System.IEquatable`1@System.Runtime<Umpire.Cli.Features.Tool.Slices.Help.HelpResponse>",
-        "implements System.IEquatable`1@System.Runtime<Umpire.Cli.Plugins.Commands.Requests.ToolResponse>",
+        "implements System.IEquatable`1@System.Runtime<Umpire.Cli.Plugins.Commands.Commands.ToolResponse>",
         "implements Umpire.Messages.Contracts.IExitCode@Umpire.Messages.Contracts",
         "implements Umpire.Messages.Contracts.IResponse@Umpire.Messages.Contracts",
         "expose:public:'.ctor(Int32)' System.Int32@System.Runtime",
@@ -1178,37 +1178,37 @@
       ]
     },
     {
+      "ref": "Umpire.Cli.Features.Tool.Slices.Version.VersionCommand",
+      "paths": ["App/Features/Tool/Slices/Version/VersionCommand.cs"],
+      "tags": ["kind:class", "visibility:internal", "sealed", "record"],
+      "relations": [
+        "base System.Object@System.Runtime",
+        "implements System.IEquatable`1@System.Runtime<Umpire.Cli.Features.Tool.Slices.Version.VersionCommand>",
+        "implements Umpire.Cli.Plugins.Commands.Commands.IToolCommand`2<Umpire.Cli.Features.Tool.Slices.Version.VersionCommand,Umpire.Cli.Features.Tool.Slices.Version.VersionResponse>",
+        "implements Umpire.Messages.Contracts.ICommand@Umpire.Messages.Contracts",
+        "implements Umpire.Messages.Contracts.ICommand`1@Umpire.Messages.Contracts<Umpire.Cli.Features.Tool.Slices.Version.VersionResponse>",
+        "implements Umpire.Messages.Contracts.IMessage@Umpire.Messages.Contracts",
+        "implements Umpire.Messages.Contracts.IMessage`1@Umpire.Messages.Contracts<Umpire.Cli.Features.Tool.Slices.Version.VersionResponse>",
+        "expose:public:'Form' Umpire.Cli.Plugins.Commands.Domain.Shared.CommandForm",
+        "use System.Collections.Generic.IReadOnlyList`1@System.Runtime",
+        "use System.String@System.Runtime",
+        "use Umpire.Cli.Features.Tool.Slices.Version.VersionCommand",
+        "use Umpire.Cli.Features.Tool.Slices.Version.VersionResponse"
+      ]
+    },
+    {
       "ref": "Umpire.Cli.Features.Tool.Slices.Version.VersionHandler",
       "paths": ["App/Features/Tool/Slices/Version/VersionHandler.cs"],
       "tags": ["kind:class", "visibility:internal", "sealed"],
       "relations": [
-        "base Umpire.Cli.Plugins.Commands.Requests.ToolHandler`2<Umpire.Cli.Features.Tool.Slices.Version.VersionRequest,Umpire.Cli.Features.Tool.Slices.Version.VersionResponse>",
+        "base Umpire.Cli.Plugins.Commands.Commands.ToolHandler`2<Umpire.Cli.Features.Tool.Slices.Version.VersionCommand,Umpire.Cli.Features.Tool.Slices.Version.VersionResponse>",
         "implements Umpire.Messages.Contracts.IBehaviour@Umpire.Messages.Contracts",
         "implements Umpire.Messages.Contracts.IHandler@Umpire.Messages.Contracts",
-        "implements Umpire.Messages.Contracts.IHandler`2@Umpire.Messages.Contracts<Umpire.Cli.Features.Tool.Slices.Version.VersionRequest,Umpire.Cli.Features.Tool.Slices.Version.VersionResponse>",
-        "expose:public:'Run(VersionRequest,CancellationToken)' System.Threading.CancellationToken@System.Runtime System.Threading.Tasks.Task`1@System.Runtime Umpire.Cli.Features.Tool.Slices.Version.VersionRequest Umpire.Cli.Features.Tool.Slices.Version.VersionResponse",
+        "implements Umpire.Messages.Contracts.IHandler`2@Umpire.Messages.Contracts<Umpire.Cli.Features.Tool.Slices.Version.VersionCommand,Umpire.Cli.Features.Tool.Slices.Version.VersionResponse>",
+        "expose:public:'Run(VersionCommand,CancellationToken)' System.Threading.CancellationToken@System.Runtime System.Threading.Tasks.Task`1@System.Runtime Umpire.Cli.Features.Tool.Slices.Version.VersionCommand Umpire.Cli.Features.Tool.Slices.Version.VersionResponse",
         "use System.Console@System.Console",
         "use System.Threading.Tasks.Task@System.Runtime",
         "use Umpire.Cli.Plugins.Commands.Domain.Shared.ToolVersion"
-      ]
-    },
-    {
-      "ref": "Umpire.Cli.Features.Tool.Slices.Version.VersionRequest",
-      "paths": ["App/Features/Tool/Slices/Version/VersionRequest.cs"],
-      "tags": ["kind:class", "visibility:internal", "sealed", "record"],
-      "relations": [
-        "base System.Object@System.Runtime",
-        "implements System.IEquatable`1@System.Runtime<Umpire.Cli.Features.Tool.Slices.Version.VersionRequest>",
-        "implements Umpire.Cli.Plugins.Commands.Requests.IToolRequest`2<Umpire.Cli.Features.Tool.Slices.Version.VersionRequest,Umpire.Cli.Features.Tool.Slices.Version.VersionResponse>",
-        "implements Umpire.Messages.Contracts.IMessage@Umpire.Messages.Contracts",
-        "implements Umpire.Messages.Contracts.IMessage`1@Umpire.Messages.Contracts<Umpire.Cli.Features.Tool.Slices.Version.VersionResponse>",
-        "implements Umpire.Messages.Contracts.IRequest@Umpire.Messages.Contracts",
-        "implements Umpire.Messages.Contracts.IRequest`1@Umpire.Messages.Contracts<Umpire.Cli.Features.Tool.Slices.Version.VersionResponse>",
-        "expose:public:'Form' Umpire.Cli.Plugins.Commands.Domain.Shared.CommandForm",
-        "use System.Collections.Generic.IReadOnlyList`1@System.Runtime",
-        "use System.String@System.Runtime",
-        "use Umpire.Cli.Features.Tool.Slices.Version.VersionRequest",
-        "use Umpire.Cli.Features.Tool.Slices.Version.VersionResponse"
       ]
     },
     {
@@ -1216,9 +1216,9 @@
       "paths": ["App/Features/Tool/Slices/Version/VersionResponse.cs"],
       "tags": ["kind:class", "visibility:internal", "sealed", "record"],
       "relations": [
-        "base Umpire.Cli.Plugins.Commands.Requests.ToolResponse",
+        "base Umpire.Cli.Plugins.Commands.Commands.ToolResponse",
         "implements System.IEquatable`1@System.Runtime<Umpire.Cli.Features.Tool.Slices.Version.VersionResponse>",
-        "implements System.IEquatable`1@System.Runtime<Umpire.Cli.Plugins.Commands.Requests.ToolResponse>",
+        "implements System.IEquatable`1@System.Runtime<Umpire.Cli.Plugins.Commands.Commands.ToolResponse>",
         "implements Umpire.Messages.Contracts.IExitCode@Umpire.Messages.Contracts",
         "implements Umpire.Messages.Contracts.IResponse@Umpire.Messages.Contracts",
         "expose:public:'.ctor(Int32)' System.Int32@System.Runtime",
@@ -1234,16 +1234,35 @@
       ]
     },
     {
+      "ref": "Umpire.Cli.Features.Versions.Slices.Doctor.DoctorCommand",
+      "paths": ["App/Features/Versions/Slices/Doctor/DoctorCommand.cs"],
+      "tags": ["kind:class", "visibility:internal", "sealed", "record"],
+      "relations": [
+        "base System.Object@System.Runtime",
+        "implements System.IEquatable`1@System.Runtime<Umpire.Cli.Features.Versions.Slices.Doctor.DoctorCommand>",
+        "implements Umpire.Cli.Plugins.Commands.Commands.IToolCommand`2<Umpire.Cli.Features.Versions.Slices.Doctor.DoctorCommand,Umpire.Cli.Features.Versions.Slices.Doctor.DoctorResponse>",
+        "implements Umpire.Messages.Contracts.ICommand@Umpire.Messages.Contracts",
+        "implements Umpire.Messages.Contracts.ICommand`1@Umpire.Messages.Contracts<Umpire.Cli.Features.Versions.Slices.Doctor.DoctorResponse>",
+        "implements Umpire.Messages.Contracts.IMessage@Umpire.Messages.Contracts",
+        "implements Umpire.Messages.Contracts.IMessage`1@Umpire.Messages.Contracts<Umpire.Cli.Features.Versions.Slices.Doctor.DoctorResponse>",
+        "expose:public:'Form' Umpire.Cli.Plugins.Commands.Domain.Shared.CommandForm",
+        "use System.Collections.Generic.IReadOnlyList`1@System.Runtime",
+        "use System.String@System.Runtime",
+        "use Umpire.Cli.Features.Versions.Slices.Doctor.DoctorCommand",
+        "use Umpire.Cli.Features.Versions.Slices.Doctor.DoctorResponse"
+      ]
+    },
+    {
       "ref": "Umpire.Cli.Features.Versions.Slices.Doctor.DoctorHandler",
       "paths": ["App/Features/Versions/Slices/Doctor/DoctorHandler.cs"],
       "tags": ["kind:class", "visibility:internal", "sealed"],
       "relations": [
-        "base Umpire.Cli.Plugins.Commands.Requests.ToolHandler`2<Umpire.Cli.Features.Versions.Slices.Doctor.DoctorRequest,Umpire.Cli.Features.Versions.Slices.Doctor.DoctorResponse>",
+        "base Umpire.Cli.Plugins.Commands.Commands.ToolHandler`2<Umpire.Cli.Features.Versions.Slices.Doctor.DoctorCommand,Umpire.Cli.Features.Versions.Slices.Doctor.DoctorResponse>",
         "implements Umpire.Messages.Contracts.IBehaviour@Umpire.Messages.Contracts",
         "implements Umpire.Messages.Contracts.IHandler@Umpire.Messages.Contracts",
-        "implements Umpire.Messages.Contracts.IHandler`2@Umpire.Messages.Contracts<Umpire.Cli.Features.Versions.Slices.Doctor.DoctorRequest,Umpire.Cli.Features.Versions.Slices.Doctor.DoctorResponse>",
+        "implements Umpire.Messages.Contracts.IHandler`2@Umpire.Messages.Contracts<Umpire.Cli.Features.Versions.Slices.Doctor.DoctorCommand,Umpire.Cli.Features.Versions.Slices.Doctor.DoctorResponse>",
         "expose:internal:'Slots(String)' System.Collections.Generic.IReadOnlyList`1@System.Runtime System.String@System.Runtime Umpire.Engine.Versions.VersionSlot@Umpire.Engine.Versions",
-        "expose:public:'Run(DoctorRequest,CancellationToken)' System.Threading.CancellationToken@System.Runtime System.Threading.Tasks.Task`1@System.Runtime Umpire.Cli.Features.Versions.Slices.Doctor.DoctorRequest Umpire.Cli.Features.Versions.Slices.Doctor.DoctorResponse",
+        "expose:public:'Run(DoctorCommand,CancellationToken)' System.Threading.CancellationToken@System.Runtime System.Threading.Tasks.Task`1@System.Runtime Umpire.Cli.Features.Versions.Slices.Doctor.DoctorCommand Umpire.Cli.Features.Versions.Slices.Doctor.DoctorResponse",
         "use System.Collections.Generic.IEnumerable`1@System.Runtime",
         "use System.Console@System.Console",
         "use System.Int32@System.Runtime",
@@ -1258,32 +1277,13 @@
       ]
     },
     {
-      "ref": "Umpire.Cli.Features.Versions.Slices.Doctor.DoctorRequest",
-      "paths": ["App/Features/Versions/Slices/Doctor/DoctorRequest.cs"],
-      "tags": ["kind:class", "visibility:internal", "sealed", "record"],
-      "relations": [
-        "base System.Object@System.Runtime",
-        "implements System.IEquatable`1@System.Runtime<Umpire.Cli.Features.Versions.Slices.Doctor.DoctorRequest>",
-        "implements Umpire.Cli.Plugins.Commands.Requests.IToolRequest`2<Umpire.Cli.Features.Versions.Slices.Doctor.DoctorRequest,Umpire.Cli.Features.Versions.Slices.Doctor.DoctorResponse>",
-        "implements Umpire.Messages.Contracts.IMessage@Umpire.Messages.Contracts",
-        "implements Umpire.Messages.Contracts.IMessage`1@Umpire.Messages.Contracts<Umpire.Cli.Features.Versions.Slices.Doctor.DoctorResponse>",
-        "implements Umpire.Messages.Contracts.IRequest@Umpire.Messages.Contracts",
-        "implements Umpire.Messages.Contracts.IRequest`1@Umpire.Messages.Contracts<Umpire.Cli.Features.Versions.Slices.Doctor.DoctorResponse>",
-        "expose:public:'Form' Umpire.Cli.Plugins.Commands.Domain.Shared.CommandForm",
-        "use System.Collections.Generic.IReadOnlyList`1@System.Runtime",
-        "use System.String@System.Runtime",
-        "use Umpire.Cli.Features.Versions.Slices.Doctor.DoctorRequest",
-        "use Umpire.Cli.Features.Versions.Slices.Doctor.DoctorResponse"
-      ]
-    },
-    {
       "ref": "Umpire.Cli.Features.Versions.Slices.Doctor.DoctorResponse",
       "paths": ["App/Features/Versions/Slices/Doctor/DoctorResponse.cs"],
       "tags": ["kind:class", "visibility:internal", "sealed", "record"],
       "relations": [
-        "base Umpire.Cli.Plugins.Commands.Requests.ToolResponse",
+        "base Umpire.Cli.Plugins.Commands.Commands.ToolResponse",
         "implements System.IEquatable`1@System.Runtime<Umpire.Cli.Features.Versions.Slices.Doctor.DoctorResponse>",
-        "implements System.IEquatable`1@System.Runtime<Umpire.Cli.Plugins.Commands.Requests.ToolResponse>",
+        "implements System.IEquatable`1@System.Runtime<Umpire.Cli.Plugins.Commands.Commands.ToolResponse>",
         "implements Umpire.Messages.Contracts.IExitCode@Umpire.Messages.Contracts",
         "implements Umpire.Messages.Contracts.IResponse@Umpire.Messages.Contracts",
         "expose:public:'.ctor(Int32)' System.Int32@System.Runtime",
@@ -1291,16 +1291,37 @@
       ]
     },
     {
+      "ref": "Umpire.Cli.Features.Versions.Slices.Update.UpdateCommand",
+      "paths": ["App/Features/Versions/Slices/Update/UpdateCommand.cs"],
+      "tags": ["kind:class", "visibility:internal", "sealed", "record"],
+      "relations": [
+        "base System.Object@System.Runtime",
+        "implements System.IEquatable`1@System.Runtime<Umpire.Cli.Features.Versions.Slices.Update.UpdateCommand>",
+        "implements Umpire.Cli.Plugins.Commands.Commands.IToolCommand`2<Umpire.Cli.Features.Versions.Slices.Update.UpdateCommand,Umpire.Cli.Features.Versions.Slices.Update.UpdateResponse>",
+        "implements Umpire.Messages.Contracts.ICommand@Umpire.Messages.Contracts",
+        "implements Umpire.Messages.Contracts.ICommand`1@Umpire.Messages.Contracts<Umpire.Cli.Features.Versions.Slices.Update.UpdateResponse>",
+        "implements Umpire.Messages.Contracts.IMessage@Umpire.Messages.Contracts",
+        "implements Umpire.Messages.Contracts.IMessage`1@Umpire.Messages.Contracts<Umpire.Cli.Features.Versions.Slices.Update.UpdateResponse>",
+        "expose:public:'.ctor(String)' System.String@System.Runtime",
+        "expose:public:'Version' System.String@System.Runtime",
+        "expose:public:'Form' Umpire.Cli.Plugins.Commands.Domain.Shared.CommandForm",
+        "expose:public:'VersionOption' Umpire.Cli.Plugins.Commands.Domain.Shared.CommandOption",
+        "use System.Collections.Generic.IReadOnlyList`1@System.Runtime",
+        "use Umpire.Cli.Features.Versions.Slices.Update.UpdateCommand",
+        "use Umpire.Cli.Features.Versions.Slices.Update.UpdateResponse"
+      ]
+    },
+    {
       "ref": "Umpire.Cli.Features.Versions.Slices.Update.UpdateHandler",
       "paths": ["App/Features/Versions/Slices/Update/UpdateHandler.cs"],
       "tags": ["kind:class", "visibility:internal", "sealed"],
       "relations": [
-        "base Umpire.Cli.Plugins.Commands.Requests.ToolHandler`2<Umpire.Cli.Features.Versions.Slices.Update.UpdateRequest,Umpire.Cli.Features.Versions.Slices.Update.UpdateResponse>",
+        "base Umpire.Cli.Plugins.Commands.Commands.ToolHandler`2<Umpire.Cli.Features.Versions.Slices.Update.UpdateCommand,Umpire.Cli.Features.Versions.Slices.Update.UpdateResponse>",
         "implements Umpire.Messages.Contracts.IBehaviour@Umpire.Messages.Contracts",
         "implements Umpire.Messages.Contracts.IHandler@Umpire.Messages.Contracts",
-        "implements Umpire.Messages.Contracts.IHandler`2@Umpire.Messages.Contracts<Umpire.Cli.Features.Versions.Slices.Update.UpdateRequest,Umpire.Cli.Features.Versions.Slices.Update.UpdateResponse>",
+        "implements Umpire.Messages.Contracts.IHandler`2@Umpire.Messages.Contracts<Umpire.Cli.Features.Versions.Slices.Update.UpdateCommand,Umpire.Cli.Features.Versions.Slices.Update.UpdateResponse>",
         "expose:internal:'SetVersion(String,String)' System.Collections.Generic.IReadOnlyList`1@System.Runtime System.String@System.Runtime",
-        "expose:public:'Run(UpdateRequest,CancellationToken)' System.Threading.CancellationToken@System.Runtime System.Threading.Tasks.Task`1@System.Runtime Umpire.Cli.Features.Versions.Slices.Update.UpdateRequest Umpire.Cli.Features.Versions.Slices.Update.UpdateResponse",
+        "expose:public:'Run(UpdateCommand,CancellationToken)' System.Threading.CancellationToken@System.Runtime System.Threading.Tasks.Task`1@System.Runtime Umpire.Cli.Features.Versions.Slices.Update.UpdateCommand Umpire.Cli.Features.Versions.Slices.Update.UpdateResponse",
         "use System.Collections.Generic.IEnumerable`1@System.Runtime",
         "use System.Collections.Generic.IReadOnlyCollection`1@System.Runtime",
         "use System.Collections.Generic.List`1@System.Collections",
@@ -1315,34 +1336,13 @@
       ]
     },
     {
-      "ref": "Umpire.Cli.Features.Versions.Slices.Update.UpdateRequest",
-      "paths": ["App/Features/Versions/Slices/Update/UpdateRequest.cs"],
-      "tags": ["kind:class", "visibility:internal", "sealed", "record"],
-      "relations": [
-        "base System.Object@System.Runtime",
-        "implements System.IEquatable`1@System.Runtime<Umpire.Cli.Features.Versions.Slices.Update.UpdateRequest>",
-        "implements Umpire.Cli.Plugins.Commands.Requests.IToolRequest`2<Umpire.Cli.Features.Versions.Slices.Update.UpdateRequest,Umpire.Cli.Features.Versions.Slices.Update.UpdateResponse>",
-        "implements Umpire.Messages.Contracts.IMessage@Umpire.Messages.Contracts",
-        "implements Umpire.Messages.Contracts.IMessage`1@Umpire.Messages.Contracts<Umpire.Cli.Features.Versions.Slices.Update.UpdateResponse>",
-        "implements Umpire.Messages.Contracts.IRequest@Umpire.Messages.Contracts",
-        "implements Umpire.Messages.Contracts.IRequest`1@Umpire.Messages.Contracts<Umpire.Cli.Features.Versions.Slices.Update.UpdateResponse>",
-        "expose:public:'.ctor(String)' System.String@System.Runtime",
-        "expose:public:'Version' System.String@System.Runtime",
-        "expose:public:'Form' Umpire.Cli.Plugins.Commands.Domain.Shared.CommandForm",
-        "expose:public:'VersionOption' Umpire.Cli.Plugins.Commands.Domain.Shared.CommandOption",
-        "use System.Collections.Generic.IReadOnlyList`1@System.Runtime",
-        "use Umpire.Cli.Features.Versions.Slices.Update.UpdateRequest",
-        "use Umpire.Cli.Features.Versions.Slices.Update.UpdateResponse"
-      ]
-    },
-    {
       "ref": "Umpire.Cli.Features.Versions.Slices.Update.UpdateResponse",
       "paths": ["App/Features/Versions/Slices/Update/UpdateResponse.cs"],
       "tags": ["kind:class", "visibility:internal", "sealed", "record"],
       "relations": [
-        "base Umpire.Cli.Plugins.Commands.Requests.ToolResponse",
+        "base Umpire.Cli.Plugins.Commands.Commands.ToolResponse",
         "implements System.IEquatable`1@System.Runtime<Umpire.Cli.Features.Versions.Slices.Update.UpdateResponse>",
-        "implements System.IEquatable`1@System.Runtime<Umpire.Cli.Plugins.Commands.Requests.ToolResponse>",
+        "implements System.IEquatable`1@System.Runtime<Umpire.Cli.Plugins.Commands.Commands.ToolResponse>",
         "implements Umpire.Messages.Contracts.IExitCode@Umpire.Messages.Contracts",
         "implements Umpire.Messages.Contracts.IResponse@Umpire.Messages.Contracts",
         "expose:public:'.ctor(Int32)' System.Int32@System.Runtime",
@@ -1369,9 +1369,9 @@
         "expose:internal:'Find(IReadOnlyList`1<String>)' System.Collections.Generic.IReadOnlyList`1@System.Runtime System.String@System.Runtime Umpire.Cli.Plugins.Commands.Domain.Shared.ToolForm",
         "expose:internal:'ValuesOf(CommandForm,IReadOnlyList`1<String>)' System.Collections.Generic.IReadOnlyList`1@System.Runtime System.String@System.Runtime System.Text.Json.Nodes.JsonObject@System.Text.Json Umpire.Cli.Plugins.Commands.Domain.Shared.CommandForm",
         "expose:internal:'all' System.Collections.Generic.IReadOnlyList`1@System.Runtime Umpire.Cli.Plugins.Commands.Domain.Shared.ToolForm",
+        "expose:public:'Command(IReadOnlyList`1<String>,IServiceProvider)' System.Collections.Generic.IReadOnlyList`1@System.Runtime System.IServiceProvider@System.ComponentModel System.Object@System.Runtime System.String@System.Runtime Umpire.Messages.Contracts.Result`1@Umpire.Messages.Contracts",
         "expose:public:'Forms' System.Collections.Generic.IReadOnlyList`1@System.Runtime Umpire.Cli.Plugins.Commands.Domain.Shared.CommandForm",
         "expose:public:'Of(IReadOnlyList`1<Type>)' System.Collections.Generic.IReadOnlyList`1@System.Runtime System.Type@System.Runtime Umpire.Cli.Host.ToolCommands",
-        "expose:public:'Request(IReadOnlyList`1<String>,IServiceProvider)' System.Collections.Generic.IReadOnlyList`1@System.Runtime System.IServiceProvider@System.ComponentModel System.Object@System.Runtime System.String@System.Runtime Umpire.Messages.Contracts.Result`1@Umpire.Messages.Contracts",
         "expose:public:'Select(IReadOnlyList`1<String>)' System.Collections.Generic.IReadOnlyList`1@System.Runtime System.String@System.Runtime Umpire.Cli.Plugins.Commands.Domain.Shared.CommandForm",
         "expose:public:'Help' System.String@System.Runtime",
         "use Microsoft.Extensions.DependencyInjection.ServiceProviderServiceExtensions@Microsoft.Extensions.DependencyInjection.Abstractions",
@@ -1380,13 +1380,13 @@
         "use System.Linq.Enumerable@System.Linq",
         "use System.StringComparison@System.Runtime",
         "use System.Text.Json.Nodes.JsonNode@System.Text.Json",
+        "use Umpire.Cli.Plugins.Commands.Commands.IChildProcessCommand`1",
         "use Umpire.Cli.Plugins.Commands.Domain.Shared.CommandForms",
         "use Umpire.Cli.Plugins.Commands.Domain.Shared.CommandInput",
         "use Umpire.Cli.Plugins.Commands.Domain.Shared.CommandOption",
-        "use Umpire.Cli.Plugins.Commands.Requests.IChildProcessRequest`1",
         "use Umpire.Kernels.AppTypes@Umpire.Kernels",
         "use Umpire.Messages.Contracts.Error@Umpire.Messages.Contracts",
-        "use Umpire.Messages.Contracts.IRequest@Umpire.Messages.Contracts",
+        "use Umpire.Messages.Contracts.ICommand@Umpire.Messages.Contracts",
         "use Umpire.Serialization.ISerializer@Umpire.Kernels",
         "use Umpire.Serialization.Serialized@Umpire.Kernels",
         "use Umpire.Serialization.SerializerFormats@Umpire.Kernels",
@@ -1405,7 +1405,7 @@
         "expose:public:'CreateServices()' Microsoft.Extensions.DependencyInjection.IServiceCollection@Microsoft.Extensions.DependencyInjection.Abstractions",
         "expose:public:'CancelsOnSignal(Object)' System.Boolean@System.Runtime System.Object@System.Runtime",
         "expose:internal:'line' System.Collections.Generic.IReadOnlyList`1@System.Runtime System.String@System.Runtime",
-        "expose:public:'RequestOf(IServiceProvider)' System.IServiceProvider@System.ComponentModel System.Object@System.Runtime Umpire.Messages.Contracts.Result`1@Umpire.Messages.Contracts",
+        "expose:public:'CommandOf(IServiceProvider)' System.IServiceProvider@System.ComponentModel System.Object@System.Runtime Umpire.Messages.Contracts.Result`1@Umpire.Messages.Contracts",
         "expose:public:'.ctor(String[])' System.String@System.Runtime",
         "expose:internal:'commands' Umpire.Cli.Host.ToolCommands",
         "use System.Exception@System.Runtime",
@@ -1427,6 +1427,65 @@
         "use Umpire.Cli.Features.Tool.ToolModule",
         "use Umpire.Cli.Features.Versions.VersionsModule",
         "use Umpire.Cli.Plugins.Commands.CommandsPlugin"
+      ]
+    },
+    {
+      "ref": "Umpire.Cli.Plugins.Commands.Commands.IChildProcessCommand`1",
+      "paths": ["App/Plugins/Commands/Commands/IChildProcessCommand.cs"],
+      "tags": ["kind:interface", "visibility:public", "abstract"],
+      "relations": [
+        "implements Umpire.Messages.Contracts.ICommand@Umpire.Messages.Contracts",
+        "implements Umpire.Messages.Contracts.ICommand`1@Umpire.Messages.Contracts",
+        "implements Umpire.Messages.Contracts.IMessage@Umpire.Messages.Contracts",
+        "implements Umpire.Messages.Contracts.IMessage`1@Umpire.Messages.Contracts",
+        "use Umpire.Messages.Contracts.IResponse@Umpire.Messages.Contracts"
+      ]
+    },
+    {
+      "ref": "Umpire.Cli.Plugins.Commands.Commands.IToolCommand`2",
+      "paths": ["App/Plugins/Commands/Commands/IToolCommand.cs"],
+      "tags": ["kind:interface", "visibility:public", "abstract"],
+      "relations": [
+        "implements Umpire.Messages.Contracts.ICommand@Umpire.Messages.Contracts",
+        "implements Umpire.Messages.Contracts.ICommand`1@Umpire.Messages.Contracts",
+        "implements Umpire.Messages.Contracts.IMessage@Umpire.Messages.Contracts",
+        "implements Umpire.Messages.Contracts.IMessage`1@Umpire.Messages.Contracts",
+        "expose:public:'Form' Umpire.Cli.Plugins.Commands.Domain.Shared.CommandForm",
+        "use Umpire.Messages.Contracts.IResponse@Umpire.Messages.Contracts"
+      ]
+    },
+    {
+      "ref": "Umpire.Cli.Plugins.Commands.Commands.ToolHandler`2",
+      "paths": ["App/Plugins/Commands/Commands/ToolHandler.cs"],
+      "tags": ["kind:class", "visibility:public", "abstract"],
+      "relations": [
+        "base Umpire.Vsa.Commands.CommandHandler`2@Umpire.Vsa",
+        "implements Umpire.Messages.Contracts.IBehaviour@Umpire.Messages.Contracts",
+        "implements Umpire.Messages.Contracts.IHandler@Umpire.Messages.Contracts",
+        "implements Umpire.Messages.Contracts.IHandler`2@Umpire.Messages.Contracts",
+        "expose:public:'Run(TCommand,CancellationToken)' System.Threading.CancellationToken@System.Runtime System.Threading.Tasks.Task`1@System.Runtime",
+        "expose:public:'HandleAsync(IEnvelope`1<TCommand>)' System.Threading.Tasks.Task`1@System.Runtime Umpire.Messages.Contracts.IEnvelope`1@Umpire.Messages.Contracts Umpire.Messages.Contracts.Result`1@Umpire.Messages.Contracts",
+        "use System.Exception@System.Runtime",
+        "use System.OperationCanceledException@System.Runtime",
+        "use System.Runtime.CompilerServices.ConfiguredTaskAwaitable`1@System.Runtime",
+        "use Umpire.Cli.Plugins.Commands.Commands.ToolResponse",
+        "use Umpire.Cli.Plugins.Commands.Domain.Shared.UmpireException",
+        "use Umpire.Messages.Contracts.Error@Umpire.Messages.Contracts",
+        "use Umpire.Messages.Contracts.ICommand`1@Umpire.Messages.Contracts",
+        "use Umpire.Messages.Contracts.IEnvelope@Umpire.Messages.Contracts"
+      ]
+    },
+    {
+      "ref": "Umpire.Cli.Plugins.Commands.Commands.ToolResponse",
+      "paths": ["App/Plugins/Commands/Commands/ToolResponse.cs"],
+      "tags": ["kind:class", "visibility:public", "abstract", "record"],
+      "relations": [
+        "base System.Object@System.Runtime",
+        "implements System.IEquatable`1@System.Runtime<Umpire.Cli.Plugins.Commands.Commands.ToolResponse>",
+        "implements Umpire.Messages.Contracts.IExitCode@Umpire.Messages.Contracts",
+        "implements Umpire.Messages.Contracts.IResponse@Umpire.Messages.Contracts",
+        "expose:public:'.ctor(Int32)' System.Int32@System.Runtime",
+        "use Umpire.Cli.Plugins.Commands.Commands.ToolResponse"
       ]
     },
     {
@@ -1469,14 +1528,14 @@
       "tags": ["kind:class", "visibility:public", "static"],
       "relations": [
         "base System.Object@System.Runtime",
-        "expose:internal:'IsToolRequest(Type)' System.Boolean@System.Runtime System.Type@System.Runtime",
+        "expose:internal:'IsToolCommand(Type)' System.Boolean@System.Runtime System.Type@System.Runtime",
         "expose:public:'Of(IEnumerable`1<Type>)' System.Collections.Generic.IEnumerable`1@System.Runtime System.Collections.Generic.IReadOnlyList`1@System.Runtime System.Type@System.Runtime Umpire.Cli.Plugins.Commands.Domain.Shared.ToolForm",
         "expose:internal:'FormOf(Type)' System.Type@System.Runtime Umpire.Cli.Plugins.Commands.Domain.Shared.CommandForm",
         "use System.Int32@System.Runtime",
         "use System.Linq.Enumerable@System.Linq",
         "use System.Reflection.BindingFlags@System.Runtime",
         "use System.Reflection.PropertyInfo@System.Runtime",
-        "use Umpire.Cli.Plugins.Commands.Requests.IToolRequest`2"
+        "use Umpire.Cli.Plugins.Commands.Commands.IToolCommand`2"
       ]
     },
     {
@@ -1542,7 +1601,7 @@
         "base System.Object@System.Runtime",
         "implements System.IEquatable`1@System.Runtime<Umpire.Cli.Plugins.Commands.Domain.Shared.ToolForm>",
         "expose:public:'.ctor(Type,CommandForm)' System.Type@System.Runtime Umpire.Cli.Plugins.Commands.Domain.Shared.CommandForm",
-        "expose:public:'Request' System.Type@System.Runtime",
+        "expose:public:'Command' System.Type@System.Runtime",
         "expose:public:'Form' Umpire.Cli.Plugins.Commands.Domain.Shared.CommandForm",
         "use Umpire.Cli.Plugins.Commands.Domain.Shared.ToolForm"
       ]
@@ -1626,65 +1685,6 @@
       ]
     },
     {
-      "ref": "Umpire.Cli.Plugins.Commands.Requests.IChildProcessRequest`1",
-      "paths": ["App/Plugins/Commands/Requests/IChildProcessRequest.cs"],
-      "tags": ["kind:interface", "visibility:public", "abstract"],
-      "relations": [
-        "implements Umpire.Messages.Contracts.IMessage@Umpire.Messages.Contracts",
-        "implements Umpire.Messages.Contracts.IMessage`1@Umpire.Messages.Contracts",
-        "implements Umpire.Messages.Contracts.IRequest@Umpire.Messages.Contracts",
-        "implements Umpire.Messages.Contracts.IRequest`1@Umpire.Messages.Contracts",
-        "use Umpire.Messages.Contracts.IResponse@Umpire.Messages.Contracts"
-      ]
-    },
-    {
-      "ref": "Umpire.Cli.Plugins.Commands.Requests.IToolRequest`2",
-      "paths": ["App/Plugins/Commands/Requests/IToolRequest.cs"],
-      "tags": ["kind:interface", "visibility:public", "abstract"],
-      "relations": [
-        "implements Umpire.Messages.Contracts.IMessage@Umpire.Messages.Contracts",
-        "implements Umpire.Messages.Contracts.IMessage`1@Umpire.Messages.Contracts",
-        "implements Umpire.Messages.Contracts.IRequest@Umpire.Messages.Contracts",
-        "implements Umpire.Messages.Contracts.IRequest`1@Umpire.Messages.Contracts",
-        "expose:public:'Form' Umpire.Cli.Plugins.Commands.Domain.Shared.CommandForm",
-        "use Umpire.Messages.Contracts.IResponse@Umpire.Messages.Contracts"
-      ]
-    },
-    {
-      "ref": "Umpire.Cli.Plugins.Commands.Requests.ToolHandler`2",
-      "paths": ["App/Plugins/Commands/Requests/ToolHandler.cs"],
-      "tags": ["kind:class", "visibility:public", "abstract"],
-      "relations": [
-        "base Umpire.Vsa.Requests.RequestHandler`2@Umpire.Vsa",
-        "implements Umpire.Messages.Contracts.IBehaviour@Umpire.Messages.Contracts",
-        "implements Umpire.Messages.Contracts.IHandler@Umpire.Messages.Contracts",
-        "implements Umpire.Messages.Contracts.IHandler`2@Umpire.Messages.Contracts",
-        "expose:public:'Run(TRequest,CancellationToken)' System.Threading.CancellationToken@System.Runtime System.Threading.Tasks.Task`1@System.Runtime",
-        "expose:public:'HandleAsync(IEnvelope`1<TRequest>)' System.Threading.Tasks.Task`1@System.Runtime Umpire.Messages.Contracts.IEnvelope`1@Umpire.Messages.Contracts Umpire.Messages.Contracts.Result`1@Umpire.Messages.Contracts",
-        "use System.Exception@System.Runtime",
-        "use System.OperationCanceledException@System.Runtime",
-        "use System.Runtime.CompilerServices.ConfiguredTaskAwaitable`1@System.Runtime",
-        "use Umpire.Cli.Plugins.Commands.Domain.Shared.UmpireException",
-        "use Umpire.Cli.Plugins.Commands.Requests.ToolResponse",
-        "use Umpire.Messages.Contracts.Error@Umpire.Messages.Contracts",
-        "use Umpire.Messages.Contracts.IEnvelope@Umpire.Messages.Contracts",
-        "use Umpire.Messages.Contracts.IRequest`1@Umpire.Messages.Contracts"
-      ]
-    },
-    {
-      "ref": "Umpire.Cli.Plugins.Commands.Requests.ToolResponse",
-      "paths": ["App/Plugins/Commands/Requests/ToolResponse.cs"],
-      "tags": ["kind:class", "visibility:public", "abstract", "record"],
-      "relations": [
-        "base System.Object@System.Runtime",
-        "implements System.IEquatable`1@System.Runtime<Umpire.Cli.Plugins.Commands.Requests.ToolResponse>",
-        "implements Umpire.Messages.Contracts.IExitCode@Umpire.Messages.Contracts",
-        "implements Umpire.Messages.Contracts.IResponse@Umpire.Messages.Contracts",
-        "expose:public:'.ctor(Int32)' System.Int32@System.Runtime",
-        "use Umpire.Cli.Plugins.Commands.Requests.ToolResponse"
-      ]
-    },
-    {
       "ref": "Umpire.Cli.UmpireTool",
       "paths": ["App/UmpireTool.cs"],
       "tags": ["kind:class", "visibility:public", "sealed"],
@@ -1726,7 +1726,7 @@
       ]
     },
     {
-      "ref": "Umpire.Vsa.Requests.RequestHandler`2@Umpire.Vsa",
+      "ref": "Umpire.Vsa.Commands.CommandHandler`2@Umpire.Vsa",
       "relations": [
         "base System.Object@System.Runtime"
       ]

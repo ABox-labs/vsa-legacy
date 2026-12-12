@@ -3,7 +3,7 @@ namespace Jobs.Infrastructure;
 using System.Reflection;
 using Facts.Infrastructure.Json;
 using Jobs.Domain;
-using Operations.Requests;
+using Operations.Commands;
 using Operations.Domain.Shared;
 using Umpire.IO;
 using Umpire.Vsa.Infrastructure;

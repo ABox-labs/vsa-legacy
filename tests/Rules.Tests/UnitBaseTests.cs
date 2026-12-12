@@ -16,7 +16,7 @@ public sealed class UnitBaseTests : VsaUnitTest {
     [Test]
     public async Task Handle_runs_the_handler_of_the_request() {
         var id = Guid.NewGuid();
-        var result = await Handle(new GetItemRequest(id));
+        var result = await Handle(new GetItemCommand(id));
         Assert.That(result.IsSuccess, Is.True);
         Assert.That(result.Value, Is.EqualTo(new GetItemResponse(id)));
     }
@@ -26,7 +26,7 @@ public sealed class UnitBaseTests : VsaUnitTest {
 
     [Test]
     public async Task A_service_added_after_Handle_fails() {
-        await Handle(new GetItemRequest(Guid.NewGuid()));
+        await Handle(new GetItemCommand(Guid.NewGuid()));
         Assert.Throws<InvalidOperationException>(() => Mock<IClock>());
     }
 }

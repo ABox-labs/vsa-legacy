@@ -5,10 +5,10 @@ using Operations.Infrastructure;
 using Umpire.Architecture;
 using Umpire.CheckModel;
 using Umpire.Messages.Contracts;
-using Umpire.Vsa.Commands;
+using Umpire.Vsa.Requests;
 
-sealed class ReadSourcesHandler(RunOptions options) : CommandHandler<ReadSourcesCommand, SourceIndex> {
-    public override Task<Result<SourceIndex>> HandleAsync(IEnvelope<ReadSourcesCommand> envelope) {
+sealed class ReadSourcesHandler(RunOptions options) : RequestHandler<ReadSourcesRequest, SourceIndex> {
+    public override Task<Result<SourceIndex>> HandleAsync(IEnvelope<ReadSourcesRequest> envelope) {
         var folder = envelope.Message.Folder;
         return Task.FromResult<Result<SourceIndex>>(new SourceIndex(Of(StateFiles.Of(folder, options.StateOf(folder)))));
     }

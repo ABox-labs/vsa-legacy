@@ -29,13 +29,13 @@ public sealed class SeverityBuildTests : ShopBuildTests {
 
             using Umpire.Messages.Contracts;
 
-            public sealed class PeekRequest : IRequest<PeekResponse> {
+            public sealed class PeekCommand : ICommand<PeekResponse> {
                 public static string Route => "x";
             }
 
             public sealed record PeekResponse : IResponse;
             """;
-        Write("App/Features/Orders/Slices/Peek/PeekRequest.cs", request);
+        Write("App/Features/Orders/Slices/Peek/PeekCommand.cs", request);
 
         Passes(BuildWithNoRestore("-p:UmpireCheck=false", "--no-incremental", "-p:TreatWarningsAsErrors=true"), "warning UMP010201");
 

@@ -3,7 +3,7 @@ namespace Composition.Tests;
 using Greet;
 using Umpire.Kernels;
 using Umpire.Messages.Contracts;
-using Umpire.Vsa.Requests;
+using Umpire.Vsa.Commands;
 
 [NonParallelizable]
 public sealed class ConsoleHostTests {
@@ -73,29 +73,29 @@ public sealed class ConsoleHostTests {
 
         var error = Assert.Throws<InvalidOperationException>(() => app.Build("--name", "Ann"));
 
-        Assert.That(error.Message, Does.StartWith("Name one request on the command line:"));
+        Assert.That(error.Message, Does.StartWith("Name one command on the command line:"));
     }
 
     [Test]
     public void The_name_on_the_command_line_selects_the_request() =>
-        Assert.That(TwoRequests().RunToEnd("quiet", "--code", "7"), Is.Zero);
+        Assert.That(TwoCommands().RunToEnd("quiet", "--code", "7"), Is.Zero);
 
     [Test]
     public void The_group_and_the_name_on_the_command_line_select_the_request() =>
-        Assert.That(TwoRequests().RunToEnd("greet", "greet", "--name", "Ann", "--code", "4"), Is.EqualTo(4));
+        Assert.That(TwoCommands().RunToEnd("greet", "greet", "--name", "Ann", "--code", "4"), Is.EqualTo(4));
 
-    static TestApp<TestConsoleHost> TwoRequests() => new(new GreetModule(), new QuietModule());
+    static TestApp<TestConsoleHost> TwoCommands() => new(new GreetModule(), new QuietModule());
 
     static int Run(params string[] args) => new TestApp<TestConsoleHost>(new GreetModule()).RunToEnd(args);
 
     public sealed class QuietModule : Module;
 
-    public sealed record QuietRequest(int Code) : IRequest<QuietResponse>;
+    public sealed record QuietCommand(int Code) : ICommand<QuietResponse>;
 
     public sealed record QuietResponse(int Code) : IResponse;
 
-    public sealed class QuietHandler : RequestHandler<QuietRequest, QuietResponse> {
-        public override Task<Result<QuietResponse>> HandleAsync(IEnvelope<QuietRequest> envelope) =>
+    public sealed class QuietHandler : CommandHandler<QuietCommand, QuietResponse> {
+        public override Task<Result<QuietResponse>> HandleAsync(IEnvelope<QuietCommand> envelope) =>
             Task.FromResult<Result<QuietResponse>>(new QuietResponse(envelope.Message.Code));
     }
 }

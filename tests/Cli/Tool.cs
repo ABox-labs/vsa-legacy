@@ -19,7 +19,7 @@ static class Tool {
             .WithSettings(new NoSettings())
             .Run();
         try {
-            var request = Commands.Request(args, host.Services);
+            var request = Commands.Command(args, host.Services);
             if (request.Error is { } notValid) {
                 throw new UmpireException(notValid.Message);
             }

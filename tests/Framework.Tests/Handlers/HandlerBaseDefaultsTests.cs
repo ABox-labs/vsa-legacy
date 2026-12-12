@@ -1,22 +1,22 @@
 namespace Framework.Tests.Handlers.BaseDefaults {
     using Umpire.Messages.Contracts;
     using Umpire.Messages.Handlers;
-    using Umpire.Vsa.Commands;
+    using Umpire.Vsa.Requests;
     using Umpire.Vsa.Events;
     using Umpire.Vsa.Presenters;
-    using Umpire.Vsa.Requests;
+    using Umpire.Vsa.Commands;
 
     public sealed class HandlerBaseDefaultsTests {
         static readonly TestCaseData[] HandlerBases = [
-            new TestCaseData(new DefaultCommandHandler()).SetArgDisplayNames("CommandHandler"),
             new TestCaseData(new DefaultRequestHandler()).SetArgDisplayNames("RequestHandler"),
+            new TestCaseData(new DefaultCommandHandler()).SetArgDisplayNames("CommandHandler"),
             new TestCaseData(new DefaultEventHandler()).SetArgDisplayNames("IntegrationEventHandler"),
             new TestCaseData(new DefaultPresenter()).SetArgDisplayNames("Presenter"),
         ];
 
         static readonly TestCaseData[] HandlersWithOwnPriority = [
-            new TestCaseData(new FirstCommandHandler()).SetArgDisplayNames("CommandHandler"),
             new TestCaseData(new FirstRequestHandler()).SetArgDisplayNames("RequestHandler"),
+            new TestCaseData(new FirstCommandHandler()).SetArgDisplayNames("CommandHandler"),
             new TestCaseData(new FirstEventHandler()).SetArgDisplayNames("IntegrationEventHandler"),
             new TestCaseData(new FirstPresenter()).SetArgDisplayNames("Presenter"),
         ];
@@ -43,24 +43,24 @@ namespace Framework.Tests.Handlers.BaseDefaults {
         }
     }
 
-    public sealed record DefaultCommand : ICommand<int>;
+    public sealed record DefaultRequest : IRequest<int>;
 
-    public sealed record FirstCommand : ICommand<int>;
+    public sealed record FirstRequest : IRequest<int>;
 
-    public sealed record DefaultRequest : IRequest<DefaultResponse>;
+    public sealed record DefaultCommand : ICommand<DefaultResponse>;
 
-    public sealed record FirstRequest : IRequest<DefaultResponse>;
+    public sealed record FirstCommand : ICommand<DefaultResponse>;
 
     public sealed record DefaultResponse : IResponse;
 
     public sealed record Defaulted : IntegrationEvent;
 
-    public sealed class DefaultCommandHandler : CommandHandler<DefaultCommand, int> {
-        public override Task<Result<int>> HandleAsync(IEnvelope<DefaultCommand> envelope) => Task.FromResult<Result<int>>(0);
+    public sealed class DefaultRequestHandler : RequestHandler<DefaultRequest, int> {
+        public override Task<Result<int>> HandleAsync(IEnvelope<DefaultRequest> envelope) => Task.FromResult<Result<int>>(0);
     }
 
-    public sealed class DefaultRequestHandler : RequestHandler<DefaultRequest, DefaultResponse> {
-        public override Task<Result<DefaultResponse>> HandleAsync(IEnvelope<DefaultRequest> envelope) =>
+    public sealed class DefaultCommandHandler : CommandHandler<DefaultCommand, DefaultResponse> {
+        public override Task<Result<DefaultResponse>> HandleAsync(IEnvelope<DefaultCommand> envelope) =>
             Task.FromResult<Result<DefaultResponse>>(new DefaultResponse());
     }
 
@@ -72,16 +72,16 @@ namespace Framework.Tests.Handlers.BaseDefaults {
         public Task<Result> HandleAsync(IEnvelope<Defaulted> envelope) => Task.FromResult(Result.Success);
     }
 
-    public sealed class FirstCommandHandler : CommandHandler<FirstCommand, int> {
+    public sealed class FirstRequestHandler : RequestHandler<FirstRequest, int> {
         public override int Priority => 5;
 
-        public override Task<Result<int>> HandleAsync(IEnvelope<FirstCommand> envelope) => Task.FromResult<Result<int>>(0);
+        public override Task<Result<int>> HandleAsync(IEnvelope<FirstRequest> envelope) => Task.FromResult<Result<int>>(0);
     }
 
-    public sealed class FirstRequestHandler : RequestHandler<FirstRequest, DefaultResponse> {
+    public sealed class FirstCommandHandler : CommandHandler<FirstCommand, DefaultResponse> {
         public override int Priority => 5;
 
-        public override Task<Result<DefaultResponse>> HandleAsync(IEnvelope<FirstRequest> envelope) =>
+        public override Task<Result<DefaultResponse>> HandleAsync(IEnvelope<FirstCommand> envelope) =>
             Task.FromResult<Result<DefaultResponse>>(new DefaultResponse());
     }
 

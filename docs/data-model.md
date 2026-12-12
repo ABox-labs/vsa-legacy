@@ -99,10 +99,10 @@ The writer (`DefinitionFiles.Lines`) puts each key on its own line. A list of va
 
 ```json
 {
-  "concept": "Requests.Handlers",
-  "id": "App:{Feature}:{Slice}:Requests.Handlers",
-  "types": ["RequestHandler`2"],
-  "matches": ["match Requests.Contracts in:Slice"]
+  "concept": "Commands.Handlers",
+  "id": "App:{Feature}:{Slice}:Commands.Handlers",
+  "types": ["CommandHandler`2"],
+  "matches": ["match Commands.Contracts in:Slice"]
 }
 ```
 
@@ -127,7 +127,7 @@ The writer (`DefinitionFiles.Lines`) puts each key on its own line. A list of va
   "verb": "countTypes Architecture.Definition atLeast:1"
 },
 {
-  "selection": "Requests.Contracts under:Feature",
+  "selection": "Commands.Contracts under:Feature",
   "verb": "are",
   "trait": {
     "anyOf": [
@@ -154,7 +154,7 @@ A tag goes to the word before it: an entry, an `in` filter, or the verb word. Th
 | Verb | Text |
 |---|---|
 | `use` | `use <verb tags> <selection>`, for example `use permission:deny Domain depth:self in:Plugin other` |
-| `count` | `count <verb tags> <name> <limits>`, for example `count depth:self Commands.Handlers exactly:1` |
+| `count` | `count <verb tags> <name> <limits>`, for example `count depth:self Requests.Handlers exactly:1` |
 | `countTypes` | `countTypes <verb tags> <name> <limits>` |
 | `match` | `match <verb tags> <name> <filters>` |
 | `are` | `are`. The trait is in `trait` |

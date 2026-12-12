@@ -2,7 +2,7 @@ namespace Umpire.Cli.Host;
 
 using System.Text.Json.Nodes;
 using Microsoft.Extensions.DependencyInjection;
-using Umpire.Cli.Plugins.Commands.Requests;
+using Umpire.Cli.Plugins.Commands.Commands;
 using Umpire.Cli.Plugins.Commands.Domain.Shared;
 using Umpire.Kernels;
 using Umpire.Messages.Contracts;
@@ -24,11 +24,11 @@ public sealed class ToolCommands {
 
     public CommandForm Select(IReadOnlyList<string> line) => Find(line).Form;
 
-    public Result<object> Request(IReadOnlyList<string> line, IServiceProvider services) {
+    public Result<object> Command(IReadOnlyList<string> line, IServiceProvider services) {
         var found = Find(line);
-        var key = TypeKeys.Of(found.Request, typeof(IRequest), services.GetRequiredService<AppTypes>())[0];
+        var key = TypeKeys.Of(found.Command, typeof(ICommand), services.GetRequiredService<AppTypes>())[0];
         var serializer = services.GetRequiredService<ISerializer>();
-        var read = serializer.FromJson<IRequest>(new Serialized(key, ValuesOf(found.Form, line)));
+        var read = serializer.FromJson<ICommand>(new Serialized(key, ValuesOf(found.Form, line)));
         if (read.Error is { } error) {
             return error;
         }
@@ -36,8 +36,8 @@ public sealed class ToolCommands {
     }
 
     public bool CancelsOnSignal(IReadOnlyList<string> line) =>
-        all.Count > 0 && Find(line).Request.GetInterfaces()
-            .Any(i => i.IsGenericType && i.GetGenericTypeDefinition() == typeof(IChildProcessRequest<>));
+        all.Count > 0 && Find(line).Command.GetInterfaces()
+            .Any(i => i.IsGenericType && i.GetGenericTypeDefinition() == typeof(IChildProcessCommand<>));
 
     static JsonObject ValuesOf(CommandForm form, IReadOnlyList<string> line) {
         if (form.Words is [Help]) {
@@ -61,5 +61,5 @@ public sealed class ToolCommands {
     ToolForm Find(IReadOnlyList<string> line) =>
         all.FirstOrDefault(command => command.Form.Selects(line))
         ?? all.FirstOrDefault(command => command.Form.Words is [Help])
-        ?? throw new InvalidOperationException("The tool has no help request.");
+        ?? throw new InvalidOperationException("The tool has no help command.");
 }

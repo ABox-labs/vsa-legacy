@@ -2,7 +2,6 @@ namespace Umpire.Vsa.Commands;
 
 using Microsoft.Extensions.DependencyInjection;
 using Umpire.Messages.Contracts;
-using Umpire.Vsa.Commands;
 using Umpire.Messages.Handlers;
 
 public static class CommandHandlerServiceCollectionExtensions {

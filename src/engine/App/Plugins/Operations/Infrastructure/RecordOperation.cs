@@ -1,7 +1,7 @@
 namespace Operations.Infrastructure;
 
 using Microsoft.Extensions.DependencyInjection;
-using Operations.Commands;
+using Operations.Requests;
 using Operations.Domain.Shared;
 using Umpire.Messages.Contracts;
 using Umpire.Messages.Handlers;

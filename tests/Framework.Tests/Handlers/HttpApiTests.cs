@@ -28,7 +28,7 @@ public sealed class HttpApiTests {
 
     [Test]
     public async Task Success_is_200_with_the_response() {
-        var response = await client.PostAsJsonAsync("/api/answers/answer", new AnswerRequest(null));
+        var response = await client.PostAsJsonAsync("/api/answers/answer", new AnswerCommand(null));
 
         Assert.That(response.StatusCode, Is.EqualTo(HttpStatusCode.OK));
         Assert.That(await response.Content.ReadFromJsonAsync<AnswerResponse>(), Is.EqualTo(new AnswerResponse("done")));
@@ -38,7 +38,7 @@ public sealed class HttpApiTests {
     [TestCase("notes.title_empty", HttpStatusCode.BadRequest)]
     [TestCase("notes.not_found_here", HttpStatusCode.BadRequest)]
     public async Task An_error_is_a_problem_with_the_status_from_the_code(string code, HttpStatusCode status) {
-        var response = await client.PostAsJsonAsync("/api/answers/answer", new AnswerRequest(code));
+        var response = await client.PostAsJsonAsync("/api/answers/answer", new AnswerCommand(code));
 
         Assert.That(response.StatusCode, Is.EqualTo(status));
         var problem = await response.Content.ReadFromJsonAsync<ProblemDetails>();

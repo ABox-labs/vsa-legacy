@@ -80,8 +80,8 @@ A component installs with a public extension that the kernel calls by name. `Vsa
 
 ```csharp
 protected override void Configure(IServiceCollection services, AppTypes types) {
-    services.AddRequestHandlers(types);
     services.AddCommandHandlers(types);
+    services.AddRequestHandlers(types);
 }
 ```
 

@@ -1,9 +1,9 @@
 namespace Unbound.Slices.Mark;
 
 using Umpire.Messages.Contracts;
-using Umpire.Vsa.Commands;
+using Umpire.Vsa.Requests;
 
-sealed class MarkHandler<T, TLabel> : CommandHandler<MarkCommand<T>, int> {
-    public override Task<Result<int>> HandleAsync(IEnvelope<MarkCommand<T>> envelope) =>
+sealed class MarkHandler<T, TLabel> : RequestHandler<MarkRequest<T>, int> {
+    public override Task<Result<int>> HandleAsync(IEnvelope<MarkRequest<T>> envelope) =>
         Task.FromResult<Result<int>>(1);
 }

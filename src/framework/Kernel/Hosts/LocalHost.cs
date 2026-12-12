@@ -63,10 +63,10 @@ public class LocalHost : AppHost {
     IServiceProvider Begin(Type message) {
         lock (gate) {
             var provider = scope?.ServiceProvider ?? throw NotRunning();
-            if (!typeof(IRequest).IsAssignableFrom(message) || !handled!.Contains(message)) {
+            if (!typeof(ICommand).IsAssignableFrom(message) || !handled!.Contains(message)) {
                 throw new InvalidOperationException(
-                    $"{GetType().Name} does not expose {message.FullName}. A host exposes only requests: "
-                    + "send a request that has a request handler in a module of the app.");
+                    $"{GetType().Name} does not expose {message.FullName}. A host exposes only commands: "
+                    + "send a command that has a command handler in a module of the app.");
             }
             sends++;
             noSends.Reset();

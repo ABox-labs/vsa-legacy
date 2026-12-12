@@ -24,9 +24,9 @@ public sealed class ToolHost : ConsoleHost {
         commands = ToolCommands.Of(types.Declared());
     }
 
-    protected override Result<object> RequestOf(IServiceProvider provider) {
+    protected override Result<object> CommandOf(IServiceProvider provider) {
         try {
-            return commands.Request(line, provider);
+            return commands.Command(line, provider);
         } catch (Exception e) {
             return new Error(UmpireException.Code, e.Message);
         }

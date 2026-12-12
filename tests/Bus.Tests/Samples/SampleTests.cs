@@ -75,7 +75,7 @@ public sealed class RecordEvents(Lines lines) : AfterHook<ISample> {
         Log.Done(lines, $"record:{envelope.Message.GetType().Name}");
 }
 
-public sealed record Receipt(int Count);
+public sealed record Receipt(int Count) : IResponse;
 
 public sealed record BuyPack(int Count) : ICommand<Receipt>, ISample;
 
@@ -129,7 +129,7 @@ public sealed class GoldSummary(Lines lines) : AfterHook<IGoldChange> {
     public override Task AfterAsync(IEnvelope<IGoldChange> envelope, IMessageResult outcome) => Log.Done(lines, "summary");
 }
 
-public sealed record DamageResult(int Amount);
+public sealed record DamageResult(int Amount) : IResponse;
 
 public interface IDamage;
 

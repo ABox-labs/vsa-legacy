@@ -47,8 +47,8 @@ public record Feature : Module {
     }
 }
 
-public record Requests : Layer {
-    public override IReadOnlyList<Type> OfTypes => [typeof(IRequest), typeof(IResponse)];
+public record Commands : Layer {
+    public override IReadOnlyList<Type> OfTypes => [typeof(ICommand), typeof(IResponse)];
 }
 
 public class VsaDefinition<TKernel> : Umpire.Kernels.Definition<TKernel> where TKernel : VsaKernel {
@@ -131,16 +131,16 @@ A concept has the same three members as a definition: `Configure(PartOptions def
 ```csharp
 public record Slice : Layer {
     protected override void Define(Part part) {
-        part.Add<Requests.Contracts>().And<Requests.Handlers>().And<Validators>().InParentFolder();
+        part.Add<Commands.Contracts>().And<Commands.Handlers>().And<Validators>().InParentFolder();
     }
 
     protected override void Rules(RuleBook rules) {
-        rules.For<Validators>().Uses<Requests.Contracts>().InSame<Slice>();
+        rules.For<Validators>().Uses<Commands.Contracts>().InSame<Slice>();
     }
 }
 ```
 
-The rule in this example compiles as `For<Validators>().Under<Slice>().Uses<Requests.Contracts>().InSame<Slice>()`. A concept rule gives the same decisions as the same rule in the architecture, so `VsaDecisions.txt` does not show where a rule is.
+The rule in this example compiles as `For<Validators>().Under<Slice>().Uses<Commands.Contracts>().InSame<Slice>()`. A concept rule gives the same decisions as the same rule in the architecture, so `VsaDecisions.txt` does not show where a rule is.
 
 A concept sets its values in `Configure(PartOptions defaults)`. `Part.Options` holds the values of the concept, with the values of the call site on top. `ResolvedDefinition.OptionsOf(part)` gives the full values of a part. When no rule applies to a use, the decision takes `DefaultPermission` of the target part.
 
@@ -246,7 +246,7 @@ The check reads `OwnedBy` first, then the `IOwnedBy<T>` interfaces, then the nes
 
 A closed group keeps its instances apart: an allow rule reaches a part in another instance of the group only if the rule crosses the group. The first value that is set wins:
 
-1. The parameter of the rule call: `Uses<Commands.Contracts>(Boundary.Open)` crosses each closed group.
+1. The parameter of the rule call: `Uses<Requests.Contracts>(Boundary.Open)` crosses each closed group.
 2. The parameter of the group: `block.AddGroup<Plugin>(Boundary.Open)`.
 3. The concept body, for example `defaults.Boundary = Boundary.Closed` in `Configure(PartOptions)` of the concept.
 4. `config.Defaults.Boundary` of the architecture. Its default is `Boundary.Open`.
@@ -294,8 +294,8 @@ A rule has two values:
 `Uses<T>()` allows the use. `Denies<T>()` denies it. An access limits an allowed use:
 
 ```csharp
-rules.For<Requests.Contracts>().Uses<Domain.Shared>();               // use and expose
-rules.For<Requests.Handlers>().Uses<Domain>(Access.Internal);        // use, but do not expose outside the assembly
+rules.For<Commands.Contracts>().Uses<Domain.Shared>();               // use and expose
+rules.For<Commands.Handlers>().Uses<Domain>(Access.Internal);        // use, but do not expose outside the assembly
 ```
 
 A type exposes a part when a type of that part is in its signature: a base type, an interface, or the type of a member (a method return or parameter, a property, a field), with their generic arguments. The access of a member is the narrowest of the member and its type. `Internal` is within `Public`. The check maps each visibility to one of the two values: `public`, `protected internal` and `protected` are `Public`, because code outside the assembly can see them. `internal`, `private protected` and `private` are `Internal`.
@@ -330,7 +330,7 @@ The first access that is set wins:
 | Subject | Count | Example |
 |---|---|---|
 | A group | The types of `T` in each instance of the group | `rules.For<Slice>().Has<Handler>(Depth.Self).AtLeast(1)`: each slice has a handler or a hook |
-| A part | For each type of `S`, the types of `T` that take it as a type argument of a base type | `rules.For<Requests.Contracts>().Has<Requests.Handlers>(Depth.Self).Exactly(1)`: each request has one handler |
+| A part | For each type of `S`, the types of `T` that take it as a type argument of a base type | `rules.For<Commands.Contracts>().Has<Commands.Handlers>(Depth.Self).Exactly(1)`: each command has one handler |
 
 The rules of a count:
 
@@ -340,14 +340,14 @@ The rules of a count:
 - A count with no limit stops the definition: "has no limit. Add AtLeast, AtMost, Exactly or OfOneKind."
 - The finding is at the first type of the instance (by file, then line), or at the type of the subject.
 
-`Takes<T>()` reads the type arguments of the base types and interfaces of the type and of each class in its base chain (`Lineage.ChainArgs` in the queries), so a handler that inherits a middle base matches. An abstract subject type is not checked. `Takes<T>()` is a filter of a part in `Define`. For example, `slice.Add<Requests.Handlers>().Takes<Requests.Contracts>().InSame<Slice>()`: a request handler handles a request of its own slice. With no `InSame<G>()`, the match needs only one type argument in `T`. A subject type that is not in an instance of `G` fails, so add the part only under a part of `G`.
+`Takes<T>()` reads the type arguments of the base types and interfaces of the type and of each class in its base chain (`Lineage.ChainArgs` in the queries), so a handler that inherits a middle base matches. An abstract subject type is not checked. `Takes<T>()` is a filter of a part in `Define`. For example, `slice.Add<Commands.Handlers>().Takes<Commands.Contracts>().InSame<Slice>()`: a command handler handles a command of its own slice. With no `InSame<G>()`, the match needs only one type argument in `T`. A subject type that is not in an instance of `G` fails, so add the part only under a part of `G`.
 
 ### Required
 
 `OfType(type, required: true)` makes the base type required. Each instance of the nearest group of the part then has at least one type of that base in the part. If the part is in no group, the app is one instance. It is a count, so no check examines it.
 
 ```csharp
-part.OfType(typeof(RequestHandler<,>), required: true);
+part.OfType(typeof(CommandHandler<,>), required: true);
 ```
 
 | Order | Place | Form |
@@ -463,7 +463,7 @@ The check model reads the source file and the place of each type from the facts 
 
 A type with no source path is not placed in a part.
 
-The Blocks operation reads the facts files in `State/Facts/` (Model command `ReadSources`) and the metadata of each DLL to find the check entries and the DLLs of a block (`BinReader`). It reads no PDB. A DLL with no facts file is in no block.
+The Blocks operation reads the facts files in `State/Facts/` (Model request `ReadSources`) and the metadata of each DLL to find the check entries and the DLLs of a block (`BinReader`). It reads no PDB. A DLL with no facts file is in no block.
 
 ### DLL facts
 
@@ -560,7 +560,7 @@ dotnet build <root project>
 
 The hook gives `--state` only if the MSBuild property `UmpireStateFolder` is set. It gives no other state option. With no `--state`, the engine finds `State/` from the root config. In source mode (this repository), the hook also gives `--libraryroot` with the `src/` folder of the repository: the engine maps the `/_/` source paths of the library facts next to a project DLL to that folder, so the DLL binds to its block.
 
-A job is one call of the engine: one request, one input and one report. The words `jobs build` and `jobs check` select the job. The console entry has no word for the compile job: only the analyzer entry sends it (see "The compile job"). A call with no job word comes from a hook of another Umpire version, for example the old form `--stage Check`. The engine then runs no job and gives `UMP030401`: give `Umpire` and `Umpire.Engine` the same version, or run `umpire update`. Each job handler names its operations in order. The operations fill the report (`JobReport`: the mode and the findings), and the caller converts it. The console entry (`EngineConsoleHost`, `ConsoleReport`) writes the `file(line,col): error CODE: text` lines and gives the exit code.
+A job is one call of the engine: one command, one input and one report. The words `jobs build` and `jobs check` select the job. The console entry has no word for the compile job: only the analyzer entry sends it (see "The compile job"). A call with no job word comes from a hook of another Umpire version, for example the old form `--stage Check`. The engine then runs no job and gives `UMP030401`: give `Umpire` and `Umpire.Engine` the same version, or run `umpire update`. Each job handler names its operations in order. The operations fill the report (`JobReport`: the mode and the findings), and the caller converts it. The console entry (`EngineConsoleHost`, `ConsoleReport`) writes the `file(line,col): error CODE: text` lines and gives the exit code.
 
 | Value | Source | Scope |
 |---|---|---|
@@ -711,7 +711,7 @@ LoadApp uses the order of this table. The analyzer uses another order (see "Arch
 
 ### Engine codes
 
-Each engine code is `UMP03`, the group and the case. Group `00` is the job run. Each operation has the next group, in the order of the check job. An operation command gives its group with a constant (`public const int Group = 3;`), and `OperationCode.Of(Command.Group, n)` makes its codes. Each operation command also holds its codes, for example `LoadAppCommand.NoAppClass`.
+Each engine code is `UMP03`, the group and the case. Group `00` is the job run. Each operation has the next group, in the order of the check job. An operation request gives its group with a constant (`public const int Group = 3;`), and `OperationCode.Of(Request.Group, n)` makes its codes. Each operation request also holds its codes, for example `LoadAppRequest.NoAppClass`.
 
 The table gives the severity in the mode `Error`.
 
@@ -796,12 +796,12 @@ After it finds the block, the operation `FindBlocks` reads the `.csproj` files o
 
 ## The compile job
 
-The analyzer entry (`src/engine/Entries/Analyzer/`) runs the compile job in the compiler. It runs `EngineApp` on a `CompileHost` one time for each compiler process, and it sends one request for each stage of a compilation.
+The analyzer entry (`src/engine/Entries/Analyzer/`) runs the compile job in the compiler. It runs `EngineApp` on a `CompileHost` one time for each compiler process, and it sends one command for each stage of a compilation.
 
 ```csharp
 static readonly Lazy<CompileHost> Running = new(Start, LazyThreadSafetyMode.ExecutionAndPublication);
 
-public static CompileJobReport Send(CompileJobRequest request, CancellationToken cancellation) {
+public static CompileJobReport Send(CompileJobCommand request, CancellationToken cancellation) {
     var result = Running.Value.SendAsync(request, cancellation).GetAwaiter().GetResult();
     return result.IsSuccess ? result.Value : throw new InvalidOperationException(...);
 }
@@ -819,17 +819,17 @@ static CompileHost Start() {
 
 | Part | Path | Does |
 |---|---|---|
-| `CompileJobRequest` | `App/Features/Jobs/Slices/CompileJob/` | The project facts, the stage, the facts of one file or one type |
-| `CheckCodeCommand` | `App/Features/CodeCheck/Slices/CheckCode/` | The code rules (`CodeRule`, `UMP01xxxx`) |
-| `CheckCompilationCommand` | `App/Features/Model/Slices/CheckCompilation/` | The type checks of the check model, type scope only |
-| `SaveFactsCommand` | `App/Features/Model/Slices/SaveFacts/` | The facts file of the project, at the end stage only |
+| `CompileJobCommand` | `App/Features/Jobs/Slices/CompileJob/` | The project facts, the stage, the facts of one file or one type |
+| `CheckCodeRequest` | `App/Features/CodeCheck/Slices/CheckCode/` | The code rules (`CodeRule`, `UMP01xxxx`) |
+| `CheckCompilationRequest` | `App/Features/Model/Slices/CheckCompilation/` | The type checks of the check model, type scope only |
+| `SaveFactsRequest` | `App/Features/Model/Slices/SaveFacts/` | The facts file of the project, at the end stage only |
 | Compile facts | `App/Plugins/Facts/Domain/Shared/Compile/` | Plain records: `CompileProject`, `CodeFile`, `CodeType` |
 | Facts file facts | `App/Plugins/Facts/Domain/Shared/ProjectFacts/` | `ProjectFacts` (the rows of a facts file, `FactsEntry`, and its file list), `TypeName`, `BlockPath` and `FactsWriter`, which copies the rows into a facts document. `FactsRows`, the one builder of the rows: the fact readers of the entry (`RowReader`, `ReferenceReader`) give it the facts of each type directly from the symbols. The engine app reads only the rows. They keep the namespace `Umpire.CheckModel` |
 | `PackSource`, `ModelSource` | `src/engine/Entries/Analyzer/` | The fact sources of the compilation (`PackQuery`, `ModelQuery` and `IModelFacts` are in `App/Plugins/Facts/Infrastructure/`) |
 
 The entry gets the codes of its descriptors from the engine. When the compiler loads the analyzer, the entry sends the compile job with the stage `Load` and the project `CompileProject.None`. The CodeCheck and CheckCompilation operations then give their codes (`FindingCode`), and they check nothing. The entry adds only its own codes: `UMP010003` (a library does not load) and `UMP030001` (an operation did not run). If the engine does not load, the entry has only these two descriptors.
 
-The analyzer entry passes the VSA rules of the engine definition. As a host, it may use the module classes (`Depth.Self`), the requests and their responses of each module, the message contracts (`Result`, `Error`), and the published domain and the infrastructure of a plugin.
+The analyzer entry passes the VSA rules of the engine definition. As a host, it may use the module classes (`Depth.Self`), the commands and their responses of each module, the message contracts (`Result`, `Error`), and the published domain and the infrastructure of a plugin.
 
 `DataCheck` and the setup findings run only in the build job and in the check job. In the compile job, the check model checks the traits of each type of its project (`AreCheck`). At the end of the compile, `CompileChecks.End` gives the data findings `UMP030802` and `UMP030803` of the project and its references. `CompileHost` has a fixed module list and no module settings, and `CompileHost.Modules()` names each module of the engine assembly (`RunEngineTests`).
 
@@ -890,7 +890,7 @@ public sealed class NotesArchitectureTests : VsaArchitectureTest {
 | `At<T>(folder, neighbors)`, `At(type, folder, neighbors)` | A `Place`: the binding of the type in that folder. The neighbors are the other types of the folder, so a helper can follow its user |
 | `At(folder)` | A `Place` of a type with no base type in that folder |
 | `MayUse(from, to)` | The `Decision`: `Permission` and the rule. If a place is not mapped, it throws |
-| `Place.Part` | The part name, for example `Requests.Handlers`, or `None` |
+| `Place.Part` | The part name, for example `Commands.Handlers`, or `None` |
 | `Place.Path`, `Place.Values` | The path of the part instance and the group values, for example `Feature` = `Notebook` |
 | `Place.IsMapped` | `false` if the engine does not bind the type: a folder that the definition does not have, a folder outside the block, a build output folder, or an inner block folder with no block place |
 

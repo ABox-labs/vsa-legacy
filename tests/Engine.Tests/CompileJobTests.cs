@@ -32,9 +32,9 @@ public sealed class CompileJobTests {
     [Test]
     public void The_compile_job_checks_the_code_of_one_file() {
         var project = Project("umpire.UMP010101.max = 10");
-        app.Send(new CompileJobRequest(project, CompileStage.Start));
+        app.Send(new CompileJobCommand(project, CompileStage.Start));
 
-        var report = app.Send(new CompileJobRequest(project, CompileStage.File, File: File("A.cs", 12)));
+        var report = app.Send(new CompileJobCommand(project, CompileStage.File, File: File("A.cs", 12)));
 
         Assert.That(report.Value.Findings.Select(f => (f.Code, f.File, f.Line, f.Column, f.Length)),
             Is.EqualTo(new[] { ("UMP010101", (string?)"A.cs", (int?)1, (int?)11, (int?)2) }));
@@ -42,7 +42,7 @@ public sealed class CompileJobTests {
 
     [Test]
     public void The_load_stage_gives_the_codes_of_the_compile_job_and_checks_nothing() {
-        var report = app.Send(new CompileJobRequest(CompileProject.None, CompileStage.Load));
+        var report = app.Send(new CompileJobCommand(CompileProject.None, CompileStage.Load));
 
         var codes = report.Value.Codes.Select(c => c.Code).ToList();
         Assert.That(report.Value.Findings, Is.Empty);
@@ -56,7 +56,7 @@ public sealed class CompileJobTests {
     public void The_start_of_the_compile_job_gives_the_option_findings() {
         var project = Project("umpire.UMP010101.max = \"many\"");
 
-        var report = app.Send(new CompileJobRequest(project, CompileStage.Start));
+        var report = app.Send(new CompileJobCommand(project, CompileStage.Start));
 
         Assert.That(report.Value.Findings.Select(f => f.Code), Is.EqualTo(new[] { "UMP010001" }));
     }
@@ -65,8 +65,8 @@ public sealed class CompileJobTests {
     public void A_config_file_that_is_not_valid_stops_the_code_check() {
         var project = Project("a = 1\n[*.cs]\nb = 2\n");
 
-        var start = app.Send(new CompileJobRequest(project, CompileStage.Start));
-        var file = app.Send(new CompileJobRequest(project, CompileStage.File, File: File("A.cs", 500)));
+        var start = app.Send(new CompileJobCommand(project, CompileStage.Start));
+        var file = app.Send(new CompileJobCommand(project, CompileStage.File, File: File("A.cs", 500)));
 
         Assert.That(start.Value.Findings.Select(f => f.Code), Is.EqualTo(new[] { "UMP010002" }));
         Assert.That(file.Value.Findings, Is.Empty);
@@ -74,7 +74,7 @@ public sealed class CompileJobTests {
 
     [Test]
     public void A_project_with_no_state_of_the_check_model_is_not_in_the_model() {
-        var report = app.Send(new CompileJobRequest(Project(""), CompileStage.Start));
+        var report = app.Send(new CompileJobCommand(Project(""), CompileStage.Start));
 
         Assert.That(report.Value.InModel, Is.False);
     }

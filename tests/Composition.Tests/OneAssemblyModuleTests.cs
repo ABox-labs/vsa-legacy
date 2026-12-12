@@ -1,7 +1,7 @@
 namespace Composition.Tests;
 
 using Umpire.Messages.Contracts;
-using Umpire.Vsa.Commands;
+using Umpire.Vsa.Requests;
 using Umpire.Kernels;
 
 public sealed class OneAssemblyModuleTests {
@@ -9,16 +9,16 @@ public sealed class OneAssemblyModuleTests {
     public void The_scan_reads_the_handlers_in_the_root_assembly_of_a_module() {
         var types = new AppTypes(new FixedModules(new OneAssemblyModule()));
 
-        var handlers = types.Implementations(typeof(CommandHandler<,>)).Select(found => found.Implementation);
+        var handlers = types.Implementations(typeof(RequestHandler<,>)).Select(found => found.Implementation);
 
         Assert.That(handlers, Does.Contain(typeof(OneAssemblyHandler)));
     }
 
     public sealed class OneAssemblyModule : Module;
 
-    public sealed record OneAssemblyCommand : ICommand<int>;
+    public sealed record OneAssemblyRequest : IRequest<int>;
 
-    public sealed class OneAssemblyHandler : CommandHandler<OneAssemblyCommand, int> {
-        public override Task<Result<int>> HandleAsync(IEnvelope<OneAssemblyCommand> envelope) => Task.FromResult<Result<int>>(1);
+    public sealed class OneAssemblyHandler : RequestHandler<OneAssemblyRequest, int> {
+        public override Task<Result<int>> HandleAsync(IEnvelope<OneAssemblyRequest> envelope) => Task.FromResult<Result<int>>(1);
     }
 }

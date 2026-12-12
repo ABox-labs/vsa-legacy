@@ -7,12 +7,12 @@ using Operations.Domain.Shared;
 using Umpire.CheckModel;
 using Umpire.CheckModel.Export;
 using Umpire.Messages.Contracts;
-using Umpire.Vsa.Commands;
+using Umpire.Vsa.Requests;
 using Finding = Operations.Domain.Shared.Finding;
 
 sealed class SaveFactsHandler(CompileChecks checks, IFactSource<ModelQuery, IModelFacts> source)
-    : CommandHandler<SaveFactsCommand, SaveFactsResult> {
-    public override Task<Result<SaveFactsResult>> HandleAsync(IEnvelope<SaveFactsCommand> envelope) =>
+    : RequestHandler<SaveFactsRequest, SaveFactsResult> {
+    public override Task<Result<SaveFactsResult>> HandleAsync(IEnvelope<SaveFactsRequest> envelope) =>
         Task.FromResult<Result<SaveFactsResult>>(
             new SaveFactsResult(Save(envelope.Message.Project, envelope.Message.HasErrors)));
 

@@ -19,7 +19,7 @@ sealed class CompileRun {
     const string ProjectFileProperty = "build_property.MSBuildProjectFullPath";
     const string LibraryProperty = "build_property.UmpireLibrary";
     const string LibraryRootProperty = "build_property.UmpireLibraryRoot";
-    const string RequestType = "Umpire.Messages.Contracts.IRequest`1";
+    const string CommandType = "Umpire.Messages.Contracts.ICommand`1";
     const string LibrariesFolder = "libraries";
     const string CheckProperty = "build_property.UmpireCheck";
 
@@ -36,7 +36,7 @@ sealed class CompileRun {
     CompileRun(Compilation compilation, CompileProject project, AnalyzerOptions options, CancellationToken cancellation) {
         this.compilation = compilation;
         this.project = project;
-        request = compilation.GetTypeByMetadataName(RequestType);
+        request = compilation.GetTypeByMetadataName(CommandType);
         foreach (var tree in compilation.SyntaxTrees.Where(tree => !trees.ContainsKey(tree.FilePath))) {
             trees.Add(tree.FilePath, tree);
         }
@@ -67,7 +67,7 @@ sealed class CompileRun {
             });
         CompileProjects.Add(project, compilation);
         var run = new CompileRun(compilation, project, options, cancellation);
-        var report = CompileApp.Send(new CompileJobRequest(project, CompileStage.Start), cancellation);
+        var report = CompileApp.Send(new CompileJobCommand(project, CompileStage.Start), cancellation);
         run.inModel = report.InModel;
         run.checksTypes = report.ChecksTypes;
         foreach (var diagnostic in run.Diagnostics(report)) {
@@ -81,7 +81,7 @@ sealed class CompileRun {
             return;
         }
         var file = CodeFileReader.Read(context.SemanticModel, context.CancellationToken);
-        Report(new CompileJobRequest(project, CompileStage.File, File: file), context.ReportDiagnostic, context.CancellationToken);
+        Report(new CompileJobCommand(project, CompileStage.File, File: file), context.ReportDiagnostic, context.CancellationToken);
     }
 
     public void Type(SymbolAnalysisContext context) {
@@ -90,14 +90,14 @@ sealed class CompileRun {
         }
         var type = CodeTypeReader.Read(
             (INamedTypeSymbol)context.Symbol, context.IsGeneratedCode ? null : request, compilation, generated.Contains);
-        Report(new CompileJobRequest(project, CompileStage.Type, Type: type), context.ReportDiagnostic, context.CancellationToken);
+        Report(new CompileJobCommand(project, CompileStage.Type, Type: type), context.ReportDiagnostic, context.CancellationToken);
     }
 
     public void End(CompilationAnalysisContext context) {
         var model = project.Model;
         var hasErrors = model.Saves && HasErrors(context.Compilation, inModel, project.ConfigPath.Length > 0 || model.Library is not null,
             context.CancellationToken);
-        Report(new CompileJobRequest(project, CompileStage.End, HasErrors: hasErrors), context.ReportDiagnostic, context.CancellationToken);
+        Report(new CompileJobCommand(project, CompileStage.End, HasErrors: hasErrors), context.ReportDiagnostic, context.CancellationToken);
         while (atEnd.TryDequeue(out var diagnostic)) {
             context.ReportDiagnostic(diagnostic);
         }
@@ -146,7 +146,7 @@ sealed class CompileRun {
         .Select(Path.GetDirectoryName)
         .OfType<string>().Distinct(StringComparer.OrdinalIgnoreCase)];
 
-    void Report(CompileJobRequest job, Action<Diagnostic> report, CancellationToken cancellation) {
+    void Report(CompileJobCommand job, Action<Diagnostic> report, CancellationToken cancellation) {
         CompileJobReport result;
         try {
             result = CompileApp.Send(job, cancellation);

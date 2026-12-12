@@ -34,7 +34,6 @@
       "Umpire.Kernels.MessagesParts+Contracts@Umpire.Kernels.Definition",
       "Umpire.Kernels.Module@Umpire.Kernels",
       "Umpire.Messages.Contracts.ICommand`1@Umpire.Messages.Contracts",
-      "Umpire.Messages.Contracts.IRequest`1@Umpire.Messages.Contracts",
       "Umpire.Messages.Contracts.IResponse@Umpire.Messages.Contracts",
       "Umpire.Messages.Handlers.AfterHook`1@Umpire.Kernels",
       "Umpire.Messages.Handlers.BeforeHook`1@Umpire.Kernels",
@@ -65,6 +64,7 @@
       "Umpire.Vsa.Definition.Views@Umpire.Vsa.Definition",
       "Umpire.Vsa.Events.IntegrationEvent@Umpire.Vsa",
       "Umpire.Vsa.Events.IntegrationEventHandler`1@Umpire.Vsa",
+      "Umpire.Vsa.Requests.IRequest`1@Umpire.Vsa",
       "Umpire.Vsa.Requests.RequestHandler`2@Umpire.Vsa",
       "Umpire.Vsa.VsaKernel@Umpire.Vsa"
     ],
@@ -129,19 +129,19 @@
         "folder": "Presenters"
       },
       {
-        "concept": "Requests",
-        "id": "App:{Plugin}:Requests",
-        "folder": "Requests"
+        "concept": "Commands",
+        "id": "App:{Plugin}:Commands",
+        "folder": "Commands"
       },
       {
-        "concept": "Requests.Contracts",
-        "id": "App:{Plugin}:Requests:Requests.Contracts",
-        "types": ["IRequest`1", "IResponse"]
+        "concept": "Commands.Contracts",
+        "id": "App:{Plugin}:Commands:Commands.Contracts",
+        "types": ["ICommand`1", "IResponse"]
       },
       {
-        "concept": "Requests.Handlers",
-        "id": "App:{Plugin}:Requests:Requests.Handlers",
-        "types": ["RequestHandler`2"]
+        "concept": "Commands.Handlers",
+        "id": "App:{Plugin}:Commands:Commands.Handlers",
+        "types": ["CommandHandler`2"]
       },
       {
         "concept": "Events",
@@ -159,19 +159,19 @@
         "types": ["IntegrationEventHandler`1"]
       },
       {
-        "concept": "Commands",
-        "id": "App:{Plugin}:Commands",
-        "folder": "Commands"
+        "concept": "Requests",
+        "id": "App:{Plugin}:Requests",
+        "folder": "Requests"
       },
       {
-        "concept": "Commands.Contracts",
-        "id": "App:{Plugin}:Commands:Commands.Contracts",
-        "types": ["ICommand`1"]
+        "concept": "Requests.Contracts",
+        "id": "App:{Plugin}:Requests:Requests.Contracts",
+        "types": ["IRequest`1"]
       },
       {
-        "concept": "Commands.Handlers",
-        "id": "App:{Plugin}:Commands:Commands.Handlers",
-        "types": ["CommandHandler`2"]
+        "concept": "Requests.Handlers",
+        "id": "App:{Plugin}:Requests:Requests.Handlers",
+        "types": ["RequestHandler`2"]
       },
       {
         "concept": "Hooks",
@@ -223,9 +223,9 @@
         "folder": "Slices"
       },
       {
-        "concept": "Requests.Contracts",
-        "id": "App:{Feature}:{Slice}:Requests.Contracts",
-        "types": ["IRequest`1", "IResponse"]
+        "concept": "Commands.Contracts",
+        "id": "App:{Feature}:{Slice}:Commands.Contracts",
+        "types": ["ICommand`1", "IResponse"]
       },
       {
         "concept": "Events.Contracts",
@@ -233,15 +233,15 @@
         "types": ["IntegrationEvent"]
       },
       {
-        "concept": "Commands.Contracts",
-        "id": "App:{Feature}:{Slice}:Commands.Contracts",
-        "types": ["ICommand`1"]
+        "concept": "Requests.Contracts",
+        "id": "App:{Feature}:{Slice}:Requests.Contracts",
+        "types": ["IRequest`1"]
       },
       {
-        "concept": "Requests.Handlers",
-        "id": "App:{Feature}:{Slice}:Requests.Handlers",
-        "types": ["RequestHandler`2"],
-        "matches": ["match Requests.Contracts in:Slice"]
+        "concept": "Commands.Handlers",
+        "id": "App:{Feature}:{Slice}:Commands.Handlers",
+        "types": ["CommandHandler`2"],
+        "matches": ["match Commands.Contracts in:Slice"]
       },
       {
         "concept": "Events.Handlers",
@@ -249,10 +249,10 @@
         "types": ["IntegrationEventHandler`1"]
       },
       {
-        "concept": "Commands.Handlers",
-        "id": "App:{Feature}:{Slice}:Commands.Handlers",
-        "types": ["CommandHandler`2"],
-        "matches": ["match Commands.Contracts in:Slice"]
+        "concept": "Requests.Handlers",
+        "id": "App:{Feature}:{Slice}:Requests.Handlers",
+        "types": ["RequestHandler`2"],
+        "matches": ["match Requests.Contracts in:Slice"]
       },
       {
         "concept": "Hooks",
@@ -359,9 +359,9 @@
         "folder": "Presenters"
       },
       {
-        "concept": "Requests",
-        "id": "Kernel:Requests",
-        "folder": "Requests"
+        "concept": "Commands",
+        "id": "Kernel:Commands",
+        "folder": "Commands"
       },
       {
         "concept": "Events",
@@ -369,9 +369,9 @@
         "folder": "Events"
       },
       {
-        "concept": "Commands",
-        "id": "Kernel:Commands",
-        "folder": "Commands"
+        "concept": "Requests",
+        "id": "Kernel:Requests",
+        "folder": "Requests"
       },
       {
         "concept": "Views",
@@ -418,7 +418,7 @@
       },
       {
         "selection": "Validators under:Slice",
-        "verb": "use Requests Events Commands under:Kernel"
+        "verb": "use Commands Events Requests under:Kernel"
       },
       {
         "selection": "Validators under:Slice",
@@ -438,14 +438,14 @@
       },
       {
         "selection": "Infrastructure",
-        "verb": "use Requests Events Commands Messages MessagesParts.Contracts"
+        "verb": "use Commands Events Requests Messages MessagesParts.Contracts"
       },
       {
         "selection": "Contract",
         "verb": "use MessagesParts.Contracts"
       },
       {
-        "selection": "Requests Events Commands under:Kernel",
+        "selection": "Commands Events Requests under:Kernel",
         "verb": "use MessagesParts.Contracts"
       },
       {
@@ -454,11 +454,11 @@
       },
       {
         "selection": "Presenters",
-        "verb": "use Contract MessagesParts.Contracts Requests.Contracts access:internal Events.Contracts access:internal Domain.Shared access:internal Slice.Shared access:internal"
+        "verb": "use Contract MessagesParts.Contracts Commands.Contracts access:internal Events.Contracts access:internal Domain.Shared access:internal Slice.Shared access:internal"
       },
       {
         "selection": "Presenters",
-        "verb": "use Requests Events under:Kernel"
+        "verb": "use Commands Events under:Kernel"
       },
       {
         "selection": "Contract",
@@ -470,7 +470,7 @@
       },
       {
         "selection": "Contract Slice.Shared",
-        "verb": "use Requests Events Commands under:Kernel"
+        "verb": "use Commands Events Requests under:Kernel"
       },
       {
         "selection": "Slice.Shared",
@@ -482,11 +482,11 @@
       },
       {
         "selection": "Handler",
-        "verb": "use Requests Events Commands under:Kernel"
+        "verb": "use Commands Events Requests under:Kernel"
       },
       {
-        "selection": "Requests.Handlers",
-        "verb": "use Requests.Contracts"
+        "selection": "Commands.Handlers",
+        "verb": "use Commands.Contracts"
       },
       {
         "selection": "Hooks",
@@ -510,7 +510,7 @@
       },
       {
         "selection": "Handler under:Feature",
-        "verb": "use Commands.Contracts boundary:open Events.Contracts boundary:open"
+        "verb": "use Requests.Contracts boundary:open Events.Contracts boundary:open"
       },
       {
         "selection": "Blocks.Module depth:self",
@@ -577,8 +577,8 @@
         "verb": "use Pack"
       },
       {
-        "selection": "Domain Infrastructure Presenters Views Requests Events Commands under:Kernel",
-        "verb": "use permission:deny Domain Infrastructure Presenters Views Requests Events Commands under:Kernel"
+        "selection": "Domain Infrastructure Presenters Views Commands Events Requests under:Kernel",
+        "verb": "use permission:deny Domain Infrastructure Presenters Views Commands Events Requests under:Kernel"
       },
       {
         "selection": "Infrastructure under:Kernel",
@@ -586,7 +586,7 @@
       },
       {
         "selection": "Presenters Views under:Kernel",
-        "verb": "use Requests Events under:Kernel"
+        "verb": "use Commands Events under:Kernel"
       },
       {
         "selection": "Views under:Kernel",
@@ -606,19 +606,19 @@
       },
       {
         "selection": "Messages",
-        "verb": "use permission:deny Domain Infrastructure Presenters Views Requests Events Commands under:Kernel"
+        "verb": "use permission:deny Domain Infrastructure Presenters Views Commands Events Requests under:Kernel"
       },
       {
         "selection": "Events.Handlers",
-        "verb": "use permission:deny Requests.Contracts"
+        "verb": "use permission:deny Commands.Contracts"
       },
       {
-        "selection": "Domain Requests.Handlers",
+        "selection": "Domain Commands.Handlers",
         "verb": "use FilesLibraries VersionLibraries ConfigLibraries"
       },
       {
         "selection": "Host",
-        "verb": "use Requests.Contracts Domain.Shared under:Plugin"
+        "verb": "use Commands.Contracts Domain.Shared under:Plugin"
       },
       {
         "selection": "Host",
@@ -645,15 +645,15 @@
         "verb": "count depth:self one-kind Handler"
       },
       {
-        "selection": "Requests.Contracts under:Slice",
-        "verb": "count depth:self Requests.Handlers exactly:1"
-      },
-      {
         "selection": "Commands.Contracts under:Slice",
         "verb": "count depth:self Commands.Handlers exactly:1"
       },
       {
-        "selection": "Requests.Contracts under:Feature",
+        "selection": "Requests.Contracts under:Slice",
+        "verb": "count depth:self Requests.Handlers exactly:1"
+      },
+      {
+        "selection": "Commands.Contracts under:Feature",
         "verb": "are",
         "trait": {
           "anyOf": [

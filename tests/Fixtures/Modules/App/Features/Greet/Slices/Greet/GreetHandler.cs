@@ -1,10 +1,10 @@
 namespace Greet.Slices.Greet;
 
 using Umpire.Messages.Contracts;
-using Umpire.Vsa.Requests;
+using Umpire.Vsa.Commands;
 
-sealed class GreetHandler : RequestHandler<GreetRequest, GreetResponse> {
-    public override Task<Result<GreetResponse>> HandleAsync(IEnvelope<GreetRequest> envelope) {
+sealed class GreetHandler : CommandHandler<GreetCommand, GreetResponse> {
+    public override Task<Result<GreetResponse>> HandleAsync(IEnvelope<GreetCommand> envelope) {
         var request = envelope.Message;
         if (request.Name.Length == 0) {
             return Task.FromResult<Result<GreetResponse>>(new Error("greet.name", "The name is empty."));

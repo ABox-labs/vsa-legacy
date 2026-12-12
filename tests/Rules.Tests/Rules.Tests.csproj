@@ -19,7 +19,7 @@
     <ProjectReference Include="$(RepoRoot)src/packs/Vsa/Kernel/Umpire.Vsa.csproj" />
     <!-- The fixture module of the unit test base (UnitBaseTests). -->
     <ProjectReference Include="$(RepoRoot)tests/Fixtures/Modules/App/Features/Good/Good.csproj" />
-    <!-- A fixture app with commands and Domain.Shared projects (UnitBaseCommandTests). -->
+    <!-- A fixture app with commands and Domain.Shared projects (UnitBaseRequestTests). -->
     <ProjectReference Include="$(RepoRoot)tests/Fixtures/Modules/App/Features/Battle/Battle.csproj" />
     <ProjectReference Include="$(RepoRoot)tests/Fixtures/Modules/App/Features/Cards/Cards.csproj" />
     <ProjectReference Include="$(RepoRoot)tests/Fixtures/Modules/App/Features/Resources/Resources.csproj" />

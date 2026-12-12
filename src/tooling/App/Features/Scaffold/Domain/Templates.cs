@@ -9,8 +9,8 @@ using Umpire.Utility;
 static class Templates {
     public const string App = "SampleApp";
     public const string Module = "SampleModule";
-    public const string Request = "SampleAction";
-    public const string Command = "SampleChange";
+    public const string Command = "SampleAction";
+    public const string Request = "SampleChange";
     public const string Plugin = "SamplePlugin";
     public const string Pack = "SamplePack";
     public const string VersionToken = "{{UmpireVersion}}";
@@ -65,8 +65,8 @@ static class Templates {
     public static TemplateGroup GroupOf(string pathInTemplates) {
         var inModuleFolder = pathInTemplates.StartsWith($"App/Features/{Module}/", StringComparison.Ordinal)
             || Path.GetFileName(pathInTemplates).Contains(Module, StringComparison.Ordinal);
-        return pathInTemplates.Contains(Request, StringComparison.Ordinal) ? TemplateGroup.Request
-            : pathInTemplates.Contains(Command, StringComparison.Ordinal) ? TemplateGroup.Command
+        return pathInTemplates.Contains(Command, StringComparison.Ordinal) ? TemplateGroup.Command
+            : pathInTemplates.Contains(Request, StringComparison.Ordinal) ? TemplateGroup.Request
             : pathInTemplates.Contains(Plugin, StringComparison.Ordinal) ? TemplateGroup.Plugin
             : pathInTemplates.Contains(Pack, StringComparison.Ordinal) ? TemplateGroup.Pack
             : inModuleFolder ? TemplateGroup.Module

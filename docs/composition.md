@@ -64,7 +64,7 @@ return await AppBuilder<ShopApp>
 | `AppHost` | Umpire.Kernels | The platform: its arguments, `CreateServices`, `Configure`, `BuildProvider`, `Start`, `Dispose` |
 | `AppState` | Umpire.Kernels | `Stopped`, `Running` or `Stopping` |
 | `AppStop` | Umpire.Kernels | A singleton service. `Request(exitCode)` stops the app. The first request gives the exit code |
-| `ISerializer`, `Serialized` | Umpire.Kernels (namespace `Umpire.Serialization`) | The one reader of the inputs of the app. A host gives a `Serialized(Key, Content)`: the key (`{group}/{name}` or `{name}`) and the values. `serializer.FromJson<IRequest>` finds the request type by its key and binds the values |
+| `ISerializer`, `Serialized` | Umpire.Kernels (namespace `Umpire.Serialization`) | The one reader of the inputs of the app. A host gives a `Serialized(Key, Content)`: the key (`{group}/{name}` or `{name}`) and the values. `serializer.FromJson<ICommand>` finds the command type by its key and binds the values |
 | `Module`, `Module<TSettings>` | Umpire.Kernels | The module class at the top of a module folder: the public `Install` and the protected `Configure`. A module class with no registrations is one line: `public sealed class PingModule : Module;` |
 | `AppTypes` | Umpire.Kernels | The one type source: the modules and their types |
 
@@ -141,8 +141,8 @@ app.Stop() on another thread ──► request, then wait until Stopped
 Code inside the app uses the same call in all hosts:
 
 ```csharp
-sealed class QuitHandler(AppStop stop) : CommandHandler<QuitCommand, Done> {
-    public override Task<Result<Done>> HandleAsync(IEnvelope<QuitCommand> envelope) {
+sealed class QuitHandler(AppStop stop) : RequestHandler<QuitRequest, Done> {
+    public override Task<Result<Done>> HandleAsync(IEnvelope<QuitRequest> envelope) {
         stop.Request(envelope.Message.ExitCode);
         return Task.FromResult<Result<Done>>(new Done());
     }
@@ -157,7 +157,7 @@ A host is the platform. It keeps its arguments, gives the service collection and
 |---|---|---|
 | `AppHost` | Umpire.Kernels | A `ServiceProvider` with the host arguments. Exposes no operation |
 | `LocalHost` | Umpire.Kernels | Local method calls: `host.SendAsync(request)`. Does no host work |
-| `ConsoleHost` | Umpire.Hosts.Console | The host arguments bind the request. Runs one request, then `AppStop.Request(exitCode)` |
+| `ConsoleHost` | Umpire.Hosts.Console | The host arguments bind the command. Runs one command, then `AppStop.Request(exitCode)` |
 | `WebHost` | Umpire.Hosts.Web | ASP.NET Core: one catch-all HTTP route (`/api/{**name}`) for the operations, and the views |
 | `UnityHost` | `vsa-unity` | A Unity app. Its `Configure` adds the Unity `ILoggerFactory` and the main thread `Dispatch` |
 
@@ -173,8 +173,8 @@ A host is the platform. It keeps its arguments, gives the service collection and
 
 The builder and the app call the protected members through internal forwarders of `AppHost`. Thus an override in each assembly is `protected override`.
 
-- A host reads the arguments in `Arguments(args)`. The base host reads only `--Key=Value` and `--Key Value`, and it ignores other arguments, for example `-batchmode`, `-logFile path` or a path. So the raw arguments of a Unity player do not stop the start. `ConsoleHost` overrides it: it gives only the arguments from the first option to the base, so the words that select the request are not values.
-- `ConsoleHost.BuildProvider` calls the base, then selects the request from the words before the first option, because it needs the serializer. `ConsoleHost.Start` starts the request and listens for Ctrl+C and SIGTERM.
+- A host reads the arguments in `Arguments(args)`. The base host reads only `--Key=Value` and `--Key Value`, and it ignores other arguments, for example `-batchmode`, `-logFile path` or a path. So the raw arguments of a Unity player do not stop the start. `ConsoleHost` overrides it: it gives only the arguments from the first option to the base, so the words that select the command are not values.
+- `ConsoleHost.BuildProvider` calls the base, then selects the command from the words before the first option, because it needs the serializer. `ConsoleHost.Start` starts the command and listens for Ctrl+C and SIGTERM.
 - `WebHost.CreateServices` gives `Args` to `WebApplication.CreateBuilder`, and ASP.NET Core reads them. The builder gives `Arguments(Args)` to the `Composer`, so `HostArguments` has the same values on each host. ASP.NET Core registers its own `IConfiguration` (`appsettings.json`, environment, `args`), and a web module can use it. `WebHost.Configure` adds the Razor services if the app has a views root. `WebHost.BuildProvider` builds the `WebApplication` and maps the API route and the views. `WebHost.Start` calls `StartAsync`, connects `ApplicationStopping` to `AppStop`, and listens for Ctrl+C and SIGTERM. `WebHost.Dispose` calls `StopAsync`.
 - `WebHost` turns off the native console lifetime, so only the stop path of the app reacts to Ctrl+C.
 - `AppHost` does no OS work, so a Unity app does not listen for Ctrl+C.
@@ -182,14 +182,14 @@ The builder and the app call the protected members through internal forwarders o
 
 ## LocalHost: local method calls
 
-`LocalHost` is the transport of local method calls. The caller runs the app on the host, then sends requests to the host. `Run()` returns when the host is ready to send.
+`LocalHost` is the transport of local method calls. The caller runs the app on the host, then sends commands to the host. `Run()` returns when the host is ready to send.
 
 ```csharp
 public class ToolApp : App<VsaKernel>;
 
 var host = new LocalHost();
 var app = AppBuilder<ToolApp>.WithHost(host).Run();
-Result<PingResponse> result = await host.SendAsync(new PingRequest("Ann"));
+Result<PingResponse> result = await host.SendAsync(new PingCommand("Ann"));
 await app.DisposeAsync();
 ```
 
@@ -199,12 +199,12 @@ await app.DisposeAsync();
 
 - `SendAsync` is the one send. It is a method of `LocalHost`: another host has no send, and the compiler refuses the call.
 - The caller keeps the host that it gave to `WithHost`. The app keeps no public host member.
-- Two requests with one key do not stop the start: only an input with that key gives the error `request.ambiguous`.
-- `LocalHost.Start` keeps the list of the handled messages (`HandledMessages`) and opens one service scope for the run. It sets the context of that scope (`ScopeContext`) to the `SynchronizationContext` of `Start`, and joins the scope to the router (`docs/presenter-events.md`, "Scopes"). `SendAsync` checks that the message is an `IRequest` with a request handler (a host exposes only requests), and it publishes the message on the bus of that scope. The stop disposes the scope after the last send.
+- Two commands with one key do not stop the start: only an input with that key gives the error `request.ambiguous`.
+- `LocalHost.Start` keeps the list of the handled messages (`HandledMessages`) and opens one service scope for the run. It sets the context of that scope (`ScopeContext`) to the `SynchronizationContext` of `Start`, and joins the scope to the router (`docs/presenter-events.md`, "Scopes"). `SendAsync` checks that the message is an `ICommand` with a command handler (a host exposes only commands), and it publishes the message on the bus of that scope. The stop disposes the scope after the last send.
 - Each send of one run shares the scope, so a scoped service (for example a presenter) keeps its state from `Run` to the stop. A new run opens a new scope. Sends at the same time also share the scoped services: a `LocalHost` is for one client, and a scoped service of an app that sends from many threads must be safe for that.
 - The stop waits for each send in progress. A send that waits for the context of the scope (a post that did not start) ends as canceled, so a stop on the thread of that context does not wait for it.
 - `CompileHost` (the analyzer entry) is an `AppHost`, not a `LocalHost`: the compiler sends from many threads at the same time, so it opens a new scope for each send and does not join the router.
-- A message that is not a handled request gives `InvalidOperationException`: "<host> does not expose <type>. A host exposes only requests". A host does not expose commands.
+- A message that is not a handled command gives `InvalidOperationException`: "<host> does not expose <type>. A host exposes only commands". A host does not expose requests.
 - A `SendAsync` before `Run()` or after the stop gives `InvalidOperationException`: "<host> does not run. Run the app with this host before Send."
 - A caller that must wait can call `SendAsync(...).GetAwaiter().GetResult()`. The default runner (`InlineRunner`) completes the task on the thread of the caller. If a handler waits for the `SynchronizationContext` of the caller, await the task.
 - The app class names no host, so each entry gives its own host to the same app class: `AppBuilder<ToolApp>.WithHost(new LocalHost()).Run()` in a test, `AppBuilder<ToolApp>.WithHost(new ConsoleHost(args)).Run()` in `Program.cs`. The rule engine refuses only an app class with an open kernel argument (`AppClass.KernelsOf`).
@@ -218,8 +218,8 @@ Composer.Compose(services)                                fixed order
 │  ├─ AppTypes, AppStop                                     singletons
 │  └─ auto-register                                         each [AutoRegister] type
 ├─ kernel.Install(services, types)                          calls Configure(services, types). VsaKernel:
-│  ├─ AddRequestHandlers                                    each kind adds its sender and calls AddPipeline
-│  ├─ AddEventHandlers, AddCommandHandlers
+│  ├─ AddCommandHandlers                                    each kind adds its sender and calls AddPipeline
+│  ├─ AddEventHandlers, AddRequestHandlers
 │  ├─ AddPresenters
 ├─ settings = new ModuleSettings(providers)                 the providers of WithSettings
 ├─ module.Install(services, settings)                       each module, in ordinal order of name
@@ -236,30 +236,30 @@ The core uses only `Microsoft.Extensions.Logging.Abstractions` for logs. It adds
 
 ## Definitions and transports
 
-A module defines its requests, commands, events, handlers and presenters one time. The same code works on every host. The host selects only the transports:
+A module defines its commands, requests, events, handlers and presenters one time. The same code works on every host. The host selects only the transports:
 
 | Kind | Part | `AppHost` | `LocalHost` | `ConsoleHost` | `WebHost` |
 |---|---|---|---|---|---|
 | Definition | Messages, `IBus` | Yes | Yes | Yes | Yes |
 | Definition | Presenters | Yes | Yes | Yes | Yes |
 | Transport | Method call: `host.SendAsync(request)` | No | Yes | No | No |
-| Transport | Command line: one request | No | No | Yes | No |
-| Transport | HTTP API: one catch-all route, and the path `/api/{group}/{name}` selects the request | No | No | No | Yes |
+| Transport | Command line: one command | No | No | Yes | No |
+| Transport | HTTP API: one catch-all route, and the path `/api/{group}/{name}` selects the command | No | No | No | Yes |
 | Transport | Views (`ViewsRoot`): Razor components | No | No | No | Yes |
 
 ```
-Presenter → IBus.Publish(request) → bus → RequestHandler<,>                       every host
-API client → HTTP /api/{group}/{name} → Serialized → ISerializer → bus → RequestHandler<,>          web host
-Command line → {group} {name} --arg value → Serialized → ISerializer → bus → RequestHandler<,>   console host
-Caller → host.SendAsync(request) → bus → RequestHandler<,>                           local host
+Presenter → IBus.Publish(command) → bus → CommandHandler<,>                       every host
+API client → HTTP /api/{group}/{name} → Serialized → ISerializer → bus → CommandHandler<,>          web host
+Command line → {group} {name} --arg value → Serialized → ISerializer → bus → CommandHandler<,>   console host
+Caller → host.SendAsync(request) → bus → CommandHandler<,>                           local host
 ```
 
-A request is the message that comes from outside the app. A command is the message between features, so a host does not expose commands. Each host reads its own input with the serializer (`ISerializer`, `src/framework/Kernel/Serialization/`): the key (the route tail or the command line words) and the values go in a `Serialized(Key, Content)`, and `serializer.FromJson<IRequest>` finds the request type by its key `{group}/{name}` or `{name}` and binds the values. Then the host publishes the request on the bus of the scope. The core registers the serializer (`AddSerializer` in `Core`, which scans the converters), with `RequestConverter`, a `Converter<IRequest>` that takes only the requests with a handler. The hosts read only the serializer, so they know no VSA type. `ConsoleHost` has the protected virtual `Exposes(Type request)`, a filter of the requests that it exposes: `EngineConsoleHost` exposes only a `JobRequest`. `ToolHost` reads the positional command line. The exit code of `ConsoleHost` comes from the protected virtual `ExitCodeOf(result)`.
+A command is the message that comes from outside the app. A request is the message between features, so a host does not expose requests. Each host reads its own input with the serializer (`ISerializer`, `src/framework/Kernel/Serialization/`): the key (the route tail or the command line words) and the values go in a `Serialized(Key, Content)`, and `serializer.FromJson<ICommand>` finds the command type by its key `{group}/{name}` or `{name}` and binds the values. Then the host publishes the command on the bus of the scope. The core registers the serializer (`AddSerializer` in `Core`, which scans the converters), with `CommandConverter`, a `Converter<ICommand>` that takes only the commands with a handler. The hosts read only the serializer, so they know no VSA type. `ConsoleHost` has the protected virtual `Exposes(Type request)`, a filter of the commands that it exposes: `EngineConsoleHost` exposes only a `JobCommand`. `ToolHost` reads the positional command line. The exit code of `ConsoleHost` comes from the protected virtual `ExitCodeOf(result)`.
 
 ```csharp
-public interface IRequest<TResponse> : IMessage<TResponse> where TResponse : IResponse;
+public interface ICommand<TResponse> : IMessage<TResponse> where TResponse : IResponse;
 
-public sealed record ListNotesRequest : IRequest<ListNotesResponse> {
+public sealed record ListNotesCommand : ICommand<ListNotesResponse> {
     public static Effect Effect => Effect.Read;
 }
 ```
@@ -267,15 +267,15 @@ public sealed record ListNotesRequest : IRequest<ListNotesResponse> {
 | Member | Default | Web | Console |
 |---|---|---|---|
 | `Group` | The module name, kebab case | Route segment | First word, optional |
-| `Name` | The type name with no `Request` suffix, kebab case | Route segment | Second word, optional |
+| `Name` | The type name with no `Command` suffix, kebab case | Route segment | Second word, optional |
 | `Effect` | `Write` | The HTTP method: `Read` is GET, `Write` or no `Effect` is POST, `Delete` is DELETE. A wrong method gives 405 with the `Allow` header | Not used |
 
-A request declares `Group`, `Name` and `Effect` as public static properties, by convention. `TypeKeys` reads `Group` and `Name` by reflection, so the same request works on each target. `Umpire.Vsa.dll` has one build, `netstandard2.0`, so `IRequest<TResponse>` has no `static virtual` members.
+A command declares `Group`, `Name` and `Effect` as public static properties, by convention. `TypeKeys` reads `Group` and `Name` by reflection, so the same command works on each target. `Umpire.Vsa.dll` has one build, `netstandard2.0`, so `ICommand<TResponse>` has no `static virtual` members.
 
 - `Effect` is in `Umpire.Messages.Contracts` (#199).
 - A response that implements `IExitCode` gives the exit code of the console. An error gives 1. Else the code is 0.
-- If the app has one request, the console words are optional. Else the console needs the name, or the group and the name.
-- `IResponse` is the marker of a response type. `IRequest<TResponse>` and `RequestHandler<,>` require it. The build files of the package `Umpire` also use it to find the contract files of a slice.
+- If the app has one command, the console words are optional. Else the console needs the name, or the group and the name.
+- `IResponse` is the marker of a response type. `ICommand<TResponse>` and `CommandHandler<,>` require it. The build files of the package `Umpire` also use it to find the contract files of a slice.
 
 ## AppTypes finds the parts of the app
 
@@ -332,7 +332,7 @@ AppTypes.Registered()
 
 The markers are in `Umpire.Kernels`, folder `Markers/`, namespace `Umpire.Markers`. `MarkedTypes` reads them by full name. They are the only markers of the core, because the scan needs them on each host.
 
-The template bases have `[AutoRegister]`: `CommandHandler<,>`, `RequestHandler<,>`, `IntegrationEventHandler<>`, `Validator<>`, `BeforeHook<>`, `AfterHook<>` and `Presenter`. A class that derives from one of them needs no marker.
+The template bases have `[AutoRegister]`: `RequestHandler<,>`, `CommandHandler<,>`, `IntegrationEventHandler<>`, `Validator<>`, `BeforeHook<>`, `AfterHook<>` and `Presenter`. A class that derives from one of them needs no marker.
 
 ```csharp
 [AutoClose]
@@ -340,7 +340,7 @@ public interface IResource;
 
 public readonly record struct Health(int Value) : IResource;
 
-sealed class ChangeResourceHandler<T> : CommandHandler<ChangeResourceCommand<T>, int>
+sealed class ChangeResourceHandler<T> : RequestHandler<ChangeResourceRequest<T>, int>
     where T : struct, IResource { ... }                     // closed for Health, Mana
 
 [AutoRegister]
@@ -411,17 +411,17 @@ An open handler is an open class of a dispatch service: `IHandler<,>`, `Validato
 
 | Open handler | Message shape | Result |
 |---|---|---|
-| `PutHandler<T> : CommandHandler<Put<T>, int>` | `Put<T>` | Dispatch closes it. No marker |
-| `SwapHandler<TA, TB> : CommandHandler<Swap<TA, TB>, string>` | `Swap<TA, TB>` | Dispatch closes it. No marker |
-| `JsCommandHandler<TResult> : CommandHandler<JsCommand<TResult>, TResult>` | `JsCommand<TResult>` | Dispatch closes it, for example for `AskConfirm : JsCommand<bool>` (`docs/js-interop.md`) |
-| `Bad<T, U> : CommandHandler<Put<T>, int>` | `Put<T>`, no `U` | The start stops |
+| `PutHandler<T> : RequestHandler<Put<T>, int>` | `Put<T>` | Dispatch closes it. No marker |
+| `SwapHandler<TA, TB> : RequestHandler<Swap<TA, TB>, string>` | `Swap<TA, TB>` | Dispatch closes it. No marker |
+| `JsRequestHandler<TResult> : RequestHandler<JsRequest<TResult>, TResult>` | `JsRequest<TResult>` | Dispatch closes it, for example for `AskConfirm : JsRequest<bool>` (`docs/js-interop.md`) |
+| `Bad<T, U> : RequestHandler<Put<T>, int>` | `Put<T>`, no `U` | The start stops |
 
 - If each type parameter of the class is in the message shape, the dispatch can close it, so the start does not stop.
 - At start, each concrete message class of the module assemblies that has the shape closes the handler. The closed handler is registered as the scan registers it.
 - If a send finds no handler, and an open handler has the shape but a type argument does not meet a constraint, the error names the handler, the message and the constraint:
 
 ```text
-Till.Slices.Pick.PickCommand`1[System.Int32] has no handler in its pipeline. Till.Slices.Pick.PickHandler<T> cannot close for PickCommand`1: Int32 does not meet the constraints of T: struct, IAmount. Change the message, or change the constraints of the open handler.
+Till.Slices.Pick.PickRequest`1[System.Int32] has no handler in its pipeline. Till.Slices.Pick.PickHandler<T> cannot close for PickRequest`1: Int32 does not meet the constraints of T: struct, IAmount. Change the message, or change the constraints of the open handler.
 ```
 
 `MessageTypes.Closed` (the dispatch close) supports more than one type parameter: `OpenGenerics.ForMessage` finds the message shape in the message, its base classes or its interfaces, then it solves each parameter.
@@ -455,12 +455,12 @@ Umpire uses reflection only in the places below. Each other part gets its types 
 | `Pipeline` (Messages.Handlers) | `ActivatorUtilities.CreateInstance` | Creates the runner. A runner that it cannot create stops the send, with the pipeline and runner names |
 | `PipelineRun` (Messages.Handlers) | `GetServiceOrCreateInstance` | Creates the steps and hooks from their types |
 | `Views` (Hosts.Web) | `MakeGenericMethod` | Calls `MapRazorComponents<TRoot>` for the views root |
-| `TypeKeys` (Kernels, `Serialization/`) | `GetProperty` | Reads the static `Group` and `Name` of each request for its keys |
+| `TypeKeys` (Kernels, `Serialization/`) | `GetProperty` | Reads the static `Group` and `Name` of each command for its keys |
 | `Serializer` (Kernels, `Serialization/`) | `MakeGenericType`, `Activator.CreateInstance` | Makes a `Converter<T>` for a type with no registered converter |
 | `SerializerJson` (Kernels, `Serialization/`) | `GetConstructors`, `MakeGenericType`, `Activator.CreateInstance` | Finds a missing value of the one constructor of a type, and makes the JSON converter of an enum type |
 | `ConverterBridge` (Kernels, `Serialization/`) | `MakeGenericType`, `Activator.CreateInstance` | Makes the JSON converter of a type that has a custom converter |
-| `CommandLine` (Hosts.Console) | `GetConstructors`, `Invoke` | Binds the command-line values to the constructor of the request |
-| `VsaUnitTest` (Testing.Unit) | `LoadedTypes.Of`, `ClosedBase.Of` | Finds the handler of a command. A request goes through the `LocalHost` of the test app |
+| `CommandLine` (Hosts.Console) | `GetConstructors`, `Invoke` | Binds the command-line values to the constructor of the command |
+| `VsaUnitTest` (Testing.Unit) | `LoadedTypes.Of`, `ClosedBase.Of` | Finds the handler of a request. A command goes through the `LocalHost` of the test app |
 | `AppLoader` (engine console entry) | `AssemblyLoadContext`, `Activator`, `GetProperty` | Creates the one definition type: the app class (then reads its definition) or the definition |
 | `CodeRule` (engine core, CodeCheck) | `GetTypes`, `Activator`, `GetMethod` | Finds the code rule classes in the engine assembly, also in the compiler |
 
@@ -472,17 +472,17 @@ The checks read the registered types. They do not find types.
 
 | Check | Rule |
 |---|---|
-| Commands | One handler for each command |
 | Requests | One handler for each request |
+| Commands | One handler for each command |
 
 ## The HTTP API
 
-`WebHost` maps one catch-all route with ASP.NET Core minimal APIs (`MapMethods`), for GET, POST and DELETE. The `Effect` of the request selects its method, and a wrong method gives 405 with the `Allow` header, before the bind. The pattern is `RoutePattern`, by default `/api/{**name}`, and a web host can override it. The rest of the path is the key of the request, and the values come from the query and the JSON body. A JSON `null` for a value type that is not `Nullable<T>` gives `value.not_valid`. Route filters by method can come later.
+`WebHost` maps one catch-all route with ASP.NET Core minimal APIs (`MapMethods`), for GET, POST and DELETE. The `Effect` of the command selects its method, and a wrong method gives 405 with the `Allow` header, before the bind. The pattern is `RoutePattern`, by default `/api/{**name}`, and a web host can override it. The rest of the path is the key of the command, and the values come from the query and the JSON body. A JSON `null` for a value type that is not `Nullable<T>` gives `value.not_valid`. Route filters by method can come later.
 
 | Step | Source |
 |---|---|
 | Read the values | The JSON body (`POST`), then the query. A body value wins over a query value with the same key |
-| Run the handler | `serializer.FromJson<IRequest>`, then a publish on the bus of the scope of the HTTP request |
+| Run the handler | `serializer.FromJson<ICommand>`, then a publish on the bus of the scope of the HTTP request |
 | Success | 200 with the response as JSON |
 | Error of the handler | A problem response: 404 if the code ends with `.not_found`, else 400 |
 | Value that does not bind | A problem response, 400, title `value.not_valid` |
@@ -500,7 +500,7 @@ src/framework/Kernel/                      Umpire.Kernels
     Paths/                             internal: PathText, FolderWalk, IgnoredFolders (Umpire.IO); CompilerNames (Umpire.Utility); RootConfig, StateLayout, StatePaths, FactsPaths (Umpire.Config)
   Core.cs                              Core, the installer of the core services
   Kernels/                             Kernel, the core step (AutoRegistration), OpenDescriptors
-  Serialization/                       ISerializer, Serialized, Converter<TBase>, RequestConverter, IFormat, JsonFormat, TypeKeys
+  Serialization/                       ISerializer, Serialized, Converter<TBase>, CommandConverter, IFormat, JsonFormat, TypeKeys
   Hosts/                               AppHost, LocalHost
   Modules/                             Module, Module<TSettings>, ModuleSettings, ISettingsProvider, UmpireConfigSettings
   Services/                            ServiceCollectionExtensions: Replace<TService, TImplementation>
@@ -519,12 +519,12 @@ src/packs/Vsa/
     VsaKernel.cs                       namespace Umpire.Vsa: VsaKernel
     Domain/, Infrastructure/           the bases of these layers
     Events/                            IntegrationEvent, the event handler bases, AddEventHandlers, InProcessEventPublisher
-    Commands/                          ICommand, CommandHandler, AddCommandHandlers, InProcessCommandSender
-    Requests/                          RequestHandler, AddRequestHandlers
+    Requests/                          IRequest, RequestHandler, AddRequestHandlers, InProcessRequestSender
+    Commands/                          CommandHandler, AddCommandHandlers
     Presenters/                        AddPresenters
     Views/                             PresenterWatcher, PresenterComponent<T>
 src/framework/Hosts/
-  Web/                                 Umpire.Hosts.Web: WebHost (an AppHost), ViewsRoot, the HTTP API, the request binder
+  Web/                                 Umpire.Hosts.Web: WebHost (an AppHost), ViewsRoot, the HTTP API, the command binder
   Console/                             Umpire.Hosts.Console: ConsoleHost (an AppHost), the command-line binder
 ```
 
@@ -543,7 +543,7 @@ flowchart BT
 ```
 
 - The kernel knows no layer. `VsaKernel.Configure` calls each layer registration by a direct call, in a fixed order. To add a kind of registration, write a public `Add<Name>(this IServiceCollection services, AppTypes types)` extension in the folder of its layer, and call it in `VsaKernel.Configure`.
-- No host knows VSA. The hosts read only the serializer and `IRequest`.
+- No host knows VSA. The hosts read only the serializer and `ICommand`.
 - `Umpire.Kernels` does not reference `Microsoft.Extensions.Hosting`. Only `Umpire.Hosts.Web` uses a .NET Generic Host, inside `WebApplication`.
 - `Umpire.Vsa.Definition` references `Umpire.Vsa`, because `VsaDefinition` names `VsaKernel`. `Umpire.Vsa` does not reference `Umpire.Vsa.Definition`.
 
@@ -684,7 +684,7 @@ A bridge to another container (fallback or side by side) gets the provider in th
 - No install point on `App`. Reason: the app class is the lifecycle. The builder links (`WithServices`, `WithStep`) are the root install.
 - No second terminal method on `AppBuilder<TApp>` (`Build`, `RunAsync`). Reason: one chain has one end, and `await app` gives the exit code.
 - No restart of an app object. Reason: a new chain gives a clean composition and no run generations.
-- No operation for a command. Reason: a command is the message between features. A request is the message from outside.
+- No operation for a request. Reason: a request is the message between features. A command is the message from outside.
 - No VContainer bridge in the framework. Reason: only a Unity app with VContainer needs it, so the app keeps it. Use the router, not a copy of the registrations.
 - No Unity code in this repository (`UnityHost`, `UnityLogProvider`, a view base). Reason: it needs `UnityEngine`. The UPM package (repo `vsa-unity`) keeps it.
 - No view injector and no scene scan. Reason: a factory gives each object its services, and a Unity app often has its own container for scene objects.

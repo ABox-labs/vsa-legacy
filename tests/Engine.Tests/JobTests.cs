@@ -2,7 +2,7 @@ using System.Text.Json.Nodes;
 using Jobs.Slices.BuildJob;
 using Microsoft.Extensions.DependencyInjection;
 using Umpire.Messages.Contracts;
-using Operations.Requests;
+using Operations.Commands;
 using Operations.Domain.Shared;
 using Tests.Shared;
 using Umpire.Kernels;
@@ -80,7 +80,7 @@ public sealed class JobTests {
             using var scope = services.CreateScope();
 
             var result = await scope.ServiceProvider.GetRequiredService<IBus>()
-                .Publish(new BuildJobRequest(Project: root, Bin: root, Mode: mode));
+                .Publish(new BuildJobCommand(Project: root, Bin: root, Mode: mode));
 
             Assert.That(ConsoleReport.Of(result.Value).ExitCode, Is.EqualTo(exitCode));
             Assert.That(ConsoleReport.Of(result.Value).Lines, Has.One.Contains("UMP030303"));
@@ -134,9 +134,9 @@ public sealed class JobTests {
 
             var serializer = services.GetRequiredService<ISerializer>();
 
-            var request = serializer.FromJson<IRequest>(new Serialized("jobs/build", values));
+            var request = serializer.FromJson<ICommand>(new Serialized("jobs/build", values));
 
-            Assert.That(request.Value, Is.EqualTo(new BuildJobRequest(Bin: root, Block: root)));
+            Assert.That(request.Value, Is.EqualTo(new BuildJobCommand(Bin: root, Block: root)));
         } finally {
             host.Dispose();
         }
@@ -149,7 +149,7 @@ public sealed class JobTests {
             var build = () => HostBuilds.Build(host, new EngineApp(), RunEngineTests.EngineModules());
 
             Assert.That(
-                build, Throws.InvalidOperationException.With.Message.Contains("No Request has the key 'jobs/compile'"));
+                build, Throws.InvalidOperationException.With.Message.Contains("No Command has the key 'jobs/compile'"));
         } finally {
             host.Dispose();
         }

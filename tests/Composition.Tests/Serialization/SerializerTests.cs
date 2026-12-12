@@ -6,7 +6,7 @@ using Microsoft.Extensions.DependencyInjection;
 using Umpire.Kernels;
 using Umpire.Messages.Contracts;
 using Umpire.Serialization;
-using Umpire.Vsa.Requests;
+using Umpire.Vsa.Commands;
 
 public sealed class SerializerTests {
     static readonly AppTypes appTypes = new(appAssembly: typeof(SerializerTests).Assembly);
@@ -66,9 +66,9 @@ public sealed class SerializerTests {
 
     [Test]
     public void A_handler_of_an_abstract_request_makes_each_derived_request_a_candidate() {
-        var circle = Serializer().FromJson<IRequest>(new Serialized("circle", """{"radius": 2}"""));
+        var circle = Serializer().FromJson<ICommand>(new Serialized("circle", """{"radius": 2}"""));
 
-        Assert.That(circle.Value, Is.EqualTo(new CircleRequest(2)));
+        Assert.That(circle.Value, Is.EqualTo(new CircleCommand(2)));
     }
 
     [Test]
@@ -116,14 +116,14 @@ public sealed class SerializerTests {
 
     public sealed record Buy(Guid Item, Colors Colors = Colors.None);
 
-    public abstract record ShapeRequest : IRequest<ShapeResponse>;
+    public abstract record ShapeCommand : ICommand<ShapeResponse>;
 
-    public sealed record CircleRequest(int Radius) : ShapeRequest;
+    public sealed record CircleCommand(int Radius) : ShapeCommand;
 
     public sealed record ShapeResponse : IResponse;
 
-    public sealed class ShapeHandler : RequestHandler<ShapeRequest, ShapeResponse> {
-        public override Task<Result<ShapeResponse>> HandleAsync(IEnvelope<ShapeRequest> envelope) =>
+    public sealed class ShapeHandler : CommandHandler<ShapeCommand, ShapeResponse> {
+        public override Task<Result<ShapeResponse>> HandleAsync(IEnvelope<ShapeCommand> envelope) =>
             Task.FromResult<Result<ShapeResponse>>(new ShapeResponse());
     }
 
