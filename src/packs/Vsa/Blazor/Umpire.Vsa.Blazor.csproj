@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- The Blazor part of the VSA pack: the views (Views/) and the JsInterop plugin with its requests (JsInterop/). It needs
+       ASP.NET Core, so it is not in the portable VSA kernel. A web app references it next to the web host. -->
+  <PropertyGroup>
+    <TargetFramework>net9.0</TargetFramework>
+  </PropertyGroup>
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="../Kernel/Umpire.Vsa.csproj" />
+  </ItemGroup>
+</Project>
