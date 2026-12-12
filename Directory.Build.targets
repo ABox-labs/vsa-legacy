@@ -6,11 +6,11 @@
   <Import Project="$(MSBuildThisFileDirectory)packages/build/Umpire.Facts.targets" Condition="'$(UsingUmpireBuild)' != 'true' and '$(_UmpireGetsAnalyzer)' == 'true'" />
 
   <!-- The facts of each Umpire DLL in source mode (CR35, step 2): the compile job saves <Assembly>.facts.json next to the DLL, with the
-       source paths under /_/ as in the library facts of the package. MSBuild copies the file with the DLL into each bin that references
+       source paths of the repository under /_/ (also the polyfill of packages/build/), as in the library facts of the package. MSBuild copies the file with the DLL into each bin that references
        it, and the check reads it there, so a check in source mode reads no PDB. -->
   <PropertyGroup Condition="'$(UsingUmpireBuild)' != 'true' and '$(_UmpireGetsAnalyzer)' == 'true' and '$(UmpireLibrary)' == '' and ('$(AssemblyName)' == 'Umpire' or $(AssemblyName.StartsWith('Umpire.'))) and !$(AssemblyName.StartsWith('Umpire.Engine')) and $(MSBuildProjectDirectory.StartsWith('$(MSBuildThisFileDirectory)src'))">
     <UmpireLibrary>$([MSBuild]::NormalizePath('$(MSBuildProjectDirectory)', '$(OutDir)', '$(AssemblyName)$(_UmpireFactsExtension)'))</UmpireLibrary>
-    <UmpireLibraryRoot>$([MSBuild]::NormalizeDirectory('$(MSBuildThisFileDirectory)', 'src'))</UmpireLibraryRoot>
+    <UmpireLibraryRoot>$([MSBuild]::NormalizeDirectory('$(MSBuildThisFileDirectory)'))</UmpireLibraryRoot>
   </PropertyGroup>
   <ItemGroup Condition="'$(UmpireLibrary)' != ''">
     <CompilerVisibleProperty Include="UmpireLibrary;UmpireLibraryRoot" />
