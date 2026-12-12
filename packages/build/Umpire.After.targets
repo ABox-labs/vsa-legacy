@@ -153,6 +153,12 @@
     <Message Importance="high" Text="umpire: UMP030005: The architecture check of $(MSBuildProjectName) did not run: $(_UmpireOffSwitch) turns it off." />
   </Target>
 
+  <!-- Source mode: the library facts of each Umpire DLL give the source paths of the repository under /_/ (the root
+       Directory.Build.targets of the repository), so the check finds the files on the disk under the repository root. -->
+  <PropertyGroup Condition="'$(UmpireFrameworkSourceDir)' != ''">
+    <UmpireSourceLibraryRoot>$([MSBuild]::NormalizeDirectory('$(UmpireFrameworkSourceDir)'))</UmpireSourceLibraryRoot>
+  </PropertyGroup>
+
   <!-- The check state is in State/ (umpire.paths.state of the root .umpireconfig, default State). The analyzer writes the
        facts file of each project in State/Facts/. The build job writes State/Definitions/. The optional
        property UmpireStateFolder gives another State/ folder (the engine option state). -->
@@ -163,7 +169,7 @@
       <_UmpireModeArgument Condition="'$(UmpireCheckMode)' != ''"> --mode $(UmpireCheckMode)</_UmpireModeArgument>
       <_UmpireBlockArgument Condition="'$(UmpireBlock)' != ''"> --block &quot;$(UmpireBlock.TrimEnd('\').TrimEnd('/'))&quot;</_UmpireBlockArgument>
       <_UmpireStateArgument Condition="'$(UmpireStateFolder)' != ''"> --state &quot;$(UmpireStateFolder.TrimEnd('\').TrimEnd('/'))&quot;</_UmpireStateArgument>
-      <_UmpireLibraryArgument Condition="'$(UmpireFrameworkSourceDir)' != ''"> --libraryroot &quot;$([MSBuild]::NormalizeDirectory('$(UmpireFrameworkSourceDir)', 'src').TrimEnd('\').TrimEnd('/'))&quot;</_UmpireLibraryArgument>
+      <_UmpireLibraryArgument Condition="'$(UmpireSourceLibraryRoot)' != ''"> --libraryroot &quot;$(UmpireSourceLibraryRoot.TrimEnd('\').TrimEnd('/'))&quot;</_UmpireLibraryArgument>
       <_UmpireDefinitionEntries>@(UmpireDefinitionEntry->Distinct())</_UmpireDefinitionEntries>
       <_UmpireDefinitionsArgument Condition="'$(_UmpireDefinitionEntries)' != ''"> --definitions &quot;$(_UmpireDefinitionEntries.Replace('\;', ';').TrimEnd('\'))&quot;</_UmpireDefinitionsArgument>
     </PropertyGroup>
