@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- The tags: typed values with a text form, the tag sets and the scan of the tag types. It references no project. It is a
+       portable layer, so it targets netstandard2.0. The definition API and the engine use it. -->
+  <PropertyGroup>
+    <TargetFramework>netstandard2.0</TargetFramework>
+    <Description>The tags of Umpire: typed values with a text form.</Description>
+  </PropertyGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="Umpire.Engine" />
+    <InternalsVisibleTo Include="Architecture.Tests" />
+  </ItemGroup>
+  <!-- The check entry of this block: the engine checks it with this definition when a checked block uses it. -->
+  <ItemGroup>
+    <AssemblyMetadata Include="Umpire.Architecture" Value="Umpire.Kernels.ComponentDefinition, Umpire.Kernels.Definition" />
+  </ItemGroup>
+</Project>

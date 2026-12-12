@@ -36,7 +36,7 @@ public sealed class JsonFiles {
 
     public static JsonFiles Default => shared.Value;
 
-    public static IReadOnlyList<Assembly> TagAssemblies => [typeof(ITag).Assembly, typeof(JsonFiles).Assembly];
+    public static IReadOnlyList<Assembly> TagAssemblies => [typeof(PartOption).Assembly, typeof(JsonFiles).Assembly];
 
     public static IReadOnlyList<JsonConverter> ConvertersOf(TagTypes tags) =>
         [
