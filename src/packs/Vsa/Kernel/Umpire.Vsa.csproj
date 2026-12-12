@@ -3,13 +3,13 @@
        Requests/) and each other layer base (Domain/, Infrastructure/, Presenters/). The views (Views/) need ASP.NET Core, so the project Umpire.Vsa.Blazor (../Blazor/) compiles them. The library
        Umpire.Messages holds the message bus, and a module project uses the bus types, for example
        Validator<T>, so the reference to Umpire.Messages is not private. The package Umpire.Vsa
-       names the definition of its pack for the architecture check (../../../packages/Vsa/build/Umpire.Vsa.props). -->
+       names the definition of its pack for the architecture check (../../../../packages/build/Vsa/Umpire.Vsa.props). -->
   <PropertyGroup>
     <TargetFramework>netstandard2.0</TargetFramework>
     <Description>The Umpire VSA kernel: VsaKernel and the VSA layer bases.</Description>
   </PropertyGroup>
   <ItemGroup>
-    <None Include="../../../packages/Vsa/build/*" Pack="true" PackagePath="build;buildTransitive" Visible="false" />
+    <None Include="../../../../packages/build/Vsa/*" Pack="true" PackagePath="build;buildTransitive" Visible="false" />
   </ItemGroup>
   <ItemGroup>
     <Compile Remove="Views/**" />

@@ -27,13 +27,13 @@ public sealed partial class RuleValueOwnerTests {
 
     [Test]
     public void The_build_files_of_the_package_Umpire_name_no_pack() {
-        var lines = Directory.EnumerateFiles(Repo.Path("src", "packages", "Umpire", "build"))
+        var lines = Directory.EnumerateFiles(Repo.Path("packages", "build"))
             .SelectMany(file => File.ReadAllLines(file)
                 .Where(line => line.Contains("Umpire.Vsa", StringComparison.Ordinal))
                 .Select(line => $"{Path.GetFileName(file)}: {line.Trim()}"));
 
         Assert.That(lines, Is.Empty, "The package of a pack names its definition in its own build props.");
-        Assert.That(File.ReadAllText(Repo.Path("src", "packages", "Vsa", "build", "Umpire.Vsa.props")),
+        Assert.That(File.ReadAllText(Repo.Path("packages", "build", "Vsa", "Umpire.Vsa.props")),
             Does.Contain("<_UmpirePackDefinition Include=\"Umpire.Vsa\" Package=\"Umpire.Vsa.Definition\" />"));
     }
 
@@ -61,10 +61,7 @@ public sealed partial class RuleValueOwnerTests {
     }
 
     static IEnumerable<string> BuildFiles() =>
-        Directory.EnumerateDirectories(Repo.Path("src", "packages"))
-            .SelectMany(folder => new[] { Path.Combine(folder, "build"), folder })
-            .Where(Directory.Exists)
-            .SelectMany(folder => Directory.EnumerateFiles(folder))
+        Directory.EnumerateFiles(Repo.Path("packages"), "*", SearchOption.AllDirectories)
             .Where(file => Path.GetExtension(file) is ".props" or ".targets" or ".globalconfig");
 
     static string Plain(string name) => name.Replace("_", "", StringComparison.Ordinal).ToUpperInvariant();

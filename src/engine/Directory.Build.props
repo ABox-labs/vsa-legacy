@@ -5,5 +5,5 @@
   <PropertyGroup>
     <UmpireBlock>$(MSBuildThisFileDirectory)</UmpireBlock>
   </PropertyGroup>
-  <Import Project="$(MSBuildThisFileDirectory)../packages/SourceMode/Umpire.SourceMode.props" />
+  <Import Project="$(MSBuildThisFileDirectory)../../packages/SourceMode/Umpire.SourceMode.props" />
 </Project>

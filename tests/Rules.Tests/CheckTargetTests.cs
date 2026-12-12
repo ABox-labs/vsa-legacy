@@ -17,7 +17,7 @@ public sealed class CheckTargetTests {
         root = TempFolder.Create();
         File.WriteAllText(Project, $"""
             <Project>
-              <Import Project="{Repo.Path("src", "packages", "Umpire", "build", "Umpire.props")}" />
+              <Import Project="{Repo.Path("packages", "build", "Umpire.props")}" />
               <Import Project="Sdk.props" Sdk="Microsoft.NET.Sdk" />
               <PropertyGroup>
                 <TargetFramework>net10.0</TargetFramework>
@@ -72,7 +72,7 @@ public sealed class CheckTargetTests {
 
     [Test]
     public void A_build_runs_the_target_that_fails_the_project_of_umpire_check() {
-        var targets = File.ReadAllText(Repo.Path("src", "packages", "Umpire", "build", "Umpire.After.targets"));
+        var targets = File.ReadAllText(Repo.Path("packages", "build", "Umpire.After.targets"));
 
         Assert.That(targets, Does.Contain("<Target Name=\"_UmpireCheckProjectRuns\" AfterTargets=\"Build\""));
     }

@@ -53,7 +53,7 @@ public sealed class CommitBuildTests {
         File.WriteAllText(Path.Combine(folder, "Directory.Build.props"), $"""
             <Project>
               {ownValues}
-              <Import Project="{Repo.Path("src", "packages", "Umpire", "build", "Umpire.props")}" />
+              <Import Project="{Repo.Path("packages", "build", "Umpire.props")}" />
               <PropertyGroup>
                 <UseArtifactsOutput>true</UseArtifactsOutput>
                 <ArtifactsPath>$(MSBuildThisFileDirectory)artifacts</ArtifactsPath>

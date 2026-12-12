@@ -1,7 +1,7 @@
 <Project>
   <!-- The framework projects share the no-SHA rule of a Debug build and the global properties of an own build with the apps
        (Umpire.Shared.props). -->
-  <Import Project="$(MSBuildThisFileDirectory)src/packages/Umpire/build/Umpire.Shared.props" />
+  <Import Project="$(MSBuildThisFileDirectory)packages/build/Umpire.Shared.props" />
 
   <!-- Each project of src/framework/, src/packs/, src/architecture/, src/check/ and src/libraries/ is one package, with the name
        of the project. A pack embeds the PDB of the DLL, with the source paths of src/ under /_/, so a consumer gets the line
@@ -31,7 +31,7 @@
   </PropertyGroup>
 
   <!-- The analyzer of each project is the analyzer entry of the engine (src/engine/Entries/Analyzer/). Each project references the entry
-       with UmpireAnalyzerBuild=true (src/packages/SourceMode/Umpire.EngineAnalyzer.targets). That build is the analyzer build: the
+       with UmpireAnalyzerBuild=true (packages/SourceMode/Umpire.EngineAnalyzer.targets). That build is the analyzer build: the
        entry, the engine core and the projects that they reference build again in their own output folder, with no analyzer and
        no check. So the analyzer does not depend on the build of the projects that it checks. The restore does not see the
        reference to the entry (MSBuildIsRestoring), so the analyzer build uses the restore of the normal build. -->

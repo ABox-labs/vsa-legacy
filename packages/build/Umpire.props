@@ -1,7 +1,7 @@
 <Project>
   <!-- The props of the package Umpire. NuGet imports this file before the project body, in each project that gets the
        package Umpire directly or through another Umpire package (buildTransitive/). Source mode in this repository imports it
-       by path (src/packages/SourceMode/Umpire.SourceMode.props). The targets are in Umpire.After.targets: the .NET SDK imports
+       by path (packages/SourceMode/Umpire.SourceMode.props). The targets are in Umpire.After.targets: the .NET SDK imports
        that file after its own targets (AfterMicrosoftNETSdkTargets), so the item changes see the default items of the SDK. -->
   <PropertyGroup>
     <UsingUmpireBuild>true</UsingUmpireBuild>
