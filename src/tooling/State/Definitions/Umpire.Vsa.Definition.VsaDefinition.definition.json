@@ -29,6 +29,7 @@
       "Umpire.Kernels.MessagesComponent@Umpire.Kernels.Definition",
       "Umpire.Kernels.MessagesParts+Contracts@Umpire.Kernels.Definition",
       "Umpire.Kernels.Module@Umpire.Kernels",
+      "Umpire.Kernels.UmpireDll@Umpire.Kernels.Definition",
       "Umpire.Messages.Contracts.ICommand`1@Umpire.Messages.Contracts",
       "Umpire.Messages.Contracts.IResponse@Umpire.Messages.Contracts",
       "Umpire.Messages.Handlers.AfterHook`1@Umpire.Kernels",
@@ -56,7 +57,6 @@
       "Umpire.Vsa.Definition.Slice@Umpire.Vsa.Definition",
       "Umpire.Vsa.Definition.Slice+Shared@Umpire.Vsa.Definition",
       "Umpire.Vsa.Definition.Slice+Validators@Umpire.Vsa.Definition",
-      "Umpire.Vsa.Definition.UmpireLibraries@Umpire.Vsa.Definition",
       "Umpire.Vsa.Definition.Views@Umpire.Vsa.Definition",
       "Umpire.Vsa.Definition.VsaDefinition@Umpire.Vsa.Definition",
       "Umpire.Vsa.Events.IntegrationEvent@Umpire.Vsa",
@@ -376,9 +376,9 @@
         "folder": "Views"
       },
       {
-        "concept": "UmpireLibraries",
-        "id": "UmpireLibraries",
-        "folder": "UmpireLibraries",
+        "concept": "UmpireDll",
+        "id": "UmpireDll",
+        "folder": "UmpireDll",
         "type": "external",
         "assembly": "Umpire"
       }
@@ -490,7 +490,7 @@
       },
       {
         "selection": "Blocks.Module depth:self",
-        "verb": "use Kernel MessagesComponent Messages UmpireLibraries Plugin access:internal"
+        "verb": "use Kernel MessagesComponent Messages UmpireDll Plugin access:internal"
       },
       {
         "selection": "Blocks.Module depth:self",
@@ -506,7 +506,7 @@
       },
       {
         "selection": "Settings",
-        "verb": "use Kernel MessagesComponent Messages UmpireLibraries"
+        "verb": "use Kernel MessagesComponent Messages UmpireDll"
       },
       {
         "selection": "Settings",
@@ -514,7 +514,7 @@
       },
       {
         "selection": "Host",
-        "verb": "use Kernel depth:self Core UmpireLibraries"
+        "verb": "use Kernel depth:self Core UmpireDll"
       },
       {
         "selection": "Views",
@@ -526,7 +526,7 @@
       },
       {
         "selection": "Views",
-        "verb": "use UmpireLibraries"
+        "verb": "use UmpireDll"
       },
       {
         "selection": "Host",
@@ -534,11 +534,11 @@
       },
       {
         "selection": "Blocks.App depth:self",
-        "verb": "use Host Blocks.Definition Kernel depth:self Core UmpireLibraries Pack"
+        "verb": "use Host Blocks.Definition Kernel depth:self Core UmpireDll Pack"
       },
       {
         "selection": "Blocks.Definition",
-        "verb": "use Core UmpireLibraries"
+        "verb": "use Core UmpireDll"
       },
       {
         "selection": "Host",
