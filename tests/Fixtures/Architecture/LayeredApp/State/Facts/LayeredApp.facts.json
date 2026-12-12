@@ -1,0 +1,39 @@
+{
+  "version": 11,
+  "id": {"project": "LayeredApp"},
+  "projectFile": "LayeredApp.csproj",
+  "references": ["System.Runtime"],
+  "types": [
+    {
+      "ref": "LayeredApp.Data.OrderStore",
+      "paths": ["Data/OrderStore.cs"],
+      "tags": ["kind:class", "visibility:public", "sealed", "mutable:members:'LastScreen'"],
+      "relations": [
+        "base System.Object@System.Runtime",
+        "expose:public:'LastScreen' LayeredApp.Ui.OrderScreen",
+        "expose:public:'Load(Int32)' System.Int32@System.Runtime System.String@System.Runtime",
+        "use System.Globalization.CultureInfo@System.Runtime"
+      ]
+    },
+    {
+      "ref": "LayeredApp.Logic.OrderService",
+      "paths": ["Logic/OrderService.cs"],
+      "tags": ["kind:class", "visibility:public", "sealed"],
+      "relations": [
+        "base System.Object@System.Runtime",
+        "expose:public:'.ctor(OrderStore)' LayeredApp.Data.OrderStore",
+        "expose:public:'Describe(Int32)' System.Int32@System.Runtime System.String@System.Runtime"
+      ]
+    },
+    {
+      "ref": "LayeredApp.Ui.OrderScreen",
+      "paths": ["Ui/OrderScreen.cs"],
+      "tags": ["kind:class", "visibility:public", "sealed"],
+      "relations": [
+        "base System.Object@System.Runtime",
+        "expose:public:'.ctor(OrderService)' LayeredApp.Logic.OrderService",
+        "expose:public:'Show(Int32)' System.Int32@System.Runtime System.String@System.Runtime"
+      ]
+    }
+  ]
+}

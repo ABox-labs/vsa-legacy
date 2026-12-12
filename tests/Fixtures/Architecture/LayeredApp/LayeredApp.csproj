@@ -1,3 +1,6 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <!-- A second architecture with no VSA type: three concepts Ui, Logic and Data. Data/OrderStore uses Ui, which the definition denies. -->
+  <ItemGroup>
+    <PackageReference Include="Umpire" Version="$(UmpireVersion)" />
+  </ItemGroup>
 </Project>

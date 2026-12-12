@@ -1,0 +1,136 @@
+{
+  "version": 11,
+  "id": {"project": "PackVariant"},
+  "projectFile": "PackVariant.csproj",
+  "references": [
+    "Microsoft.Extensions.DependencyInjection.Abstractions",
+    "System.Runtime",
+    "Umpire.Messages.Contracts"
+  ],
+  "types": [
+    {
+      "ref": "PackVariant.EcsFeatures.Combat.CombatModule",
+      "paths": ["App/EcsFeatures/Combat/CombatModule.cs"],
+      "tags": ["kind:class", "visibility:public", "sealed"],
+      "relations": [
+        "base Umpire.Kernels.Module@Umpire.Kernels",
+        "expose:public:'Configure(IServiceCollection)' Microsoft.Extensions.DependencyInjection.IServiceCollection@Microsoft.Extensions.DependencyInjection.Abstractions System.Void@System.Runtime",
+        "use Microsoft.Extensions.DependencyInjection.ServiceCollectionServiceExtensions@Microsoft.Extensions.DependencyInjection.Abstractions",
+        "use PackVariant.EcsFeatures.Combat.Systems.DamageSystem"
+      ]
+    },
+    {
+      "ref": "PackVariant.EcsFeatures.Combat.Components.Health",
+      "paths": ["App/EcsFeatures/Combat/Components/Health.cs"],
+      "tags": ["kind:class", "visibility:public", "sealed", "record"],
+      "relations": [
+        "base System.Object@System.Runtime",
+        "implements System.IEquatable`1@System.Runtime<PackVariant.EcsFeatures.Combat.Components.Health>",
+        "expose:public:'.ctor(Int32)' System.Int32@System.Runtime",
+        "expose:public:'Points' System.Int32@System.Runtime",
+        "use PackVariant.EcsFeatures.Combat.Components.Health"
+      ]
+    },
+    {
+      "ref": "PackVariant.EcsFeatures.Combat.Systems.DamageSystem",
+      "paths": ["App/EcsFeatures/Combat/Systems/DamageSystem.cs"],
+      "tags": ["kind:class", "visibility:public", "sealed", "mutable:members:'Current'"],
+      "relations": [
+        "base PackVariant.Packs.Ecs.Kernel.Domain.EcsSystem@Ecs.Kernel",
+        "expose:public:'Current' PackVariant.EcsFeatures.Combat.Components.Health",
+        "expose:public:'Update(Single)' System.Single@System.Runtime System.Void@System.Runtime"
+      ]
+    },
+    {
+      "ref": "PackVariant.Features.Inventory.InventoryModule",
+      "paths": ["App/Features/Inventory/InventoryModule.cs"],
+      "tags": ["kind:class", "visibility:public", "sealed"],
+      "relations": [
+        "base Umpire.Kernels.Module@Umpire.Kernels"
+      ]
+    },
+    {
+      "ref": "PackVariant.Features.Inventory.Slices.AddItem.AddItemHandler",
+      "paths": ["App/Features/Inventory/Slices/AddItem/AddItemHandler.cs"],
+      "tags": ["kind:class", "visibility:internal", "sealed"],
+      "relations": [
+        "base Umpire.Vsa.Requests.RequestHandler`2@Umpire.Vsa<PackVariant.Features.Inventory.Slices.AddItem.AddItemRequest,PackVariant.Features.Inventory.Slices.AddItem.AddItemResult>",
+        "implements Umpire.Messages.Contracts.IBehaviour@Umpire.Messages.Contracts",
+        "implements Umpire.Messages.Contracts.IHandler@Umpire.Messages.Contracts",
+        "implements Umpire.Messages.Contracts.IHandler`2@Umpire.Messages.Contracts<PackVariant.Features.Inventory.Slices.AddItem.AddItemRequest,PackVariant.Features.Inventory.Slices.AddItem.AddItemResult>",
+        "expose:public:'HandleAsync(IEnvelope`1<AddItemRequest>)' PackVariant.Features.Inventory.Slices.AddItem.AddItemRequest PackVariant.Features.Inventory.Slices.AddItem.AddItemResult System.Threading.Tasks.Task`1@System.Runtime Umpire.Messages.Contracts.IEnvelope`1@Umpire.Messages.Contracts Umpire.Messages.Contracts.Result`1@Umpire.Messages.Contracts",
+        "use System.Threading.Tasks.Task@System.Runtime"
+      ]
+    },
+    {
+      "ref": "PackVariant.Features.Inventory.Slices.AddItem.AddItemRequest",
+      "paths": ["App/Features/Inventory/Slices/AddItem/AddItemRequest.cs"],
+      "tags": ["kind:class", "visibility:public", "sealed", "record"],
+      "relations": [
+        "base System.Object@System.Runtime",
+        "implements System.IEquatable`1@System.Runtime<PackVariant.Features.Inventory.Slices.AddItem.AddItemRequest>",
+        "implements Umpire.Messages.Contracts.IMessage@Umpire.Messages.Contracts",
+        "implements Umpire.Messages.Contracts.IMessage`1@Umpire.Messages.Contracts<PackVariant.Features.Inventory.Slices.AddItem.AddItemResult>",
+        "implements Umpire.Vsa.Requests.IRequest@Umpire.Vsa",
+        "implements Umpire.Vsa.Requests.IRequest`1@Umpire.Vsa<PackVariant.Features.Inventory.Slices.AddItem.AddItemResult>",
+        "expose:public:'.ctor(String)' System.String@System.Runtime",
+        "expose:public:'Name' System.String@System.Runtime",
+        "use PackVariant.Features.Inventory.Slices.AddItem.AddItemRequest",
+        "use PackVariant.Features.Inventory.Slices.AddItem.AddItemResult"
+      ]
+    },
+    {
+      "ref": "PackVariant.Features.Inventory.Slices.AddItem.AddItemResult",
+      "paths": ["App/Features/Inventory/Slices/AddItem/AddItemResult.cs"],
+      "tags": ["kind:class", "visibility:public", "sealed", "record"],
+      "relations": [
+        "base System.Object@System.Runtime",
+        "implements System.IEquatable`1@System.Runtime<PackVariant.Features.Inventory.Slices.AddItem.AddItemResult>",
+        "expose:public:'.ctor(Int32)' System.Int32@System.Runtime",
+        "expose:public:'Count' System.Int32@System.Runtime",
+        "use PackVariant.Features.Inventory.Slices.AddItem.AddItemResult"
+      ]
+    },
+    {
+      "ref": "PackVariant.Host.PackVariantApp",
+      "paths": ["App/PackVariantApp.cs"],
+      "tags": ["kind:class", "visibility:public"],
+      "relations": [
+        "base Umpire.Kernels.App`1@Umpire.Kernels<PackVariant.Packs.Ecs.Kernel.EcsKernel@Ecs.Kernel>",
+        "implements Umpire.Kernels.IApp@Umpire.Kernels",
+        "implements Umpire.Kernels.IAppEntry`1@Umpire.Kernels<PackVariant.Packs.Ecs.Kernel.EcsKernel@Ecs.Kernel>",
+        "use PackVariant.Packs.Ecs.Kernel.EcsKernel@Ecs.Kernel"
+      ]
+    },
+    {
+      "ref": "PackVariant.Packs.Ecs.Kernel.Domain.EcsSystem@Ecs.Kernel",
+      "relations": [
+        "base System.Object@System.Runtime"
+      ]
+    },
+    {
+      "ref": "Umpire.Kernels.App@Umpire.Kernels",
+      "relations": [
+        "base System.Object@System.Runtime"
+      ]
+    },
+    {
+      "ref": "Umpire.Kernels.App`1@Umpire.Kernels",
+      "relations": [
+        "base Umpire.Kernels.App@Umpire.Kernels"
+      ]
+    },
+    {
+      "ref": "Umpire.Kernels.Module@Umpire.Kernels",
+      "relations": [
+        "base System.Object@System.Runtime"
+      ]
+    },
+    {
+      "ref": "Umpire.Vsa.Requests.RequestHandler`2@Umpire.Vsa",
+      "relations": [
+        "base System.Object@System.Runtime"
+      ]
+    }
+  ]
+}

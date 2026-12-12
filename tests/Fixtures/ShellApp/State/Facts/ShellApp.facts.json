@@ -1,0 +1,66 @@
+{
+  "version": 11,
+  "id": {"project": "ShellApp"},
+  "projectFile": "ShellApp.csproj",
+  "references": ["System.Runtime", "Umpire.Vsa"],
+  "types": [
+    {
+      "ref": "ShellApp.Host.GameLauncher",
+      "paths": ["App/GameLauncher.cs"],
+      "tags": ["kind:class", "visibility:public", "sealed"],
+      "relations": [
+        "base ShellApp.Host.Launcher`1<Umpire.Vsa.VsaKernel@Umpire.Vsa>",
+        "implements Umpire.Kernels.IAppEntry`1@Umpire.Kernels<Umpire.Vsa.VsaKernel@Umpire.Vsa>",
+        "expose:public:'.ctor(String)' System.String@System.Runtime",
+        "expose:public:'Name' System.String@System.Runtime",
+        "use Umpire.Vsa.VsaKernel@Umpire.Vsa"
+      ]
+    },
+    {
+      "ref": "ShellApp.Host.GameLauncher+InnerApp",
+      "paths": ["App/GameLauncher.cs"],
+      "tags": ["kind:class", "visibility:private", "sealed"],
+      "relations": [
+        "base Umpire.Kernels.App`1@Umpire.Kernels<Umpire.Vsa.VsaKernel@Umpire.Vsa>",
+        "implements Umpire.Kernels.IApp@Umpire.Kernels",
+        "implements Umpire.Kernels.IAppEntry`1@Umpire.Kernels<Umpire.Vsa.VsaKernel@Umpire.Vsa>",
+        "use Umpire.Vsa.VsaKernel@Umpire.Vsa"
+      ]
+    },
+    {
+      "ref": "ShellApp.Host.Launcher`1",
+      "paths": ["App/Launcher.cs"],
+      "tags": ["kind:class", "visibility:public", "abstract"],
+      "relations": [
+        "base System.Object@System.Runtime",
+        "implements Umpire.Kernels.IAppEntry`1@Umpire.Kernels",
+        "expose:public:'Run(AppHost)' Umpire.Kernels.AppHost@Umpire.Kernels Umpire.Kernels.IApp@Umpire.Kernels",
+        "use ShellApp.Host.Launcher`1+LauncherApp",
+        "use Umpire.Kernels.AppBuilder`1@Umpire.Kernels",
+        "use Umpire.Kernels.Kernel@Umpire.Kernels"
+      ]
+    },
+    {
+      "ref": "ShellApp.Host.Launcher`1+LauncherApp",
+      "paths": ["App/Launcher.cs"],
+      "tags": ["kind:class", "visibility:private", "sealed"],
+      "relations": [
+        "base Umpire.Kernels.App`1@Umpire.Kernels",
+        "implements Umpire.Kernels.IApp@Umpire.Kernels",
+        "implements Umpire.Kernels.IAppEntry`1@Umpire.Kernels"
+      ]
+    },
+    {
+      "ref": "Umpire.Kernels.App@Umpire.Kernels",
+      "relations": [
+        "base System.Object@System.Runtime"
+      ]
+    },
+    {
+      "ref": "Umpire.Kernels.App`1@Umpire.Kernels",
+      "relations": [
+        "base Umpire.Kernels.App@Umpire.Kernels"
+      ]
+    }
+  ]
+}

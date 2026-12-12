@@ -1,5 +1,9 @@
 <Project Sdk="Microsoft.NET.Sdk">
-  <!-- A library with no Umpire reference. Its check entry is AssemblyMetadata, and Umpire.Root puts its block two folders up. -->
+  <!-- A library with only the Umpire kernel and no app class. Its check entry is AssemblyMetadata, and Umpire.Root puts its block
+       two folders up. -->
+  <ItemGroup>
+    <PackageReference Include="Umpire" Version="$(UmpireVersion)" />
+  </ItemGroup>
   <ItemGroup>
     <AssemblyMetadata Include="Umpire.Architecture" Value="Umpire.Vsa.Definition.VsaDefinition, Umpire.Vsa.Definition" />
     <AssemblyMetadata Include="Umpire.Root" Value="../.." />

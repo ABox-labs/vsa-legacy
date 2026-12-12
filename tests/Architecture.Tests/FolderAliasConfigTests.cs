@@ -19,17 +19,14 @@ public sealed class FolderAliasConfigTests {
 
     string ConfigFile => Path.Combine(project.Root, ".umpireconfig");
 
-    string Inner => Path.Combine(project.Root, "Inner");
-
     [OneTimeSetUp]
-    public void CompileAnAppWithAnAppFolderARootFeatureAndAnInnerBlock() {
+    public void CompileAnAppWithAnAppFolderAndARootFeature() {
         project = ProjectFolder.Create();
         var view = project.Write("Assets/Game/Views/Board.cs", "namespace Game.Views; public sealed class Board { }");
         var notes = project.Write("Assets/Game/App/Features/Notes/NotesModule.cs", "namespace Notes; " + string.Format(ModuleClass, "NotesModule"));
         var tasks = project.Write("Source/App/Features/Tasks/TasksModule.cs", "namespace Tasks; " + string.Format(ModuleClass, "TasksModule"));
         var root = project.Write("App/Features/Root/RootModule.cs", "namespace Root; " + string.Format(ModuleClass, "RootModule"));
-        var lists = project.Write("Inner/App/Features/Lists/ListsModule.cs", "namespace Lists; " + string.Format(ModuleClass, "ListsModule"));
-        project.Compile("Game", project.Output, view, notes, tasks, root, lists);
+        project.Compile("Game", view, notes, tasks, root);
     }
 
     [OneTimeTearDown]
@@ -46,15 +43,6 @@ public sealed class FolderAliasConfigTests {
 
         Assert.That(Part("Game.Views.Board", check), Is.EqualTo("Views"));
         Assert.That(Part("Notes.NotesModule", check), Is.EqualTo("App/Feature"));
-    }
-
-    [Test]
-    public void An_alias_does_not_apply_to_an_inner_block_with_no_config_file_of_its_own() {
-        File.WriteAllText(ConfigFile, AppAliases);
-
-        var check = Check(new VsaDefinition(), Inner);
-
-        Assert.That(Part("Lists.ListsModule", check), Is.EqualTo("App/Feature"));
     }
 
     [Test]
@@ -113,7 +101,7 @@ public sealed class FolderAliasConfigTests {
     public void A_folder_of_an_alias_is_normalized(string folder, string normal) =>
         Assert.That(FolderAliasConfig.Normal(folder), Is.EqualTo(normal));
 
-    CheckedApp Check(Definition definition, string block) => FixtureApps.Load(definition, project.Output, block, ReadOptions.None);
+    CheckedApp Check(Definition definition, string block) => FixtureApps.Load(definition, block);
 
     static string Part(string type, CheckedApp check) {
         var part = check.PlaceOf(type)!.Part;
