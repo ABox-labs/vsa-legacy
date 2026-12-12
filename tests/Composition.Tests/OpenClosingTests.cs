@@ -63,6 +63,17 @@ public sealed class OpenClosingTests {
     }
 
     [Test]
+    public async Task An_open_validator_gets_its_open_module_service_for_a_type_with_no_key_marker() {
+        using var host = MetersApp().Build();
+        await using var scope = host.Services.CreateAsyncScope();
+        var log = Registered("MeterLog`1").MakeGenericType(typeof(Weight));
+
+        await scope.ServiceProvider.GetRequiredService<IBus>().Publish(new ChangeMeterRequest<Weight>(5), default);
+
+        Assert.That(log.GetProperty("Deltas")!.GetValue(scope.ServiceProvider.GetRequiredService(log)), Is.EqualTo(new[] { 5 }));
+    }
+
+    [Test]
     public async Task An_open_validator_checks_each_key_that_meets_its_constraints() {
         using var host = MetersApp().Build();
         await using var scope = host.Services.CreateAsyncScope();
@@ -314,7 +325,7 @@ public sealed class OpenClosingTests {
     }
 
     [Test]
-    public async Task The_start_closes_an_open_handler_for_each_declared_message_of_its_shape() {
+    public async Task An_open_handler_resolves_as_its_closed_type_and_handles_a_message_of_its_shape() {
         using var host = new TestApp(new RelayModule()).Build();
         await using var scope = host.Services.CreateAsyncScope();
         var open = typeof(RelayModule).Assembly.GetTypes().Single(t => t.Name == "RelayHandler`1");
