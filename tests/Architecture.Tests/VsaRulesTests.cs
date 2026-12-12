@@ -39,8 +39,8 @@ public sealed class VsaRulesTests {
 
     [TestCase(typeof(Umpire.Messages.Contracts.ICommand<>))]
     [TestCase(typeof(Umpire.Messages.Contracts.IResponse))]
-    public void The_command_bases_bind_to_the_message_contracts_of_the_core(Type requestBase) {
-        var owners = Resolved.Parts.Where(p => p.Types.Contains(requestBase)).Select(p => p.Name).Distinct();
+    public void The_command_bases_bind_to_the_message_contracts_of_the_core(Type commandBase) {
+        var owners = Resolved.Parts.Where(p => p.Types.Contains(commandBase)).Select(p => p.Name).Distinct();
 
         Assert.That(owners, Is.EqualTo(new[] { "Commands.Contracts" }));
     }

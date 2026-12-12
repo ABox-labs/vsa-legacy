@@ -132,12 +132,12 @@ public sealed class ArchitectureTestBaseTests : ArchitectureTest<VsaDefinition> 
     }
 
     [Test]
-    public void A_validator_uses_a_base_command_of_a_plugin() {
+    public void A_validator_uses_a_base_request_of_a_plugin() {
         var validator = At<SampleValidator>(Slice);
-        var baseCommand = At<SampleRequest>("App/Plugins/Journal/Requests");
+        var baseRequest = At<SampleRequest>("App/Plugins/Journal/Requests");
 
-        Assert.That(baseCommand.Part, Is.EqualTo("Requests.Contracts"));
-        Assert.That(MayUse(validator, baseCommand).Permission, Is.EqualTo(Permission.Allow));
+        Assert.That(baseRequest.Part, Is.EqualTo("Requests.Contracts"));
+        Assert.That(MayUse(validator, baseRequest).Permission, Is.EqualTo(Permission.Allow));
     }
 
     [Test]
@@ -197,7 +197,7 @@ public sealed class ArchitectureTestBaseTests : ArchitectureTest<VsaDefinition> 
     }
 
     public sealed class SampleCheck : SampleCheckBase {
-        public override bool Passes(SampleCommand request) => true;
+        public override bool Passes(SampleCommand command) => true;
     }
 
     public sealed class SampleCheckingHandler(SampleCheckBase check) : CommandHandler<SampleCommand, SampleResponse> {

@@ -12,7 +12,7 @@ using Umpire.Vsa.Plugins.JsInterop.Requests;
 public sealed class JsRequestTests {
     const string Url = "https://example.test/";
 
-    [TestCaseSource(nameof(NativeCommands))]
+    [TestCaseSource(nameof(NativeRequests))]
     public async Task A_request_with_no_value_calls_its_function_with_its_arguments(
         IRequest<Unit> request, string function, object?[] arguments) {
         var js = new FakeJsRuntime();
@@ -108,7 +108,7 @@ public sealed class JsRequestTests {
         Assert.That(result.Error?.Message, Does.Contain("CopyText has no handler"));
     }
 
-    static IEnumerable<TestCaseData> NativeCommands() {
+    static IEnumerable<TestCaseData> NativeRequests() {
         yield return new TestCaseData(new CopyText("note"), "navigator.clipboard.writeText", new object?[] { "note" })
             .SetArgDisplayNames(nameof(CopyText));
         yield return new TestCaseData(new OpenTab(Url), "open", new object?[] { Url, OpenTab.NewTab, OpenTab.NoOpener })

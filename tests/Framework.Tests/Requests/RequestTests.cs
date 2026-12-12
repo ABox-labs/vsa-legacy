@@ -16,7 +16,7 @@ using Umpire.Messages.Contracts;
 
 public sealed class RequestTests {
     [Test]
-    public async Task A_request_handler_sends_commands_through_two_modules() {
+    public async Task A_command_handler_sends_requests_through_two_modules() {
         using var app = await Start(new BattleModule(), new CardsModule(), new ResourcesModule());
         var client = app.GetTestClient();
 
@@ -49,7 +49,7 @@ public sealed class RequestTests {
     }
 
     [Test]
-    public void A_command_with_two_handlers_stops_start_up() {
+    public void A_request_with_two_handlers_stops_start_up() {
         var builder = WebApps.OnTestServer(new EchoModule());
 
         var error = Assert.Throws<InvalidOperationException>(() => builder.Build());

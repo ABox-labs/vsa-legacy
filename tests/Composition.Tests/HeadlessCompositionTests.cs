@@ -21,7 +21,7 @@ public sealed class HeadlessCompositionTests {
     }
 
     [Test]
-    public void A_command_with_two_handlers_stops_the_build() {
+    public void A_request_with_two_handlers_stops_the_build() {
         var app = App(new EchoModule());
 
         var error = Assert.Throws<InvalidOperationException>(() => app.Build());
