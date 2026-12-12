@@ -4,8 +4,8 @@ This document gives the flow of the work and the rules for each role. Each role 
 
 | Role | File |
 |---|---|
-| Orchestrator: plans, splits the work into lanes, gives tasks, decides | `docs/roles/orchestrator.md` |
-| Worker: does the tasks of one lane | `docs/roles/worker.md` |
+| Orchestrator: makes the implementation plan, splits the work into lanes, gives tasks, decides | `docs/roles/orchestrator.md` |
+| Worker: does one task | `docs/roles/worker.md` |
 | Review agent: reviews one pull request | `docs/roles/reviewer.md` |
 | Merger: merges a finished lane into the trunk | `docs/roles/merger.md` |
 
@@ -17,37 +17,39 @@ The code guidelines are in `docs/code.md`. The gates are in `docs/testing.md`.
 |---|---|
 | Trunk | The branch `integration/stop-1`. It holds the work that is not in `main` |
 | Task | One change with one purpose. One task is one pull request into the trunk |
-| Lane | The tasks that change the same files, in order. One worker has one lane |
+| Lane | The tasks that change the same files, in order. Each task has its own worker. The merger takes a lane as one unit |
+| Implementation plan | The plan of a whole run, made before the split and the start. See `docs/roles/orchestrator.md` |
 | Round | One piece of work with a scope that is agreed before it starts: a task, the findings of one review, or the failures of one full set |
 
 ## The flow of a lane
 
 ```text
-Orchestrator           Worker                Review agent         Merger
-lane ────────────────► task 1 ─► PR 1 ─────► review
-                       task 2 ─► PR 2 ─────► review
+Orchestrator           Workers               Review agent         Merger
+implementation plan
+split into lanes
+task 1 ──────────────► worker A ─► PR 1 ───► review
+task 2 ──────────────► worker B ─► PR 2 ───► review
 decide on all ◄──────────────────────────── all findings, one result
 decided list ────────► all corrections, one round
                        one reply ──────────► confirm the round
-lane done ◄─────────── lane done
 lane ──────────────────────────────────────────────────────────► merge the trunk, resolve
                                                                 full set, merge PR 1, PR 2
 ```
 
 | # | Who | Step |
 |---|---|---|
-| 1 | Orchestrator | Give the worker a lane: its tasks, in order |
-| 2 | Worker | Do task 1. Open its pull request. Start task 2 on the branch of task 1 |
-| 3 | Orchestrator | Start one review agent for each pull request, when it opens |
-| 4 | Review agent | Give all findings of the pull request to the orchestrator, in one result |
-| 5 | Orchestrator | Decide on each finding: accept it, change it or drop it. Send the decided list to the worker, in one message |
-| 6 | Worker | Do all decided corrections in one round on the branch. Merge the correction up into the branches above it. Send one reply |
-| 7 | Review agent | Confirm the round, in one result |
-| 8 | Worker | When each pull request of the lane has no open finding, tell the orchestrator: lane done |
-| 9 | Orchestrator | Give the lane to the merger |
-| 10 | Merger | Merge the trunk into the lane, resolve the conflicts, run one full set, merge the pull requests in order |
+| 1 | Orchestrator | Make the implementation plan on the trunk of that moment. Then split it into lanes and tasks |
+| 2 | Orchestrator | Start one worker for each task that can start. A task that needs the task before it starts on the branch of that task, when its pull request is open |
+| 3 | Worker | Do the task. Open its pull request. Send the orchestrator its number |
+| 4 | Orchestrator | Start one review agent for each pull request, when it opens |
+| 5 | Review agent | Give all findings of the pull request to the orchestrator, in one result |
+| 6 | Orchestrator | Decide on each finding: accept it, change it or drop it. Send the decided list to the worker, in one message |
+| 7 | Worker | Do all decided corrections in one round on the branch. Send one reply |
+| 8 | Review agent | Confirm the round, in one result |
+| 9 | Orchestrator | When each pull request of a lane has no open finding, give the lane to the merger |
+| 10 | Merger | Merge the trunk into the lane and each branch into the next one, resolve the conflicts, run one full set, merge the pull requests in order |
 
-A pull request does not wait for the end of the lane for its review. Its merge waits.
+A pull request does not wait for the end of the lane for its review. Its merge waits. A session with no work and no question is free: it costs nothing, and it ends with `STATE: done`.
 
 A conflict with another lane is not resolved during the work. The merger resolves it when the lane is done.
 
@@ -76,8 +78,8 @@ STATE: wait for <session>
 
 | Line | Meaning |
 |---|---|
-| `done` | No open action, and no wait |
-| `question for user` | Only the user can answer |
+| `done` | No open action, and no wait. A free session uses this line |
+| `question for user` | Only the user can answer. Only the orchestrator uses this line: a worker and the merger send each question to the orchestrator |
 | `question for <session>` | A named session must answer |
 | `wait for <session>` | A named session has the next action |
 

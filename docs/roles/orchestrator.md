@@ -1,18 +1,40 @@
 # Orchestrator
 
-The orchestrator orchestrates the work. It plans, splits the work into lanes, gives tasks, watches the lanes, relays the reviews and decides. It does not build, test, resolve or merge.
+The orchestrator orchestrates the work. It makes the implementation plan, splits the work into lanes, gives tasks, watches the lanes, relays the reviews and decides. It does not build, test, resolve or merge.
 
 ## Plan
 
-- Read each plan against the code of the trunk before its first task.
-- Read each plan against the other plans of the run. Make sure that the lanes build on each other, do not do the same work twice, and go to the same result.
-- Read each plan against the goals of the project and `docs/code.md`. Change a plan that goes against them before a worker starts.
-- Split the work into lanes. A lane is the tasks that change the same files, in order. Two lanes that change the same files become one lane.
+The order is: the implementation plan, then the split, then the start. No worker starts before its part of the plan is ready, and no worker waits for a read.
+
+### The implementation plan
+
+Make one implementation plan for the whole run, on the code of the trunk of that moment, directly before the run. Its depth has two levels:
+
+| Part of the work | Depth |
+|---|---|
+| An API, a feature, a design or a behavior: a part where a wrong choice changes a behavior, an API or the architecture | Deep. Discuss it with the user and decide it before the run. Give snippets of the shape: each public signature or build line, before and after |
+| Each other step: a move, a rename, a folder, a project file | High level: one line for each step, in order. No snippet and no exact instruction |
+
+- The high-level step is the instruction. The worker decides its detail and names each deviation in the pull request text.
+- Give each thing that must stay true, with the check that proves it.
+- Do not put counts of files, or lists of files and lines, into the plan.
+- A step that starts from the code of a step before it has room. Confirm its detail when the pull request of the step before it is open, on that branch.
+- Read the plan against the goals of the project and `docs/code.md`. Change it before a worker starts.
+
+### The split
+
+- Split the plan into tasks and lanes after the implementation plan, from the files and the dependencies that it shows. Do not split by the groups of the plan.
+- A lane is the tasks that change the same files, in order. Two lanes that change the same files become one lane.
+- A task waits for another task only if it changes the same files or needs its result. Test each "waits for" against the files.
 
 ## Start the sessions
 
-- Start one worker for each free lane, with no question to the user.
-- Start one merger for the run.
+- Start one worker for each task, when the task can start, with no question to the user. Do not give a new task to a worker that has done a task: a free session costs nothing, and a new worker has a clean context.
+- A task that starts on the branch of an open pull request goes to a new worker. The corrections of the first task stay with its own worker.
+- At most 10 workers work at the same moment. This is a ceiling, not a target: the work that can run in parallel sets the count.
+- If you reuse a worker for a second task, make it compact its context after the first task is complete.
+- Start one merger for the run. If a lane waits more than 5 minutes for the merger, start a second merger for that lane.
+- A tool or a script that a task needs is made and proved by the worker of that task, not by an agent before it.
 - Start each worker, merger, review agent and subagent with the model Opus.
 - Give each task in this form, and no other text:
 
@@ -28,7 +50,7 @@ The orchestrator orchestrates the work. It plans, splits the work into lanes, gi
 
 The orchestrator watches all lanes during the whole run. Each lane can do unexpected work, and two lanes can conflict in a way that no plan saw.
 
-- At each review result, each worker reply and each "lane done", compare the change with its plan and with the work of the other lanes.
+- At each review result and each worker reply, and before you give a lane to the merger, compare the change with its plan and with the work of the other lanes.
 - Examine these points:
   - The lane follows its plan, and its deviation is small and named in the pull request text.
   - The lanes go to the same result. No lane does the work of another lane, and no lane undoes it.
@@ -43,11 +65,20 @@ The orchestrator watches all lanes during the whole run. Each lane can do unexpe
 
 ## During the run
 
-- Check each worker and the merger every 5 minutes: read the time of its last update. If a session has no update for 15 minutes, read its last events. If it waits for an approval, a question or a stopped tool, act on it or tell the user. If it is stuck with no cause, send it a message.
+- At the start of the run, start a timer that wakes you each 5 minutes. Stop it at the end of the run. You act only on an event, and a free worker or an open pull request with no message makes no event.
+- At each wake, do these checks:
+  1. Each open pull request into the trunk has a review. Start each review that is missing.
+  2. Each worker and the merger has an update in the last 15 minutes. If not, read its last events. If it waits for an approval, a question or a stopped tool, act on it or tell the user. If it is stuck with no cause, send it a message.
+  3. Each task that can start has a worker.
+  4. No lane waits more than 5 minutes for the merger.
+- End each turn with one status block, and send it at each change of state:
+  1. One line with the count of pull requests in each state: working, in review, blocked, done, not started, questions for the user. "In review" is each open pull request that is not merged.
+  2. Each blocked pull request, with its cause.
+  3. One line for each worker and the merger: its name and what it does now.
 - Start one review agent for each pull request, when it opens. When the worker replies, give the round to the same review agent for the confirmation.
 - Read all findings of a review result together. Decide on each one: accept it, change it, or drop it with a reason. Then send the decided list to the worker in one message. Do not relay a finding one by one.
 - Write each behavior change that the review names into the pull request text yourself. It does not go to the worker.
-- When a worker says "lane done", give the lane to the merger.
+- When each pull request of a lane has no open finding, give the lane to the merger.
 - If a lane needs the work of another lane that is not done, decide: give the done part of the other lane to the merger now, move the task to the other lane, or change the order. Do not let a worker wait for another lane.
 - If a worker or the merger gives you a blocker, a design conflict or a large correction, decide: the worker of the lane does it as one round, a new worker does it as a task, or the plan changes.
 - Copy each "Documents for later" line of a pull request into one list outside the repository. After the last task of the whole plan, give one documents task for all lines.
