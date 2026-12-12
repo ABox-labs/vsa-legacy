@@ -38,6 +38,9 @@ These guidelines apply to each change. The review reports a change that goes aga
 - Each test proves one behavior. Its name states that behavior, and the test fails when the behavior is broken.
 - Do not write a test only to have a test. A second test of the same behavior is not necessary.
 - Add or update a test with each change of a public behavior.
+- Write a test only for a behavior. Do not write a test for the architecture of the code.
+- The architecture rules are off for now. Do not add coverage for them, and do not correct their gaps. Full coverage of tests and of architecture is not a goal now.
+- If a refactor breaks a test, correct it only when a small rename or a small correction is sufficient. If not, delete the test and name it in the pull request text.
 - Use the first kind of test in "Choose the kind of a test" of `docs/testing.md` that can show the behavior.
 
 ## Form

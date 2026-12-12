@@ -54,6 +54,7 @@ A conflict with another lane is not resolved during the work. The merger resolve
 ## General rules
 
 - One message for each round. A review sends all its findings in one result. The orchestrator sends its decision on all findings in one message. The worker does all decided corrections, then sends one reply. Nobody sends a finding, a change or a file one by one.
+- Each session and each agent uses the model Opus or Haiku. Never use the model Fable for a worker, a merger, a review agent or a subagent.
 - A pull request has no CI run. Nobody waits for CI: it runs on the trunk after each merge.
 - In a round, do all changes of the scope, then test one time. Do not run a test after each edit, each commit or each push. A commit and a push are free.
 - Commit each group of changes that have one purpose. Do not make one commit for each file.
