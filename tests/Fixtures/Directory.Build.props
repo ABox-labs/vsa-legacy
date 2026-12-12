@@ -14,7 +14,7 @@
   </PropertyGroup>
   <!-- These fixtures have no Umpire package, so they stay plain .NET projects (no source mode). -->
   <PropertyGroup>
-    <UmpireSourceMode Condition="'$(_UmpireDevApp)' == 'Architecture/Kit/' or '$(_UmpireDevApp)' == 'Blocks/App/Lib/App/Host/' or '$(_UmpireDevApp)' == 'PackVariant/App/Packs/Ecs/Tests/'">false</UmpireSourceMode>
+    <UmpireSourceMode Condition="'$(_UmpireDevApp)' == 'Architecture/Kit/' or '$(_UmpireDevApp)' == 'PackVariant/App/Packs/Ecs/Tests/'">false</UmpireSourceMode>
   </PropertyGroup>
   <!-- The apps of Architecture/ break rules on purpose, so they keep the default .NET rules. -->
   <PropertyGroup>

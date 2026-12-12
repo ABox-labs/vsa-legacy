@@ -1,0 +1,679 @@
+{
+  "data": {
+    "version": 10,
+    "name": "EcsDefinition",
+    "kernel": "EcsKernel",
+    "tags": ["boundary:closed", "same-concept:uses"],
+    "types": [
+      "PackVariant.Packs.Ecs.Definition.Components@Ecs.Definition",
+      "PackVariant.Packs.Ecs.Definition.EcsDefinition@Ecs.Definition",
+      "PackVariant.Packs.Ecs.Definition.EcsFeature@Ecs.Definition",
+      "PackVariant.Packs.Ecs.Definition.Systems@Ecs.Definition",
+      "PackVariant.Packs.Ecs.Kernel.Domain.EcsSystem@Ecs.Kernel",
+      "PackVariant.Packs.Ecs.Kernel.EcsKernel@Ecs.Kernel",
+      "System.Object@System.Private.CoreLib",
+      "Umpire.Architecture.Blocks.App@Umpire.Architecture",
+      "Umpire.Architecture.Blocks.Definition@Umpire.Architecture",
+      "Umpire.Architecture.Blocks.Kernel@Umpire.Architecture",
+      "Umpire.Architecture.Definition@Umpire.Architecture",
+      "Umpire.Architecture.Host@Umpire.Architecture",
+      "Umpire.Architecture.Hosts@Umpire.Architecture",
+      "Umpire.Kernels.Blocks.Core@Umpire.Kernels.Definition",
+      "Umpire.Kernels.Blocks.Module@Umpire.Kernels.Definition",
+      "Umpire.Kernels.Blocks.Module+Settings@Umpire.Kernels.Definition",
+      "Umpire.Kernels.Blocks.Pack@Umpire.Kernels.Definition",
+      "Umpire.Kernels.KernelParts+Analyzers@Umpire.Kernels.Definition",
+      "Umpire.Kernels.KernelParts+App@Umpire.Kernels.Definition",
+      "Umpire.Kernels.KernelParts+Kernels@Umpire.Kernels.Definition",
+      "Umpire.Kernels.KernelParts+Markers@Umpire.Kernels.Definition",
+      "Umpire.Kernels.KernelParts+Messages@Umpire.Kernels.Definition",
+      "Umpire.Kernels.KernelParts+Modules@Umpire.Kernels.Definition",
+      "Umpire.Kernels.KernelParts+Operations@Umpire.Kernels.Definition",
+      "Umpire.Kernels.KernelParts+Scan@Umpire.Kernels.Definition",
+      "Umpire.Kernels.KernelParts+Services@Umpire.Kernels.Definition",
+      "Umpire.Kernels.KernelParts+Utility@Umpire.Kernels.Definition",
+      "Umpire.Kernels.MessagesComponent@Umpire.Kernels.Definition",
+      "Umpire.Kernels.MessagesParts+Contracts@Umpire.Kernels.Definition",
+      "Umpire.Kernels.Module@Umpire.Kernels",
+      "Umpire.Messages.Contracts.ICommand`1@Umpire.Messages.Contracts",
+      "Umpire.Messages.Contracts.IResponse@Umpire.Messages.Contracts",
+      "Umpire.Messages.Handlers.AfterHook`1@Umpire.Kernels",
+      "Umpire.Messages.Handlers.BeforeHook`1@Umpire.Kernels",
+      "Umpire.Messages.Handlers.Validator`1@Umpire.Kernels",
+      "Umpire.Vsa.Commands.CommandHandler`2@Umpire.Vsa",
+      "Umpire.Vsa.Definition.Commands@Umpire.Vsa.Definition depth:self",
+      "Umpire.Vsa.Definition.Commands+Contracts@Umpire.Vsa.Definition",
+      "Umpire.Vsa.Definition.Commands+Handlers@Umpire.Vsa.Definition",
+      "Umpire.Vsa.Definition.Contract@Umpire.Vsa.Definition",
+      "Umpire.Vsa.Definition.Domain@Umpire.Vsa.Definition",
+      "Umpire.Vsa.Definition.Domain+Shared@Umpire.Vsa.Definition",
+      "Umpire.Vsa.Definition.Events@Umpire.Vsa.Definition depth:self",
+      "Umpire.Vsa.Definition.Events+Contracts@Umpire.Vsa.Definition",
+      "Umpire.Vsa.Definition.Events+Handlers@Umpire.Vsa.Definition",
+      "Umpire.Vsa.Definition.Feature@Umpire.Vsa.Definition",
+      "Umpire.Vsa.Definition.Handler@Umpire.Vsa.Definition",
+      "Umpire.Vsa.Definition.Hooks@Umpire.Vsa.Definition",
+      "Umpire.Vsa.Definition.Infrastructure@Umpire.Vsa.Definition",
+      "Umpire.Vsa.Definition.Plugin@Umpire.Vsa.Definition",
+      "Umpire.Vsa.Definition.Presenters@Umpire.Vsa.Definition",
+      "Umpire.Vsa.Definition.Requests@Umpire.Vsa.Definition depth:self",
+      "Umpire.Vsa.Definition.Requests+Contracts@Umpire.Vsa.Definition",
+      "Umpire.Vsa.Definition.Requests+Handlers@Umpire.Vsa.Definition",
+      "Umpire.Vsa.Definition.Slice@Umpire.Vsa.Definition",
+      "Umpire.Vsa.Definition.Slice+Shared@Umpire.Vsa.Definition",
+      "Umpire.Vsa.Definition.Slice+Validators@Umpire.Vsa.Definition",
+      "Umpire.Vsa.Definition.UmpireLibraries@Umpire.Vsa.Definition",
+      "Umpire.Vsa.Definition.Views@Umpire.Vsa.Definition",
+      "Umpire.Vsa.Events.IntegrationEvent@Umpire.Vsa",
+      "Umpire.Vsa.Events.IntegrationEventHandler`1@Umpire.Vsa",
+      "Umpire.Vsa.Requests.IRequest`1@Umpire.Vsa",
+      "Umpire.Vsa.Requests.RequestHandler`2@Umpire.Vsa"
+    ],
+    "parts": [
+      {
+        "concept": "Blocks.App",
+        "id": "App",
+        "tags": ["block"],
+        "folder": "App"
+      },
+      {
+        "concept": "MessagesComponent",
+        "id": "App:MessagesComponent",
+        "tags": ["block", "block-place"],
+        "folder": "Messages"
+      },
+      {
+        "concept": "MessagesParts.Contracts",
+        "id": "App:MessagesComponent:MessagesParts.Contracts",
+        "folder": "Contracts"
+      },
+      {
+        "concept": "Host",
+        "id": "App:Host",
+        "folder": "Host"
+      },
+      {
+        "concept": "Pack",
+        "id": "App:{Pack}",
+        "tags": ["group", "block", "block-place"],
+        "folder": "Packs"
+      },
+      {
+        "concept": "Plugin",
+        "id": "App:{Plugin}",
+        "tags": ["group", "block", "boundary:open"],
+        "folder": "Plugins"
+      },
+      {
+        "concept": "Settings",
+        "id": "App:{Plugin}:Module.Settings",
+        "takenBy": "Kernels.Module"
+      },
+      {
+        "concept": "Domain",
+        "id": "App:{Plugin}:Domain",
+        "folder": "Domain"
+      },
+      {
+        "concept": "Domain.Shared",
+        "id": "App:{Plugin}:Domain:Domain.Shared",
+        "folder": "Shared"
+      },
+      {
+        "concept": "Infrastructure",
+        "id": "App:{Plugin}:Infrastructure",
+        "folder": "Infrastructure"
+      },
+      {
+        "concept": "Presenters",
+        "id": "App:{Plugin}:Presenters",
+        "folder": "Presenters"
+      },
+      {
+        "concept": "Commands",
+        "id": "App:{Plugin}:Commands",
+        "folder": "Commands"
+      },
+      {
+        "concept": "Commands.Contracts",
+        "id": "App:{Plugin}:Commands:Commands.Contracts",
+        "types": ["ICommand`1", "IResponse"]
+      },
+      {
+        "concept": "Commands.Handlers",
+        "id": "App:{Plugin}:Commands:Commands.Handlers",
+        "types": ["CommandHandler`2"]
+      },
+      {
+        "concept": "Events",
+        "id": "App:{Plugin}:Events",
+        "folder": "Events"
+      },
+      {
+        "concept": "Events.Contracts",
+        "id": "App:{Plugin}:Events:Events.Contracts",
+        "types": ["IntegrationEvent"]
+      },
+      {
+        "concept": "Events.Handlers",
+        "id": "App:{Plugin}:Events:Events.Handlers",
+        "types": ["IntegrationEventHandler`1"]
+      },
+      {
+        "concept": "Requests",
+        "id": "App:{Plugin}:Requests",
+        "folder": "Requests"
+      },
+      {
+        "concept": "Requests.Contracts",
+        "id": "App:{Plugin}:Requests:Requests.Contracts",
+        "types": ["IRequest`1"]
+      },
+      {
+        "concept": "Requests.Handlers",
+        "id": "App:{Plugin}:Requests:Requests.Handlers",
+        "types": ["RequestHandler`2"]
+      },
+      {
+        "concept": "Hooks",
+        "id": "App:{Plugin}:Hooks",
+        "types": ["BeforeHook`1", "AfterHook`1"],
+        "folder": "Hooks",
+        "namePattern": {"start": "", "end": "Hook"}
+      },
+      {
+        "concept": "Feature",
+        "id": "App:{Feature}",
+        "tags": ["group", "block"],
+        "folder": "Features"
+      },
+      {
+        "concept": "Settings",
+        "id": "App:{Feature}:Module.Settings",
+        "takenBy": "Kernels.Module"
+      },
+      {
+        "concept": "Domain",
+        "id": "App:{Feature}:Domain",
+        "folder": "Domain"
+      },
+      {
+        "concept": "Domain.Shared",
+        "id": "App:{Feature}:Domain:Domain.Shared",
+        "folder": "Shared"
+      },
+      {
+        "concept": "Infrastructure",
+        "id": "App:{Feature}:Infrastructure",
+        "folder": "Infrastructure"
+      },
+      {
+        "concept": "Presenters",
+        "id": "App:{Feature}:Presenters",
+        "folder": "Presenters"
+      },
+      {
+        "concept": "Slice.Shared",
+        "id": "App:{Feature}:Slice.Shared",
+        "folder": "Slices/Shared"
+      },
+      {
+        "concept": "Slice",
+        "id": "App:{Feature}:{Slice}",
+        "tags": ["group", "block"],
+        "folder": "Slices"
+      },
+      {
+        "concept": "Commands.Contracts",
+        "id": "App:{Feature}:{Slice}:Commands.Contracts",
+        "types": ["ICommand`1", "IResponse"]
+      },
+      {
+        "concept": "Events.Contracts",
+        "id": "App:{Feature}:{Slice}:Events.Contracts",
+        "types": ["IntegrationEvent"]
+      },
+      {
+        "concept": "Requests.Contracts",
+        "id": "App:{Feature}:{Slice}:Requests.Contracts",
+        "types": ["IRequest`1"]
+      },
+      {
+        "concept": "Commands.Handlers",
+        "id": "App:{Feature}:{Slice}:Commands.Handlers",
+        "types": ["CommandHandler`2"],
+        "matches": ["match Commands.Contracts in:Slice"]
+      },
+      {
+        "concept": "Events.Handlers",
+        "id": "App:{Feature}:{Slice}:Events.Handlers",
+        "types": ["IntegrationEventHandler`1"]
+      },
+      {
+        "concept": "Requests.Handlers",
+        "id": "App:{Feature}:{Slice}:Requests.Handlers",
+        "types": ["RequestHandler`2"],
+        "matches": ["match Requests.Contracts in:Slice"]
+      },
+      {
+        "concept": "Hooks",
+        "id": "App:{Feature}:{Slice}:Hooks",
+        "types": ["BeforeHook`1", "AfterHook`1"],
+        "namePattern": {"start": "", "end": "Hook"}
+      },
+      {
+        "concept": "Validators",
+        "id": "App:{Feature}:{Slice}:Slice.Validators",
+        "types": ["Validator`1"]
+      },
+      {
+        "concept": "EcsFeature",
+        "id": "App:{EcsFeature}",
+        "tags": ["group", "block"],
+        "folder": "EcsFeatures"
+      },
+      {
+        "concept": "Settings",
+        "id": "App:{EcsFeature}:Module.Settings",
+        "takenBy": "Kernels.Module"
+      },
+      {
+        "concept": "Components",
+        "id": "App:{EcsFeature}:Components",
+        "folder": "Components"
+      },
+      {
+        "concept": "Systems",
+        "id": "App:{EcsFeature}:Systems",
+        "types": ["EcsSystem"],
+        "folder": "Systems"
+      },
+      {
+        "concept": "Blocks.Definition",
+        "id": "Definition",
+        "tags": ["block"],
+        "folder": "Definition"
+      },
+      {
+        "concept": "Core",
+        "id": "Core",
+        "tags": ["block", "block-place"],
+        "folder": "framework/Kernel"
+      },
+      {
+        "concept": "KernelParts.App",
+        "id": "Core:KernelParts.App",
+        "folder": "App"
+      },
+      {
+        "concept": "Kernels",
+        "id": "Core:KernelParts.Kernels",
+        "folder": "Kernels"
+      },
+      {
+        "concept": "Hosts",
+        "id": "Core:Hosts",
+        "folder": "Hosts"
+      },
+      {
+        "concept": "Operations",
+        "id": "Core:KernelParts.Operations",
+        "folder": "Operations"
+      },
+      {
+        "concept": "Messages",
+        "id": "Core:KernelParts.Messages",
+        "folder": "Messages"
+      },
+      {
+        "concept": "Modules",
+        "id": "Core:KernelParts.Modules",
+        "folder": "Modules"
+      },
+      {
+        "concept": "Scan",
+        "id": "Core:KernelParts.Scan",
+        "folder": "Scan"
+      },
+      {
+        "concept": "Services",
+        "id": "Core:KernelParts.Services",
+        "folder": "Services"
+      },
+      {
+        "concept": "Utility",
+        "id": "Core:KernelParts.Utility",
+        "folder": "Utility"
+      },
+      {
+        "concept": "Analyzers",
+        "id": "Core:KernelParts.Analyzers",
+        "folder": "Analyzers"
+      },
+      {
+        "concept": "Markers",
+        "id": "Core:KernelParts.Markers",
+        "folder": "Markers"
+      },
+      {
+        "concept": "Views",
+        "id": "Views",
+        "folder": "Views"
+      },
+      {
+        "concept": "Kernel",
+        "id": "Kernel",
+        "tags": ["block", "kernel-root"],
+        "folder": "Kernel"
+      },
+      {
+        "concept": "Domain",
+        "id": "Kernel:Domain",
+        "folder": "Domain"
+      },
+      {
+        "concept": "Infrastructure",
+        "id": "Kernel:Infrastructure",
+        "folder": "Infrastructure"
+      },
+      {
+        "concept": "Presenters",
+        "id": "Kernel:Presenters",
+        "folder": "Presenters"
+      },
+      {
+        "concept": "Commands",
+        "id": "Kernel:Commands",
+        "folder": "Commands"
+      },
+      {
+        "concept": "Events",
+        "id": "Kernel:Events",
+        "folder": "Events"
+      },
+      {
+        "concept": "Requests",
+        "id": "Kernel:Requests",
+        "folder": "Requests"
+      },
+      {
+        "concept": "Views",
+        "id": "Kernel:Views",
+        "folder": "Views"
+      },
+      {
+        "concept": "UmpireLibraries",
+        "id": "UmpireLibraries",
+        "folder": "UmpireLibraries",
+        "type": "external",
+        "assembly": "Umpire"
+      }
+    ],
+    "rules": [
+      {
+        "selection": "Validators under:Slice",
+        "verb": "use Handler Contract Messages MessagesParts.Contracts Slice.Shared Domain access:internal Domain.Shared"
+      },
+      {
+        "selection": "Validators under:Slice",
+        "verb": "use Contract in:Slice"
+      },
+      {
+        "selection": "Validators under:Slice",
+        "verb": "use Commands Events Requests under:Kernel"
+      },
+      {
+        "selection": "Validators under:Slice",
+        "verb": "use Contract Handler under:Plugin"
+      },
+      {
+        "selection": "Kernel",
+        "verb": "use Kernel"
+      },
+      {
+        "selection": "Domain",
+        "verb": "use Domain.Shared"
+      },
+      {
+        "selection": "Infrastructure",
+        "verb": "use Domain"
+      },
+      {
+        "selection": "Infrastructure",
+        "verb": "use Commands Events Requests Messages MessagesParts.Contracts"
+      },
+      {
+        "selection": "Contract",
+        "verb": "use MessagesParts.Contracts"
+      },
+      {
+        "selection": "Commands Events Requests under:Kernel",
+        "verb": "use MessagesParts.Contracts"
+      },
+      {
+        "selection": "Handler",
+        "verb": "use Messages"
+      },
+      {
+        "selection": "Presenters",
+        "verb": "use Contract MessagesParts.Contracts Commands.Contracts access:internal Events.Contracts access:internal Domain.Shared access:internal Slice.Shared access:internal"
+      },
+      {
+        "selection": "Presenters",
+        "verb": "use Commands Events under:Kernel"
+      },
+      {
+        "selection": "Contract",
+        "verb": "use Contract MessagesParts.Contracts Domain.Shared Slice.Shared"
+      },
+      {
+        "selection": "Slice.Shared",
+        "verb": "use MessagesParts.Contracts Domain.Shared Slice.Shared"
+      },
+      {
+        "selection": "Contract Slice.Shared",
+        "verb": "use Commands Events Requests under:Kernel"
+      },
+      {
+        "selection": "Slice.Shared",
+        "verb": "use Contract under:Plugin"
+      },
+      {
+        "selection": "Handler",
+        "verb": "use Handler Contract Messages MessagesParts.Contracts Slice.Shared Domain access:internal Infrastructure access:internal"
+      },
+      {
+        "selection": "Handler",
+        "verb": "use Commands Events Requests under:Kernel"
+      },
+      {
+        "selection": "Commands.Handlers",
+        "verb": "use Commands.Contracts"
+      },
+      {
+        "selection": "Hooks",
+        "verb": "use Handler"
+      },
+      {
+        "selection": "Plugin",
+        "verb": "use permission:deny Feature"
+      },
+      {
+        "selection": "Domain under:Plugin",
+        "verb": "use permission:deny Domain depth:self in:Plugin other"
+      },
+      {
+        "selection": "Feature",
+        "verb": "use Domain.Shared in:Feature other"
+      },
+      {
+        "selection": "Presenters Feature depth:self under:Feature",
+        "verb": "use Domain.Shared access:internal in:Feature other"
+      },
+      {
+        "selection": "Handler under:Feature",
+        "verb": "use Requests.Contracts boundary:open Events.Contracts boundary:open"
+      },
+      {
+        "selection": "Blocks.Module depth:self",
+        "verb": "use Kernel MessagesComponent Messages UmpireLibraries Plugin access:internal"
+      },
+      {
+        "selection": "Blocks.Module depth:self",
+        "verb": "use permission:deny Plugin depth:self"
+      },
+      {
+        "selection": "Feature depth:self",
+        "verb": "use Feature access:internal"
+      },
+      {
+        "selection": "Blocks.Module depth:self",
+        "verb": "use Settings access:public in:Blocks.Module"
+      },
+      {
+        "selection": "Settings",
+        "verb": "use Kernel MessagesComponent Messages UmpireLibraries"
+      },
+      {
+        "selection": "Settings",
+        "verb": "use Blocks.Module access:internal in:Blocks.Module"
+      },
+      {
+        "selection": "Host",
+        "verb": "use Kernel depth:self Core UmpireLibraries"
+      },
+      {
+        "selection": "Views",
+        "verb": "use Presenters"
+      },
+      {
+        "selection": "Views",
+        "verb": "use Hosts under:Kernel"
+      },
+      {
+        "selection": "Views",
+        "verb": "use UmpireLibraries"
+      },
+      {
+        "selection": "Host",
+        "verb": "use Pack"
+      },
+      {
+        "selection": "Blocks.App depth:self",
+        "verb": "use Host Blocks.Definition Kernel depth:self Core UmpireLibraries Pack"
+      },
+      {
+        "selection": "Blocks.Definition",
+        "verb": "use Core UmpireLibraries"
+      },
+      {
+        "selection": "Host",
+        "verb": "use Blocks.Definition"
+      },
+      {
+        "selection": "Host",
+        "verb": "use Blocks.Module depth:self"
+      },
+      {
+        "selection": "Feature Plugin",
+        "verb": "use Pack"
+      },
+      {
+        "selection": "Domain Infrastructure Presenters Views Commands Events Requests under:Kernel",
+        "verb": "use permission:deny Domain Infrastructure Presenters Views Commands Events Requests under:Kernel"
+      },
+      {
+        "selection": "Infrastructure under:Kernel",
+        "verb": "use Domain under:Kernel"
+      },
+      {
+        "selection": "Presenters Views under:Kernel",
+        "verb": "use Commands Events under:Kernel"
+      },
+      {
+        "selection": "Views under:Kernel",
+        "verb": "use Presenters under:Kernel"
+      },
+      {
+        "selection": "Blocks.App depth:self Host Blocks.Definition Kernel depth:self",
+        "verb": "use permission:deny Messages"
+      },
+      {
+        "selection": "Domain Views under:Kernel",
+        "verb": "use permission:deny Messages"
+      },
+      {
+        "selection": "Messages",
+        "verb": "use permission:deny Kernel depth:self"
+      },
+      {
+        "selection": "Messages",
+        "verb": "use permission:deny Domain Infrastructure Presenters Views Commands Events Requests under:Kernel"
+      },
+      {
+        "selection": "Events.Handlers",
+        "verb": "use permission:deny Commands.Contracts"
+      },
+      {
+        "selection": "Systems",
+        "verb": "use Components Pack"
+      },
+      {
+        "selection": "EcsFeature depth:self",
+        "verb": "use EcsFeature access:internal"
+      },
+      {
+        "selection": "Pack",
+        "verb": "countTypes Architecture.Definition atLeast:1"
+      },
+      {
+        "selection": "Blocks.Module depth:self",
+        "verb": "countTypes Kernels.Module exactly:1"
+      },
+      {
+        "selection": "Blocks.Module depth:self",
+        "verb": "countTypes Object atMost:1"
+      },
+      {
+        "selection": "Slice",
+        "verb": "count depth:self Handler atLeast:1"
+      },
+      {
+        "selection": "Slice",
+        "verb": "count depth:self one-kind Handler"
+      },
+      {
+        "selection": "Commands.Contracts under:Slice",
+        "verb": "count depth:self Commands.Handlers exactly:1"
+      },
+      {
+        "selection": "Requests.Contracts under:Slice",
+        "verb": "count depth:self Requests.Handlers exactly:1"
+      },
+      {
+        "selection": "EcsFeature",
+        "verb": "count Systems atLeast:1"
+      },
+      {
+        "selection": "Commands.Contracts under:Feature",
+        "verb": "are",
+        "trait": {
+          "anyOf": [
+            "record",
+            {
+              "allOf": ["abstract", "kind:class"]
+            }
+          ]
+        }
+      },
+      {
+        "selection": "Domain.Shared",
+        "verb": "are",
+        "trait": {
+          "not": ["mutable"]
+        }
+      }
+    ]
+  },
+  "id": "PackVariant.Packs.Ecs.Definition.EcsDefinition"
+}
