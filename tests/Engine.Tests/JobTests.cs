@@ -134,9 +134,9 @@ public sealed class JobTests {
 
             var serializer = services.GetRequiredService<ISerializer>();
 
-            var request = serializer.FromJson<ICommand>(new Serialized("jobs/build", values));
+            var command = serializer.FromJson<ICommand>(new Serialized("jobs/build", values));
 
-            Assert.That(request.Value, Is.EqualTo(new BuildJobCommand(Bin: root, Block: root)));
+            Assert.That(command.Value, Is.EqualTo(new BuildJobCommand(Bin: root, Block: root)));
         } finally {
             host.Dispose();
         }

@@ -24,7 +24,7 @@ public sealed class UnitBaseRequestTests : VsaUnitTest {
     }
 
     [Test]
-    public async Task Send_runs_the_handler_of_the_command() {
+    public async Task Send_runs_the_handler_of_the_request() {
         var cost = new Cost(ResourceKeys.Mana.Name, 3);
 
         var result = await Send(new PayCostRequest(cost));
@@ -39,7 +39,7 @@ public sealed class UnitBaseHookTests : VsaUnitTest {
     protected override IModuleProvider Modules => new FixedModules(new StrikeModule());
 
     [Test]
-    public async Task Send_runs_the_hooks_of_its_command_around_the_listed_handler() {
+    public async Task Send_runs_the_hooks_of_its_request_around_the_listed_handler() {
         var result = await Send(new StrikeRequest(5));
 
         Assert.That(result.Value, Is.EqualTo(4));
@@ -50,7 +50,7 @@ public sealed class UnitBaseValidatorTests : VsaUnitTest {
     protected override IModuleProvider Modules => new FixedModules(new StrikeModule());
 
     [Test]
-    public async Task Send_gives_the_reject_of_a_validator_of_its_command() {
+    public async Task Send_gives_the_reject_of_a_validator_of_its_request() {
         var result = await Send(new StrikeRequest(-1));
 
         Assert.That(result.Error?.Code, Is.EqualTo("strike.negative"));

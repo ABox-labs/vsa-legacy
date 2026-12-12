@@ -11,7 +11,7 @@ using Umpire.Messages.Handlers;
 
 public sealed class OperationHookTests {
     [Test]
-    public async Task A_job_operation_pipeline_runs_the_hook_of_each_command_and_not_the_hook_of_another_command() {
+    public async Task A_job_operation_pipeline_runs_the_hook_of_each_request_and_not_the_hook_of_another_request() {
         var calls = new HookCalls();
         using var services = new ServiceCollection()
             .AddSingleton(calls)
@@ -26,7 +26,7 @@ public sealed class OperationHookTests {
     }
 
     [Test]
-    public async Task A_published_job_operation_runs_the_hook_of_each_command_one_time() {
+    public async Task A_published_job_operation_runs_the_hook_of_each_request_one_time() {
         var calls = new HookCalls();
 
         var result = await EngineTestApp.Publish(

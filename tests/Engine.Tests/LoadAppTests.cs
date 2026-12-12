@@ -321,10 +321,10 @@ public sealed class LoadAppTests {
         var bin = reader.Index();
         var kernel = Repo.Path("src", "framework", "Kernel");
         var entry = bin.Entries.Single(e => Same(e.Folder, kernel) && e.Form == EntryForm.Metadata);
-        var command = new LoadAppRequest(new BlockTree(entry, []), bin, "");
+        var request = new LoadAppRequest(new BlockTree(entry, []), bin, "");
         using var services = new ServiceCollection().BuildServiceProvider();
 
-        var input = (await new LoadAppHandler(new RunOptions(), new DefinitionSource()).HandleAsync(Envelope.For(command, services))).Value;
+        var input = (await new LoadAppHandler(new RunOptions(), new DefinitionSource()).HandleAsync(Envelope.For(request, services))).Value;
 
         Assert.That(new ResolvedDefinition(input.Definition).Parts.Where(p => p.IsExternal), Is.Empty);
     }
