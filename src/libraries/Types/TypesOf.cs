@@ -40,5 +40,5 @@ public sealed class TypesOf {
         .OfType<ServiceImplementation>()];
 
     static bool IsConcrete(Type type) =>
-        !type.IsAbstract && (type.IsClass || type.IsValueType) && !type.IsDefined(typeof(CompilerGeneratedAttribute));
+        !type.IsAbstract && type.IsClass && !type.IsDefined(typeof(CompilerGeneratedAttribute));
 }

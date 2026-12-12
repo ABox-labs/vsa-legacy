@@ -158,6 +158,9 @@
         "expose:public:'AddTypesOf(IServiceCollection,Type,ServiceLifetime)' Microsoft.Extensions.DependencyInjection.IServiceCollection@Microsoft.Extensions.DependencyInjection.Abstractions Microsoft.Extensions.DependencyInjection.ServiceLifetime@Microsoft.Extensions.DependencyInjection.Abstractions System.Type@netstandard",
         "use Microsoft.Extensions.DependencyInjection.ServiceCollectionServiceExtensions@Microsoft.Extensions.DependencyInjection.Abstractions",
         "use System.ArgumentNullException@netstandard",
+        "use System.InvalidOperationException@netstandard",
+        "use System.Reflection.MemberInfo@netstandard",
+        "use System.String@netstandard",
         "use Umpire.Kernels.TypeRegistrations",
         "use Umpire.Kernels.TypesOf"
       ]
