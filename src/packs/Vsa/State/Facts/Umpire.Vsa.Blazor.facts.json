@@ -202,7 +202,7 @@
     },
     {
       "ref": "Umpire.Vsa.Views.PresenterComponent`1",
-      "paths": ["Blazor/Views/PresenterComponent.cs"],
+      "paths": ["Kernel/Views/PresenterComponent.cs"],
       "tags": ["kind:class", "visibility:public", "abstract", "mutable:members:'Presenter'"],
       "relations": [
         "base Umpire.Vsa.Views.PresenterWatcher",
@@ -218,7 +218,7 @@
     },
     {
       "ref": "Umpire.Vsa.Views.PresenterWatcher",
-      "paths": ["Blazor/Views/PresenterWatcher.cs"],
+      "paths": ["Kernel/Views/PresenterWatcher.cs"],
       "tags": [
         "kind:class",
         "visibility:public",
