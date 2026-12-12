@@ -38,9 +38,9 @@
       "relations": [
         "base Umpire.Vsa.Testing.Unit.VsaUnitTest@Umpire.Vsa.Testing.Unit",
         "expose:public:'Configure(IServiceCollection)' Microsoft.Extensions.DependencyInjection.IServiceCollection@Microsoft.Extensions.DependencyInjection.Abstractions System.Void@System.Runtime",
-        "expose:public:'Failure_of_the_publisher_stops_the_request()' System.Void@System.Runtime",
+        "expose:public:'Failure_of_the_publisher_stops_the_command()' System.Void@System.Runtime",
         "expose:internal:'bus' Umpire.Messages.Contracts.IBus@Umpire.Messages",
-        "memberAttribute:'Failure_of_the_publisher_stops_the_request' NUnit.Framework.TestAttribute@nunit.framework",
+        "memberAttribute:'Failure_of_the_publisher_stops_the_command' NUnit.Framework.TestAttribute@nunit.framework",
         "use NSubstitute.Arg@NSubstitute",
         "use NSubstitute.ExceptionExtensions.ExceptionExtensions@NSubstitute",
         "use NUnit.Framework.Assert@nunit.framework",

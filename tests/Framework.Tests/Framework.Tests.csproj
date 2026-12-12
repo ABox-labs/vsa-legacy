@@ -28,7 +28,7 @@
   <!-- The Unity tests read the netstandard2.0 DLLs of the portable projects and the analyzer DLLs, so these builds come first. -->
   <ItemGroup>
     <PortableProject Include="$(RepoRoot)src/architecture/Umpire.Architecture.csproj" />
-    <PortableProject Include="$(RepoRoot)src/framework/Kernel/Umpire.Kernels.csproj" />
+    <PortableProject Include="$(RepoRoot)src/framework/Kernel/Core/Umpire.Kernels.csproj" />
     <PortableProject Include="$(RepoRoot)src/framework/Kernel/Definition/Umpire.Kernels.Definition.csproj" />
     <PortableProject Include="$(RepoRoot)src/check/Umpire.Check.csproj" />
     <PortableProject Include="$(RepoRoot)src/framework/Binding/Umpire.Components.Binding.csproj" />

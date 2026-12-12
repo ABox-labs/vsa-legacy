@@ -12,7 +12,7 @@ public sealed class FrameworkBlocksTests {
 
         var kernel = LibrarySources.With(none, AppContext.BaseDirectory, Repo.Path("src"))["Umpire.Kernels"];
 
-        var app = Path.GetFullPath(Repo.Path("src", "framework", "Kernel", "App", "App.cs"));
+        var app = Path.GetFullPath(Repo.Path("src", "framework", "Kernel", "Core", "App", "App.cs"));
         Assert.That(kernel.Files, Has.Some.EqualTo(app));
         Assert.That(kernel.Files, Has.All.Matches<string>(File.Exists));
     }
