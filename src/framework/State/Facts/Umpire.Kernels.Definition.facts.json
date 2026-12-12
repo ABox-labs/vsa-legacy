@@ -43,6 +43,12 @@
       ]
     },
     {
+      "ref": "Umpire.Architecture.External@Umpire.Architecture",
+      "relations": [
+        "base Umpire.Architecture.Concept@Umpire.Architecture"
+      ]
+    },
+    {
       "ref": "Umpire.Kernels.Blocks.Core",
       "paths": ["Kernel/Definition/Core.cs"],
       "tags": ["kind:class", "visibility:public", "sealed", "record"],
@@ -389,6 +395,20 @@
         "implements System.IEquatable`1@netstandard<Umpire.Architecture.Concept@Umpire.Architecture>",
         "implements System.IEquatable`1@netstandard<Umpire.Kernels.PackParts+Tests>",
         "use Umpire.Kernels.PackParts+Tests"
+      ]
+    },
+    {
+      "ref": "Umpire.Kernels.UmpireDll",
+      "paths": ["Kernel/Definition/UmpireDll.cs"],
+      "tags": ["kind:class", "visibility:public", "sealed", "record"],
+      "relations": [
+        "base Umpire.Architecture.External@Umpire.Architecture",
+        "implements System.IEquatable`1@netstandard<Umpire.Architecture.Concept@Umpire.Architecture>",
+        "implements System.IEquatable`1@netstandard<Umpire.Architecture.External@Umpire.Architecture>",
+        "implements System.IEquatable`1@netstandard<Umpire.Kernels.UmpireDll>",
+        "expose:public:'Assembly' System.String@netstandard",
+        "use Umpire.Architecture.Concept@Umpire.Architecture",
+        "use Umpire.Kernels.UmpireDll"
       ]
     }
   ]

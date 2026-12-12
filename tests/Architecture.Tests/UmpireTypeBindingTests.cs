@@ -2,6 +2,7 @@ namespace EngineCore.Tests;
 
 using Umpire.Architecture;
 using Umpire.IO;
+using Umpire.Kernels;
 using Umpire.Vsa.Definition;
 
 public sealed class UmpireTypeBindingTests {
@@ -9,10 +10,10 @@ public sealed class UmpireTypeBindingTests {
     static readonly ResolvedDefinition Resolved = new(new VsaDefinition());
 
     [Test]
-    public void An_Umpire_type_outside_the_kernel_bodies_binds_to_the_Umpire_libraries() {
+    public void An_Umpire_type_outside_the_kernel_bodies_binds_to_the_Umpire_dll() {
         var config = Bind(Fact("Umpire.Config.UmpireConfig", "Umpire.Config", "C:/repo/libraries/Config/UmpireConfig.cs"));
 
-        Assert.That(config?.Part.Name, Is.EqualTo(nameof(UmpireLibraries)));
+        Assert.That(config?.Part.Name, Is.EqualTo(nameof(UmpireDll)));
     }
 
     [Test]

@@ -56,7 +56,7 @@ App -> Kernel/Commands [any] Deny
 App -> Kernel/Events [any] Deny
 App -> Kernel/Requests [any] Deny
 App -> Kernel/Views [any] Deny
-App -> UmpireLibraries [any] Allow Public
+App -> UmpireDll [any] Allow Public
 App/MessagesComponent -> App [any] Deny
 App/MessagesComponent -> App/MessagesComponent/MessagesParts.Contracts [any] Deny
 App/MessagesComponent -> App/Host [any] Deny
@@ -115,7 +115,7 @@ App/MessagesComponent -> Kernel/Commands [any] Deny
 App/MessagesComponent -> Kernel/Events [any] Deny
 App/MessagesComponent -> Kernel/Requests [any] Deny
 App/MessagesComponent -> Kernel/Views [any] Deny
-App/MessagesComponent -> UmpireLibraries [any] Deny
+App/MessagesComponent -> UmpireDll [any] Deny
 App/MessagesComponent/MessagesParts.Contracts -> App [any] Deny
 App/MessagesComponent/MessagesParts.Contracts -> App/MessagesComponent [any] Deny
 App/MessagesComponent/MessagesParts.Contracts -> App/Host [any] Deny
@@ -174,7 +174,7 @@ App/MessagesComponent/MessagesParts.Contracts -> Kernel/Commands [any] Deny
 App/MessagesComponent/MessagesParts.Contracts -> Kernel/Events [any] Deny
 App/MessagesComponent/MessagesParts.Contracts -> Kernel/Requests [any] Deny
 App/MessagesComponent/MessagesParts.Contracts -> Kernel/Views [any] Deny
-App/MessagesComponent/MessagesParts.Contracts -> UmpireLibraries [any] Deny
+App/MessagesComponent/MessagesParts.Contracts -> UmpireDll [any] Deny
 App/Host -> App [any] Deny
 App/Host -> App/MessagesComponent [any] Deny
 App/Host -> App/MessagesComponent/MessagesParts.Contracts [any] Deny
@@ -233,7 +233,7 @@ App/Host -> Kernel/Commands [any] Deny
 App/Host -> Kernel/Events [any] Deny
 App/Host -> Kernel/Requests [any] Deny
 App/Host -> Kernel/Views [any] Deny
-App/Host -> UmpireLibraries [any] Allow Public
+App/Host -> UmpireDll [any] Allow Public
 App/Pack -> App [any] Deny
 App/Pack -> App/MessagesComponent [any] Deny
 App/Pack -> App/MessagesComponent/MessagesParts.Contracts [any] Deny
@@ -293,7 +293,7 @@ App/Pack -> Kernel/Commands [any] Deny
 App/Pack -> Kernel/Events [any] Deny
 App/Pack -> Kernel/Requests [any] Deny
 App/Pack -> Kernel/Views [any] Deny
-App/Pack -> UmpireLibraries [any] Deny
+App/Pack -> UmpireDll [any] Deny
 App/Plugin -> App [any] Deny
 App/Plugin -> App/MessagesComponent [any] Allow Public
 App/Plugin -> App/MessagesComponent/MessagesParts.Contracts [any] Allow Public
@@ -354,7 +354,7 @@ App/Plugin -> Kernel/Commands [any] Allow Public
 App/Plugin -> Kernel/Events [any] Allow Public
 App/Plugin -> Kernel/Requests [any] Allow Public
 App/Plugin -> Kernel/Views [any] Allow Public
-App/Plugin -> UmpireLibraries [any] Allow Public
+App/Plugin -> UmpireDll [any] Allow Public
 App/Plugin/Module.Settings -> App [any] Deny
 App/Plugin/Module.Settings -> App/MessagesComponent [any] Allow Public
 App/Plugin/Module.Settings -> App/MessagesComponent/MessagesParts.Contracts [any] Allow Public
@@ -429,7 +429,7 @@ App/Plugin/Module.Settings -> Kernel/Commands [any] Allow Public
 App/Plugin/Module.Settings -> Kernel/Events [any] Allow Public
 App/Plugin/Module.Settings -> Kernel/Requests [any] Allow Public
 App/Plugin/Module.Settings -> Kernel/Views [any] Allow Public
-App/Plugin/Module.Settings -> UmpireLibraries [any] Allow Public
+App/Plugin/Module.Settings -> UmpireDll [any] Allow Public
 App/Plugin/Domain -> App [any] Deny
 App/Plugin/Domain -> App/MessagesComponent [any] Deny
 App/Plugin/Domain -> App/MessagesComponent/MessagesParts.Contracts [any] Deny
@@ -489,7 +489,7 @@ App/Plugin/Domain -> Kernel/Commands [any] Deny
 App/Plugin/Domain -> Kernel/Events [any] Deny
 App/Plugin/Domain -> Kernel/Requests [any] Deny
 App/Plugin/Domain -> Kernel/Views [any] Deny
-App/Plugin/Domain -> UmpireLibraries [any] Deny
+App/Plugin/Domain -> UmpireDll [any] Deny
 App/Plugin/Domain/Domain.Shared -> App [any] Deny
 App/Plugin/Domain/Domain.Shared -> App/MessagesComponent [any] Deny
 App/Plugin/Domain/Domain.Shared -> App/MessagesComponent/MessagesParts.Contracts [any] Deny
@@ -549,7 +549,7 @@ App/Plugin/Domain/Domain.Shared -> Kernel/Commands [any] Deny
 App/Plugin/Domain/Domain.Shared -> Kernel/Events [any] Deny
 App/Plugin/Domain/Domain.Shared -> Kernel/Requests [any] Deny
 App/Plugin/Domain/Domain.Shared -> Kernel/Views [any] Deny
-App/Plugin/Domain/Domain.Shared -> UmpireLibraries [any] Deny
+App/Plugin/Domain/Domain.Shared -> UmpireDll [any] Deny
 App/Plugin/Infrastructure -> App [any] Deny
 App/Plugin/Infrastructure -> App/MessagesComponent [any] Deny
 App/Plugin/Infrastructure -> App/MessagesComponent/MessagesParts.Contracts [any] Allow Public
@@ -609,7 +609,7 @@ App/Plugin/Infrastructure -> Kernel/Commands [any] Allow Public
 App/Plugin/Infrastructure -> Kernel/Events [any] Allow Public
 App/Plugin/Infrastructure -> Kernel/Requests [any] Allow Public
 App/Plugin/Infrastructure -> Kernel/Views [any] Deny
-App/Plugin/Infrastructure -> UmpireLibraries [any] Deny
+App/Plugin/Infrastructure -> UmpireDll [any] Deny
 App/Plugin/Presenters -> App [any] Deny
 App/Plugin/Presenters -> App/MessagesComponent [any] Deny
 App/Plugin/Presenters -> App/MessagesComponent/MessagesParts.Contracts [any] Allow Public
@@ -669,7 +669,7 @@ App/Plugin/Presenters -> Kernel/Commands [any] Allow Public
 App/Plugin/Presenters -> Kernel/Events [any] Allow Public
 App/Plugin/Presenters -> Kernel/Requests [any] Deny
 App/Plugin/Presenters -> Kernel/Views [any] Deny
-App/Plugin/Presenters -> UmpireLibraries [any] Deny
+App/Plugin/Presenters -> UmpireDll [any] Deny
 App/Plugin/Commands -> App [any] Deny
 App/Plugin/Commands -> App/MessagesComponent [any] Deny
 App/Plugin/Commands -> App/MessagesComponent/MessagesParts.Contracts [any] Deny
@@ -729,7 +729,7 @@ App/Plugin/Commands -> Kernel/Commands [any] Allow Public
 App/Plugin/Commands -> Kernel/Events [any] Deny
 App/Plugin/Commands -> Kernel/Requests [any] Deny
 App/Plugin/Commands -> Kernel/Views [any] Deny
-App/Plugin/Commands -> UmpireLibraries [any] Deny
+App/Plugin/Commands -> UmpireDll [any] Deny
 App/Plugin/Commands/Commands.Contracts -> App [any] Deny
 App/Plugin/Commands/Commands.Contracts -> App/MessagesComponent [any] Deny
 App/Plugin/Commands/Commands.Contracts -> App/MessagesComponent/MessagesParts.Contracts [any] Allow Public
@@ -789,7 +789,7 @@ App/Plugin/Commands/Commands.Contracts -> Kernel/Commands [any] Allow Public
 App/Plugin/Commands/Commands.Contracts -> Kernel/Events [any] Allow Public
 App/Plugin/Commands/Commands.Contracts -> Kernel/Requests [any] Allow Public
 App/Plugin/Commands/Commands.Contracts -> Kernel/Views [any] Deny
-App/Plugin/Commands/Commands.Contracts -> UmpireLibraries [any] Deny
+App/Plugin/Commands/Commands.Contracts -> UmpireDll [any] Deny
 App/Plugin/Commands/Commands.Handlers -> App [any] Deny
 App/Plugin/Commands/Commands.Handlers -> App/MessagesComponent [any] Deny
 App/Plugin/Commands/Commands.Handlers -> App/MessagesComponent/MessagesParts.Contracts [any] Allow Public
@@ -849,7 +849,7 @@ App/Plugin/Commands/Commands.Handlers -> Kernel/Commands [any] Allow Public
 App/Plugin/Commands/Commands.Handlers -> Kernel/Events [any] Allow Public
 App/Plugin/Commands/Commands.Handlers -> Kernel/Requests [any] Allow Public
 App/Plugin/Commands/Commands.Handlers -> Kernel/Views [any] Deny
-App/Plugin/Commands/Commands.Handlers -> UmpireLibraries [any] Deny
+App/Plugin/Commands/Commands.Handlers -> UmpireDll [any] Deny
 App/Plugin/Events -> App [any] Deny
 App/Plugin/Events -> App/MessagesComponent [any] Deny
 App/Plugin/Events -> App/MessagesComponent/MessagesParts.Contracts [any] Deny
@@ -909,7 +909,7 @@ App/Plugin/Events -> Kernel/Commands [any] Deny
 App/Plugin/Events -> Kernel/Events [any] Allow Public
 App/Plugin/Events -> Kernel/Requests [any] Deny
 App/Plugin/Events -> Kernel/Views [any] Deny
-App/Plugin/Events -> UmpireLibraries [any] Deny
+App/Plugin/Events -> UmpireDll [any] Deny
 App/Plugin/Events/Events.Contracts -> App [any] Deny
 App/Plugin/Events/Events.Contracts -> App/MessagesComponent [any] Deny
 App/Plugin/Events/Events.Contracts -> App/MessagesComponent/MessagesParts.Contracts [any] Allow Public
@@ -969,7 +969,7 @@ App/Plugin/Events/Events.Contracts -> Kernel/Commands [any] Allow Public
 App/Plugin/Events/Events.Contracts -> Kernel/Events [any] Allow Public
 App/Plugin/Events/Events.Contracts -> Kernel/Requests [any] Allow Public
 App/Plugin/Events/Events.Contracts -> Kernel/Views [any] Deny
-App/Plugin/Events/Events.Contracts -> UmpireLibraries [any] Deny
+App/Plugin/Events/Events.Contracts -> UmpireDll [any] Deny
 App/Plugin/Events/Events.Handlers -> App [any] Deny
 App/Plugin/Events/Events.Handlers -> App/MessagesComponent [any] Deny
 App/Plugin/Events/Events.Handlers -> App/MessagesComponent/MessagesParts.Contracts [any] Allow Public
@@ -1029,7 +1029,7 @@ App/Plugin/Events/Events.Handlers -> Kernel/Commands [any] Allow Public
 App/Plugin/Events/Events.Handlers -> Kernel/Events [any] Allow Public
 App/Plugin/Events/Events.Handlers -> Kernel/Requests [any] Allow Public
 App/Plugin/Events/Events.Handlers -> Kernel/Views [any] Deny
-App/Plugin/Events/Events.Handlers -> UmpireLibraries [any] Deny
+App/Plugin/Events/Events.Handlers -> UmpireDll [any] Deny
 App/Plugin/Requests -> App [any] Deny
 App/Plugin/Requests -> App/MessagesComponent [any] Deny
 App/Plugin/Requests -> App/MessagesComponent/MessagesParts.Contracts [any] Deny
@@ -1089,7 +1089,7 @@ App/Plugin/Requests -> Kernel/Commands [any] Deny
 App/Plugin/Requests -> Kernel/Events [any] Deny
 App/Plugin/Requests -> Kernel/Requests [any] Allow Public
 App/Plugin/Requests -> Kernel/Views [any] Deny
-App/Plugin/Requests -> UmpireLibraries [any] Deny
+App/Plugin/Requests -> UmpireDll [any] Deny
 App/Plugin/Requests/Requests.Contracts -> App [any] Deny
 App/Plugin/Requests/Requests.Contracts -> App/MessagesComponent [any] Deny
 App/Plugin/Requests/Requests.Contracts -> App/MessagesComponent/MessagesParts.Contracts [any] Allow Public
@@ -1149,7 +1149,7 @@ App/Plugin/Requests/Requests.Contracts -> Kernel/Commands [any] Allow Public
 App/Plugin/Requests/Requests.Contracts -> Kernel/Events [any] Allow Public
 App/Plugin/Requests/Requests.Contracts -> Kernel/Requests [any] Allow Public
 App/Plugin/Requests/Requests.Contracts -> Kernel/Views [any] Deny
-App/Plugin/Requests/Requests.Contracts -> UmpireLibraries [any] Deny
+App/Plugin/Requests/Requests.Contracts -> UmpireDll [any] Deny
 App/Plugin/Requests/Requests.Handlers -> App [any] Deny
 App/Plugin/Requests/Requests.Handlers -> App/MessagesComponent [any] Deny
 App/Plugin/Requests/Requests.Handlers -> App/MessagesComponent/MessagesParts.Contracts [any] Allow Public
@@ -1209,7 +1209,7 @@ App/Plugin/Requests/Requests.Handlers -> Kernel/Commands [any] Allow Public
 App/Plugin/Requests/Requests.Handlers -> Kernel/Events [any] Allow Public
 App/Plugin/Requests/Requests.Handlers -> Kernel/Requests [any] Allow Public
 App/Plugin/Requests/Requests.Handlers -> Kernel/Views [any] Deny
-App/Plugin/Requests/Requests.Handlers -> UmpireLibraries [any] Deny
+App/Plugin/Requests/Requests.Handlers -> UmpireDll [any] Deny
 App/Plugin/Hooks -> App [any] Deny
 App/Plugin/Hooks -> App/MessagesComponent [any] Deny
 App/Plugin/Hooks -> App/MessagesComponent/MessagesParts.Contracts [any] Allow Public
@@ -1269,7 +1269,7 @@ App/Plugin/Hooks -> Kernel/Commands [any] Allow Public
 App/Plugin/Hooks -> Kernel/Events [any] Allow Public
 App/Plugin/Hooks -> Kernel/Requests [any] Allow Public
 App/Plugin/Hooks -> Kernel/Views [any] Deny
-App/Plugin/Hooks -> UmpireLibraries [any] Deny
+App/Plugin/Hooks -> UmpireDll [any] Deny
 App/Feature -> App [any] Deny
 App/Feature -> App/MessagesComponent [any] Allow Public
 App/Feature -> App/MessagesComponent/MessagesParts.Contracts [any] Allow Public
@@ -1361,7 +1361,7 @@ App/Feature -> Kernel/Commands [any] Allow Public
 App/Feature -> Kernel/Events [any] Allow Public
 App/Feature -> Kernel/Requests [any] Allow Public
 App/Feature -> Kernel/Views [any] Allow Public
-App/Feature -> UmpireLibraries [any] Allow Public
+App/Feature -> UmpireDll [any] Allow Public
 App/Feature/Module.Settings -> App [any] Deny
 App/Feature/Module.Settings -> App/MessagesComponent [any] Allow Public
 App/Feature/Module.Settings -> App/MessagesComponent/MessagesParts.Contracts [any] Allow Public
@@ -1454,7 +1454,7 @@ App/Feature/Module.Settings -> Kernel/Commands [any] Allow Public
 App/Feature/Module.Settings -> Kernel/Events [any] Allow Public
 App/Feature/Module.Settings -> Kernel/Requests [any] Allow Public
 App/Feature/Module.Settings -> Kernel/Views [any] Allow Public
-App/Feature/Module.Settings -> UmpireLibraries [any] Allow Public
+App/Feature/Module.Settings -> UmpireDll [any] Allow Public
 App/Feature/Domain -> App [any] Deny
 App/Feature/Domain -> App/MessagesComponent [any] Deny
 App/Feature/Domain -> App/MessagesComponent/MessagesParts.Contracts [any] Deny
@@ -1514,7 +1514,7 @@ App/Feature/Domain -> Kernel/Commands [any] Deny
 App/Feature/Domain -> Kernel/Events [any] Deny
 App/Feature/Domain -> Kernel/Requests [any] Deny
 App/Feature/Domain -> Kernel/Views [any] Deny
-App/Feature/Domain -> UmpireLibraries [any] Deny
+App/Feature/Domain -> UmpireDll [any] Deny
 App/Feature/Domain/Domain.Shared -> App [any] Deny
 App/Feature/Domain/Domain.Shared -> App/MessagesComponent [any] Deny
 App/Feature/Domain/Domain.Shared -> App/MessagesComponent/MessagesParts.Contracts [any] Deny
@@ -1574,7 +1574,7 @@ App/Feature/Domain/Domain.Shared -> Kernel/Commands [any] Deny
 App/Feature/Domain/Domain.Shared -> Kernel/Events [any] Deny
 App/Feature/Domain/Domain.Shared -> Kernel/Requests [any] Deny
 App/Feature/Domain/Domain.Shared -> Kernel/Views [any] Deny
-App/Feature/Domain/Domain.Shared -> UmpireLibraries [any] Deny
+App/Feature/Domain/Domain.Shared -> UmpireDll [any] Deny
 App/Feature/Infrastructure -> App [any] Deny
 App/Feature/Infrastructure -> App/MessagesComponent [any] Deny
 App/Feature/Infrastructure -> App/MessagesComponent/MessagesParts.Contracts [any] Allow Public
@@ -1635,7 +1635,7 @@ App/Feature/Infrastructure -> Kernel/Commands [any] Allow Public
 App/Feature/Infrastructure -> Kernel/Events [any] Allow Public
 App/Feature/Infrastructure -> Kernel/Requests [any] Allow Public
 App/Feature/Infrastructure -> Kernel/Views [any] Deny
-App/Feature/Infrastructure -> UmpireLibraries [any] Deny
+App/Feature/Infrastructure -> UmpireDll [any] Deny
 App/Feature/Presenters -> App [any] Deny
 App/Feature/Presenters -> App/MessagesComponent [any] Deny
 App/Feature/Presenters -> App/MessagesComponent/MessagesParts.Contracts [any] Allow Public
@@ -1705,7 +1705,7 @@ App/Feature/Presenters -> Kernel/Commands [any] Allow Public
 App/Feature/Presenters -> Kernel/Events [any] Allow Public
 App/Feature/Presenters -> Kernel/Requests [any] Deny
 App/Feature/Presenters -> Kernel/Views [any] Deny
-App/Feature/Presenters -> UmpireLibraries [any] Deny
+App/Feature/Presenters -> UmpireDll [any] Deny
 App/Feature/Slice.Shared -> App [any] Deny
 App/Feature/Slice.Shared -> App/MessagesComponent [any] Deny
 App/Feature/Slice.Shared -> App/MessagesComponent/MessagesParts.Contracts [any] Allow Public
@@ -1765,7 +1765,7 @@ App/Feature/Slice.Shared -> Kernel/Commands [any] Allow Public
 App/Feature/Slice.Shared -> Kernel/Events [any] Allow Public
 App/Feature/Slice.Shared -> Kernel/Requests [any] Allow Public
 App/Feature/Slice.Shared -> Kernel/Views [any] Deny
-App/Feature/Slice.Shared -> UmpireLibraries [any] Deny
+App/Feature/Slice.Shared -> UmpireDll [any] Deny
 App/Feature/Slice -> App [any] Deny
 App/Feature/Slice -> App/MessagesComponent [any] Deny
 App/Feature/Slice -> App/MessagesComponent/MessagesParts.Contracts [any] Deny
@@ -1826,7 +1826,7 @@ App/Feature/Slice -> Kernel/Commands [any] Deny
 App/Feature/Slice -> Kernel/Events [any] Deny
 App/Feature/Slice -> Kernel/Requests [any] Deny
 App/Feature/Slice -> Kernel/Views [any] Deny
-App/Feature/Slice -> UmpireLibraries [any] Deny
+App/Feature/Slice -> UmpireDll [any] Deny
 App/Feature/Slice/Commands.Contracts -> App [any] Deny
 App/Feature/Slice/Commands.Contracts -> App/MessagesComponent [any] Deny
 App/Feature/Slice/Commands.Contracts -> App/MessagesComponent/MessagesParts.Contracts [any] Allow Public
@@ -1893,7 +1893,7 @@ App/Feature/Slice/Commands.Contracts -> Kernel/Commands [any] Allow Public
 App/Feature/Slice/Commands.Contracts -> Kernel/Events [any] Allow Public
 App/Feature/Slice/Commands.Contracts -> Kernel/Requests [any] Allow Public
 App/Feature/Slice/Commands.Contracts -> Kernel/Views [any] Deny
-App/Feature/Slice/Commands.Contracts -> UmpireLibraries [any] Deny
+App/Feature/Slice/Commands.Contracts -> UmpireDll [any] Deny
 App/Feature/Slice/Events.Contracts -> App [any] Deny
 App/Feature/Slice/Events.Contracts -> App/MessagesComponent [any] Deny
 App/Feature/Slice/Events.Contracts -> App/MessagesComponent/MessagesParts.Contracts [any] Allow Public
@@ -1960,7 +1960,7 @@ App/Feature/Slice/Events.Contracts -> Kernel/Commands [any] Allow Public
 App/Feature/Slice/Events.Contracts -> Kernel/Events [any] Allow Public
 App/Feature/Slice/Events.Contracts -> Kernel/Requests [any] Allow Public
 App/Feature/Slice/Events.Contracts -> Kernel/Views [any] Deny
-App/Feature/Slice/Events.Contracts -> UmpireLibraries [any] Deny
+App/Feature/Slice/Events.Contracts -> UmpireDll [any] Deny
 App/Feature/Slice/Requests.Contracts -> App [any] Deny
 App/Feature/Slice/Requests.Contracts -> App/MessagesComponent [any] Deny
 App/Feature/Slice/Requests.Contracts -> App/MessagesComponent/MessagesParts.Contracts [any] Allow Public
@@ -2027,7 +2027,7 @@ App/Feature/Slice/Requests.Contracts -> Kernel/Commands [any] Allow Public
 App/Feature/Slice/Requests.Contracts -> Kernel/Events [any] Allow Public
 App/Feature/Slice/Requests.Contracts -> Kernel/Requests [any] Allow Public
 App/Feature/Slice/Requests.Contracts -> Kernel/Views [any] Deny
-App/Feature/Slice/Requests.Contracts -> UmpireLibraries [any] Deny
+App/Feature/Slice/Requests.Contracts -> UmpireDll [any] Deny
 App/Feature/Slice/Commands.Handlers -> App [any] Deny
 App/Feature/Slice/Commands.Handlers -> App/MessagesComponent [any] Deny
 App/Feature/Slice/Commands.Handlers -> App/MessagesComponent/MessagesParts.Contracts [any] Allow Public
@@ -2103,7 +2103,7 @@ App/Feature/Slice/Commands.Handlers -> Kernel/Commands [any] Allow Public
 App/Feature/Slice/Commands.Handlers -> Kernel/Events [any] Allow Public
 App/Feature/Slice/Commands.Handlers -> Kernel/Requests [any] Allow Public
 App/Feature/Slice/Commands.Handlers -> Kernel/Views [any] Deny
-App/Feature/Slice/Commands.Handlers -> UmpireLibraries [any] Deny
+App/Feature/Slice/Commands.Handlers -> UmpireDll [any] Deny
 App/Feature/Slice/Events.Handlers -> App [any] Deny
 App/Feature/Slice/Events.Handlers -> App/MessagesComponent [any] Deny
 App/Feature/Slice/Events.Handlers -> App/MessagesComponent/MessagesParts.Contracts [any] Allow Public
@@ -2176,7 +2176,7 @@ App/Feature/Slice/Events.Handlers -> Kernel/Commands [any] Allow Public
 App/Feature/Slice/Events.Handlers -> Kernel/Events [any] Allow Public
 App/Feature/Slice/Events.Handlers -> Kernel/Requests [any] Allow Public
 App/Feature/Slice/Events.Handlers -> Kernel/Views [any] Deny
-App/Feature/Slice/Events.Handlers -> UmpireLibraries [any] Deny
+App/Feature/Slice/Events.Handlers -> UmpireDll [any] Deny
 App/Feature/Slice/Requests.Handlers -> App [any] Deny
 App/Feature/Slice/Requests.Handlers -> App/MessagesComponent [any] Deny
 App/Feature/Slice/Requests.Handlers -> App/MessagesComponent/MessagesParts.Contracts [any] Allow Public
@@ -2252,7 +2252,7 @@ App/Feature/Slice/Requests.Handlers -> Kernel/Commands [any] Allow Public
 App/Feature/Slice/Requests.Handlers -> Kernel/Events [any] Allow Public
 App/Feature/Slice/Requests.Handlers -> Kernel/Requests [any] Allow Public
 App/Feature/Slice/Requests.Handlers -> Kernel/Views [any] Deny
-App/Feature/Slice/Requests.Handlers -> UmpireLibraries [any] Deny
+App/Feature/Slice/Requests.Handlers -> UmpireDll [any] Deny
 App/Feature/Slice/Hooks -> App [any] Deny
 App/Feature/Slice/Hooks -> App/MessagesComponent [any] Deny
 App/Feature/Slice/Hooks -> App/MessagesComponent/MessagesParts.Contracts [any] Allow Public
@@ -2328,7 +2328,7 @@ App/Feature/Slice/Hooks -> Kernel/Commands [any] Allow Public
 App/Feature/Slice/Hooks -> Kernel/Events [any] Allow Public
 App/Feature/Slice/Hooks -> Kernel/Requests [any] Allow Public
 App/Feature/Slice/Hooks -> Kernel/Views [any] Deny
-App/Feature/Slice/Hooks -> UmpireLibraries [any] Deny
+App/Feature/Slice/Hooks -> UmpireDll [any] Deny
 App/Feature/Slice/Slice.Validators -> App [any] Deny
 App/Feature/Slice/Slice.Validators -> App/MessagesComponent [any] Deny
 App/Feature/Slice/Slice.Validators -> App/MessagesComponent/MessagesParts.Contracts [any] Allow Public
@@ -2411,7 +2411,7 @@ App/Feature/Slice/Slice.Validators -> Kernel/Commands [any] Allow Public
 App/Feature/Slice/Slice.Validators -> Kernel/Events [any] Allow Public
 App/Feature/Slice/Slice.Validators -> Kernel/Requests [any] Allow Public
 App/Feature/Slice/Slice.Validators -> Kernel/Views [any] Deny
-App/Feature/Slice/Slice.Validators -> UmpireLibraries [any] Deny
+App/Feature/Slice/Slice.Validators -> UmpireDll [any] Deny
 Definition -> App [any] Deny
 Definition -> App/MessagesComponent [any] Deny
 Definition -> App/MessagesComponent/MessagesParts.Contracts [any] Deny
@@ -2470,7 +2470,7 @@ Definition -> Kernel/Commands [any] Deny
 Definition -> Kernel/Events [any] Deny
 Definition -> Kernel/Requests [any] Deny
 Definition -> Kernel/Views [any] Deny
-Definition -> UmpireLibraries [any] Allow Public
+Definition -> UmpireDll [any] Allow Public
 Core -> App [any] Deny
 Core -> App/MessagesComponent [any] Deny
 Core -> App/MessagesComponent/MessagesParts.Contracts [any] Deny
@@ -2529,7 +2529,7 @@ Core -> Kernel/Commands [any] Allow Public
 Core -> Kernel/Events [any] Allow Public
 Core -> Kernel/Requests [any] Allow Public
 Core -> Kernel/Views [any] Allow Public
-Core -> UmpireLibraries [any] Deny
+Core -> UmpireDll [any] Deny
 Core/KernelParts.App -> App [any] Deny
 Core/KernelParts.App -> App/MessagesComponent [any] Deny
 Core/KernelParts.App -> App/MessagesComponent/MessagesParts.Contracts [any] Deny
@@ -2588,7 +2588,7 @@ Core/KernelParts.App -> Kernel/Commands [any] Allow Public
 Core/KernelParts.App -> Kernel/Events [any] Allow Public
 Core/KernelParts.App -> Kernel/Requests [any] Allow Public
 Core/KernelParts.App -> Kernel/Views [any] Allow Public
-Core/KernelParts.App -> UmpireLibraries [any] Deny
+Core/KernelParts.App -> UmpireDll [any] Deny
 Core/KernelParts.Kernels -> App [any] Deny
 Core/KernelParts.Kernels -> App/MessagesComponent [any] Deny
 Core/KernelParts.Kernels -> App/MessagesComponent/MessagesParts.Contracts [any] Deny
@@ -2647,7 +2647,7 @@ Core/KernelParts.Kernels -> Kernel/Commands [any] Allow Public
 Core/KernelParts.Kernels -> Kernel/Events [any] Allow Public
 Core/KernelParts.Kernels -> Kernel/Requests [any] Allow Public
 Core/KernelParts.Kernels -> Kernel/Views [any] Allow Public
-Core/KernelParts.Kernels -> UmpireLibraries [any] Deny
+Core/KernelParts.Kernels -> UmpireDll [any] Deny
 Core/Hosts -> App [any] Deny
 Core/Hosts -> App/MessagesComponent [any] Deny
 Core/Hosts -> App/MessagesComponent/MessagesParts.Contracts [any] Deny
@@ -2706,7 +2706,7 @@ Core/Hosts -> Kernel/Commands [any] Allow Public
 Core/Hosts -> Kernel/Events [any] Allow Public
 Core/Hosts -> Kernel/Requests [any] Allow Public
 Core/Hosts -> Kernel/Views [any] Allow Public
-Core/Hosts -> UmpireLibraries [any] Deny
+Core/Hosts -> UmpireDll [any] Deny
 Core/KernelParts.Operations -> App [any] Deny
 Core/KernelParts.Operations -> App/MessagesComponent [any] Deny
 Core/KernelParts.Operations -> App/MessagesComponent/MessagesParts.Contracts [any] Deny
@@ -2765,7 +2765,7 @@ Core/KernelParts.Operations -> Kernel/Commands [any] Allow Public
 Core/KernelParts.Operations -> Kernel/Events [any] Allow Public
 Core/KernelParts.Operations -> Kernel/Requests [any] Allow Public
 Core/KernelParts.Operations -> Kernel/Views [any] Allow Public
-Core/KernelParts.Operations -> UmpireLibraries [any] Deny
+Core/KernelParts.Operations -> UmpireDll [any] Deny
 Core/KernelParts.Messages -> App [any] Deny
 Core/KernelParts.Messages -> App/MessagesComponent [any] Deny
 Core/KernelParts.Messages -> App/MessagesComponent/MessagesParts.Contracts [any] Deny
@@ -2824,7 +2824,7 @@ Core/KernelParts.Messages -> Kernel/Commands [any] Deny
 Core/KernelParts.Messages -> Kernel/Events [any] Deny
 Core/KernelParts.Messages -> Kernel/Requests [any] Deny
 Core/KernelParts.Messages -> Kernel/Views [any] Deny
-Core/KernelParts.Messages -> UmpireLibraries [any] Deny
+Core/KernelParts.Messages -> UmpireDll [any] Deny
 Core/KernelParts.Modules -> App [any] Deny
 Core/KernelParts.Modules -> App/MessagesComponent [any] Deny
 Core/KernelParts.Modules -> App/MessagesComponent/MessagesParts.Contracts [any] Deny
@@ -2883,7 +2883,7 @@ Core/KernelParts.Modules -> Kernel/Commands [any] Allow Public
 Core/KernelParts.Modules -> Kernel/Events [any] Allow Public
 Core/KernelParts.Modules -> Kernel/Requests [any] Allow Public
 Core/KernelParts.Modules -> Kernel/Views [any] Allow Public
-Core/KernelParts.Modules -> UmpireLibraries [any] Deny
+Core/KernelParts.Modules -> UmpireDll [any] Deny
 Core/KernelParts.Scan -> App [any] Deny
 Core/KernelParts.Scan -> App/MessagesComponent [any] Deny
 Core/KernelParts.Scan -> App/MessagesComponent/MessagesParts.Contracts [any] Deny
@@ -2942,7 +2942,7 @@ Core/KernelParts.Scan -> Kernel/Commands [any] Allow Public
 Core/KernelParts.Scan -> Kernel/Events [any] Allow Public
 Core/KernelParts.Scan -> Kernel/Requests [any] Allow Public
 Core/KernelParts.Scan -> Kernel/Views [any] Allow Public
-Core/KernelParts.Scan -> UmpireLibraries [any] Deny
+Core/KernelParts.Scan -> UmpireDll [any] Deny
 Core/KernelParts.Services -> App [any] Deny
 Core/KernelParts.Services -> App/MessagesComponent [any] Deny
 Core/KernelParts.Services -> App/MessagesComponent/MessagesParts.Contracts [any] Deny
@@ -3001,7 +3001,7 @@ Core/KernelParts.Services -> Kernel/Commands [any] Allow Public
 Core/KernelParts.Services -> Kernel/Events [any] Allow Public
 Core/KernelParts.Services -> Kernel/Requests [any] Allow Public
 Core/KernelParts.Services -> Kernel/Views [any] Allow Public
-Core/KernelParts.Services -> UmpireLibraries [any] Deny
+Core/KernelParts.Services -> UmpireDll [any] Deny
 Core/KernelParts.Utility -> App [any] Deny
 Core/KernelParts.Utility -> App/MessagesComponent [any] Deny
 Core/KernelParts.Utility -> App/MessagesComponent/MessagesParts.Contracts [any] Deny
@@ -3060,7 +3060,7 @@ Core/KernelParts.Utility -> Kernel/Commands [any] Allow Public
 Core/KernelParts.Utility -> Kernel/Events [any] Allow Public
 Core/KernelParts.Utility -> Kernel/Requests [any] Allow Public
 Core/KernelParts.Utility -> Kernel/Views [any] Allow Public
-Core/KernelParts.Utility -> UmpireLibraries [any] Deny
+Core/KernelParts.Utility -> UmpireDll [any] Deny
 Core/KernelParts.Analyzers -> App [any] Deny
 Core/KernelParts.Analyzers -> App/MessagesComponent [any] Deny
 Core/KernelParts.Analyzers -> App/MessagesComponent/MessagesParts.Contracts [any] Deny
@@ -3119,7 +3119,7 @@ Core/KernelParts.Analyzers -> Kernel/Commands [any] Allow Public
 Core/KernelParts.Analyzers -> Kernel/Events [any] Allow Public
 Core/KernelParts.Analyzers -> Kernel/Requests [any] Allow Public
 Core/KernelParts.Analyzers -> Kernel/Views [any] Allow Public
-Core/KernelParts.Analyzers -> UmpireLibraries [any] Deny
+Core/KernelParts.Analyzers -> UmpireDll [any] Deny
 Core/KernelParts.Markers -> App [any] Deny
 Core/KernelParts.Markers -> App/MessagesComponent [any] Deny
 Core/KernelParts.Markers -> App/MessagesComponent/MessagesParts.Contracts [any] Deny
@@ -3178,7 +3178,7 @@ Core/KernelParts.Markers -> Kernel/Commands [any] Allow Public
 Core/KernelParts.Markers -> Kernel/Events [any] Allow Public
 Core/KernelParts.Markers -> Kernel/Requests [any] Allow Public
 Core/KernelParts.Markers -> Kernel/Views [any] Allow Public
-Core/KernelParts.Markers -> UmpireLibraries [any] Deny
+Core/KernelParts.Markers -> UmpireDll [any] Deny
 Views -> App [any] Deny
 Views -> App/MessagesComponent [any] Deny
 Views -> App/MessagesComponent/MessagesParts.Contracts [any] Deny
@@ -3237,7 +3237,7 @@ Views -> Kernel/Commands [any] Deny
 Views -> Kernel/Events [any] Deny
 Views -> Kernel/Requests [any] Deny
 Views -> Kernel/Views [any] Allow Public
-Views -> UmpireLibraries [any] Allow Public
+Views -> UmpireDll [any] Allow Public
 Kernel -> App [any] Deny
 Kernel -> App/MessagesComponent [any] Deny
 Kernel -> App/MessagesComponent/MessagesParts.Contracts [any] Deny
@@ -3296,7 +3296,7 @@ Kernel -> Kernel/Commands [any] Allow Public
 Kernel -> Kernel/Events [any] Allow Public
 Kernel -> Kernel/Requests [any] Allow Public
 Kernel -> Kernel/Views [any] Allow Public
-Kernel -> UmpireLibraries [any] Deny
+Kernel -> UmpireDll [any] Deny
 Kernel/Domain -> App [any] Deny
 Kernel/Domain -> App/MessagesComponent [any] Deny
 Kernel/Domain -> App/MessagesComponent/MessagesParts.Contracts [any] Deny
@@ -3355,7 +3355,7 @@ Kernel/Domain -> Kernel/Commands [any] Deny
 Kernel/Domain -> Kernel/Events [any] Deny
 Kernel/Domain -> Kernel/Requests [any] Deny
 Kernel/Domain -> Kernel/Views [any] Deny
-Kernel/Domain -> UmpireLibraries [any] Deny
+Kernel/Domain -> UmpireDll [any] Deny
 Kernel/Infrastructure -> App [any] Deny
 Kernel/Infrastructure -> App/MessagesComponent [any] Deny
 Kernel/Infrastructure -> App/MessagesComponent/MessagesParts.Contracts [any] Allow Public
@@ -3414,7 +3414,7 @@ Kernel/Infrastructure -> Kernel/Commands [any] Deny
 Kernel/Infrastructure -> Kernel/Events [any] Deny
 Kernel/Infrastructure -> Kernel/Requests [any] Deny
 Kernel/Infrastructure -> Kernel/Views [any] Deny
-Kernel/Infrastructure -> UmpireLibraries [any] Deny
+Kernel/Infrastructure -> UmpireDll [any] Deny
 Kernel/Presenters -> App [any] Deny
 Kernel/Presenters -> App/MessagesComponent [any] Deny
 Kernel/Presenters -> App/MessagesComponent/MessagesParts.Contracts [any] Allow Public
@@ -3473,7 +3473,7 @@ Kernel/Presenters -> Kernel/Commands [any] Allow Public
 Kernel/Presenters -> Kernel/Events [any] Allow Public
 Kernel/Presenters -> Kernel/Requests [any] Deny
 Kernel/Presenters -> Kernel/Views [any] Deny
-Kernel/Presenters -> UmpireLibraries [any] Deny
+Kernel/Presenters -> UmpireDll [any] Deny
 Kernel/Commands -> App [any] Deny
 Kernel/Commands -> App/MessagesComponent [any] Deny
 Kernel/Commands -> App/MessagesComponent/MessagesParts.Contracts [any] Allow Public
@@ -3532,7 +3532,7 @@ Kernel/Commands -> Kernel/Presenters [any] Deny
 Kernel/Commands -> Kernel/Events [any] Deny
 Kernel/Commands -> Kernel/Requests [any] Deny
 Kernel/Commands -> Kernel/Views [any] Deny
-Kernel/Commands -> UmpireLibraries [any] Deny
+Kernel/Commands -> UmpireDll [any] Deny
 Kernel/Events -> App [any] Deny
 Kernel/Events -> App/MessagesComponent [any] Deny
 Kernel/Events -> App/MessagesComponent/MessagesParts.Contracts [any] Allow Public
@@ -3591,7 +3591,7 @@ Kernel/Events -> Kernel/Presenters [any] Deny
 Kernel/Events -> Kernel/Commands [any] Deny
 Kernel/Events -> Kernel/Requests [any] Deny
 Kernel/Events -> Kernel/Views [any] Deny
-Kernel/Events -> UmpireLibraries [any] Deny
+Kernel/Events -> UmpireDll [any] Deny
 Kernel/Requests -> App [any] Deny
 Kernel/Requests -> App/MessagesComponent [any] Deny
 Kernel/Requests -> App/MessagesComponent/MessagesParts.Contracts [any] Allow Public
@@ -3650,7 +3650,7 @@ Kernel/Requests -> Kernel/Presenters [any] Deny
 Kernel/Requests -> Kernel/Commands [any] Deny
 Kernel/Requests -> Kernel/Events [any] Deny
 Kernel/Requests -> Kernel/Views [any] Deny
-Kernel/Requests -> UmpireLibraries [any] Deny
+Kernel/Requests -> UmpireDll [any] Deny
 Kernel/Views -> App [any] Deny
 Kernel/Views -> App/MessagesComponent [any] Deny
 Kernel/Views -> App/MessagesComponent/MessagesParts.Contracts [any] Deny
@@ -3709,4 +3709,4 @@ Kernel/Views -> Kernel/Presenters [any] Allow Public
 Kernel/Views -> Kernel/Commands [any] Allow Public
 Kernel/Views -> Kernel/Events [any] Allow Public
 Kernel/Views -> Kernel/Requests [any] Deny
-Kernel/Views -> UmpireLibraries [any] Allow Public
+Kernel/Views -> UmpireDll [any] Allow Public

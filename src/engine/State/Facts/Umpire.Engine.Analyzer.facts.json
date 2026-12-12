@@ -9,7 +9,8 @@
     "Umpire.Architecture",
     "Umpire.Check",
     "Umpire.Engine",
-    "Umpire.Messages.Contracts"
+    "Umpire.Messages.Contracts",
+    "Umpire.Tags"
   ],
   "types": [
     {
@@ -964,9 +965,9 @@
         "expose:internal:'IsExposed(ISymbol)' Microsoft.CodeAnalysis.ISymbol@Microsoft.CodeAnalysis System.Boolean@netstandard",
         "expose:internal:'IsIn(ISymbol,PlacedType)' Microsoft.CodeAnalysis.ISymbol@Microsoft.CodeAnalysis System.Boolean@netstandard UmpireEngine.PlacedType",
         "expose:internal:'implements' Microsoft.CodeAnalysis.ISymbol@Microsoft.CodeAnalysis System.Lazy`1@netstandard System.Linq.ILookup`2@netstandard Umpire.CheckModel.TypeName@Umpire.Engine",
-        "expose:internal:'AddIf(TagSet`1<TypeTag>,Boolean,TypeTag)' System.Boolean@netstandard System.Void@netstandard Umpire.Architecture.TagSet`1@Umpire.Architecture Umpire.Architecture.TypeTag@Umpire.Architecture",
+        "expose:internal:'AddIf(TagSet`1<TypeTag>,Boolean,TypeTag)' System.Boolean@netstandard System.Void@netstandard Umpire.Architecture.TagSet`1@Umpire.Tags Umpire.Architecture.TypeTag@Umpire.Architecture",
         "expose:internal:'IsPartial' System.Boolean@netstandard",
-        "expose:internal:'Tags(Boolean)' System.Boolean@netstandard Umpire.Architecture.IReadOnlyTagSet`1@Umpire.Architecture Umpire.Architecture.TypeTag@Umpire.Architecture",
+        "expose:internal:'Tags(Boolean)' System.Boolean@netstandard Umpire.Architecture.IReadOnlyTagSet`1@Umpire.Tags Umpire.Architecture.TypeTag@Umpire.Architecture",
         "expose:internal:'Implemented()' System.Collections.Generic.IEnumerable`1@netstandard UmpireEngine.RowReader+Implementation",
         "expose:internal:'bases' System.Lazy`1@netstandard UmpireEngine.RowReader+TypeBases",
         "expose:public:'Write(FactsRows,PlacedType,RowParts)' System.Void@netstandard Umpire.CheckModel.FactsRows@Umpire.Engine UmpireEngine.PlacedType UmpireEngine.RowParts",
