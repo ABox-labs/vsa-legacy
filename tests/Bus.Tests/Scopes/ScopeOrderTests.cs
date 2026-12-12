@@ -42,7 +42,7 @@ namespace Bus.Tests.Scopes {
 
         static ServiceProvider Services(Module module) =>
             new ServiceCollection()
-                .AddSingleton(new AppTypes(new FixedModules(module)))
+                .AddTypeScan(new AppTypes(new FixedModules(module)).Scope)
                 .AddSingleton<Lines>()
                 .BuildServiceProvider();
     }

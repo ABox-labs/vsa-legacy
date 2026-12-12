@@ -2,6 +2,7 @@ namespace Umpire.Messages.Handlers;
 
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.DependencyInjection.Extensions;
+using Umpire.Kernels;
 using Umpire.Messages.Contracts;
 
 public static class PipelineServiceCollectionExtensions {
@@ -70,6 +71,11 @@ public static class PipelineServiceCollectionExtensions {
         services.TryAddScoped<ScopeContext>();
         services.TryAddScoped<Bus>();
         services.TryAddScoped<IBus>(provider => provider.GetRequiredService<Bus>());
+        if (TypesOf.In(services) is not null) {
+            services.AddTypesOf(typeof(Validator<>));
+            services.AddTypesOf(typeof(BeforeHook<>));
+            services.AddTypesOf(typeof(AfterHook<>));
+        }
         return services;
     }
 }

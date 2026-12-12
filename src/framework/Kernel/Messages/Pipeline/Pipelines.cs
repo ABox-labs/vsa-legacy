@@ -29,10 +29,10 @@ public sealed class Pipelines {
         List<PipelineDefinition> all = [.. definitions.Select(WithBusDefaults)];
         pipelines = [.. all.Select(d => new Pipeline(d, root))];
         fallback = new Pipeline(WithBusDefaults(settings.Fallback()), root);
-        var types = root.GetService<AppTypes>();
+        var types = root.GetService<TypesOf>();
         List<Type> listed = [.. all.SelectMany(d => d.Handlers)];
         listed.Where(h => h.IsGenericTypeDefinition).ToList().ForEach(MessageTypes.CheckOpenHandler);
-        appTypes = new HandlerSource([.. (types is null ? [] : MessageScan.Handlers(types)).Concat(listed).Distinct()]);
+        appTypes = new HandlerSource([.. (types is null ? [] : MessageTypes.HandlersIn(types)).Concat(listed).Distinct()]);
         Router = new ScopeRouter(
             root.GetService<ILoggerFactory>()?.CreateLogger("Umpire.Messages.ScopeRouter") ?? NullLogger.Instance);
     }
@@ -76,8 +76,8 @@ public sealed class Pipelines {
     }
 
     internal void CheckStart(MessageChecks checks, Action<MessageCheckLevel, string> report) {
-        var types = root.GetRequiredService<AppTypes>();
-        var known = MessageScan.Messages(types).ToList();
+        var types = root.GetRequiredService<TypesOf>();
+        var known = MessageTypes.MessagesIn(types).ToList();
         ThrowIfAny(ShapeErrors(types, known));
         ThrowIfAny(PlanErrors(known, checks, report));
     }
@@ -88,9 +88,9 @@ public sealed class Pipelines {
         }
     }
 
-    List<string> ShapeErrors(AppTypes types, List<Type> known) {
+    List<string> ShapeErrors(TypesOf types, List<Type> known) {
         var errors = new List<string>();
-        foreach (var handler in appTypes.Closed.Where(h => MessageScan.InModule(types, h))) {
+        foreach (var handler in appTypes.Closed.Where(types.Scope.InNamespaces)) {
             foreach (var message in MessageTypes.OfHandler(handler)) {
                 try {
                     var owner = OwnersOf(new RouteHandler(message, handler))[0];

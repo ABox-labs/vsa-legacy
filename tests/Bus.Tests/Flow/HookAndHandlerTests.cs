@@ -51,6 +51,21 @@ namespace Bus.Tests.Flow {
 
             Assert.That(bus.Lines, Is.EqualTo(new[] { "first", "first", "second" }));
         }
+
+        [Test]
+        public async Task A_bus_with_a_listed_handler_and_no_type_scan_runs_the_listed_handler() {
+            var lines = new Lines();
+            await using var provider = new ServiceCollection()
+                .AddSingleton(lines)
+                .AddPipeline(new PipelineBuilder<Twice>().Handlers(typeof(FirstTwice)))
+                .BuildServiceProvider();
+            await using var scope = provider.CreateAsyncScope();
+
+            var result = await scope.ServiceProvider.GetRequiredService<IBus>().Publish(new Twice());
+
+            Assert.That(result.IsSuccess, Is.True);
+            Assert.That(lines.All, Is.EqualTo(new[] { "first" }));
+        }
     }
 }
 

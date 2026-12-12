@@ -69,10 +69,10 @@ public sealed class PresenterCallTests {
     static ServiceProvider Services() {
         var services = new ServiceCollection();
         var types = new AppTypes(new FixedModules(new BeepModule()));
-        services.AddSingleton(types);
+        services.AddTypeScan(types.Scope);
         services.AddScoped<BeepPresenter>();
         services.AddEventHandlers();
-        services.AddPresenters(types);
+        services.AddPresenters();
         return services.BuildServiceProvider();
     }
 

@@ -1,39 +1,15 @@
 namespace Umpire.Kernels;
 
 using System.Reflection;
-using Microsoft.Extensions.DependencyInjection;
 using Umpire.Markers;
 
 public static class MarkedTypes {
     public static readonly string AutoCloseName = typeof(AutoCloseAttribute).FullName!;
-    public static readonly string AutoRegisterName = typeof(AutoRegisterAttribute).FullName!;
 
     public static bool IsAutoClose(Type type) =>
         !type.ContainsGenericParameters
         && (type.IsValueType || type is { IsClass: true, IsAbstract: false })
         && Marker(type, AutoCloseName) is not null;
-
-    public static bool IsAutoRegistered(Type type) =>
-        type is { IsClass: true, IsAbstract: false } && Marker(type, AutoRegisterName) is not null;
-
-    public static ServiceLifetime LifetimeOf(Type type) =>
-        Marker(type, AutoRegisterName) is { ConstructorArguments: { Count: 1 } arguments }
-            && arguments[0].Value is int lifetime
-            ? (ServiceLifetime)lifetime
-            : ServiceLifetime.Scoped;
-
-    public static IEnumerable<Type> ServicesOf(Type type) {
-        for (var b = type.BaseType; b is not null; b = b.BaseType) {
-            if (Marker(b, AutoRegisterName) is not null) {
-                yield return b;
-            }
-        }
-        foreach (var i in type.GetInterfaces()) {
-            if (Marker(i, AutoRegisterName) is not null) {
-                yield return i;
-            }
-        }
-    }
 
     public static IEnumerable<Type> AutoCloseTypesOf(Assembly assembly) =>
         assembly.GetCustomAttributesData()

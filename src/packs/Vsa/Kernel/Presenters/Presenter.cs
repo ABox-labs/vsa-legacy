@@ -1,9 +1,7 @@
 namespace Umpire.Vsa.Presenters;
 
-using Umpire.Markers;
 using Umpire.Messages.Contracts;
 
-[AutoRegister]
 public abstract class Presenter(IBus bus) : IDisposable {
     public event Action? Changed;
 

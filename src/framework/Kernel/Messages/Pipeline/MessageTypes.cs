@@ -7,6 +7,17 @@ using Umpire.Utility;
 static class MessageTypes {
     internal static bool IsHandler(Type type) => HandlerContracts(type).Length > 0;
 
+    internal static IEnumerable<Type> HandlersIn(TypesOf types) =>
+        types.Of(typeof(IHandler))
+            .Select(found => found.Implementation)
+            .Where(IsHandler)
+            .OrderBy(type => type.IsGenericTypeDefinition ? 2 : type.IsConstructedGenericType ? 1 : 0);
+
+    internal static IEnumerable<Type> MessagesIn(TypesOf types) =>
+        types.Of(typeof(IMessage))
+            .Select(found => found.Implementation)
+            .Where(type => type is { IsClass: true, IsGenericType: false } && types.Scope.InNamespaces(type));
+
     internal static IReadOnlyList<Type> OfHandler(Type handler) {
         var contracts = HandlerContracts(handler);
         if (contracts.Length == 0) {
@@ -66,16 +77,26 @@ static class MessageTypes {
 
     internal static bool Applies(Type part, Type message) => part.IsAssignableFrom(message);
 
-    internal static bool IsNarrower(Type message, Type than) => message != than && Reaches(message, than);
+    static bool IsNarrower(Type message, Type than) => message != than && Reaches(message, than);
 
     internal static List<T> Narrowest<T>(IReadOnlyList<T> items, Func<T, Type> messageOf) =>
         [.. items.Where(item => !items.Any(other => IsNarrower(messageOf(other), messageOf(item))))];
 
+    internal static int Nearness(Type message, IEnumerable<Type> others) => others.Count(other => IsNarrower(message, other));
+
     internal static List<T> NearestFirst<T>(IEnumerable<T> items, Func<T, Type> messageOf) {
         var list = items.ToList();
-        return [.. list
-            .OrderByDescending(item => list.Count(other => IsNarrower(messageOf(item), messageOf(other))))];
+        return [.. list.OrderByDescending(item => Nearness(messageOf(item), list.Select(messageOf)))];
     }
+
+    internal static List<T> NearestOwners<T>(IReadOnlyList<T> owners, Func<T, Type> messageOf) {
+        var nearest = Narrowest(owners, messageOf);
+        List<T> classes = [.. nearest.Where(owner => !messageOf(owner).IsInterface)];
+        return nearest.Count > 1 && classes.Count > 0 ? classes : nearest;
+    }
+
+    internal static List<RouteHandler> NearestResponders(IReadOnlyList<RouteHandler> responders) =>
+        [.. Narrowest(responders, r => r.Message).GroupBy(r => r.Handler).Select(g => g.First())];
 
     internal static IEnumerable<T> NearestPerDefinition<T>(
         IEnumerable<T> nearestFirst, Func<T, Type> typeOf, Func<T, Type> messageOf) =>
@@ -85,11 +106,8 @@ static class MessageTypes {
             .GroupBy(typeOf)
             .Select(group => group.First());
 
-    internal static IEnumerable<Type> Closed(Type open, Type pattern, Type message) =>
-        OpenGenerics.ForMessage(open, pattern, message);
-
     internal static IEnumerable<string> CloseFailures(Type open, Type pattern, Type message) =>
-        OpenGenerics.MessageShapesOf(pattern, message)
+        OpenGenerics.ArgumentShapesOf(pattern, message)
             .Select(shape => OpenGenerics.Arguments(open, pattern, shape) is { } arguments
                 && OpenGenerics.Unmet(open, arguments) is { } unmet
                     ? $"{OpenGenerics.NameOf(open)} cannot close for {message.Name}: {unmet}."

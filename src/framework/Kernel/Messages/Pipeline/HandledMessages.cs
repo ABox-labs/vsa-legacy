@@ -3,8 +3,8 @@ namespace Umpire.Messages.Handlers;
 using System.Collections.Concurrent;
 using Umpire.Kernels;
 
-sealed class HandledMessages(AppTypes types) {
-    readonly Lazy<IReadOnlyList<Type>> handled = new(() => [.. MessageScan.Handlers(types)
+sealed class HandledMessages(TypesOf types) {
+    readonly Lazy<IReadOnlyList<Type>> handled = new(() => [.. MessageTypes.HandlersIn(types)
         .SelectMany(MessageTypes.OfHandler)
         .SelectMany(Open)
         .Distinct()]);

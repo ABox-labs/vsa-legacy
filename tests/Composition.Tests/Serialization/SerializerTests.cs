@@ -81,7 +81,7 @@ public sealed class SerializerTests {
     }
 
     static ISerializer Serializer() =>
-        new ServiceCollection().AddSingleton(appTypes).AddSerializer(appTypes).BuildServiceProvider()
+        new ServiceCollection().AddSingleton(appTypes).AddTypeScan(appTypes.Scope).AddSerializer(appTypes).BuildServiceProvider()
             .GetRequiredService<ISerializer>();
 
     public enum Size {

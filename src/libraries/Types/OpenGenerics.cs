@@ -14,22 +14,22 @@ public static class OpenGenerics {
     public static Type? Solve(Type openImplementation, Type pattern, Type actual) =>
         Arguments(openImplementation, pattern, actual) is { } arguments ? Close(openImplementation, arguments) : null;
 
-    public static IEnumerable<Type> ForMessage(Type openImplementation, Type pattern, Type message) =>
-        MessageShapesOf(pattern, message)
+    public static IEnumerable<Type> ForArgument(Type openImplementation, Type pattern, Type argument) =>
+        ArgumentShapesOf(pattern, argument)
             .Select(shape => Solve(openImplementation, pattern, shape))
             .OfType<Type>();
 
-    public static IReadOnlyList<Type> MessageShapesOf(Type pattern, Type message) {
+    public static IReadOnlyList<Type> ArgumentShapesOf(Type pattern, Type argument) {
         if (pattern.IsGenericParameter) {
-            return [message];
+            return [argument];
         }
         if (!pattern.IsGenericType) {
             return [];
         }
         var definition = pattern.GetGenericTypeDefinition();
-        return ClosedBase.OfSelfOrBase(message, definition) is { } closed
+        return ClosedBase.OfSelfOrBase(argument, definition) is { } closed
             ? [closed]
-            : [.. message.GetInterfaces().Where(i => i.IsGenericType && i.GetGenericTypeDefinition() == definition)];
+            : [.. argument.GetInterfaces().Where(i => i.IsGenericType && i.GetGenericTypeDefinition() == definition)];
     }
 
     public static Type[]? Arguments(Type openImplementation, Type pattern, Type actual) {

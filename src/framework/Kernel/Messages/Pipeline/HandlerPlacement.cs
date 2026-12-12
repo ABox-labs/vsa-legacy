@@ -6,8 +6,7 @@ static class HandlerPlacement {
     internal static Pipeline OwnerOf(Type handler, Type message, IReadOnlyList<Pipeline> pipelines, Pipeline fallback) {
         List<Pipeline> candidates = [.. pipelines
             .Where(p => MessageTypes.Reaches(message, p.Message) && p.Definition.Takes(handler))];
-        List<Pipeline> left = [.. candidates.Where(p => !candidates.Exists(o => MessageTypes.IsNarrower(o.Message, p.Message)))];
-        left = Prefer(left, p => !p.Message.IsInterface);
+        var left = MessageTypes.NearestOwners(candidates, p => p.Message);
         left = Prefer(left, p => p.Definition.Accepts(typeof(IHandler), handler) == Acceptance.Match);
         return left.Count switch {
             0 => fallback,

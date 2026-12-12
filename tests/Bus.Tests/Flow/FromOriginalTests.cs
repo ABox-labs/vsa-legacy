@@ -26,7 +26,7 @@ public sealed class FromOriginalTests {
     [Test]
     public async Task F2_an_AcrossScopes_pipeline_with_FromOriginal_gives_the_original_message_to_each_joined_scope() {
         using var services = new ServiceCollection()
-            .AddSingleton(new AppTypes(new FixedModules(new OriginalModule())))
+            .AddTypeScan(new AppTypes(new FixedModules(new OriginalModule())).Scope)
             .AddSingleton<Lines>()
             .AddSingleton(new ViewCount(2))
             .AddScoped<ScopeName>()

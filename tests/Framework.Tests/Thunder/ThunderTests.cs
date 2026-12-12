@@ -10,9 +10,9 @@ public sealed class ThunderTests {
     [Test]
     public async Task An_after_hook_of_an_event_runs_around_each_of_its_3_handlers_and_not_around_the_presenter() {
         var types = new AppTypes(new FixedModules(new ThunderModule()));
-        var services = new ServiceCollection().AddSingleton(types).AddSingleton<ThunderLog>();
+        var services = new ServiceCollection().AddTypeScan(types.Scope).AddSingleton<ThunderLog>();
         services.AddEventHandlers();
-        services.AddPresenters(types);
+        services.AddPresenters();
         using var provider = services.BuildServiceProvider();
         using var scope = provider.CreateScope();
 

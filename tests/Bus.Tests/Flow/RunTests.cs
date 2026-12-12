@@ -90,7 +90,7 @@ public sealed class RunTests {
 
     static ServiceProvider Services(bool validateScopes = false) =>
         new ServiceCollection()
-            .AddSingleton(new AppTypes(new FixedModules(new RunModule())))
+            .AddTypeScan(new AppTypes(new FixedModules(new RunModule())).Scope)
             .AddSingleton<Lines>()
             .AddSingleton<SeenContext>()
             .AddScoped<ScopedProbe>()

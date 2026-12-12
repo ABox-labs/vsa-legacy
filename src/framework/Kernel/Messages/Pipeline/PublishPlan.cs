@@ -41,7 +41,7 @@ sealed class PublishPlan {
         var runs = reached
             .OrderBy(p => p == fallback)
             .ThenByDescending(p => p.Definition.Priority)
-            .ThenByDescending(p => reached.Count(o => MessageTypes.IsNarrower(p.Message, o.Message)))
+            .ThenByDescending(p => MessageTypes.Nearness(p.Message, reached.Select(o => o.Message)))
             .ThenBy(p => IndexOf(created, p))
             .Select(p => new LocalRun(
                 p,

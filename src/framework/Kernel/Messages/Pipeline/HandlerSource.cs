@@ -1,6 +1,7 @@
 namespace Umpire.Messages.Handlers;
 
 using System.Collections.Concurrent;
+using Umpire.Kernels;
 
 sealed class HandlerSource {
     readonly Dictionary<Type, List<Type>> closed = [];
@@ -36,7 +37,7 @@ sealed class HandlerSource {
         .Distinct()];
 
     internal static string? TieOf(IReadOnlyList<RouteHandler> responders, Type message) {
-        var nearest = NearestOf(responders);
+        var nearest = MessageTypes.NearestResponders(responders);
         return nearest.Count > 1
             ? $"{message.FullName} has two nearest responders: "
                 + $"{nearest[0].Handler.FullName} for {nearest[0].Message.Name} "
@@ -46,11 +47,7 @@ sealed class HandlerSource {
     }
 
     internal static IReadOnlyList<RouteHandler> Nearest(IReadOnlyList<RouteHandler> found, Type message) =>
-        TieOf(found, message) is { } tie ? throw new InvalidOperationException(tie) : NearestOf(found);
-
-    static List<RouteHandler> NearestOf(IReadOnlyList<RouteHandler> found) => [.. MessageTypes.Narrowest(found, r => r.Message)
-        .GroupBy(r => r.Handler)
-        .Select(g => g.First())];
+        TieOf(found, message) is { } tie ? throw new InvalidOperationException(tie) : MessageTypes.NearestResponders(found);
 
     IReadOnlyList<RouteHandler> Match(Type message) {
         var found = closed
@@ -58,7 +55,7 @@ sealed class HandlerSource {
             .SelectMany(entry => entry.Value.Select(h => new RouteHandler(entry.Key, h)))
             .Concat(open
                 .SelectMany(o => MessageTypes.OfHandler(o)
-                    .SelectMany(pattern => MessageTypes.Closed(o, pattern, message)))
+                    .SelectMany(pattern => OpenGenerics.ForArgument(o, pattern, message)))
                 .Distinct()
                 .SelectMany(c => MessageTypes.OfHandler(c)
                     .Where(h => MessageTypes.Applies(h, message))

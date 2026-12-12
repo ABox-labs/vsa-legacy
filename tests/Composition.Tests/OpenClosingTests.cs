@@ -76,36 +76,26 @@ public sealed class OpenClosingTests {
     }
 
     [Test]
-    public void The_module_types_hold_one_closed_type_for_each_key_and_no_generic_definition() {
-        var types = new AppTypes(new FixedModules(new MetersModule()));
+    public void The_registration_holds_one_closed_type_for_each_key_and_no_generic_definition() {
+        var services = Composed(new MetersModule());
 
-        var handlers = types.Implementations(typeof(RequestHandler<,>));
-        var validators = types.Implementations(typeof(Validator<>));
+        var handlers = ServicesOf(services, typeof(RequestHandler<,>));
+        var validators = ServicesOf(services, typeof(Validator<>));
 
-        Assert.That(handlers.Select(h => h.Service), Is.EquivalentTo(new[] {
+        Assert.That(handlers.Select(h => h.ServiceType), Is.EquivalentTo(new[] {
             typeof(RequestHandler<ChangeMeterRequest<Heat>, string>),
             typeof(RequestHandler<ChangeMeterRequest<Charge>, string>),
             typeof(RequestHandler<ChangeMeterRequest<Pressure>, string>),
             typeof(RequestHandler<ChangeMeterRequest<int>, string>),
         }));
-        Assert.That(validators.Select(v => v.Service), Is.EquivalentTo(new[] {
+        Assert.That(validators.Select(v => v.ServiceType), Is.EquivalentTo(new[] {
             typeof(Validator<ChangeMeterRequest<Heat>>),
             typeof(Validator<ChangeMeterRequest<Charge>>),
             typeof(Validator<ChangeMeterRequest<Pressure>>),
             typeof(Validator<ChangeMeterRequest<int>>),
         }));
-        Assert.That(handlers.Concat(validators).Select(h => h.Implementation),
-            Has.None.Matches<Type>(t => t.ContainsGenericParameters));
-    }
-
-    [Test]
-    public void The_services_give_the_module_types_with_the_closed_types() {
-        using var host = MetersApp().Build();
-
-        var types = host.Services.GetRequiredService<AppTypes>();
-
-        Assert.That(types.Implementations(typeof(RequestHandler<,>)).Select(h => h.Service),
-            Does.Contain(typeof(RequestHandler<ChangeMeterRequest<Pressure>, string>)));
+        Assert.That(services.Select(d => d.ImplementationType).OfType<Type>(),
+            Has.None.Matches<Type>(t => t.ContainsGenericParameters && t.Assembly == typeof(MetersModule).Assembly));
     }
 
     [TestCase(typeof(MarkedStruct), true)]
@@ -141,7 +131,7 @@ public sealed class OpenClosingTests {
     }
 
     [Test]
-    public void An_open_class_with_the_marker_interface_is_closed_and_registered_as_its_marked_interface() {
+    public void An_open_implementation_of_a_registered_interface_is_closed_and_registered_as_that_interface() {
         using var host = MetersApp().Build();
         using var scope = host.Services.CreateScope();
 
@@ -151,20 +141,7 @@ public sealed class OpenClosingTests {
     }
 
     [Test]
-    public void The_lifetime_of_the_attribute_is_the_lifetime_of_the_registration() {
-        using var host = MetersApp().Build();
-        var cache = Registered("MeterCache`1").MakeGenericType(typeof(Heat));
-        using var first = host.Services.CreateScope();
-        using var second = host.Services.CreateScope();
-
-        var a = first.ServiceProvider.GetRequiredService(cache);
-        var b = second.ServiceProvider.GetRequiredService(cache);
-
-        Assert.That(a, Is.SameAs(b));
-    }
-
-    [Test]
-    public void One_instance_in_a_scope_serves_the_type_and_its_marked_interface() {
+    public void One_instance_in_a_scope_serves_the_type_and_its_registered_interface() {
         using var host = MetersApp().Build();
         using var scope = host.Services.CreateScope();
         var rule = Registered("MeterRule`1").MakeGenericType(typeof(Heat));
@@ -176,10 +153,10 @@ public sealed class OpenClosingTests {
     }
 
     [Test]
-    public void An_open_class_with_no_marker_is_not_closed_and_not_registered() {
-        var types = new AppTypes(new FixedModules(new MetersModule()));
+    public void An_open_class_of_no_registered_base_is_not_closed_and_not_registered() {
+        var services = Composed(new MetersModule());
 
-        Assert.That(types.Registered().Select(t => t.Name), Has.None.EqualTo("MeterHelper`1"));
+        Assert.That(services.Select(d => d.ServiceType.Name), Has.None.EqualTo("MeterHelper`1"));
     }
 
     [Test]
@@ -237,7 +214,7 @@ public sealed class OpenClosingTests {
     }
 
     [Test]
-    public void The_constructor_walk_closes_an_open_auto_register_class_with_two_type_parameters() {
+    public void The_constructor_walk_closes_an_open_registered_class_with_two_type_parameters() {
         using var host = TillApp().Build();
         using var scope = host.Services.CreateScope();
 
@@ -286,12 +263,13 @@ public sealed class OpenClosingTests {
     }
 
     [Test]
-    public void An_open_auto_register_class_with_no_type_argument_stops_the_start() {
+    public void An_open_registered_class_with_no_type_argument_stops_the_start() {
         var start = () => new TestApp(new UnclosedModule()).Build();
 
         Assert.That(start, Throws.InvalidOperationException.With.Message.EqualTo(
             "Unclosed.Domain.Rack<T> has no type argument. "
-            + "Mark a type that meets the constraints of T with [AutoClose], or remove [AutoRegister]."));
+            + "Mark a type that meets the constraints of T with [AutoClose], "
+            + "or remove the AddTypesOf call of its base."));
     }
 
     [Test]
@@ -349,7 +327,8 @@ public sealed class OpenClosingTests {
 
         Assert.That(start, Throws.InvalidOperationException.With.Message.EqualTo(
             "Unbound.Slices.Mark.MarkHandler<T, TLabel> has no type argument. "
-            + "Mark a type that meets the constraints of T, TLabel with [AutoClose], or remove [AutoRegister]."));
+            + "Mark a type that meets the constraints of T, TLabel with [AutoClose], "
+            + "or remove the AddTypesOf call of its base."));
     }
 
     [Test]
@@ -399,9 +378,10 @@ public sealed class OpenClosingTests {
             .Select(t => $"{t.Name}[{string.Join(",", t.GetGenericArguments().Select(a => a.Name))}]")
             .Distinct()];
 
-    static Type Registered(string name) =>
-        new AppTypes(new FixedModules(new MetersModule())).Registered()
-            .First(t => t.Name == name).GetGenericTypeDefinition();
+    static Type Registered(string name) => typeof(MetersModule).Assembly.GetTypes().Single(t => t.Name == name);
+
+    static IEnumerable<ServiceDescriptor> ServicesOf(IServiceCollection services, Type definition) =>
+        services.Where(d => d.ServiceType.IsConstructedGenericType && d.ServiceType.GetGenericTypeDefinition() == definition);
 
     static TestApp MetersApp() => new(new MetersModule());
 
@@ -409,11 +389,18 @@ public sealed class OpenClosingTests {
 
     static ServiceCollection Composed(Module module) => Composed(module, _ => { });
 
-    static ServiceCollection Composed(Module module, Action<IServiceCollection> before) {
+    static ServiceCollection Composed(Module module, Action<IServiceCollection> configure) {
         var services = new ServiceCollection();
-        before(services);
-        new Composer(new Kernel(), new AppTypes(new FixedModules(module)), HostArguments.Empty, []).Compose(services);
+        new Composer(new HandlerKernel(configure), new AppTypes(new FixedModules(module)), HostArguments.Empty, [])
+            .Compose(services);
         return services;
+    }
+
+    sealed class HandlerKernel(Action<IServiceCollection> configure) : Kernel {
+        protected override void Configure(IServiceCollection services, AppTypes types) {
+            services.AddTypesOf(typeof(RequestHandler<,>));
+            configure(services);
+        }
     }
 
     [AutoClose]
