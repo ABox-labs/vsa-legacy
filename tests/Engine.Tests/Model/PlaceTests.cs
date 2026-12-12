@@ -6,7 +6,7 @@ public sealed class PlaceTests {
     const string UmpireAssembly = "Umpire.Sample";
 
     static SampleDefinition WithUmpireLibraries => Samples.Layers with {
-        Parts = [.. Samples.Layers.Parts, Samples.Part(Samples.Concept("UmpireLibraries"), "UmpireLibraries") with { External = "Umpire" }],
+        Parts = [.. Samples.Layers.Parts, Samples.Part(Samples.Concept("UmpireDll"), "UmpireDll") with { External = "Umpire" }],
     };
 
     [Test]
