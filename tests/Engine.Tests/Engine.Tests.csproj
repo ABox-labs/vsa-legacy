@@ -9,7 +9,7 @@
     <ProjectReference Include="$(RepoRoot)tests/Shared/Tests.Shared.csproj" />
     <ProjectReference Include="$(RepoRoot)tests/Apps/Tests.Apps.csproj" />
     <ProjectReference Include="$(RepoRoot)src/engine/Engine.csproj" />
-    <ProjectReference Include="$(RepoRoot)src/packs/Vsa/Tests/Unit/Umpire.Vsa.Testing.Unit.csproj" Aliases="testing" />
+    <ProjectReference Include="$(RepoRoot)src/packs/Vsa/Tests/Unit/Umpire.Testing.csproj" Aliases="testing" />
     <ProjectReference Include="$(RepoRoot)src/engine/Entries/Console/Engine.Console.csproj" />
     <ProjectReference Include="$(RepoRoot)tests/Fixtures/Notes/Notes.csproj" />
     <ProjectReference Include="$(RepoRoot)tests/Fixtures/TwoApps/TwoApps.csproj" />
@@ -22,9 +22,6 @@
     <ProjectReference Include="$(RepoRoot)tests/Fixtures/Blocks/App/Packs/*/Definition/*.csproj" />
     <ProjectReference Include="$(RepoRoot)tests/Fixtures/PackVariant/App/Packs/Ecs/Definition/Ecs.Definition.csproj" />
     <ProjectReference Include="$(RepoRoot)tests/Fixtures/Spike/Charlie/Spike.Charlie.csproj" />
-    <ProjectReference Include="$(RepoRoot)src/packages/Umpire/Umpire.csproj" ReferenceOutputAssembly="false" />
-    <ProjectReference Include="$(RepoRoot)src/packages/Vsa/Umpire.Vsa.Kernel.csproj" ReferenceOutputAssembly="false" />
-    <ProjectReference Include="$(RepoRoot)src/packages/Definition/Umpire.Definition.csproj" ReferenceOutputAssembly="false" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="$(RepoRoot)src/engine/Entries/Analyzer/Engine.Analyzer.csproj" />

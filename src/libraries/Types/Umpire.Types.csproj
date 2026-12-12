@@ -9,7 +9,7 @@
     <PackageReference Include="Microsoft.Extensions.DependencyInjection.Abstractions" />
   </ItemGroup>
   <ItemGroup>
-    <InternalsVisibleTo Include="Umpire.Kernels" />
+    <InternalsVisibleTo Include="Umpire" />
     <InternalsVisibleTo Include="Composition.Tests" />
     <InternalsVisibleTo Include="Bus.Tests" />
   </ItemGroup>

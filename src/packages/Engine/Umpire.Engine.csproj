@@ -11,31 +11,34 @@
     <IncludeBuildOutput>false</IncludeBuildOutput>
     <SuppressDependenciesWhenPacking>true</SuppressDependenciesWhenPacking>
     <NoWarn>$(NoWarn);NU5128;NU5100</NoWarn>
+    <UmpireRoot>$([MSBuild]::NormalizeDirectory('$(MSBuildThisFileDirectory)', '..', '..', '..'))</UmpireRoot>
+    <UmpireNoAnalyzer>true</UmpireNoAnalyzer>
   </PropertyGroup>
   <ItemGroup>
     <None Remove="build/**" />
     <None Include="build/*" Pack="true" PackagePath="build" />
   </ItemGroup>
-  <!-- The entries build with the global properties of the pack (configuration, version), on the bundles (_UmpireUseBundle),
-       in their own output folder, and with no self-check: the source build of the engine checks it. The engine loads the
-       definition of an app, so its Definition type must come from the same Umpire.Definition.dll as the app. -->
+  <!-- The entries build with the global properties of the pack (configuration, version), in their own output folder, and
+       with no self-check: the source build of the engine checks it. The pack of the other projects builds the same projects
+       at the same time, so a shared folder gets two builds that write the same files. The engine loads the definition of an
+       app, so its Definition type comes from Umpire.Definition.dll, as in the app. -->
   <PropertyGroup>
     <_UmpireEngineProject>$(UmpireRoot)src/engine/Entries/Console/Engine.Console.csproj</_UmpireEngineProject>
     <_UmpireAnalyzerProject>$(UmpireRoot)src/engine/Entries/Analyzer/Engine.Analyzer.csproj</_UmpireAnalyzerProject>
-    <_UmpireEngineProperties>_UmpireUseBundle=true;UmpireCheck=false;ArtifactsPath=$(ArtifactsPath)/engine-bundle</_UmpireEngineProperties>
+    <_UmpireEngineProperties>UmpireCheck=false;ArtifactsPath=$(ArtifactsPath)/engine-package</_UmpireEngineProperties>
   </PropertyGroup>
-  <Target Name="_UmpireEngineInPackage" BeforeTargets="_GetPackageFiles" DependsOnTargets="UmpireBundleFacts">
+  <Target Name="_UmpireEngineInPackage" BeforeTargets="_GetPackageFiles">
     <!-- The output folder of the entries is new, so they need their own restore. A restore needs its own evaluation. -->
     <MSBuild Projects="$(_UmpireEngineProject)" Targets="Restore"
-             Properties="$(_UmpireEngineProperties);MSBuildRestoreSessionId=umpire-engine" />
+             RemoveProperties="_IsPacking;UmpireAnalyzerBuild" Properties="$(_UmpireEngineProperties);MSBuildRestoreSessionId=umpire-engine;MSBuildIsRestoring=true" />
     <MSBuild Projects="$(_UmpireAnalyzerProject)" Targets="Restore"
-             Properties="$(_UmpireEngineProperties);MSBuildRestoreSessionId=umpire-engine-analyzer" />
+             RemoveProperties="_IsPacking;UmpireAnalyzerBuild" Properties="$(_UmpireEngineProperties);MSBuildRestoreSessionId=umpire-engine-analyzer;MSBuildIsRestoring=true" />
     <MSBuild Projects="$(_UmpireEngineProject)" Targets="Build;GetTargetPath"
-             Properties="$(_UmpireEngineProperties)">
+             RemoveProperties="_IsPacking;UmpireAnalyzerBuild" Properties="$(_UmpireEngineProperties)">
       <Output TaskParameter="TargetOutputs" ItemName="_UmpireEngineTarget" />
     </MSBuild>
     <MSBuild Projects="$(_UmpireAnalyzerProject)" Targets="Build;GetTargetPath"
-             Properties="$(_UmpireEngineProperties)">
+             RemoveProperties="_IsPacking;UmpireAnalyzerBuild" Properties="$(_UmpireEngineProperties)">
       <Output TaskParameter="TargetOutputs" ItemName="_UmpireAnalyzerTarget" />
     </MSBuild>
     <PropertyGroup>
@@ -43,12 +46,9 @@
       <_UmpireAnalyzerDir>@(_UmpireAnalyzerTarget->'%(RootDir)%(Directory)'->Distinct())</_UmpireAnalyzerDir>
     </PropertyGroup>
     <ItemGroup>
+      <!-- The facts of each Umpire DLL are next to the DLL (the root Directory.Build.targets), so the folder holds them. -->
       <_UmpireEngineFile Include="$(_UmpireEngineDir)**" Exclude="$(_UmpireEngineDir)**/*.pdb;$(_UmpireEngineDir).umpireconfig" />
       <None Include="@(_UmpireEngineFile)" Pack="true" PackagePath="tools/net8.0/%(RecursiveDir)" Visible="false" />
-      <!-- The facts of each bundle DLL of the engine, from the bundle merge (src/packages/Directory.Build.targets). -->
-      <_UmpireEngineFacts Include="@(_UmpireEngineFile->'$(_UmpireBundleFactsDir)%(Filename)$(_UmpireFactsExtension)')" Condition="'%(Extension)' == '.dll'" />
-      <_UmpireEngineFacts Remove="@(_UmpireEngineFacts)" Condition="!Exists('%(FullPath)')" />
-      <None Include="@(_UmpireEngineFacts)" Pack="true" PackagePath="tools/net8.0" Visible="false" />
       <_UmpireAnalyzerFile Include="$(_UmpireAnalyzerDir)*.dll;$(_UmpireAnalyzerDir)Umpire.Engine.Analyzer.deps.json"
                            Exclude="$(_UmpireAnalyzerDir)Microsoft.CodeAnalysis*.dll;$(_UmpireAnalyzerDir)System.*.dll" />
       <_UmpireAnalyzerFile Include="$(_UmpireAnalyzerDir)System.Reflection.MetadataLoadContext.dll" />

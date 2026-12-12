@@ -10,8 +10,9 @@
   <ItemGroup>
     <PackageReference Include="Umpire" Version="$(UmpireVersion)" />
     <PackageReference Include="Umpire.Definition" Version="$(UmpireVersion)" />
+    <PackageReference Include="Umpire.Check" Version="$(UmpireVersion)" />
     <ProjectReference Include="$(UmpireFrameworkSourceDir)src/tooling/Files/Umpire.Files.csproj" />
-    <ProjectReference Include="$(UmpireFrameworkSourceDir)src/libraries/Config/Umpire.Config.csproj" Condition="'$(_UmpireUseBundle)' != 'true'" />
+    <ProjectReference Include="$(UmpireFrameworkSourceDir)src/libraries/Config/Umpire.Config.csproj" />
   </ItemGroup>
   <!-- The engine core targets netstandard2.0, so the JSON reader comes from its package. -->
   <ItemGroup Condition="'$(TargetFramework)' == 'netstandard2.0'">

@@ -213,7 +213,7 @@ public sealed class BlocksTests {
     }
 
     [TestCase("Lib.Missing, Umpire.Vsa", "Umpire.Vsa has no type Lib.Missing")]
-    [TestCase("Umpire.Kernels.Kernel, Umpire.Kernels", "does not inherit Umpire.Architecture.Definition")]
+    [TestCase("Umpire.Kernels.Kernel, Umpire", "does not inherit Umpire.Architecture.Definition")]
     [TestCase("Some.Definition, Some.Missing", "the build output has no assembly Some.Missing")]
     public void A_bad_architecture_name_gives_its_reason(string name, string reason) {
         using var reader = RepoSources.Reader(AppContext.BaseDirectory);

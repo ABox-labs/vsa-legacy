@@ -1,14 +1,25 @@
 <Project>
-  <!-- The bundle map (src/packages/Umpire.Bundles.props): each project of the repository reads it. The framework projects share
-       the no-SHA rule of a Debug build and the global properties of an own build with the apps (Umpire.Shared.props). -->
-  <Import Project="$(MSBuildThisFileDirectory)src/packages/Umpire.Bundles.props" />
+  <!-- The framework projects share the no-SHA rule of a Debug build and the global properties of an own build with the apps
+       (Umpire.Shared.props). -->
   <Import Project="$(MSBuildThisFileDirectory)src/packages/Umpire/build/Umpire.Shared.props" />
 
-  <!-- The runtime projects and the definition projects (src/framework/, src/packs/, src/architecture/, src/check/) ship in the bundle
-       packages of src/packages/ (Umpire.Bundles.props), so they are not packages. -->
+  <!-- Each project of src/framework/, src/packs/, src/architecture/, src/check/ and src/libraries/ is one package, with the name
+       of the project. A pack embeds the PDB of the DLL, with the source paths of src/ under /_/, so a consumer gets the line
+       numbers in a stack trace and can step into the Umpire code. The rule engine reads no PDB. -->
   <PropertyGroup>
     <_UmpireProjectFolder>$([MSBuild]::MakeRelative('$(MSBuildThisFileDirectory)', '$(MSBuildProjectDirectory)').Replace('\', '/'))/</_UmpireProjectFolder>
-    <IsPackable Condition="$(_UmpireProjectFolder.StartsWith('src/framework/')) or $(_UmpireProjectFolder.StartsWith('src/packs/')) or $(_UmpireProjectFolder.StartsWith('src/architecture/')) or $(_UmpireProjectFolder.StartsWith('src/check/')) or $(_UmpireProjectFolder.StartsWith('src/libraries/'))">false</IsPackable>
+    <_UmpireIsPackage Condition="$(_UmpireProjectFolder.StartsWith('src/framework/')) or $(_UmpireProjectFolder.StartsWith('src/packs/')) or $(_UmpireProjectFolder.StartsWith('src/architecture/')) or $(_UmpireProjectFolder.StartsWith('src/check/')) or $(_UmpireProjectFolder.StartsWith('src/libraries/'))">true</_UmpireIsPackage>
+  </PropertyGroup>
+  <!-- Each package references the packages of its project references with all assets, so the build files and the analyzer
+       of the package Umpire flow through each package. -->
+  <ItemDefinitionGroup Condition="'$(_UmpireIsPackage)' == 'true'">
+    <ProjectReference>
+      <PrivateAssets>none</PrivateAssets>
+    </ProjectReference>
+  </ItemDefinitionGroup>
+  <PropertyGroup Condition="'$(_UmpireIsPackage)' == 'true' and '$(_IsPacking)' == 'true'">
+    <DebugType>embedded</DebugType>
+    <PathMap>$([MSBuild]::NormalizeDirectory('$(MSBuildThisFileDirectory)', 'src'))=/_/</PathMap>
   </PropertyGroup>
 
   <!-- All build output goes to artifacts, so no bin/ or obj/ folder is next to the code (the standard .NET artifacts layout).
@@ -21,14 +32,11 @@
 
   <!-- The analyzer of each project is the analyzer entry of the engine (src/engine/Entries/Analyzer/). Each project references the entry
        with UmpireAnalyzerBuild=true (src/packages/SourceMode/Umpire.EngineAnalyzer.targets). That build is the analyzer build: the
-       entry and the engine core build on the bundles, as the package Umpire.Engine holds them, in their own output folder, and
-       with no analyzer and no check. So the analyzer does not depend on the projects that it checks. The restore does not see
-       the reference to the entry (MSBuildIsRestoring), so the analyzer build uses the restore of the normal build, and it takes
-       no project reference from that restore (DisableTransitiveProjectReferences). -->
+       entry, the engine core and the projects that they reference build again in their own output folder, with no analyzer and
+       no check. So the analyzer does not depend on the build of the projects that it checks. The restore does not see the
+       reference to the entry (MSBuildIsRestoring), so the analyzer build uses the restore of the normal build. -->
   <PropertyGroup Condition="'$(UmpireAnalyzerBuild)' == 'true'">
-    <_UmpireUseBundle>true</_UmpireUseBundle>
     <UmpireCheck>false</UmpireCheck>
-    <DisableTransitiveProjectReferences>true</DisableTransitiveProjectReferences>
     <ArtifactsPivots>$([MSBuild]::ValueOrDefault('$(Configuration)', 'Debug').ToLowerInvariant())-analyzer</ArtifactsPivots>
   </PropertyGroup>
 

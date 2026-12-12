@@ -3,8 +3,8 @@
        process and sends the compile job. It reads the facts of the compilation (the symbols and the syntax), and the engine
        checks them. The compiler loads a dependency of an analyzer only if it is an analyzer item, so each DLL of the output
        folder is an analyzer item (CopyLocalLockFileAssemblies, Umpire.EngineAnalyzer.targets), except the DLLs that the
-       compiler gives. A build with UmpireAnalyzerBuild=true is the analyzer of each project of this repository: it builds on
-       the bundles (_UmpireUseBundle), in its own output folder, with no analyzer. RS1035: the fact readers hash the source
+       compiler gives. A build with UmpireAnalyzerBuild=true is the analyzer of each project of this repository: it builds with
+       the projects that it references in its own output folder, with no analyzer. RS1035: the fact readers hash the source
        files of a mapped tree. RS1030: the reference reader takes the semantic model of each declaration. -->
   <PropertyGroup>
     <TargetFramework>netstandard2.0</TargetFramework>

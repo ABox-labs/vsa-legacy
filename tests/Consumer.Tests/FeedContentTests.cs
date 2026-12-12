@@ -40,7 +40,13 @@ public sealed class FeedContentTests {
     [TestCase("Umpire.Console", "net8.0")]
     [TestCase("Umpire.Binding", "netstandard2.0")]
     [TestCase("Umpire.Testing", "net8.0")]
-    public void A_bundle_package_holds_the_facts_of_its_DLL_next_to_the_DLL(string package, string target) =>
+    [TestCase("Umpire.Tags", "netstandard2.0")]
+    [TestCase("Umpire.Types", "netstandard2.0")]
+    [TestCase("Umpire.Config", "netstandard2.0")]
+    [TestCase("Umpire.Messages", "netstandard2.0")]
+    [TestCase("Umpire.Kernels.Definition", "netstandard2.0")]
+    [TestCase("Umpire.Check", "netstandard2.0")]
+    public void Each_package_holds_the_facts_of_its_DLL_next_to_the_DLL(string package, string target) =>
         Assert.That(Entries(package),
             Is.SupersetOf(new[] { $"lib/{target}/{package}.dll", $"lib/{target}/{package}.facts.json" }));
 

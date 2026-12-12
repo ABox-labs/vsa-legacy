@@ -1,77 +1,52 @@
 <Project>
-  <!-- Source mode, after Umpire.After.targets: each PackageReference to an Umpire package becomes the project references of
-       the source projects of that package. The restore does not see the PackageReference. _UmpireUseBundle=true
-       references the bundle projects (src/packages/) in place of the runtime projects, as a consumer gets them: the
-       package Umpire.Engine builds its rule engine so (Umpire.Engine.csproj). A project reference does not bring analyzers,
-       so Umpire.EngineAnalyzer.targets adds the analyzer entry of the engine, as the package Umpire.Engine gives it. -->
-
-  <!-- The bundles of the project: each PackageReference to a bundle of the bundle map (Umpire.Bundles.props), and the bundles
-       that they depend on (DependsOn), as NuGet gives them. The restore reads the project references at evaluation, and an evaluation
-       has no loop, so the closure has three fixed steps: they reach the deepest bundle (Umpire.Testing, Umpire.Vsa.Definition,
-       Umpire.Definition, Umpire). _UmpireCheckBundleClosure stops a build if the map gets deeper. An Exclude and a Remove compare the names, so no condition reads item
-       metadata outside a target. The project references the parts of these bundles, or with _UmpireUseBundle the bundles. The
-       analyzer build has no transitive project references, so it needs each bundle. The package Umpire.Engine has no part:
-       source mode runs the engine of the source build (Umpire.After.targets). -->
+  <!-- Source mode, after Umpire.After.targets: each PackageReference to an Umpire package becomes a project reference to the
+       one project of that package. The restore does not see the PackageReference. The project references of that project
+       give the packages that it depends on. A project reference does not bring analyzers, so Umpire.EngineAnalyzer.targets
+       adds the analyzer entry of the engine, as the package Umpire.Engine gives it. The package Umpire.Engine has no
+       project: source mode runs the engine of the source build (Umpire.After.targets). PackDefinition names the definition
+       project of the pack that a package gives, also through the packages that it depends on. -->
+  <PropertyGroup>
+    <_UmpireSourceDir>$([MSBuild]::NormalizeDirectory('$(MSBuildThisFileDirectory)', '..', '..'))</_UmpireSourceDir>
+  </PropertyGroup>
   <ItemGroup>
-    <_UmpireUnreferencedBundle Include="@(UmpireBundle)" Exclude="@(PackageReference)" />
-    <_UmpireReferencedBundle Include="@(UmpireBundle)" />
-    <_UmpireReferencedBundle Remove="@(_UmpireUnreferencedBundle)" />
-    <PackageReference Remove="@(_UmpireReferencedBundle);Umpire.Engine" />
-    <_UmpireBundleClosure Include="@(_UmpireReferencedBundle)" />
-    <_UmpireBundleStep Include="@(_UmpireBundleClosure->Metadata('DependsOn'))" />
-    <_UmpireBundleNotStep Include="@(UmpireBundle)" Exclude="@(_UmpireBundleStep)" />
-    <_UmpireBundleStep Remove="@(_UmpireBundleStep)" />
-    <_UmpireBundleStep Include="@(UmpireBundle)" Exclude="@(_UmpireBundleNotStep);@(_UmpireBundleClosure)" />
-    <_UmpireBundleClosure Include="@(_UmpireBundleStep)" />
-    <_UmpireBundleStep Remove="@(_UmpireBundleStep)" />
-    <_UmpireBundleNotStep Remove="@(_UmpireBundleNotStep)" />
-    <_UmpireBundleStep Include="@(_UmpireBundleClosure->Metadata('DependsOn'))" />
-    <_UmpireBundleNotStep Include="@(UmpireBundle)" Exclude="@(_UmpireBundleStep)" />
-    <_UmpireBundleStep Remove="@(_UmpireBundleStep)" />
-    <_UmpireBundleStep Include="@(UmpireBundle)" Exclude="@(_UmpireBundleNotStep);@(_UmpireBundleClosure)" />
-    <_UmpireBundleClosure Include="@(_UmpireBundleStep)" />
-    <_UmpireBundleStep Remove="@(_UmpireBundleStep)" />
-    <_UmpireBundleNotStep Remove="@(_UmpireBundleNotStep)" />
-    <_UmpireBundleStep Include="@(_UmpireBundleClosure->Metadata('DependsOn'))" />
-    <_UmpireBundleNotStep Include="@(UmpireBundle)" Exclude="@(_UmpireBundleStep)" />
-    <_UmpireBundleStep Remove="@(_UmpireBundleStep)" />
-    <_UmpireBundleStep Include="@(UmpireBundle)" Exclude="@(_UmpireBundleNotStep);@(_UmpireBundleClosure)" />
-    <_UmpireBundleClosure Include="@(_UmpireBundleStep)" />
-    <_UmpireBundleStep Remove="@(_UmpireBundleStep)" />
-    <_UmpireBundleNotStep Remove="@(_UmpireBundleNotStep)" />
+    <UmpireSourcePackage Include="Umpire" ProjectFile="$(_UmpireSourceDir)framework/Kernel/Core/Umpire.csproj" />
+    <UmpireSourcePackage Include="Umpire.Tags" ProjectFile="$(_UmpireSourceDir)libraries/Tags/Umpire.Tags.csproj" />
+    <UmpireSourcePackage Include="Umpire.Types" ProjectFile="$(_UmpireSourceDir)libraries/Types/Umpire.Types.csproj" />
+    <UmpireSourcePackage Include="Umpire.Config" ProjectFile="$(_UmpireSourceDir)libraries/Config/Umpire.Config.csproj" />
+    <UmpireSourcePackage Include="Umpire.Messages" ProjectFile="$(_UmpireSourceDir)libraries/Messages/Umpire.Messages.csproj" />
+    <UmpireSourcePackage Include="Umpire.Kernels.Definition" ProjectFile="$(_UmpireSourceDir)framework/Kernel/Definition/Umpire.Kernels.Definition.csproj" />
+    <UmpireSourcePackage Include="Umpire.Binding" ProjectFile="$(_UmpireSourceDir)framework/Binding/Umpire.Binding.csproj" />
+    <UmpireSourcePackage Include="Umpire.Console" ProjectFile="$(_UmpireSourceDir)framework/Hosts/Console/Umpire.Console.csproj" />
+    <UmpireSourcePackage Include="Umpire.Web" ProjectFile="$(_UmpireSourceDir)framework/Hosts/Web/Umpire.Web.csproj" />
+    <UmpireSourcePackage Include="Umpire.Definition" ProjectFile="$(_UmpireSourceDir)architecture/Umpire.Definition.csproj" />
+    <UmpireSourcePackage Include="Umpire.Check" ProjectFile="$(_UmpireSourceDir)check/Umpire.Check.csproj" />
+    <UmpireSourcePackage Include="Umpire.Vsa" ProjectFile="$(_UmpireSourceDir)packs/Vsa/Kernel/Umpire.Vsa.csproj"
+                         PackDefinition="$(_UmpireSourceDir)packs/Vsa/Definition/Umpire.Vsa.Definition.csproj" />
+    <UmpireSourcePackage Include="Umpire.Vsa.Definition" ProjectFile="$(_UmpireSourceDir)packs/Vsa/Definition/Umpire.Vsa.Definition.csproj" />
+    <UmpireSourcePackage Include="Umpire.Vsa.Blazor" ProjectFile="$(_UmpireSourceDir)packs/Vsa/Blazor/Umpire.Vsa.Blazor.csproj"
+                         PackDefinition="$(_UmpireSourceDir)packs/Vsa/Definition/Umpire.Vsa.Definition.csproj" />
+    <UmpireSourcePackage Include="Umpire.Testing" ProjectFile="$(_UmpireSourceDir)packs/Vsa/Tests/Unit/Umpire.Testing.csproj" />
   </ItemGroup>
-  <ItemGroup Condition="'$(_UmpireUseBundle)' != 'true'">
-    <ProjectReference Include="@(_UmpireBundleClosure->Metadata('Parts')->ClearMetadata()->Distinct())" />
+  <!-- An Exclude and a Remove compare the names, so no condition reads item metadata outside a target. -->
+  <ItemGroup>
+    <_UmpireUnreferencedPackage Include="@(UmpireSourcePackage)" Exclude="@(PackageReference)" />
+    <_UmpireReferencedPackage Include="@(UmpireSourcePackage)" />
+    <_UmpireReferencedPackage Remove="@(_UmpireUnreferencedPackage)" />
+    <PackageReference Remove="@(_UmpireReferencedPackage);Umpire.Engine" />
+    <ProjectReference Include="@(_UmpireReferencedPackage->'%(ProjectFile)'->ClearMetadata()->Distinct())" />
   </ItemGroup>
-  <ItemGroup Condition="'$(_UmpireUseBundle)' == 'true'">
-    <ProjectReference Include="@(_UmpireBundleClosure->'%(ProjectFile)'->ClearMetadata())" GlobalPropertiesToRemove="UmpireAnalyzerBuild" />
-  </ItemGroup>
-  <Target Name="_UmpireCheckBundleClosure" BeforeTargets="CollectPackageReferences;ResolveProjectReferences">
-    <ItemGroup>
-      <_UmpireBundleDeeper Include="@(_UmpireBundleClosure->Metadata('DependsOn'))" />
-      <_UmpireBundleDeeper Remove="@(_UmpireBundleClosure)" />
-    </ItemGroup>
-    <Error Condition="'@(_UmpireBundleDeeper)' != ''"
-           Text="The bundle map (Umpire.Bundles.props) is deeper than the three steps of Umpire.SourceMode.targets. Add a step there. Missed: @(_UmpireBundleDeeper)." />
-  </Target>
   <Import Project="$(MSBuildThisFileDirectory)Umpire.EngineAnalyzer.targets" />
 
   <!-- The definition of a pack is check-time code (Umpire.After.targets). Source mode builds its project first, with no
-       reference to its assembly. A project with its own reference to that project keeps it. A bundle with PackDefinition
-       gives its pack to each project with that bundle. -->
-  <ItemGroup Condition="'$(UmpireDefinitionProject)' != 'true' and '$(UmpireTestProject)' != 'true'">
-    <_UmpirePackBundle Include="@(_UmpireBundleClosure->HasMetadata('PackDefinition'))" />
-    <_UmpireNoDefinitionBundle Include="@(UmpireBundle)" Exclude="@(_UmpirePackBundle->'%(PackDefinition)')" />
-    <_UmpireDefinitionBundle Include="@(UmpireBundle)" />
-    <_UmpireDefinitionBundle Remove="@(_UmpireNoDefinitionBundle)" />
-    <_UmpirePackDefinitionProject Include="@(_UmpireDefinitionBundle->Metadata('Parts')->ClearMetadata())" Condition="'$(_UmpireUseBundle)' != 'true'" />
-    <_UmpirePackDefinitionProject Include="@(_UmpireDefinitionBundle->'%(ProjectFile)'->ClearMetadata())" Condition="'$(_UmpireUseBundle)' == 'true'" />
+       reference to its assembly. A project with its own reference to that project keeps it. The analyzer build runs no
+       check, and the definition project builds with the analyzer, so the analyzer build does not build it. -->
+  <ItemGroup Condition="'$(UmpireDefinitionProject)' != 'true' and '$(UmpireTestProject)' != 'true' and '$(UmpireAnalyzerBuild)' != 'true'">
+    <_UmpirePackDefinitionProject Include="@(_UmpireReferencedPackage->Metadata('PackDefinition')->ClearMetadata())" />
     <_UmpirePackDefinitionProject Remove="@(ProjectReference)" />
     <ProjectReference Include="@(_UmpirePackDefinitionProject->Distinct())" ReferenceOutputAssembly="false" Private="false"
                       OutputItemType="_UmpirePackDefinitionOutput" SkipGetTargetFrameworkProperties="true"
                       GlobalPropertiesToRemove="$(_UmpireOwnBuildRemovedProperties);UmpireAnalyzerBuild" />
   </ItemGroup>
-
 
   <!-- A template has no central package versions (ImportDirectoryPackagesProps is false), so its test project gives the NUnit
        versions as $(UmpireNUnitVersion) and $(UmpireNUnitAdapterVersion), and the tool writes the versions of this repository

@@ -15,7 +15,10 @@ public sealed class ArchiveTests {
         Notices,
         "runtime/netstandard2.0/Umpire.dll",
         "runtime/netstandard2.0/Umpire.Vsa.dll",
+        "definition/netstandard2.0/Umpire.Tags.dll",
         "definition/netstandard2.0/Umpire.Definition.dll",
+        "definition/netstandard2.0/Umpire.Check.dll",
+        "definition/netstandard2.0/Umpire.Kernels.Definition.dll",
         "definition/netstandard2.0/Umpire.Vsa.Definition.dll",
         "analyzers/dotnet/cs/Umpire.Engine.Analyzer.dll",
         "analyzers/dotnet/cs/Umpire.Engine.dll",
@@ -73,7 +76,7 @@ public sealed class ArchiveTests {
         Assert.That(Runtime().Select(FileName), Has.None.Contains("Definition"));
         var definition = Files().Where(file => PathOf(file).StartsWith("definition/", StringComparison.Ordinal));
         Assert.That(definition.Select(file => Text(file, "package")),
-            Is.EquivalentTo(new[] { "Umpire.Definition", "Umpire.Vsa.Definition" }));
+            Is.EquivalentTo(new[] { "Umpire.Tags", "Umpire.Definition", "Umpire.Check", "Umpire.Kernels.Definition", "Umpire.Vsa.Definition" }));
     }
 
     [Test]
@@ -229,10 +232,8 @@ public sealed class ArchiveTests {
 
     string AppOnTheRuntime() {
         var app = Path.Combine(folder, "concept-app");
-        var umpire = Path.Combine(tree, "runtime", "netstandard2.0", "Umpire.dll");
-        var vsa = Path.Combine(tree, "runtime", "netstandard2.0", "Umpire.Vsa.dll");
-        var definition = Path.Combine(tree, "definition", "netstandard2.0", "Umpire.Definition.dll");
-        var vsaDefinition = Path.Combine(tree, "definition", "netstandard2.0", "Umpire.Vsa.Definition.dll");
+        var runtime = Path.Combine(tree, "runtime", "netstandard2.0");
+        var definition = Path.Combine(tree, "definition", "netstandard2.0");
         Directory.CreateDirectory(Path.Combine(app, "App", "Host"));
         File.WriteAllText(Path.Combine(app, ".umpireconfig"), "");
         File.WriteAllText(Path.Combine(app, "DiceGame.csproj"), $"""
@@ -244,10 +245,8 @@ public sealed class ArchiveTests {
                 <ImplicitUsings>disable</ImplicitUsings>
               </PropertyGroup>
               <ItemGroup>
-                <Reference Include="Umpire" HintPath="{umpire}" />
-                <Reference Include="Umpire.Vsa" HintPath="{vsa}" />
-                <Reference Include="Umpire.Definition" HintPath="{definition}" />
-                <Reference Include="Umpire.Vsa.Definition" HintPath="{vsaDefinition}" />
+                <Reference Include="{runtime}/Umpire*.dll" />
+                <Reference Include="{definition}/Umpire*.dll" />
                 <Analyzer Include="{Path.Combine(tree, "analyzers", "dotnet", "cs")}/*.dll" />
               </ItemGroup>
             </Project>

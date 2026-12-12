@@ -1,12 +1,12 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <!-- The definitions of the framework blocks, the block records of the kernel and Definition<TKernel>. It is check-time
-       code: no runtime project references it. The package Umpire.Definition (src/packages/Definition/) ships it with
-       Umpire.Architecture and Umpire.Check. -->
+       code: no runtime project references it. -->
   <PropertyGroup>
     <TargetFramework>netstandard2.0</TargetFramework>
+    <Description>The Umpire definitions of the framework blocks.</Description>
   </PropertyGroup>
   <ItemGroup>
-    <ProjectReference Include="../Core/Umpire.Kernels.csproj" />
-    <ProjectReference Include="../../../architecture/Umpire.Architecture.csproj" />
+    <ProjectReference Include="../Core/Umpire.csproj" />
+    <ProjectReference Include="../../../architecture/Umpire.Definition.csproj" />
   </ItemGroup>
 </Project>

@@ -6,6 +6,6 @@
     <PackageReference Include="Microsoft.CodeAnalysis.CSharp" />
   </ItemGroup>
   <ItemGroup>
-    <ProjectReference Include="$(RepoRoot)src/framework/Kernel/Core/Umpire.Kernels.csproj" />
+    <ProjectReference Include="$(RepoRoot)src/framework/Kernel/Core/Umpire.csproj" />
   </ItemGroup>
 </Project>

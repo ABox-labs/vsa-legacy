@@ -9,10 +9,10 @@ public sealed class AppKernelsTests {
     [Test]
     public void The_kernel_chain_comes_from_the_facts_of_the_project_of_the_kernel() {
         var kernel = new TypeName("Sample.AppKernel", "Kernel");
-        IReadOnlyList<TypeName> entry = [new TypeName(Entry, "Umpire.Kernels"), kernel];
+        IReadOnlyList<TypeName> entry = [new TypeName(Entry, "Umpire"), kernel];
         var app = Facts("App", "App/SampleApp.cs", new TypeName("Sample.SampleApp", "App"), [entry], [], [kernel]);
         var kernels = Facts("Kernel", "Kernel/AppKernel.cs", kernel, [],
-            [new TypeName("Sample.BaseKernel", "Kernel"), new TypeName("Umpire.Kernels.Kernel", "Umpire.Kernels")], []);
+            [new TypeName("Sample.BaseKernel", "Kernel"), new TypeName("Umpire.Kernels.Kernel", "Umpire")], []);
 
         Assert.Multiple(() => {
             Assert.That(AppKernels.Of([app]), Is.EqualTo(new[] { "Sample.AppKernel" }));
@@ -55,7 +55,7 @@ public sealed class AppKernelsTests {
     }
 
     static Relation EntryOf(string kernel) =>
-        new(RelationKind.Implements, new TypeRef(Entry, "Umpire.Kernels"), [new TypeRef(kernel, "Kernel")]);
+        new(RelationKind.Implements, new TypeRef(Entry, "Umpire"), [new TypeRef(kernel, "Kernel")]);
 
     static IReadOnlyTagSet<TypeTag> Tags() => new TagSet<TypeTag>().Add(TypeTag.Kind.Class).ToReadOnly();
 

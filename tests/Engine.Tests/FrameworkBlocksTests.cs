@@ -10,7 +10,7 @@ public sealed class FrameworkBlocksTests {
     public void The_library_root_turns_the_library_paths_of_a_project_dll_into_files_on_the_disk() {
         var none = new Dictionary<string, ProjectSources>();
 
-        var kernel = LibrarySources.With(none, AppContext.BaseDirectory, Repo.Path("src"))["Umpire.Kernels"];
+        var kernel = LibrarySources.With(none, AppContext.BaseDirectory, Repo.Path("src"))["Umpire"];
 
         var app = Path.GetFullPath(Repo.Path("src", "framework", "Kernel", "Core", "App", "App.cs"));
         Assert.That(kernel.Files, Has.Some.EqualTo(app));

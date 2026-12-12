@@ -1,20 +1,20 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <!-- The check logic: the compiled form of a definition (Rules/), the facts of a type (Types/), the answers of the rules on
-       plain data (Queries/) and the check-time path helpers (Paths/). The types keep their namespaces. The package
-       Umpire.Definition ships it with the definition API. The engine, the version check and the definition test base use it,
+       plain data (Queries/) and the check-time path helpers (Paths/). The types keep their namespaces. The engine, the version check and the definition test base use it,
        so they see the internals. -->
   <PropertyGroup>
     <TargetFramework>netstandard2.0</TargetFramework>
+    <Description>The Umpire check logic: the compiled form of a definition and the answers of the rules.</Description>
   </PropertyGroup>
   <ItemGroup>
-    <ProjectReference Include="../architecture/Umpire.Architecture.csproj" />
+    <ProjectReference Include="../architecture/Umpire.Definition.csproj" />
     <ProjectReference Include="../libraries/Config/Umpire.Config.csproj" />
   </ItemGroup>
   <ItemGroup>
     <InternalsVisibleTo Include="Umpire.Engine" />
     <InternalsVisibleTo Include="Umpire.Engine.Analyzer" />
     <InternalsVisibleTo Include="Umpire.Engine.Versions" />
-    <InternalsVisibleTo Include="Umpire.Vsa.Testing.Unit" />
+    <InternalsVisibleTo Include="Umpire.Testing" />
     <InternalsVisibleTo Include="Engine.Tests" />
     <InternalsVisibleTo Include="Architecture.Tests" />
     <InternalsVisibleTo Include="Framework.Tests" />

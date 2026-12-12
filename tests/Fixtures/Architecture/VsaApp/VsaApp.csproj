@@ -6,7 +6,7 @@
     <NoWarn>$(NoWarn);UMP010201</NoWarn>
   </PropertyGroup>
   <ItemGroup>
-    <ProjectReference Include="../../../../src/framework/Kernel/Core/Umpire.Kernels.csproj" />
+    <ProjectReference Include="../../../../src/framework/Kernel/Core/Umpire.csproj" />
     <ProjectReference Include="../../../../src/packs/Vsa/Kernel/Umpire.Vsa.csproj" />
   </ItemGroup>
 </Project>
