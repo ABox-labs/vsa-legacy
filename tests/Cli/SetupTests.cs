@@ -13,6 +13,7 @@ public sealed class SetupTests {
     const string WebProject = "<Project Sdk=\"Microsoft.NET.Sdk.Web\">\n  <PropertyGroup>\n    <TargetFramework>net10.0</TargetFramework>\n  </PropertyGroup>\n</Project>\n";
     static readonly string V = ToolVersion.Current;
     static string WebReferences => $"  <ItemGroup>\n    <PackageReference Include=\"Umpire.Web\" Version=\"{V}\" />\n"
+        + $"    <PackageReference Include=\"Umpire.Vsa.Blazor\" Version=\"{V}\" />\n"
         + $"    <PackageReference Include=\"Umpire.Engine\" Version=\"{V}\" PrivateAssets=\"all\" />\n  </ItemGroup>\n";
     string parent = "";
     string block = "";

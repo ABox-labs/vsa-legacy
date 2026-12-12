@@ -33,7 +33,7 @@ public sealed partial class NotesConsumerTests {
     public async Task NotesBuildsFromThePackagesRunsAndChecksItsArchitecture(CancellationToken ct) {
         Assert.That(clean.Output, Does.Contain(Summary).And.Contain("0 errors"));
         var runtimeDependencies = File.ReadAllText(Path.Combine(workspace.Src, "artifacts", "bin", "Notes", "release", "Notes.deps.json"));
-        Assert.That(runtimeDependencies, Does.Contain("\"Umpire/").And.Contain("\"Umpire.Vsa/").And.Contain("\"Umpire.Web/").And.Not.Contain("Umpire.Vsa.Definition").And.Not.Contain("ArchUnitNET").And.Not.Contain("Mono.Cecil"));
+        Assert.That(runtimeDependencies, Does.Contain("\"Umpire/").And.Contain("\"Umpire.Vsa/").And.Contain("\"Umpire.Web/").And.Contain("\"Umpire.Vsa.Blazor/").And.Not.Contain("Umpire.Vsa.Definition").And.Not.Contain("ArchUnitNET").And.Not.Contain("Mono.Cecil"));
 
         var process = workspace.Start(
             "run", "--project", "Notes.csproj", "-c", "Release", "--no-build", "--no-launch-profile", "--urls", WebApp.AnyPort);

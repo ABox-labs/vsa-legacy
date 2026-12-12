@@ -20,6 +20,7 @@
       "Umpire.Kernels.KernelParts+App@Umpire.Kernels.Definition",
       "Umpire.Kernels.KernelParts+Kernels@Umpire.Kernels.Definition",
       "Umpire.Kernels.KernelParts+Markers@Umpire.Kernels.Definition",
+      "Umpire.Kernels.KernelParts+Messages@Umpire.Kernels.Definition",
       "Umpire.Kernels.KernelParts+Modules@Umpire.Kernels.Definition",
       "Umpire.Kernels.KernelParts+Operations@Umpire.Kernels.Definition",
       "Umpire.Kernels.KernelParts+Scan@Umpire.Kernels.Definition",
@@ -27,13 +28,13 @@
       "Umpire.Kernels.KernelParts+Utility@Umpire.Kernels.Definition",
       "Umpire.Kernels.MessagesComponent@Umpire.Kernels.Definition",
       "Umpire.Kernels.MessagesParts+Contracts@Umpire.Kernels.Definition",
-      "Umpire.Kernels.MessagesParts+Handlers@Umpire.Kernels.Definition",
       "Umpire.Kernels.Module@Umpire.Kernels",
-      "Umpire.Messages.Contracts.ICommand`1@Umpire.Messages",
-      "Umpire.Messages.Contracts.IResponse@Umpire.Messages",
-      "Umpire.Messages.Handlers.AfterHook`1@Umpire.Messages",
-      "Umpire.Messages.Handlers.BeforeHook`1@Umpire.Messages",
-      "Umpire.Messages.Handlers.Validator`1@Umpire.Messages",
+      "Umpire.Kernels.UmpireDll@Umpire.Kernels.Definition",
+      "Umpire.Messages.Contracts.ICommand`1@Umpire.Messages.Contracts",
+      "Umpire.Messages.Contracts.IResponse@Umpire.Messages.Contracts",
+      "Umpire.Messages.Handlers.AfterHook`1@Umpire.Kernels",
+      "Umpire.Messages.Handlers.BeforeHook`1@Umpire.Kernels",
+      "Umpire.Messages.Handlers.Validator`1@Umpire.Kernels",
       "Umpire.Vsa.Commands.CommandHandler`2@Umpire.Vsa",
       "Umpire.Vsa.Definition.Commands@Umpire.Vsa.Definition depth:self",
       "Umpire.Vsa.Definition.Commands+Contracts@Umpire.Vsa.Definition",
@@ -56,7 +57,6 @@
       "Umpire.Vsa.Definition.Slice@Umpire.Vsa.Definition",
       "Umpire.Vsa.Definition.Slice+Shared@Umpire.Vsa.Definition",
       "Umpire.Vsa.Definition.Slice+Validators@Umpire.Vsa.Definition",
-      "Umpire.Vsa.Definition.UmpireLibraries@Umpire.Vsa.Definition",
       "Umpire.Vsa.Definition.Views@Umpire.Vsa.Definition",
       "Umpire.Vsa.Definition.VsaDefinition@Umpire.Vsa.Definition",
       "Umpire.Vsa.Events.IntegrationEvent@Umpire.Vsa",
@@ -82,11 +82,6 @@
         "concept": "MessagesParts.Contracts",
         "id": "App:MessagesComponent:MessagesParts.Contracts",
         "folder": "Contracts"
-      },
-      {
-        "concept": "MessagesParts.Handlers",
-        "id": "App:MessagesComponent:MessagesParts.Handlers",
-        "folder": "Handlers"
       },
       {
         "concept": "Host",
@@ -300,6 +295,11 @@
         "folder": "Operations"
       },
       {
+        "concept": "Messages",
+        "id": "Core:KernelParts.Messages",
+        "folder": "Messages"
+      },
+      {
         "concept": "Modules",
         "id": "Core:KernelParts.Modules",
         "folder": "Modules"
@@ -376,9 +376,9 @@
         "folder": "Views"
       },
       {
-        "concept": "UmpireLibraries",
-        "id": "UmpireLibraries",
-        "folder": "UmpireLibraries",
+        "concept": "UmpireDll",
+        "id": "UmpireDll",
+        "folder": "UmpireDll",
         "type": "external",
         "assembly": "Umpire"
       }
@@ -386,7 +386,7 @@
     "rules": [
       {
         "selection": "Validators under:Slice",
-        "verb": "use Handler Contract MessagesParts.Handlers MessagesParts.Contracts Slice.Shared Domain access:internal Domain.Shared"
+        "verb": "use Handler Contract Messages MessagesParts.Contracts Slice.Shared Domain access:internal Domain.Shared"
       },
       {
         "selection": "Validators under:Slice",
@@ -414,7 +414,7 @@
       },
       {
         "selection": "Infrastructure",
-        "verb": "use Commands Events Requests MessagesParts.Handlers MessagesParts.Contracts"
+        "verb": "use Commands Events Requests Messages MessagesParts.Contracts"
       },
       {
         "selection": "Contract",
@@ -426,7 +426,7 @@
       },
       {
         "selection": "Handler",
-        "verb": "use MessagesParts.Handlers"
+        "verb": "use Messages"
       },
       {
         "selection": "Presenters",
@@ -454,7 +454,7 @@
       },
       {
         "selection": "Handler",
-        "verb": "use Handler Contract MessagesParts.Handlers MessagesParts.Contracts Slice.Shared Domain access:internal Infrastructure access:internal"
+        "verb": "use Handler Contract Messages MessagesParts.Contracts Slice.Shared Domain access:internal Infrastructure access:internal"
       },
       {
         "selection": "Handler",
@@ -490,7 +490,7 @@
       },
       {
         "selection": "Blocks.Module depth:self",
-        "verb": "use Kernel MessagesComponent MessagesParts.Handlers UmpireLibraries Plugin access:internal"
+        "verb": "use Kernel MessagesComponent Messages UmpireDll Plugin access:internal"
       },
       {
         "selection": "Blocks.Module depth:self",
@@ -506,7 +506,7 @@
       },
       {
         "selection": "Settings",
-        "verb": "use Kernel MessagesComponent MessagesParts.Handlers UmpireLibraries"
+        "verb": "use Kernel MessagesComponent Messages UmpireDll"
       },
       {
         "selection": "Settings",
@@ -514,7 +514,7 @@
       },
       {
         "selection": "Host",
-        "verb": "use Kernel depth:self Core UmpireLibraries"
+        "verb": "use Kernel depth:self Core UmpireDll"
       },
       {
         "selection": "Views",
@@ -526,7 +526,7 @@
       },
       {
         "selection": "Views",
-        "verb": "use UmpireLibraries"
+        "verb": "use UmpireDll"
       },
       {
         "selection": "Host",
@@ -534,11 +534,11 @@
       },
       {
         "selection": "Blocks.App depth:self",
-        "verb": "use Host Blocks.Definition Kernel depth:self Core UmpireLibraries Pack"
+        "verb": "use Host Blocks.Definition Kernel depth:self Core UmpireDll Pack"
       },
       {
         "selection": "Blocks.Definition",
-        "verb": "use Core UmpireLibraries"
+        "verb": "use Core UmpireDll"
       },
       {
         "selection": "Host",
@@ -570,18 +570,18 @@
       },
       {
         "selection": "Blocks.App depth:self Host Blocks.Definition Kernel depth:self",
-        "verb": "use permission:deny MessagesParts.Handlers"
+        "verb": "use permission:deny Messages"
       },
       {
         "selection": "Domain Views under:Kernel",
-        "verb": "use permission:deny MessagesParts.Handlers"
+        "verb": "use permission:deny Messages"
       },
       {
-        "selection": "MessagesParts.Handlers",
+        "selection": "Messages",
         "verb": "use permission:deny Kernel depth:self"
       },
       {
-        "selection": "MessagesParts.Handlers",
+        "selection": "Messages",
         "verb": "use permission:deny Domain Infrastructure Presenters Views Commands Events Requests under:Kernel"
       },
       {

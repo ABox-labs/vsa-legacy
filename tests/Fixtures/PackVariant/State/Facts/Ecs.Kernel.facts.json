@@ -1,0 +1,37 @@
+{
+  "version": 11,
+  "id": {"project": "Ecs.Kernel"},
+  "projectFile": "App/Packs/Ecs/Kernel/Ecs.Kernel.csproj",
+  "references": ["System.Runtime"],
+  "types": [
+    {
+      "ref": "PackVariant.Packs.Ecs.Kernel.Domain.EcsSystem",
+      "paths": ["App/Packs/Ecs/Kernel/Domain/EcsSystem.cs"],
+      "tags": ["kind:class", "visibility:public", "abstract"],
+      "relations": [
+        "base System.Object@System.Runtime",
+        "expose:public:'Update(Single)' System.Single@System.Runtime System.Void@System.Runtime"
+      ]
+    },
+    {
+      "ref": "PackVariant.Packs.Ecs.Kernel.EcsKernel",
+      "paths": ["App/Packs/Ecs/Kernel/EcsKernel.cs"],
+      "tags": ["kind:class", "visibility:public"],
+      "relations": [
+        "base Umpire.Vsa.VsaKernel@Umpire.Vsa"
+      ]
+    },
+    {
+      "ref": "Umpire.Kernels.Kernel@Umpire.Kernels",
+      "relations": [
+        "base System.Object@System.Runtime"
+      ]
+    },
+    {
+      "ref": "Umpire.Vsa.VsaKernel@Umpire.Vsa",
+      "relations": [
+        "base Umpire.Kernels.Kernel@Umpire.Kernels"
+      ]
+    }
+  ]
+}

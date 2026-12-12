@@ -274,7 +274,7 @@ Step 8 renames each type in this section. Types that steps 1 to 7 make get their
 | `TypeTag`, `Trait` | Subtypes of one base `Tag`. Merge them if the values are the same |
 | Installer class `Core` | `CoreServices` |
 | `CheckModel.Binder` | `PartBinder` |
-| `UmpireLibraries`, `EngineLibraries`, `ConfigLibraries` | `UmpireDlls`, `EngineDlls`, `ConfigDlls` |
+| `EngineLibraries`, `ConfigLibraries` | `EngineDlls`, `ConfigDlls` |
 | `VersionLibraries`, `FilesLibraries` | `VersionDlls`, `FilesDlls` |
 | "Packs" for NuGet packages | "Packages" |
 | `SdkCodes`, `SdkCodeTests` | None: the build generates `Umpire.Codes.props` from the code |

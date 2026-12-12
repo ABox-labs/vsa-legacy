@@ -21,7 +21,7 @@ public sealed class HeadlessCompositionTests {
     }
 
     [Test]
-    public void A_command_with_two_handlers_stops_the_build() {
+    public void A_request_with_two_handlers_stops_the_build() {
         var app = App(new EchoModule());
 
         var error = Assert.Throws<InvalidOperationException>(() => app.Build());
@@ -30,7 +30,7 @@ public sealed class HeadlessCompositionTests {
     }
 
     [Test]
-    public async Task A_request_goes_to_its_handler_in_process_with_no_route() {
+    public async Task A_command_goes_to_its_handler_in_process_with_no_route() {
         using var host = App(new AnswersModule()).Build();
         await using var scope = host.Services.CreateAsyncScope();
         var id = Guid.NewGuid();
@@ -42,7 +42,7 @@ public sealed class HeadlessCompositionTests {
     }
 
     [Test]
-    public async Task A_request_error_comes_back_in_the_result() {
+    public async Task A_command_error_comes_back_in_the_result() {
         using var host = App(new AnswersModule()).Build();
         await using var scope = host.Services.CreateAsyncScope();
         var requests = scope.ServiceProvider.GetRequiredService<IBus>();
@@ -55,7 +55,7 @@ public sealed class HeadlessCompositionTests {
     }
 
     [Test]
-    public async Task A_request_with_no_handler_is_an_error() {
+    public async Task A_command_with_no_handler_is_an_error() {
         using var host = App().Build();
         await using var scope = host.Services.CreateAsyncScope();
         var requests = scope.ServiceProvider.GetRequiredService<IBus>();

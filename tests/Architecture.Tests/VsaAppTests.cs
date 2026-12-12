@@ -7,7 +7,7 @@ public sealed class VsaAppTests {
     const string Shop = "VsaApp/App/Features/Shop/";
 
     static readonly Lazy<CheckedApp> VsaMap =
-        new(() => FixtureApps.Load(new VsaDefinition(), AppContext.BaseDirectory, FixtureApps.Block("VsaApp")));
+        new(() => FixtureApps.Load(new VsaDefinition(), FixtureApps.Block("VsaApp")));
 
     static readonly string[] Known = [
         Shop + "Domain/Shared/Price.cs(3): error UMP020303",

@@ -1,0 +1,200 @@
+{
+  "version": 11,
+  "id": {"project": "BadApp"},
+  "projectFile": "BadApp.csproj",
+  "types": [
+    {
+      "ref": "BadApp.Billing.BillingModule",
+      "paths": ["Features/Billing/BillingModule.cs"],
+      "tags": ["kind:class", "visibility:public", "sealed"],
+      "relations": [
+        "base System.Object@System.Runtime",
+        "implements Kit.IModuleRoot@Kit"
+      ]
+    },
+    {
+      "ref": "BadApp.Billing.Commands.Billing",
+      "paths": ["Features/Billing/Commands/Billing.cs"],
+      "tags": ["kind:class", "visibility:public", "static"],
+      "relations": [
+        "base System.Object@System.Runtime",
+        "expose:public:'Total()' System.String@System.Runtime",
+        "memberAttribute:'Total' Kit.CommandAttribute@Kit"
+      ]
+    },
+    {
+      "ref": "BadApp.Billing.Commands.Invoices",
+      "paths": ["Features/Billing/Commands/Invoices.cs"],
+      "tags": ["kind:class", "visibility:public", "sealed"],
+      "relations": [
+        "base System.Object@System.Runtime",
+        "expose:public:'Count()' System.String@System.Runtime",
+        "memberAttribute:'Count' Kit.CommandAttribute@Kit"
+      ]
+    },
+    {
+      "ref": "BadApp.Billing.Domain.Binders.Money",
+      "paths": ["Features/Billing/Domain/binders/Money.cs"],
+      "tags": ["kind:class", "visibility:public", "sealed", "record"],
+      "relations": [
+        "base System.Object@System.Runtime",
+        "implements Kit.IEntity@Kit",
+        "implements System.IEquatable`1@System.Runtime<BadApp.Billing.Domain.Binders.Money>",
+        "expose:public:'.ctor(Decimal)' System.Decimal@System.Runtime",
+        "expose:public:'Amount' System.Decimal@System.Runtime",
+        "use BadApp.Billing.Domain.Binders.Money"
+      ]
+    },
+    {
+      "ref": "BadApp.Billing.Domain.Invoice",
+      "paths": ["Features/Billing/Domain/Invoice.cs"],
+      "tags": ["kind:class", "visibility:public", "sealed", "record"],
+      "relations": [
+        "base System.Object@System.Runtime",
+        "implements Kit.IEntity@Kit",
+        "implements System.IEquatable`1@System.Runtime<BadApp.Billing.Domain.Invoice>",
+        "expose:public:'.ctor(Guid,Decimal)' System.Decimal@System.Runtime System.Guid@System.Runtime",
+        "expose:public:'Amount' System.Decimal@System.Runtime",
+        "expose:public:'Id' System.Guid@System.Runtime",
+        "use BadApp.Billing.Domain.Invoice"
+      ]
+    },
+    {
+      "ref": "BadApp.Billing.Domain.Paid",
+      "paths": ["Features/Billing/Domain/Paid.cs"],
+      "tags": ["kind:delegate", "visibility:public", "sealed"],
+      "relations": [
+        "base System.MulticastDelegate@System.Runtime",
+        "implements System.ICloneable@System.Runtime",
+        "implements System.Runtime.Serialization.ISerializable@System.Runtime"
+      ]
+    },
+    {
+      "ref": "BadApp.Billing.Presenters.BellPresenter",
+      "paths": ["Features/Billing/Presenters/BellPresenter.cs"],
+      "tags": ["kind:class", "visibility:public", "sealed", "mutable:members:'Last'"],
+      "relations": [
+        "base System.Object@System.Runtime",
+        "implements BadApp.Billing.Presenters.IBellSource",
+        "implements Kit.IPresenter@Kit",
+        "implements Kit.IPresenterHandler`1@Kit<BadApp.Billing.Slices.CreateInvoice.InvoiceCreated>",
+        "implements System.IEquatable`1@System.Runtime<BadApp.Billing.Domain.Invoice>",
+        "expose:internal:'Last' BadApp.Billing.Slices.CreateInvoice.InvoiceCreated",
+        "expose:public:'Current' BadApp.Billing.Slices.CreateInvoice.InvoiceCreated",
+        "expose:public:'Latest' BadApp.Billing.Slices.CreateInvoice.InvoiceCreated",
+        "expose:public:'Replay(InvoiceCreated)' BadApp.Billing.Slices.CreateInvoice.InvoiceCreated System.Void@System.Runtime",
+        "use BadApp.Billing.Domain.Invoice",
+        "use System.Threading.Tasks.Task@System.Runtime"
+      ]
+    },
+    {
+      "ref": "BadApp.Billing.Presenters.IBellSource",
+      "paths": ["Features/Billing/Presenters/IBellSource.cs"],
+      "tags": ["kind:interface", "visibility:internal", "abstract"],
+      "relations": [
+        "implements Kit.IPresenter@Kit",
+        "expose:public:'Latest' BadApp.Billing.Slices.CreateInvoice.InvoiceCreated"
+      ]
+    },
+    {
+      "ref": "BadApp.Billing.Presenters.InvoicePresenter",
+      "paths": ["Features/Billing/Presenters/InvoicePresenter.cs"],
+      "tags": ["kind:class", "visibility:public", "sealed", "mutable:members:'Shown'"],
+      "relations": [
+        "base System.Object@System.Runtime",
+        "implements Kit.IPresenter@Kit",
+        "expose:public:'Shown' BadApp.Billing.Domain.Invoice"
+      ]
+    },
+    {
+      "ref": "BadApp.Billing.Slices.CreateInvoice.CreateInvoiceHandler",
+      "paths": ["Features/Billing/Slices/CreateInvoice/CreateInvoiceHandler.cs"],
+      "tags": ["kind:class", "visibility:public", "sealed"],
+      "relations": [
+        "base System.Object@System.Runtime",
+        "implements Kit.IRequestHandler@Kit",
+        "expose:public:'Handle(CreateInvoiceRequest)' BadApp.Billing.Domain.Invoice BadApp.Billing.Slices.CreateInvoice.CreateInvoiceRequest BadApp.Billing.Slices.CreateInvoice.InvoiceCreated System.ValueTuple`2@System.Runtime",
+        "expose:public:'.ctor(InvoicePresenter)' BadApp.Billing.Presenters.InvoicePresenter",
+        "use System.Guid@System.Runtime"
+      ]
+    },
+    {
+      "ref": "BadApp.Billing.Slices.CreateInvoice.CreateInvoiceRequest",
+      "paths": ["Features/Billing/Slices/CreateInvoice/CreateInvoiceRequest.cs"],
+      "tags": ["kind:class", "visibility:public", "sealed", "record"],
+      "relations": [
+        "base System.Object@System.Runtime",
+        "implements Kit.IRequest@Kit",
+        "implements System.IEquatable`1@System.Runtime<BadApp.Billing.Slices.CreateInvoice.CreateInvoiceRequest>",
+        "expose:public:'.ctor(Decimal)' System.Decimal@System.Runtime",
+        "expose:public:'Amount' System.Decimal@System.Runtime",
+        "use BadApp.Billing.Slices.CreateInvoice.CreateInvoiceRequest"
+      ]
+    },
+    {
+      "ref": "BadApp.Billing.Slices.CreateInvoice.InvoiceCreated",
+      "paths": ["Features/Billing/Slices/CreateInvoice/InvoiceCreated.cs"],
+      "tags": ["kind:class", "visibility:public", "sealed", "record"],
+      "relations": [
+        "base System.Object@System.Runtime",
+        "implements Kit.IEvent@Kit",
+        "implements System.IEquatable`1@System.Runtime<BadApp.Billing.Slices.CreateInvoice.InvoiceCreated>",
+        "expose:public:'.ctor(Guid)' System.Guid@System.Runtime",
+        "expose:public:'Id' System.Guid@System.Runtime",
+        "use BadApp.Billing.Slices.CreateInvoice.InvoiceCreated"
+      ]
+    },
+    {
+      "ref": "BadApp.Notes.Domain.Note",
+      "paths": ["Features/Notes/Domain/Note.cs"],
+      "tags": ["kind:class", "visibility:public", "sealed", "record"],
+      "relations": [
+        "base System.Object@System.Runtime",
+        "implements System.IEquatable`1@System.Runtime<BadApp.Notes.Domain.Note>",
+        "expose:public:'.ctor(Guid,String)' System.Guid@System.Runtime System.String@System.Runtime",
+        "expose:public:'Id' System.Guid@System.Runtime",
+        "expose:public:'Text' System.String@System.Runtime",
+        "use BadApp.Notes.Domain.Note"
+      ]
+    },
+    {
+      "ref": "BadApp.Notes.NotesModule",
+      "paths": ["Features/Notes/NotesModule.cs"],
+      "tags": ["kind:class", "visibility:public", "sealed"],
+      "relations": [
+        "base System.Object@System.Runtime",
+        "implements Kit.IModuleRoot@Kit",
+        "expose:public:'Archive()' System.String@System.Runtime",
+        "memberAttribute:'Archive' Kit.CommandAttribute@Kit"
+      ]
+    },
+    {
+      "ref": "BadApp.Notes.Slices.LogInvoice.InvoiceCreatedHandler",
+      "paths": ["Features/Notes/Slices/LogInvoice/InvoiceCreatedHandler.cs"],
+      "tags": ["kind:class", "visibility:public", "sealed"],
+      "relations": [
+        "base System.Object@System.Runtime",
+        "implements Kit.IEventHandler@Kit",
+        "expose:public:'Handle(InvoiceCreated)' BadApp.Billing.Slices.CreateInvoice.InvoiceCreated BadApp.Notes.Domain.Note"
+      ]
+    },
+    {
+      "ref": "Kit.CommandAttribute@Kit",
+      "relations": [
+        "base System.Attribute@System.Runtime"
+      ]
+    },
+    {
+      "ref": "System.Delegate@System.Runtime",
+      "relations": [
+        "base System.Object@System.Runtime"
+      ]
+    },
+    {
+      "ref": "System.MulticastDelegate@System.Runtime",
+      "relations": [
+        "base System.Delegate@System.Runtime"
+      ]
+    }
+  ]
+}

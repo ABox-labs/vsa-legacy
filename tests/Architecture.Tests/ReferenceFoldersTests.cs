@@ -13,8 +13,6 @@ public sealed class ReferenceFoldersTests {
     ProjectFolder project = null!;
     CheckedApp map = null!;
 
-    string Scripts => Path.Combine(project.Root, "Scripts");
-
     string Missing => Path.Combine(project.Root, "Missing");
 
     [OneTimeSetUp]
@@ -25,26 +23,19 @@ public sealed class ReferenceFoldersTests {
         var view = project.Write("Assets/Game/Views/Board.cs", "namespace Game.Views; public sealed class Board { public Notes.Domain.Note? Shown; }");
         var package = project.Write("Cache/com.vendor.tool/Tool.cs", "namespace Vendor; public sealed class Tool { }");
         var tasks = project.Write("Source/App/Features/Tasks/TasksModule.cs", "namespace Tasks; " + string.Format(ModuleClass, "TasksModule"));
-        project.Compile("Assembly-CSharp", Scripts, module, note, view, package);
-        project.Compile("Game.Modules", project.Output, module, note, tasks);
+        project.Compile("Assembly-CSharp", module, note, view, package);
+        project.Compile("Game.Modules", module, note, tasks);
         FolderAlias[] aliases = [new("Assets/Game", ""), new("Assets/Game", "App"), new("Source", "")];
         map = FixtureApps.Load(
-            new VsaDefinition(), project.Output, project.Root, new ReadOptions([Scripts, Missing], ["Cache"]), aliases);
+            new VsaDefinition(), project.Root, new ReadOptions([Missing], ["Cache"]), aliases);
     }
 
     [OneTimeTearDown]
     public void DeleteTheProject() => project.Dispose();
 
     [Test]
-    public void The_loader_reads_the_bin_and_the_reference_folders() {
-        Assert.That(map.Facts.Select(f => Path.GetFileNameWithoutExtension(f.Path)), Is.EquivalentTo(new[] { "Assembly-CSharp", "Game.Modules" }));
-    }
-
-    [Test]
-    public void A_type_that_two_outputs_both_compile_is_loaded_once() {
-        var copies = map.Types.Where(t => t.Name.FullName == "Notes.Domain.Note");
-
-        Assert.That(copies.Select(t => t.Project), Is.EqualTo(new[] { "Assembly-CSharp" }));
+    public void The_model_has_the_types_of_each_compile() {
+        Assert.That(map.Types.Select(t => t.Project).Distinct(), Is.EquivalentTo(new[] { "Assembly-CSharp", "Game.Modules" }));
     }
 
     [TestCase("Notes.NotesModule", "Feature", "Notes")]
@@ -72,7 +63,7 @@ public sealed class ReferenceFoldersTests {
 
     [Test]
     public void With_no_folder_aliases_a_view_in_an_app_folder_is_unmapped() {
-        var plain = FixtureApps.Load(new VsaDefinition(), project.Output, project.Root, new ReadOptions([Scripts], ["Cache"]));
+        var plain = FixtureApps.Load(new VsaDefinition(), project.Root, new ReadOptions([], ["Cache"]));
 
         Assert.That(plain.Unmapped.Select(u => u.Name.FullName), Does.Contain("Game.Views.Board"));
     }

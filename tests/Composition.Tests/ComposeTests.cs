@@ -17,7 +17,7 @@ using Umpire.Messages.Contracts;
 
 public sealed class ComposeTests {
     [Test]
-    public async Task A_command_goes_through_two_modules_with_no_host() {
+    public async Task A_request_goes_through_two_modules_with_no_host() {
         await using var provider = Compose(new CardsModule(), new ResourcesModule());
         await using var scope = provider.CreateAsyncScope();
 

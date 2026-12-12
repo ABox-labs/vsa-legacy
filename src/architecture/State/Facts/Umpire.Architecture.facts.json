@@ -31,8 +31,8 @@
         "base Umpire.Architecture.PartOption",
         "implements System.IEquatable`1@netstandard<Umpire.Architecture.Access>",
         "implements System.IEquatable`1@netstandard<Umpire.Architecture.PartOption>",
-        "implements System.IEquatable`1@netstandard<Umpire.Architecture.Tag>",
-        "implements Umpire.Architecture.ITag",
+        "implements System.IEquatable`1@netstandard<Umpire.Architecture.Tag@Umpire.Tags>",
+        "implements Umpire.Architecture.ITag@Umpire.Tags",
         "expose:public:'IsWithin(Access)' System.Boolean@netstandard Umpire.Architecture.Access",
         "expose:internal:'Rank' System.Int32@netstandard",
         "expose:public:'Internal' Umpire.Architecture.Access",
@@ -40,7 +40,7 @@
         "expose:public:'Public' Umpire.Architecture.Access",
         "use Umpire.Architecture.Access+InternalValue",
         "use Umpire.Architecture.Access+PublicValue",
-        "use Umpire.Architecture.Tag"
+        "use Umpire.Architecture.Tag@Umpire.Tags"
       ]
     },
     {
@@ -52,13 +52,13 @@
         "implements System.IEquatable`1@netstandard<Umpire.Architecture.Access+InternalValue>",
         "implements System.IEquatable`1@netstandard<Umpire.Architecture.Access>",
         "implements System.IEquatable`1@netstandard<Umpire.Architecture.PartOption>",
-        "implements System.IEquatable`1@netstandard<Umpire.Architecture.Tag>",
-        "implements Umpire.Architecture.ITag",
+        "implements System.IEquatable`1@netstandard<Umpire.Architecture.Tag@Umpire.Tags>",
+        "implements Umpire.Architecture.ITag@Umpire.Tags",
         "expose:internal:'Rank' System.Int32@netstandard",
         "expose:public:'ToString()' System.String@netstandard",
         "use Umpire.Architecture.Access+InternalValue",
         "use Umpire.Architecture.PartOption",
-        "use Umpire.Architecture.Tag"
+        "use Umpire.Architecture.Tag@Umpire.Tags"
       ]
     },
     {
@@ -70,13 +70,13 @@
         "implements System.IEquatable`1@netstandard<Umpire.Architecture.Access+PublicValue>",
         "implements System.IEquatable`1@netstandard<Umpire.Architecture.Access>",
         "implements System.IEquatable`1@netstandard<Umpire.Architecture.PartOption>",
-        "implements System.IEquatable`1@netstandard<Umpire.Architecture.Tag>",
-        "implements Umpire.Architecture.ITag",
+        "implements System.IEquatable`1@netstandard<Umpire.Architecture.Tag@Umpire.Tags>",
+        "implements Umpire.Architecture.ITag@Umpire.Tags",
         "expose:internal:'Rank' System.Int32@netstandard",
         "expose:public:'ToString()' System.String@netstandard",
         "use Umpire.Architecture.Access+PublicValue",
         "use Umpire.Architecture.PartOption",
-        "use Umpire.Architecture.Tag"
+        "use Umpire.Architecture.Tag@Umpire.Tags"
       ]
     },
     {
@@ -115,7 +115,7 @@
         "use System.Linq.Enumerable@netstandard",
         "use System.Object@netstandard",
         "use System.Type@netstandard",
-        "use Umpire.Architecture.ITag",
+        "use Umpire.Architecture.ITag@Umpire.Tags",
         "use Umpire.Architecture.TypeTag+Abstract",
         "use Umpire.Architecture.TypeTag+Kind",
         "use Umpire.Architecture.TypeTag+Sealed",
@@ -243,13 +243,13 @@
         "base Umpire.Architecture.PartOption",
         "implements System.IEquatable`1@netstandard<Umpire.Architecture.Boundary>",
         "implements System.IEquatable`1@netstandard<Umpire.Architecture.PartOption>",
-        "implements System.IEquatable`1@netstandard<Umpire.Architecture.Tag>",
-        "implements Umpire.Architecture.ITag",
+        "implements System.IEquatable`1@netstandard<Umpire.Architecture.Tag@Umpire.Tags>",
+        "implements Umpire.Architecture.ITag@Umpire.Tags",
         "expose:public:'Closed' Umpire.Architecture.Boundary",
         "expose:public:'Open' Umpire.Architecture.Boundary",
         "use Umpire.Architecture.Boundary+ClosedValue",
         "use Umpire.Architecture.Boundary+OpenValue",
-        "use Umpire.Architecture.Tag"
+        "use Umpire.Architecture.Tag@Umpire.Tags"
       ]
     },
     {
@@ -261,12 +261,12 @@
         "implements System.IEquatable`1@netstandard<Umpire.Architecture.Boundary+ClosedValue>",
         "implements System.IEquatable`1@netstandard<Umpire.Architecture.Boundary>",
         "implements System.IEquatable`1@netstandard<Umpire.Architecture.PartOption>",
-        "implements System.IEquatable`1@netstandard<Umpire.Architecture.Tag>",
-        "implements Umpire.Architecture.ITag",
+        "implements System.IEquatable`1@netstandard<Umpire.Architecture.Tag@Umpire.Tags>",
+        "implements Umpire.Architecture.ITag@Umpire.Tags",
         "expose:public:'ToString()' System.String@netstandard",
         "use Umpire.Architecture.Boundary+ClosedValue",
         "use Umpire.Architecture.PartOption",
-        "use Umpire.Architecture.Tag"
+        "use Umpire.Architecture.Tag@Umpire.Tags"
       ]
     },
     {
@@ -278,12 +278,12 @@
         "implements System.IEquatable`1@netstandard<Umpire.Architecture.Boundary+OpenValue>",
         "implements System.IEquatable`1@netstandard<Umpire.Architecture.Boundary>",
         "implements System.IEquatable`1@netstandard<Umpire.Architecture.PartOption>",
-        "implements System.IEquatable`1@netstandard<Umpire.Architecture.Tag>",
-        "implements Umpire.Architecture.ITag",
+        "implements System.IEquatable`1@netstandard<Umpire.Architecture.Tag@Umpire.Tags>",
+        "implements Umpire.Architecture.ITag@Umpire.Tags",
         "expose:public:'ToString()' System.String@netstandard",
         "use Umpire.Architecture.Boundary+OpenValue",
         "use Umpire.Architecture.PartOption",
-        "use Umpire.Architecture.Tag"
+        "use Umpire.Architecture.Tag@Umpire.Tags"
       ]
     },
     {
@@ -401,13 +401,13 @@
         "base Umpire.Architecture.PartOption",
         "implements System.IEquatable`1@netstandard<Umpire.Architecture.Depth>",
         "implements System.IEquatable`1@netstandard<Umpire.Architecture.PartOption>",
-        "implements System.IEquatable`1@netstandard<Umpire.Architecture.Tag>",
-        "implements Umpire.Architecture.ITag",
+        "implements System.IEquatable`1@netstandard<Umpire.Architecture.Tag@Umpire.Tags>",
+        "implements Umpire.Architecture.ITag@Umpire.Tags",
         "expose:public:'Self' Umpire.Architecture.Depth",
         "expose:public:'WithChildren' Umpire.Architecture.Depth",
         "use Umpire.Architecture.Depth+SelfValue",
         "use Umpire.Architecture.Depth+WithChildrenValue",
-        "use Umpire.Architecture.Tag"
+        "use Umpire.Architecture.Tag@Umpire.Tags"
       ]
     },
     {
@@ -419,12 +419,12 @@
         "implements System.IEquatable`1@netstandard<Umpire.Architecture.Depth+SelfValue>",
         "implements System.IEquatable`1@netstandard<Umpire.Architecture.Depth>",
         "implements System.IEquatable`1@netstandard<Umpire.Architecture.PartOption>",
-        "implements System.IEquatable`1@netstandard<Umpire.Architecture.Tag>",
-        "implements Umpire.Architecture.ITag",
+        "implements System.IEquatable`1@netstandard<Umpire.Architecture.Tag@Umpire.Tags>",
+        "implements Umpire.Architecture.ITag@Umpire.Tags",
         "expose:public:'ToString()' System.String@netstandard",
         "use Umpire.Architecture.Depth+SelfValue",
         "use Umpire.Architecture.PartOption",
-        "use Umpire.Architecture.Tag"
+        "use Umpire.Architecture.Tag@Umpire.Tags"
       ]
     },
     {
@@ -436,12 +436,12 @@
         "implements System.IEquatable`1@netstandard<Umpire.Architecture.Depth+WithChildrenValue>",
         "implements System.IEquatable`1@netstandard<Umpire.Architecture.Depth>",
         "implements System.IEquatable`1@netstandard<Umpire.Architecture.PartOption>",
-        "implements System.IEquatable`1@netstandard<Umpire.Architecture.Tag>",
-        "implements Umpire.Architecture.ITag",
+        "implements System.IEquatable`1@netstandard<Umpire.Architecture.Tag@Umpire.Tags>",
+        "implements Umpire.Architecture.ITag@Umpire.Tags",
         "expose:public:'ToString()' System.String@netstandard",
         "use Umpire.Architecture.Depth+WithChildrenValue",
         "use Umpire.Architecture.PartOption",
-        "use Umpire.Architecture.Tag"
+        "use Umpire.Architecture.Tag@Umpire.Tags"
       ]
     },
     {
@@ -602,24 +602,6 @@
         "expose:public:'Takes()' Umpire.Architecture.IPartChain",
         "use Umpire.Architecture.Concept"
       ]
-    },
-    {
-      "ref": "Umpire.Architecture.IReadOnlyTagSet`1",
-      "paths": ["Tags/IReadOnlyTagSet.cs"],
-      "tags": ["kind:interface", "visibility:public", "abstract"],
-      "relations": [
-        "implements System.Collections.Generic.IEnumerable`1@netstandard",
-        "implements System.Collections.IEnumerable@netstandard",
-        "expose:public:'Has()' System.Boolean@netstandard",
-        "expose:public:'Has(ITag)' System.Boolean@netstandard Umpire.Architecture.ITag",
-        "expose:public:'All()' System.Collections.Generic.IReadOnlyList`1@netstandard",
-        "expose:public:'Count' System.Int32@netstandard"
-      ]
-    },
-    {
-      "ref": "Umpire.Architecture.ITag",
-      "paths": ["Tags/ITag.cs"],
-      "tags": ["kind:interface", "visibility:public", "abstract"]
     },
     {
       "ref": "Umpire.Architecture.Levels",
@@ -915,10 +897,10 @@
       "paths": ["Options/PartOption.cs"],
       "tags": ["kind:class", "visibility:public", "abstract", "record"],
       "relations": [
-        "base Umpire.Architecture.Tag",
+        "base Umpire.Architecture.Tag@Umpire.Tags",
         "implements System.IEquatable`1@netstandard<Umpire.Architecture.PartOption>",
-        "implements System.IEquatable`1@netstandard<Umpire.Architecture.Tag>",
-        "implements Umpire.Architecture.ITag",
+        "implements System.IEquatable`1@netstandard<Umpire.Architecture.Tag@Umpire.Tags>",
+        "implements Umpire.Architecture.ITag@Umpire.Tags",
         "use Umpire.Architecture.PartOption"
       ]
     },
@@ -952,14 +934,14 @@
         "base Umpire.Architecture.PartOption",
         "implements System.IEquatable`1@netstandard<Umpire.Architecture.PartOption>",
         "implements System.IEquatable`1@netstandard<Umpire.Architecture.Permission>",
-        "implements System.IEquatable`1@netstandard<Umpire.Architecture.Tag>",
-        "implements Umpire.Architecture.ITag",
+        "implements System.IEquatable`1@netstandard<Umpire.Architecture.Tag@Umpire.Tags>",
+        "implements Umpire.Architecture.ITag@Umpire.Tags",
         "expose:public:'Allow' Umpire.Architecture.Permission",
         "expose:public:'Deny' Umpire.Architecture.Permission",
         "attribute System.Diagnostics.CodeAnalysis.SuppressMessageAttribute@netstandard",
         "use Umpire.Architecture.Permission+AllowValue",
         "use Umpire.Architecture.Permission+DenyValue",
-        "use Umpire.Architecture.Tag"
+        "use Umpire.Architecture.Tag@Umpire.Tags"
       ]
     },
     {
@@ -971,12 +953,12 @@
         "implements System.IEquatable`1@netstandard<Umpire.Architecture.PartOption>",
         "implements System.IEquatable`1@netstandard<Umpire.Architecture.Permission+AllowValue>",
         "implements System.IEquatable`1@netstandard<Umpire.Architecture.Permission>",
-        "implements System.IEquatable`1@netstandard<Umpire.Architecture.Tag>",
-        "implements Umpire.Architecture.ITag",
+        "implements System.IEquatable`1@netstandard<Umpire.Architecture.Tag@Umpire.Tags>",
+        "implements Umpire.Architecture.ITag@Umpire.Tags",
         "expose:public:'ToString()' System.String@netstandard",
         "use Umpire.Architecture.PartOption",
         "use Umpire.Architecture.Permission+AllowValue",
-        "use Umpire.Architecture.Tag"
+        "use Umpire.Architecture.Tag@Umpire.Tags"
       ]
     },
     {
@@ -988,12 +970,12 @@
         "implements System.IEquatable`1@netstandard<Umpire.Architecture.PartOption>",
         "implements System.IEquatable`1@netstandard<Umpire.Architecture.Permission+DenyValue>",
         "implements System.IEquatable`1@netstandard<Umpire.Architecture.Permission>",
-        "implements System.IEquatable`1@netstandard<Umpire.Architecture.Tag>",
-        "implements Umpire.Architecture.ITag",
+        "implements System.IEquatable`1@netstandard<Umpire.Architecture.Tag@Umpire.Tags>",
+        "implements Umpire.Architecture.ITag@Umpire.Tags",
         "expose:public:'ToString()' System.String@netstandard",
         "use Umpire.Architecture.PartOption",
         "use Umpire.Architecture.Permission+DenyValue",
-        "use Umpire.Architecture.Tag"
+        "use Umpire.Architecture.Tag@Umpire.Tags"
       ]
     },
     {
@@ -1019,13 +1001,13 @@
         "base Umpire.Architecture.PartOption",
         "implements System.IEquatable`1@netstandard<Umpire.Architecture.PartOption>",
         "implements System.IEquatable`1@netstandard<Umpire.Architecture.Presence>",
-        "implements System.IEquatable`1@netstandard<Umpire.Architecture.Tag>",
-        "implements Umpire.Architecture.ITag",
+        "implements System.IEquatable`1@netstandard<Umpire.Architecture.Tag@Umpire.Tags>",
+        "implements Umpire.Architecture.ITag@Umpire.Tags",
         "expose:public:'Optional' Umpire.Architecture.Presence",
         "expose:public:'Required' Umpire.Architecture.Presence",
         "use Umpire.Architecture.Presence+OptionalValue",
         "use Umpire.Architecture.Presence+RequiredValue",
-        "use Umpire.Architecture.Tag"
+        "use Umpire.Architecture.Tag@Umpire.Tags"
       ]
     },
     {
@@ -1037,12 +1019,12 @@
         "implements System.IEquatable`1@netstandard<Umpire.Architecture.PartOption>",
         "implements System.IEquatable`1@netstandard<Umpire.Architecture.Presence+OptionalValue>",
         "implements System.IEquatable`1@netstandard<Umpire.Architecture.Presence>",
-        "implements System.IEquatable`1@netstandard<Umpire.Architecture.Tag>",
-        "implements Umpire.Architecture.ITag",
+        "implements System.IEquatable`1@netstandard<Umpire.Architecture.Tag@Umpire.Tags>",
+        "implements Umpire.Architecture.ITag@Umpire.Tags",
         "expose:public:'ToString()' System.String@netstandard",
         "use Umpire.Architecture.PartOption",
         "use Umpire.Architecture.Presence+OptionalValue",
-        "use Umpire.Architecture.Tag"
+        "use Umpire.Architecture.Tag@Umpire.Tags"
       ]
     },
     {
@@ -1054,32 +1036,12 @@
         "implements System.IEquatable`1@netstandard<Umpire.Architecture.PartOption>",
         "implements System.IEquatable`1@netstandard<Umpire.Architecture.Presence+RequiredValue>",
         "implements System.IEquatable`1@netstandard<Umpire.Architecture.Presence>",
-        "implements System.IEquatable`1@netstandard<Umpire.Architecture.Tag>",
-        "implements Umpire.Architecture.ITag",
+        "implements System.IEquatable`1@netstandard<Umpire.Architecture.Tag@Umpire.Tags>",
+        "implements Umpire.Architecture.ITag@Umpire.Tags",
         "expose:public:'ToString()' System.String@netstandard",
         "use Umpire.Architecture.PartOption",
         "use Umpire.Architecture.Presence+RequiredValue",
-        "use Umpire.Architecture.Tag"
-      ]
-    },
-    {
-      "ref": "Umpire.Architecture.ReadOnlyTagSet`1",
-      "paths": ["Tags/ReadOnlyTagSet.cs"],
-      "tags": ["kind:class", "visibility:internal", "sealed"],
-      "relations": [
-        "base System.Object@netstandard",
-        "implements System.Collections.Generic.IEnumerable`1@netstandard",
-        "implements System.Collections.IEnumerable@netstandard",
-        "implements Umpire.Architecture.IReadOnlyTagSet`1",
-        "expose:public:'Has()' System.Boolean@netstandard",
-        "expose:public:'Has(ITag)' System.Boolean@netstandard Umpire.Architecture.ITag",
-        "expose:public:'.ctor(IReadOnlyList`1<T>)' System.Collections.Generic.IReadOnlyList`1@netstandard",
-        "expose:public:'All()' System.Collections.Generic.IReadOnlyList`1@netstandard",
-        "expose:public:'Count' System.Int32@netstandard",
-        "use System.Collections.Generic.IEnumerator`1@netstandard",
-        "use System.Collections.Generic.IReadOnlyCollection`1@netstandard",
-        "use System.Collections.IEnumerator@netstandard",
-        "use Umpire.Architecture.TagReads"
+        "use Umpire.Architecture.Tag@Umpire.Tags"
       ]
     },
     {
@@ -1164,13 +1126,13 @@
         "base Umpire.Architecture.PartOption",
         "implements System.IEquatable`1@netstandard<Umpire.Architecture.PartOption>",
         "implements System.IEquatable`1@netstandard<Umpire.Architecture.SameConcept>",
-        "implements System.IEquatable`1@netstandard<Umpire.Architecture.Tag>",
-        "implements Umpire.Architecture.ITag",
+        "implements System.IEquatable`1@netstandard<Umpire.Architecture.Tag@Umpire.Tags>",
+        "implements Umpire.Architecture.ITag@Umpire.Tags",
         "expose:public:'Ignores' Umpire.Architecture.SameConcept",
         "expose:public:'Uses' Umpire.Architecture.SameConcept",
         "use Umpire.Architecture.SameConcept+IgnoresValue",
         "use Umpire.Architecture.SameConcept+UsesValue",
-        "use Umpire.Architecture.Tag"
+        "use Umpire.Architecture.Tag@Umpire.Tags"
       ]
     },
     {
@@ -1182,12 +1144,12 @@
         "implements System.IEquatable`1@netstandard<Umpire.Architecture.PartOption>",
         "implements System.IEquatable`1@netstandard<Umpire.Architecture.SameConcept+IgnoresValue>",
         "implements System.IEquatable`1@netstandard<Umpire.Architecture.SameConcept>",
-        "implements System.IEquatable`1@netstandard<Umpire.Architecture.Tag>",
-        "implements Umpire.Architecture.ITag",
+        "implements System.IEquatable`1@netstandard<Umpire.Architecture.Tag@Umpire.Tags>",
+        "implements Umpire.Architecture.ITag@Umpire.Tags",
         "expose:public:'ToString()' System.String@netstandard",
         "use Umpire.Architecture.PartOption",
         "use Umpire.Architecture.SameConcept+IgnoresValue",
-        "use Umpire.Architecture.Tag"
+        "use Umpire.Architecture.Tag@Umpire.Tags"
       ]
     },
     {
@@ -1199,318 +1161,18 @@
         "implements System.IEquatable`1@netstandard<Umpire.Architecture.PartOption>",
         "implements System.IEquatable`1@netstandard<Umpire.Architecture.SameConcept+UsesValue>",
         "implements System.IEquatable`1@netstandard<Umpire.Architecture.SameConcept>",
-        "implements System.IEquatable`1@netstandard<Umpire.Architecture.Tag>",
-        "implements Umpire.Architecture.ITag",
+        "implements System.IEquatable`1@netstandard<Umpire.Architecture.Tag@Umpire.Tags>",
+        "implements Umpire.Architecture.ITag@Umpire.Tags",
         "expose:public:'ToString()' System.String@netstandard",
         "use Umpire.Architecture.PartOption",
         "use Umpire.Architecture.SameConcept+UsesValue",
-        "use Umpire.Architecture.Tag"
+        "use Umpire.Architecture.Tag@Umpire.Tags"
       ]
     },
     {
-      "ref": "Umpire.Architecture.Tag",
-      "paths": ["Tags/Tag.cs"],
-      "tags": ["kind:class", "visibility:public", "abstract", "record"],
+      "ref": "Umpire.Architecture.Tag@Umpire.Tags",
       "relations": [
-        "base System.Object@netstandard",
-        "implements System.IEquatable`1@netstandard<Umpire.Architecture.Tag>",
-        "implements Umpire.Architecture.ITag",
-        "expose:public:'op_BitwiseAnd(Tag,Tag)' Umpire.Architecture.Tag Umpire.Architecture.TagSet`1"
-      ]
-    },
-    {
-      "ref": "Umpire.Architecture.TagConflict",
-      "paths": ["Tags/TagConflict.cs"],
-      "tags": ["kind:enum", "visibility:public", "sealed"],
-      "relations": [
-        "base System.Enum@netstandard",
-        "implements System.IComparable@netstandard",
-        "implements System.IConvertible@netstandard",
-        "implements System.IFormattable@netstandard",
-        "expose:public:'Error' Umpire.Architecture.TagConflict",
-        "expose:public:'Replace' Umpire.Architecture.TagConflict"
-      ]
-    },
-    {
-      "ref": "Umpire.Architecture.TagEntry",
-      "paths": ["Tags/TagEntry.cs"],
-      "tags": ["kind:class", "visibility:internal", "sealed", "record"],
-      "relations": [
-        "base System.Object@netstandard",
-        "implements System.IEquatable`1@netstandard<Umpire.Architecture.TagEntry>",
-        "expose:internal:'Values(IReadOnlyList`1<TagText+Token>)' System.Collections.Generic.Dictionary`2@netstandard System.Collections.Generic.IReadOnlyList`1@netstandard System.Collections.Generic.List`1@netstandard System.String@netstandard Umpire.Architecture.TagText+Token",
-        "expose:public:'.ctor(String,Type,ITag,ConstructorInfo,IReadOnlyList`1<TagField>)' System.Collections.Generic.IReadOnlyList`1@netstandard System.Reflection.ConstructorInfo@netstandard System.String@netstandard System.Type@netstandard Umpire.Architecture.ITag Umpire.Architecture.TagField",
-        "expose:public:'Fields' System.Collections.Generic.IReadOnlyList`1@netstandard Umpire.Architecture.TagField",
-        "expose:public:'Make(IReadOnlyList`1<TagText+Token>)' System.Collections.Generic.IReadOnlyList`1@netstandard Umpire.Architecture.ITag Umpire.Architecture.TagText+Token",
-        "expose:public:'Constructor' System.Reflection.ConstructorInfo@netstandard",
-        "expose:public:'Name' System.String@netstandard",
-        "expose:public:'Write(ITag)' System.String@netstandard Umpire.Architecture.ITag",
-        "expose:public:'Type' System.Type@netstandard",
-        "expose:public:'Instance' Umpire.Architecture.ITag",
-        "use System.Activator@netstandard",
-        "use System.Collections.Generic.IEnumerable`1@netstandard",
-        "use System.Collections.Generic.IReadOnlyCollection`1@netstandard",
-        "use System.FormatException@netstandard",
-        "use System.Linq.Enumerable@netstandard",
-        "use System.StringComparer@netstandard",
-        "use Umpire.Architecture.TagEntry"
-      ]
-    },
-    {
-      "ref": "Umpire.Architecture.TagEquality",
-      "paths": ["Tags/TagEquality.cs"],
-      "tags": ["kind:class", "visibility:internal", "static"],
-      "relations": [
-        "base System.Object@netstandard",
-        "expose:internal:'Same(Object,Object)' System.Boolean@netstandard System.Object@netstandard",
-        "expose:public:'Same(ITag,ITag)' System.Boolean@netstandard Umpire.Architecture.ITag",
-        "expose:internal:'Fields(Type)' System.Collections.Generic.IEnumerable`1@netstandard System.Reflection.PropertyInfo@netstandard System.Type@netstandard",
-        "use System.Array@netstandard",
-        "use System.Collections.IEnumerable@netstandard",
-        "use System.Linq.Enumerable@netstandard",
-        "use System.Reflection.BindingFlags@netstandard"
-      ]
-    },
-    {
-      "ref": "Umpire.Architecture.TagError",
-      "paths": ["Tags/TagError.cs"],
-      "tags": ["kind:class", "visibility:public", "sealed", "record"],
-      "relations": [
-        "base System.Object@netstandard",
-        "implements System.IEquatable`1@netstandard<Umpire.Architecture.TagError>",
-        "expose:public:'.ctor(TagErrorKind,Type,IReadOnlyList`1<ITag>)' System.Collections.Generic.IReadOnlyList`1@netstandard System.Type@netstandard Umpire.Architecture.ITag Umpire.Architecture.TagErrorKind",
-        "expose:public:'Tags' System.Collections.Generic.IReadOnlyList`1@netstandard Umpire.Architecture.ITag",
-        "expose:public:'ToString()' System.String@netstandard",
-        "expose:public:'Key' System.Type@netstandard",
-        "expose:public:'Kind' Umpire.Architecture.TagErrorKind",
-        "use System.Reflection.MemberInfo@netstandard",
-        "use Umpire.Architecture.TagError"
-      ]
-    },
-    {
-      "ref": "Umpire.Architecture.TagErrorKind",
-      "paths": ["Tags/TagErrorKind.cs"],
-      "tags": ["kind:enum", "visibility:public", "sealed"],
-      "relations": [
-        "base System.Enum@netstandard",
-        "implements System.IComparable@netstandard",
-        "implements System.IConvertible@netstandard",
-        "implements System.IFormattable@netstandard",
-        "expose:public:'Duplicate' Umpire.Architecture.TagErrorKind",
-        "expose:public:'NotAllowed' Umpire.Architecture.TagErrorKind"
-      ]
-    },
-    {
-      "ref": "Umpire.Architecture.TagField",
-      "paths": ["Tags/TagField.cs"],
-      "tags": ["kind:class", "visibility:internal", "sealed", "record"],
-      "relations": [
-        "base System.Object@netstandard",
-        "implements System.IEquatable`1@netstandard<Umpire.Architecture.TagField>",
-        "expose:public:'.ctor(String,ParameterInfo,PropertyInfo,Type,Boolean)' System.Boolean@netstandard System.Reflection.ParameterInfo@netstandard System.Reflection.PropertyInfo@netstandard System.String@netstandard System.Type@netstandard",
-        "expose:public:'HasForm' System.Boolean@netstandard",
-        "expose:public:'IsList' System.Boolean@netstandard",
-        "expose:public:'IsNullable' System.Boolean@netstandard",
-        "expose:internal:'ContextFlag(MemberInfo)' System.Byte@netstandard System.Nullable`1@netstandard System.Reflection.MemberInfo@netstandard",
-        "expose:internal:'Flags(IEnumerable`1<CustomAttributeData>,String)' System.Byte@netstandard System.Collections.Generic.IEnumerable`1@netstandard System.Reflection.CustomAttributeData@netstandard System.String@netstandard",
-        "expose:internal:'NullFlags(ParameterInfo)' System.Byte@netstandard System.Collections.Generic.IReadOnlyList`1@netstandard System.Reflection.ParameterInfo@netstandard",
-        "expose:public:'Write(ITag)' System.Collections.Generic.IEnumerable`1@netstandard System.String@netstandard Umpire.Architecture.ITag",
-        "expose:public:'Read(IReadOnlyList`1<TagText+Token>)' System.Collections.Generic.IReadOnlyList`1@netstandard System.Object@netstandard Umpire.Architecture.TagText+Token",
-        "expose:public:'Of(Type,ParameterInfo)' System.Reflection.ParameterInfo@netstandard System.Type@netstandard Umpire.Architecture.TagField",
-        "expose:public:'Parameter' System.Reflection.ParameterInfo@netstandard",
-        "expose:public:'Property' System.Reflection.PropertyInfo@netstandard",
-        "expose:public:'Name' System.String@netstandard",
-        "expose:internal:'ElementOf(Type)' System.Type@netstandard",
-        "expose:public:'Element' System.Type@netstandard",
-        "use System.Activator@netstandard",
-        "use System.Array@netstandard",
-        "use System.Collections.Generic.IReadOnlyCollection`1@netstandard",
-        "use System.Collections.Generic.List`1@netstandard",
-        "use System.Collections.IEnumerable@netstandard",
-        "use System.Collections.IList@netstandard",
-        "use System.FormatException@netstandard",
-        "use System.Int32@netstandard",
-        "use System.Linq.Enumerable@netstandard",
-        "use System.Reflection.BindingFlags@netstandard",
-        "use System.Reflection.CustomAttributeTypedArgument@netstandard",
-        "use Umpire.Architecture.TagNames",
-        "use Umpire.Architecture.TagText"
-      ]
-    },
-    {
-      "ref": "Umpire.Architecture.TagNames",
-      "paths": ["Tags/TagNames.cs"],
-      "tags": ["kind:class", "visibility:internal", "static"],
-      "relations": [
-        "base System.Object@netstandard",
-        "expose:internal:'NextIsLower(String,Int32)' System.Boolean@netstandard System.Int32@netstandard System.String@netstandard",
-        "expose:public:'Of(String)' System.String@netstandard",
-        "use System.Char@netstandard",
-        "use System.Text.StringBuilder@netstandard"
-      ]
-    },
-    {
-      "ref": "Umpire.Architecture.TagReadError",
-      "paths": ["Tags/TagReadError.cs"],
-      "tags": ["kind:class", "visibility:public", "sealed", "record"],
-      "relations": [
-        "base System.Object@netstandard",
-        "implements System.IEquatable`1@netstandard<Umpire.Architecture.TagReadError>",
-        "expose:public:'.ctor(TagReadErrorKind,String,String)' System.String@netstandard Umpire.Architecture.TagReadErrorKind",
-        "expose:public:'Reason' System.String@netstandard",
-        "expose:public:'Text' System.String@netstandard",
-        "expose:public:'ToString()' System.String@netstandard",
-        "expose:public:'Kind' Umpire.Architecture.TagReadErrorKind",
-        "use Umpire.Architecture.TagReadError"
-      ]
-    },
-    {
-      "ref": "Umpire.Architecture.TagReadErrorKind",
-      "paths": ["Tags/TagReadErrorKind.cs"],
-      "tags": ["kind:enum", "visibility:public", "sealed"],
-      "relations": [
-        "base System.Enum@netstandard",
-        "implements System.IComparable@netstandard",
-        "implements System.IConvertible@netstandard",
-        "implements System.IFormattable@netstandard",
-        "expose:public:'BadData' Umpire.Architecture.TagReadErrorKind",
-        "expose:public:'Unknown' Umpire.Architecture.TagReadErrorKind",
-        "expose:public:'WrongFamily' Umpire.Architecture.TagReadErrorKind"
-      ]
-    },
-    {
-      "ref": "Umpire.Architecture.TagRead`1",
-      "paths": ["Tags/TagRead.cs"],
-      "tags": ["kind:class", "visibility:public", "sealed", "record"],
-      "relations": [
-        "base System.Object@netstandard",
-        "implements System.IEquatable`1@netstandard<Umpire.Architecture.TagRead`1>",
-        "expose:public:'.ctor(TagSet`1<T>,IReadOnlyList`1<TagReadError>)' System.Collections.Generic.IReadOnlyList`1@netstandard Umpire.Architecture.TagReadError Umpire.Architecture.TagSet`1",
-        "expose:public:'Errors' System.Collections.Generic.IReadOnlyList`1@netstandard Umpire.Architecture.TagReadError",
-        "expose:public:'Tags' Umpire.Architecture.TagSet`1",
-        "use Umpire.Architecture.ITag",
-        "use Umpire.Architecture.TagRead`1"
-      ]
-    },
-    {
-      "ref": "Umpire.Architecture.TagReads",
-      "paths": ["Tags/TagReads.cs"],
-      "tags": ["kind:class", "visibility:internal", "static"],
-      "relations": [
-        "base System.Object@netstandard",
-        "expose:public:'Has(IEnumerable`1<ITag>)' System.Boolean@netstandard System.Collections.Generic.IEnumerable`1@netstandard Umpire.Architecture.ITag",
-        "expose:public:'Has(IEnumerable`1<ITag>,ITag)' System.Boolean@netstandard System.Collections.Generic.IEnumerable`1@netstandard Umpire.Architecture.ITag",
-        "expose:public:'All(IEnumerable`1<ITag>)' System.Collections.Generic.IEnumerable`1@netstandard System.Collections.Generic.IReadOnlyList`1@netstandard Umpire.Architecture.ITag",
-        "expose:public:'Find(IEnumerable`1<ITag>)' System.Collections.Generic.IEnumerable`1@netstandard Umpire.Architecture.ITag",
-        "use System.Linq.Enumerable@netstandard",
-        "use Umpire.Architecture.TagEquality"
-      ]
-    },
-    {
-      "ref": "Umpire.Architecture.TagScan",
-      "paths": ["Tags/TagScan.cs"],
-      "tags": ["kind:class", "visibility:internal", "sealed"],
-      "relations": [
-        "base System.Object@netstandard",
-        "expose:internal:'Claim(String,Type)' System.Boolean@netstandard System.String@netstandard System.Type@netstandard",
-        "expose:internal:'IsAuto(PropertyInfo)' System.Boolean@netstandard System.Reflection.PropertyInfo@netstandard",
-        "expose:internal:'IsOtherTag(Type)' System.Boolean@netstandard System.Type@netstandard",
-        "expose:internal:'IsTagType(Type)' System.Boolean@netstandard System.Type@netstandard",
-        "expose:internal:'IsVisible(Type)' System.Boolean@netstandard System.Type@netstandard",
-        "expose:internal:'names' System.Collections.Generic.Dictionary`2@netstandard System.String@netstandard System.Type@netstandard",
-        "expose:internal:'types' System.Collections.Generic.Dictionary`2@netstandard System.String@netstandard System.Type@netstandard",
-        "expose:public:'Entries' System.Collections.Generic.Dictionary`2@netstandard System.String@netstandard Umpire.Architecture.TagEntry",
-        "expose:internal:'HiddenData(Type,IReadOnlyList`1<TagField>)' System.Collections.Generic.IEnumerable`1@netstandard System.Collections.Generic.IReadOnlyList`1@netstandard System.String@netstandard System.Type@netstandard Umpire.Architecture.TagField",
-        "expose:internal:'ValuesOf(Type)' System.Collections.Generic.IEnumerable`1@netstandard System.Object@netstandard System.String@netstandard System.Type@netstandard System.ValueTuple`2@netstandard",
-        "expose:public:'Read(IReadOnlyList`1<Type>)' System.Collections.Generic.IReadOnlyList`1@netstandard System.Type@netstandard System.Void@netstandard",
-        "expose:public:'Problems' System.Collections.Generic.List`1@netstandard System.String@netstandard",
-        "expose:internal:'Statics' System.Reflection.BindingFlags@netstandard",
-        "expose:internal:'AddInstances(Type)' System.Type@netstandard System.Void@netstandard",
-        "expose:internal:'AddType(Type)' System.Type@netstandard System.Void@netstandard",
-        "expose:internal:'Add(TagEntry)' System.Void@netstandard Umpire.Architecture.TagEntry",
-        "use System.Array@netstandard",
-        "use System.Collections.Generic.HashSet`1@netstandard",
-        "use System.Collections.Generic.IReadOnlyCollection`1@netstandard",
-        "use System.Int32@netstandard",
-        "use System.Linq.Enumerable@netstandard",
-        "use System.Reflection.ConstructorInfo@netstandard",
-        "use System.Reflection.FieldInfo@netstandard",
-        "use System.Reflection.MemberInfo@netstandard",
-        "use System.Reflection.MethodBase@netstandard",
-        "use System.Reflection.ParameterInfo@netstandard",
-        "use System.StringComparer@netstandard",
-        "use Umpire.Architecture.ITag",
-        "use Umpire.Architecture.Tag",
-        "use Umpire.Architecture.TagNames"
-      ]
-    },
-    {
-      "ref": "Umpire.Architecture.TagSetOptions`1",
-      "paths": ["Tags/TagSetOptions.cs"],
-      "tags": ["kind:class", "visibility:public", "sealed", "record"],
-      "relations": [
-        "base System.Object@netstandard",
-        "implements System.IEquatable`1@netstandard<Umpire.Architecture.TagSetOptions`1>",
-        "expose:internal:'Lists' System.Collections.Generic.IReadOnlyList`1@netstandard Umpire.Architecture.TagSetOptions`1+TagList",
-        "expose:internal:'Ones' System.Collections.Generic.IReadOnlyList`1@netstandard System.Type@netstandard",
-        "expose:internal:'OneKeyOf(ITag)' System.Type@netstandard Umpire.Architecture.ITag",
-        "expose:public:'OnConflict' Umpire.Architecture.TagConflict",
-        "expose:public:'One()' Umpire.Architecture.TagSetOptions`1",
-        "expose:public:'Only(TKey[])' Umpire.Architecture.TagSetOptions`1",
-        "use System.Linq.Enumerable@netstandard"
-      ]
-    },
-    {
-      "ref": "Umpire.Architecture.TagSetOptions`1+TagList",
-      "paths": ["Tags/TagSetOptions.cs"],
-      "tags": ["kind:class", "visibility:internal", "sealed", "record"],
-      "relations": [
-        "base System.Object@netstandard",
-        "implements System.IEquatable`1@netstandard<Umpire.Architecture.TagSetOptions`1+TagList>",
-        "expose:public:'.ctor(Type,IReadOnlyList`1<ITag>)' System.Collections.Generic.IReadOnlyList`1@netstandard System.Type@netstandard Umpire.Architecture.ITag",
-        "expose:public:'Values' System.Collections.Generic.IReadOnlyList`1@netstandard Umpire.Architecture.ITag",
-        "expose:public:'Key' System.Type@netstandard",
-        "use Umpire.Architecture.TagSetOptions`1+TagList"
-      ]
-    },
-    {
-      "ref": "Umpire.Architecture.TagSet`1",
-      "paths": ["Tags/TagSet.cs"],
-      "tags": ["kind:class", "visibility:public", "sealed"],
-      "relations": [
-        "base System.Object@netstandard",
-        "implements System.Collections.Generic.IEnumerable`1@netstandard",
-        "implements System.Collections.IEnumerable@netstandard",
-        "implements Umpire.Architecture.IReadOnlyTagSet`1",
-        "expose:public:'Has()' System.Boolean@netstandard",
-        "expose:public:'Has(ITag)' System.Boolean@netstandard Umpire.Architecture.ITag",
-        "expose:internal:'NotAllowed(Type,IReadOnlyList`1<ITag>)' System.Collections.Generic.IReadOnlyList`1@netstandard System.Type@netstandard Umpire.Architecture.ITag Umpire.Architecture.TagError",
-        "expose:internal:'Of(Type)' System.Collections.Generic.IReadOnlyList`1@netstandard System.Type@netstandard Umpire.Architecture.ITag",
-        "expose:public:'All()' System.Collections.Generic.IReadOnlyList`1@netstandard",
-        "expose:public:'Validate()' System.Collections.Generic.IReadOnlyList`1@netstandard Umpire.Architecture.TagError",
-        "expose:internal:'tags' System.Collections.Generic.List`1@netstandard",
-        "expose:public:'Count' System.Int32@netstandard",
-        "expose:internal:'NotOf(ITag)' System.InvalidCastException@netstandard Umpire.Architecture.ITag",
-        "expose:public:'ToReadOnly()' Umpire.Architecture.IReadOnlyTagSet`1",
-        "expose:public:'op_Implicit(TagSet`1<Tag>)' Umpire.Architecture.Tag Umpire.Architecture.TagSet`1",
-        "expose:internal:'options' Umpire.Architecture.TagSetOptions`1",
-        "expose:public:'.ctor(TagSetOptions`1<T>,TagSet`1<T>)' Umpire.Architecture.TagSetOptions`1 Umpire.Architecture.TagSet`1",
-        "expose:public:'Add(T)' Umpire.Architecture.TagSet`1",
-        "expose:public:'Remove()' Umpire.Architecture.TagSet`1",
-        "expose:public:'op_BitwiseAnd(TagSet`1<T>,T)' Umpire.Architecture.TagSet`1",
-        "expose:public:'op_Implicit(T)' Umpire.Architecture.TagSet`1",
-        "use System.Collections.Generic.IEnumerator`1@netstandard",
-        "use System.Collections.Generic.IReadOnlyCollection`1@netstandard",
-        "use System.Collections.IEnumerator@netstandard",
-        "use System.Linq.Enumerable@netstandard",
-        "use System.Reflection.MemberInfo@netstandard",
-        "use System.String@netstandard",
-        "use Umpire.Architecture.ReadOnlyTagSet`1",
-        "use Umpire.Architecture.TagConflict",
-        "use Umpire.Architecture.TagEquality",
-        "use Umpire.Architecture.TagErrorKind",
-        "use Umpire.Architecture.TagReads",
-        "use Umpire.Architecture.TagSetOptions`1+TagList"
+        "base System.Object@netstandard"
       ]
     },
     {
@@ -1523,85 +1185,14 @@
         "implements System.IEquatable`1@netstandard<Umpire.Architecture.TraitTerm>",
         "expose:public:'ReadsNestedTypes' System.Boolean@netstandard",
         "expose:public:'Text' System.String@netstandard",
-        "expose:public:'.ctor(Type,ITag)' System.Type@netstandard Umpire.Architecture.ITag",
+        "expose:public:'.ctor(Type,ITag)' System.Type@netstandard Umpire.Architecture.ITag@Umpire.Tags",
         "expose:public:'Type' System.Type@netstandard",
-        "expose:public:'Value' Umpire.Architecture.ITag",
+        "expose:public:'Value' Umpire.Architecture.ITag@Umpire.Tags",
         "expose:public:'Of()' Umpire.Architecture.TagTerm",
         "expose:public:'Of(TypeTag)' Umpire.Architecture.TagTerm Umpire.Architecture.TypeTag",
         "use System.Object@netstandard",
         "use System.Reflection.MemberInfo@netstandard",
         "use Umpire.Architecture.TypeTag+Mutable"
-      ]
-    },
-    {
-      "ref": "Umpire.Architecture.TagText",
-      "paths": ["Tags/TagText.cs"],
-      "tags": ["kind:class", "visibility:internal", "static"],
-      "relations": [
-        "base System.Object@netstandard",
-        "expose:public:'HasForm(Type)' System.Boolean@netstandard System.Type@netstandard",
-        "expose:public:'Split(String)' System.Collections.Generic.IReadOnlyList`1@netstandard System.String@netstandard Umpire.Architecture.TagText+Token",
-        "expose:public:'Read(TagText+Token,Type)' System.Object@netstandard System.Type@netstandard Umpire.Architecture.TagText+Token",
-        "expose:public:'Write(Object)' System.Object@netstandard System.String@netstandard",
-        "use System.Char@netstandard",
-        "use System.Collections.Generic.List`1@netstandard",
-        "use System.FormatException@netstandard",
-        "use System.Globalization.CultureInfo@netstandard",
-        "use System.Globalization.NumberStyles@netstandard",
-        "use System.Int32@netstandard",
-        "use System.Reflection.MemberInfo@netstandard",
-        "use System.Text.StringBuilder@netstandard"
-      ]
-    },
-    {
-      "ref": "Umpire.Architecture.TagText+Token",
-      "paths": ["Tags/TagText.cs"],
-      "tags": ["kind:class", "visibility:public", "sealed", "record"],
-      "relations": [
-        "base System.Object@netstandard",
-        "implements System.IEquatable`1@netstandard<Umpire.Architecture.TagText+Token>",
-        "expose:public:'.ctor(String,Boolean)' System.Boolean@netstandard System.String@netstandard",
-        "expose:public:'IsQuoted' System.Boolean@netstandard",
-        "expose:public:'Text' System.String@netstandard",
-        "use Umpire.Architecture.TagText+Token"
-      ]
-    },
-    {
-      "ref": "Umpire.Architecture.TagTypes",
-      "paths": ["Tags/TagTypes.cs"],
-      "tags": ["kind:class", "visibility:public", "sealed"],
-      "relations": [
-        "base System.Object@netstandard",
-        "expose:internal:'.ctor(Dictionary`2<String,TagEntry>)' System.Collections.Generic.Dictionary`2@netstandard System.String@netstandard Umpire.Architecture.TagEntry",
-        "expose:internal:'byName' System.Collections.Generic.Dictionary`2@netstandard System.String@netstandard Umpire.Architecture.TagEntry",
-        "expose:internal:'byType' System.Collections.Generic.Dictionary`2@netstandard System.Type@netstandard Umpire.Architecture.TagEntry",
-        "expose:internal:'TypesOf(Assembly)' System.Collections.Generic.IEnumerable`1@netstandard System.Reflection.Assembly@netstandard System.Type@netstandard",
-        "expose:public:'Read(IEnumerable`1<String>)' System.Collections.Generic.IEnumerable`1@netstandard System.String@netstandard Umpire.Architecture.TagRead`1",
-        "expose:public:'Scan(IEnumerable`1<Assembly>)' System.Collections.Generic.IEnumerable`1@netstandard System.Reflection.Assembly@netstandard Umpire.Architecture.TagTypes",
-        "expose:public:'Write(IEnumerable`1<ITag>)' System.Collections.Generic.IEnumerable`1@netstandard System.Collections.Generic.IReadOnlyList`1@netstandard System.String@netstandard Umpire.Architecture.ITag",
-        "expose:internal:'Of(IReadOnlyList`1<Type>)' System.Collections.Generic.IReadOnlyList`1@netstandard System.Type@netstandard Umpire.Architecture.TagTypes",
-        "expose:internal:'Read(String)' System.String@netstandard System.ValueTuple`2@netstandard Umpire.Architecture.ITag Umpire.Architecture.TagReadError",
-        "expose:public:'Name(ITag)' System.String@netstandard Umpire.Architecture.ITag",
-        "expose:public:'NameOf(Type)' System.String@netstandard System.Type@netstandard",
-        "expose:public:'Parse(String)' System.String@netstandard Umpire.Architecture.ITag",
-        "expose:public:'TypeOf(String)' System.String@netstandard System.Type@netstandard",
-        "expose:public:'ValueOf(String)' System.String@netstandard Umpire.Architecture.ITag",
-        "use System.ArgumentException@netstandard",
-        "use System.Collections.Generic.IReadOnlyCollection`1@netstandard",
-        "use System.Collections.Generic.List`1@netstandard",
-        "use System.Exception@netstandard",
-        "use System.FormatException@netstandard",
-        "use System.Int32@netstandard",
-        "use System.InvalidOperationException@netstandard",
-        "use System.Linq.Enumerable@netstandard",
-        "use System.Reflection.MemberInfo@netstandard",
-        "use System.Reflection.ReflectionTypeLoadException@netstandard",
-        "use System.Reflection.TargetInvocationException@netstandard",
-        "use Umpire.Architecture.TagReadErrorKind",
-        "use Umpire.Architecture.TagScan",
-        "use Umpire.Architecture.TagSet`1",
-        "use Umpire.Architecture.TagText+Token",
-        "use Umpire.Architecture.TagText"
       ]
     },
     {
@@ -1838,10 +1429,10 @@
       "paths": ["Types/TypeTag.cs"],
       "tags": ["kind:class", "visibility:public", "abstract", "record"],
       "relations": [
-        "base Umpire.Architecture.Tag",
-        "implements System.IEquatable`1@netstandard<Umpire.Architecture.Tag>",
+        "base Umpire.Architecture.Tag@Umpire.Tags",
+        "implements System.IEquatable`1@netstandard<Umpire.Architecture.Tag@Umpire.Tags>",
         "implements System.IEquatable`1@netstandard<Umpire.Architecture.TypeTag>",
-        "implements Umpire.Architecture.ITag",
+        "implements Umpire.Architecture.ITag@Umpire.Tags",
         "use Umpire.Architecture.TypeTag"
       ]
     },
@@ -1851,11 +1442,11 @@
       "tags": ["kind:class", "visibility:public", "sealed", "record"],
       "relations": [
         "base Umpire.Architecture.TypeTag",
-        "implements System.IEquatable`1@netstandard<Umpire.Architecture.Tag>",
+        "implements System.IEquatable`1@netstandard<Umpire.Architecture.Tag@Umpire.Tags>",
         "implements System.IEquatable`1@netstandard<Umpire.Architecture.TypeTag+Abstract>",
         "implements System.IEquatable`1@netstandard<Umpire.Architecture.TypeTag>",
-        "implements Umpire.Architecture.ITag",
-        "use Umpire.Architecture.Tag",
+        "implements Umpire.Architecture.ITag@Umpire.Tags",
+        "use Umpire.Architecture.Tag@Umpire.Tags",
         "use Umpire.Architecture.TypeTag+Abstract"
       ]
     },
@@ -1865,16 +1456,16 @@
       "tags": ["kind:class", "visibility:public", "abstract", "record"],
       "relations": [
         "base Umpire.Architecture.TypeTag",
-        "implements System.IEquatable`1@netstandard<Umpire.Architecture.Tag>",
+        "implements System.IEquatable`1@netstandard<Umpire.Architecture.Tag@Umpire.Tags>",
         "implements System.IEquatable`1@netstandard<Umpire.Architecture.TypeTag+Kind>",
         "implements System.IEquatable`1@netstandard<Umpire.Architecture.TypeTag>",
-        "implements Umpire.Architecture.ITag",
+        "implements Umpire.Architecture.ITag@Umpire.Tags",
         "expose:public:'Class' Umpire.Architecture.TypeTag+Kind",
         "expose:public:'Delegate' Umpire.Architecture.TypeTag+Kind",
         "expose:public:'Enum' Umpire.Architecture.TypeTag+Kind",
         "expose:public:'Interface' Umpire.Architecture.TypeTag+Kind",
         "expose:public:'Struct' Umpire.Architecture.TypeTag+Kind",
-        "use Umpire.Architecture.Tag",
+        "use Umpire.Architecture.Tag@Umpire.Tags",
         "use Umpire.Architecture.TypeTag+Kind+ClassValue",
         "use Umpire.Architecture.TypeTag+Kind+DelegateValue",
         "use Umpire.Architecture.TypeTag+Kind+EnumValue",
@@ -1888,13 +1479,13 @@
       "tags": ["kind:class", "visibility:private", "sealed", "record"],
       "relations": [
         "base Umpire.Architecture.TypeTag+Kind",
-        "implements System.IEquatable`1@netstandard<Umpire.Architecture.Tag>",
+        "implements System.IEquatable`1@netstandard<Umpire.Architecture.Tag@Umpire.Tags>",
         "implements System.IEquatable`1@netstandard<Umpire.Architecture.TypeTag+Kind+ClassValue>",
         "implements System.IEquatable`1@netstandard<Umpire.Architecture.TypeTag+Kind>",
         "implements System.IEquatable`1@netstandard<Umpire.Architecture.TypeTag>",
-        "implements Umpire.Architecture.ITag",
+        "implements Umpire.Architecture.ITag@Umpire.Tags",
         "expose:public:'ToString()' System.String@netstandard",
-        "use Umpire.Architecture.Tag",
+        "use Umpire.Architecture.Tag@Umpire.Tags",
         "use Umpire.Architecture.TypeTag+Kind+ClassValue",
         "use Umpire.Architecture.TypeTag"
       ]
@@ -1905,13 +1496,13 @@
       "tags": ["kind:class", "visibility:private", "sealed", "record"],
       "relations": [
         "base Umpire.Architecture.TypeTag+Kind",
-        "implements System.IEquatable`1@netstandard<Umpire.Architecture.Tag>",
+        "implements System.IEquatable`1@netstandard<Umpire.Architecture.Tag@Umpire.Tags>",
         "implements System.IEquatable`1@netstandard<Umpire.Architecture.TypeTag+Kind+DelegateValue>",
         "implements System.IEquatable`1@netstandard<Umpire.Architecture.TypeTag+Kind>",
         "implements System.IEquatable`1@netstandard<Umpire.Architecture.TypeTag>",
-        "implements Umpire.Architecture.ITag",
+        "implements Umpire.Architecture.ITag@Umpire.Tags",
         "expose:public:'ToString()' System.String@netstandard",
-        "use Umpire.Architecture.Tag",
+        "use Umpire.Architecture.Tag@Umpire.Tags",
         "use Umpire.Architecture.TypeTag+Kind+DelegateValue",
         "use Umpire.Architecture.TypeTag"
       ]
@@ -1922,13 +1513,13 @@
       "tags": ["kind:class", "visibility:private", "sealed", "record"],
       "relations": [
         "base Umpire.Architecture.TypeTag+Kind",
-        "implements System.IEquatable`1@netstandard<Umpire.Architecture.Tag>",
+        "implements System.IEquatable`1@netstandard<Umpire.Architecture.Tag@Umpire.Tags>",
         "implements System.IEquatable`1@netstandard<Umpire.Architecture.TypeTag+Kind+EnumValue>",
         "implements System.IEquatable`1@netstandard<Umpire.Architecture.TypeTag+Kind>",
         "implements System.IEquatable`1@netstandard<Umpire.Architecture.TypeTag>",
-        "implements Umpire.Architecture.ITag",
+        "implements Umpire.Architecture.ITag@Umpire.Tags",
         "expose:public:'ToString()' System.String@netstandard",
-        "use Umpire.Architecture.Tag",
+        "use Umpire.Architecture.Tag@Umpire.Tags",
         "use Umpire.Architecture.TypeTag+Kind+EnumValue",
         "use Umpire.Architecture.TypeTag"
       ]
@@ -1939,13 +1530,13 @@
       "tags": ["kind:class", "visibility:private", "sealed", "record"],
       "relations": [
         "base Umpire.Architecture.TypeTag+Kind",
-        "implements System.IEquatable`1@netstandard<Umpire.Architecture.Tag>",
+        "implements System.IEquatable`1@netstandard<Umpire.Architecture.Tag@Umpire.Tags>",
         "implements System.IEquatable`1@netstandard<Umpire.Architecture.TypeTag+Kind+InterfaceValue>",
         "implements System.IEquatable`1@netstandard<Umpire.Architecture.TypeTag+Kind>",
         "implements System.IEquatable`1@netstandard<Umpire.Architecture.TypeTag>",
-        "implements Umpire.Architecture.ITag",
+        "implements Umpire.Architecture.ITag@Umpire.Tags",
         "expose:public:'ToString()' System.String@netstandard",
-        "use Umpire.Architecture.Tag",
+        "use Umpire.Architecture.Tag@Umpire.Tags",
         "use Umpire.Architecture.TypeTag+Kind+InterfaceValue",
         "use Umpire.Architecture.TypeTag"
       ]
@@ -1956,13 +1547,13 @@
       "tags": ["kind:class", "visibility:private", "sealed", "record"],
       "relations": [
         "base Umpire.Architecture.TypeTag+Kind",
-        "implements System.IEquatable`1@netstandard<Umpire.Architecture.Tag>",
+        "implements System.IEquatable`1@netstandard<Umpire.Architecture.Tag@Umpire.Tags>",
         "implements System.IEquatable`1@netstandard<Umpire.Architecture.TypeTag+Kind+StructValue>",
         "implements System.IEquatable`1@netstandard<Umpire.Architecture.TypeTag+Kind>",
         "implements System.IEquatable`1@netstandard<Umpire.Architecture.TypeTag>",
-        "implements Umpire.Architecture.ITag",
+        "implements Umpire.Architecture.ITag@Umpire.Tags",
         "expose:public:'ToString()' System.String@netstandard",
-        "use Umpire.Architecture.Tag",
+        "use Umpire.Architecture.Tag@Umpire.Tags",
         "use Umpire.Architecture.TypeTag+Kind+StructValue",
         "use Umpire.Architecture.TypeTag"
       ]
@@ -1973,13 +1564,13 @@
       "tags": ["kind:class", "visibility:public", "sealed", "record"],
       "relations": [
         "base Umpire.Architecture.TypeTag",
-        "implements System.IEquatable`1@netstandard<Umpire.Architecture.Tag>",
+        "implements System.IEquatable`1@netstandard<Umpire.Architecture.Tag@Umpire.Tags>",
         "implements System.IEquatable`1@netstandard<Umpire.Architecture.TypeTag+Mutable>",
         "implements System.IEquatable`1@netstandard<Umpire.Architecture.TypeTag>",
-        "implements Umpire.Architecture.ITag",
+        "implements Umpire.Architecture.ITag@Umpire.Tags",
         "expose:public:'.ctor(IReadOnlyList`1<String>)' System.Collections.Generic.IReadOnlyList`1@netstandard System.String@netstandard",
         "expose:public:'Members' System.Collections.Generic.IReadOnlyList`1@netstandard System.String@netstandard",
-        "use Umpire.Architecture.Tag",
+        "use Umpire.Architecture.Tag@Umpire.Tags",
         "use Umpire.Architecture.TypeTag+Mutable"
       ]
     },
@@ -1989,11 +1580,11 @@
       "tags": ["kind:class", "visibility:public", "sealed", "record"],
       "relations": [
         "base Umpire.Architecture.TypeTag",
-        "implements System.IEquatable`1@netstandard<Umpire.Architecture.Tag>",
+        "implements System.IEquatable`1@netstandard<Umpire.Architecture.Tag@Umpire.Tags>",
         "implements System.IEquatable`1@netstandard<Umpire.Architecture.TypeTag+Partial>",
         "implements System.IEquatable`1@netstandard<Umpire.Architecture.TypeTag>",
-        "implements Umpire.Architecture.ITag",
-        "use Umpire.Architecture.Tag",
+        "implements Umpire.Architecture.ITag@Umpire.Tags",
+        "use Umpire.Architecture.Tag@Umpire.Tags",
         "use Umpire.Architecture.TypeTag+Partial"
       ]
     },
@@ -2003,11 +1594,11 @@
       "tags": ["kind:class", "visibility:public", "sealed", "record"],
       "relations": [
         "base Umpire.Architecture.TypeTag",
-        "implements System.IEquatable`1@netstandard<Umpire.Architecture.Tag>",
+        "implements System.IEquatable`1@netstandard<Umpire.Architecture.Tag@Umpire.Tags>",
         "implements System.IEquatable`1@netstandard<Umpire.Architecture.TypeTag+ReadOnly>",
         "implements System.IEquatable`1@netstandard<Umpire.Architecture.TypeTag>",
-        "implements Umpire.Architecture.ITag",
-        "use Umpire.Architecture.Tag",
+        "implements Umpire.Architecture.ITag@Umpire.Tags",
+        "use Umpire.Architecture.Tag@Umpire.Tags",
         "use Umpire.Architecture.TypeTag+ReadOnly"
       ]
     },
@@ -2017,11 +1608,11 @@
       "tags": ["kind:class", "visibility:public", "sealed", "record"],
       "relations": [
         "base Umpire.Architecture.TypeTag",
-        "implements System.IEquatable`1@netstandard<Umpire.Architecture.Tag>",
+        "implements System.IEquatable`1@netstandard<Umpire.Architecture.Tag@Umpire.Tags>",
         "implements System.IEquatable`1@netstandard<Umpire.Architecture.TypeTag+Record>",
         "implements System.IEquatable`1@netstandard<Umpire.Architecture.TypeTag>",
-        "implements Umpire.Architecture.ITag",
-        "use Umpire.Architecture.Tag",
+        "implements Umpire.Architecture.ITag@Umpire.Tags",
+        "use Umpire.Architecture.Tag@Umpire.Tags",
         "use Umpire.Architecture.TypeTag+Record"
       ]
     },
@@ -2031,11 +1622,11 @@
       "tags": ["kind:class", "visibility:public", "sealed", "record"],
       "relations": [
         "base Umpire.Architecture.TypeTag",
-        "implements System.IEquatable`1@netstandard<Umpire.Architecture.Tag>",
+        "implements System.IEquatable`1@netstandard<Umpire.Architecture.Tag@Umpire.Tags>",
         "implements System.IEquatable`1@netstandard<Umpire.Architecture.TypeTag+RefLike>",
         "implements System.IEquatable`1@netstandard<Umpire.Architecture.TypeTag>",
-        "implements Umpire.Architecture.ITag",
-        "use Umpire.Architecture.Tag",
+        "implements Umpire.Architecture.ITag@Umpire.Tags",
+        "use Umpire.Architecture.Tag@Umpire.Tags",
         "use Umpire.Architecture.TypeTag+RefLike"
       ]
     },
@@ -2045,11 +1636,11 @@
       "tags": ["kind:class", "visibility:public", "sealed", "record"],
       "relations": [
         "base Umpire.Architecture.TypeTag",
-        "implements System.IEquatable`1@netstandard<Umpire.Architecture.Tag>",
+        "implements System.IEquatable`1@netstandard<Umpire.Architecture.Tag@Umpire.Tags>",
         "implements System.IEquatable`1@netstandard<Umpire.Architecture.TypeTag+Sealed>",
         "implements System.IEquatable`1@netstandard<Umpire.Architecture.TypeTag>",
-        "implements Umpire.Architecture.ITag",
-        "use Umpire.Architecture.Tag",
+        "implements Umpire.Architecture.ITag@Umpire.Tags",
+        "use Umpire.Architecture.Tag@Umpire.Tags",
         "use Umpire.Architecture.TypeTag+Sealed"
       ]
     },
@@ -2059,11 +1650,11 @@
       "tags": ["kind:class", "visibility:public", "sealed", "record"],
       "relations": [
         "base Umpire.Architecture.TypeTag",
-        "implements System.IEquatable`1@netstandard<Umpire.Architecture.Tag>",
+        "implements System.IEquatable`1@netstandard<Umpire.Architecture.Tag@Umpire.Tags>",
         "implements System.IEquatable`1@netstandard<Umpire.Architecture.TypeTag+Static>",
         "implements System.IEquatable`1@netstandard<Umpire.Architecture.TypeTag>",
-        "implements Umpire.Architecture.ITag",
-        "use Umpire.Architecture.Tag",
+        "implements Umpire.Architecture.ITag@Umpire.Tags",
+        "use Umpire.Architecture.Tag@Umpire.Tags",
         "use Umpire.Architecture.TypeTag+Static"
       ]
     },
@@ -2073,17 +1664,17 @@
       "tags": ["kind:class", "visibility:public", "abstract", "record"],
       "relations": [
         "base Umpire.Architecture.TypeTag",
-        "implements System.IEquatable`1@netstandard<Umpire.Architecture.Tag>",
+        "implements System.IEquatable`1@netstandard<Umpire.Architecture.Tag@Umpire.Tags>",
         "implements System.IEquatable`1@netstandard<Umpire.Architecture.TypeTag+Visibility>",
         "implements System.IEquatable`1@netstandard<Umpire.Architecture.TypeTag>",
-        "implements Umpire.Architecture.ITag",
+        "implements Umpire.Architecture.ITag@Umpire.Tags",
         "expose:public:'Internal' Umpire.Architecture.TypeTag+Visibility",
         "expose:public:'Private' Umpire.Architecture.TypeTag+Visibility",
         "expose:public:'PrivateProtected' Umpire.Architecture.TypeTag+Visibility",
         "expose:public:'Protected' Umpire.Architecture.TypeTag+Visibility",
         "expose:public:'ProtectedInternal' Umpire.Architecture.TypeTag+Visibility",
         "expose:public:'Public' Umpire.Architecture.TypeTag+Visibility",
-        "use Umpire.Architecture.Tag",
+        "use Umpire.Architecture.Tag@Umpire.Tags",
         "use Umpire.Architecture.TypeTag+Visibility+InternalValue",
         "use Umpire.Architecture.TypeTag+Visibility+PrivateProtectedValue",
         "use Umpire.Architecture.TypeTag+Visibility+PrivateValue",
@@ -2098,13 +1689,13 @@
       "tags": ["kind:class", "visibility:private", "sealed", "record"],
       "relations": [
         "base Umpire.Architecture.TypeTag+Visibility",
-        "implements System.IEquatable`1@netstandard<Umpire.Architecture.Tag>",
+        "implements System.IEquatable`1@netstandard<Umpire.Architecture.Tag@Umpire.Tags>",
         "implements System.IEquatable`1@netstandard<Umpire.Architecture.TypeTag+Visibility+InternalValue>",
         "implements System.IEquatable`1@netstandard<Umpire.Architecture.TypeTag+Visibility>",
         "implements System.IEquatable`1@netstandard<Umpire.Architecture.TypeTag>",
-        "implements Umpire.Architecture.ITag",
+        "implements Umpire.Architecture.ITag@Umpire.Tags",
         "expose:public:'ToString()' System.String@netstandard",
-        "use Umpire.Architecture.Tag",
+        "use Umpire.Architecture.Tag@Umpire.Tags",
         "use Umpire.Architecture.TypeTag+Visibility+InternalValue",
         "use Umpire.Architecture.TypeTag"
       ]
@@ -2115,13 +1706,13 @@
       "tags": ["kind:class", "visibility:private", "sealed", "record"],
       "relations": [
         "base Umpire.Architecture.TypeTag+Visibility",
-        "implements System.IEquatable`1@netstandard<Umpire.Architecture.Tag>",
+        "implements System.IEquatable`1@netstandard<Umpire.Architecture.Tag@Umpire.Tags>",
         "implements System.IEquatable`1@netstandard<Umpire.Architecture.TypeTag+Visibility+PrivateProtectedValue>",
         "implements System.IEquatable`1@netstandard<Umpire.Architecture.TypeTag+Visibility>",
         "implements System.IEquatable`1@netstandard<Umpire.Architecture.TypeTag>",
-        "implements Umpire.Architecture.ITag",
+        "implements Umpire.Architecture.ITag@Umpire.Tags",
         "expose:public:'ToString()' System.String@netstandard",
-        "use Umpire.Architecture.Tag",
+        "use Umpire.Architecture.Tag@Umpire.Tags",
         "use Umpire.Architecture.TypeTag+Visibility+PrivateProtectedValue",
         "use Umpire.Architecture.TypeTag"
       ]
@@ -2132,13 +1723,13 @@
       "tags": ["kind:class", "visibility:private", "sealed", "record"],
       "relations": [
         "base Umpire.Architecture.TypeTag+Visibility",
-        "implements System.IEquatable`1@netstandard<Umpire.Architecture.Tag>",
+        "implements System.IEquatable`1@netstandard<Umpire.Architecture.Tag@Umpire.Tags>",
         "implements System.IEquatable`1@netstandard<Umpire.Architecture.TypeTag+Visibility+PrivateValue>",
         "implements System.IEquatable`1@netstandard<Umpire.Architecture.TypeTag+Visibility>",
         "implements System.IEquatable`1@netstandard<Umpire.Architecture.TypeTag>",
-        "implements Umpire.Architecture.ITag",
+        "implements Umpire.Architecture.ITag@Umpire.Tags",
         "expose:public:'ToString()' System.String@netstandard",
-        "use Umpire.Architecture.Tag",
+        "use Umpire.Architecture.Tag@Umpire.Tags",
         "use Umpire.Architecture.TypeTag+Visibility+PrivateValue",
         "use Umpire.Architecture.TypeTag"
       ]
@@ -2149,13 +1740,13 @@
       "tags": ["kind:class", "visibility:private", "sealed", "record"],
       "relations": [
         "base Umpire.Architecture.TypeTag+Visibility",
-        "implements System.IEquatable`1@netstandard<Umpire.Architecture.Tag>",
+        "implements System.IEquatable`1@netstandard<Umpire.Architecture.Tag@Umpire.Tags>",
         "implements System.IEquatable`1@netstandard<Umpire.Architecture.TypeTag+Visibility+ProtectedInternalValue>",
         "implements System.IEquatable`1@netstandard<Umpire.Architecture.TypeTag+Visibility>",
         "implements System.IEquatable`1@netstandard<Umpire.Architecture.TypeTag>",
-        "implements Umpire.Architecture.ITag",
+        "implements Umpire.Architecture.ITag@Umpire.Tags",
         "expose:public:'ToString()' System.String@netstandard",
-        "use Umpire.Architecture.Tag",
+        "use Umpire.Architecture.Tag@Umpire.Tags",
         "use Umpire.Architecture.TypeTag+Visibility+ProtectedInternalValue",
         "use Umpire.Architecture.TypeTag"
       ]
@@ -2166,13 +1757,13 @@
       "tags": ["kind:class", "visibility:private", "sealed", "record"],
       "relations": [
         "base Umpire.Architecture.TypeTag+Visibility",
-        "implements System.IEquatable`1@netstandard<Umpire.Architecture.Tag>",
+        "implements System.IEquatable`1@netstandard<Umpire.Architecture.Tag@Umpire.Tags>",
         "implements System.IEquatable`1@netstandard<Umpire.Architecture.TypeTag+Visibility+ProtectedValue>",
         "implements System.IEquatable`1@netstandard<Umpire.Architecture.TypeTag+Visibility>",
         "implements System.IEquatable`1@netstandard<Umpire.Architecture.TypeTag>",
-        "implements Umpire.Architecture.ITag",
+        "implements Umpire.Architecture.ITag@Umpire.Tags",
         "expose:public:'ToString()' System.String@netstandard",
-        "use Umpire.Architecture.Tag",
+        "use Umpire.Architecture.Tag@Umpire.Tags",
         "use Umpire.Architecture.TypeTag+Visibility+ProtectedValue",
         "use Umpire.Architecture.TypeTag"
       ]
@@ -2183,13 +1774,13 @@
       "tags": ["kind:class", "visibility:private", "sealed", "record"],
       "relations": [
         "base Umpire.Architecture.TypeTag+Visibility",
-        "implements System.IEquatable`1@netstandard<Umpire.Architecture.Tag>",
+        "implements System.IEquatable`1@netstandard<Umpire.Architecture.Tag@Umpire.Tags>",
         "implements System.IEquatable`1@netstandard<Umpire.Architecture.TypeTag+Visibility+PublicValue>",
         "implements System.IEquatable`1@netstandard<Umpire.Architecture.TypeTag+Visibility>",
         "implements System.IEquatable`1@netstandard<Umpire.Architecture.TypeTag>",
-        "implements Umpire.Architecture.ITag",
+        "implements Umpire.Architecture.ITag@Umpire.Tags",
         "expose:public:'ToString()' System.String@netstandard",
-        "use Umpire.Architecture.Tag",
+        "use Umpire.Architecture.Tag@Umpire.Tags",
         "use Umpire.Architecture.TypeTag+Visibility+PublicValue",
         "use Umpire.Architecture.TypeTag"
       ]

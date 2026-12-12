@@ -2,7 +2,7 @@
   "version": 11,
   "id": {"project": "Umpire.Check"},
   "projectFile": "Umpire.Check.csproj",
-  "references": ["Umpire.Architecture", "Umpire.Config"],
+  "references": ["Umpire.Architecture", "Umpire.Config", "Umpire.Tags"],
   "types": [
     {
       "ref": "System.Diagnostics.CodeAnalysis.SuppressMessageAttribute@netstandard",
@@ -31,9 +31,9 @@
       "relations": [
         "base System.Object@netstandard",
         "implements System.IEquatable`1@netstandard<Umpire.Architecture.ArchType>",
-        "expose:public:'.ctor(TypeRef,IReadOnlyTagSet`1<TypeTag>,IReadOnlyList`1<Relation>)' System.Collections.Generic.IReadOnlyList`1@netstandard Umpire.Architecture.IReadOnlyTagSet`1@Umpire.Architecture Umpire.Architecture.Relation Umpire.Architecture.TypeRef@Umpire.Architecture Umpire.Architecture.TypeTag@Umpire.Architecture",
+        "expose:public:'.ctor(TypeRef,IReadOnlyTagSet`1<TypeTag>,IReadOnlyList`1<Relation>)' System.Collections.Generic.IReadOnlyList`1@netstandard Umpire.Architecture.IReadOnlyTagSet`1@Umpire.Tags Umpire.Architecture.Relation Umpire.Architecture.TypeRef@Umpire.Architecture Umpire.Architecture.TypeTag@Umpire.Architecture",
         "expose:public:'Relations' System.Collections.Generic.IReadOnlyList`1@netstandard Umpire.Architecture.Relation",
-        "expose:public:'Tags' Umpire.Architecture.IReadOnlyTagSet`1@Umpire.Architecture Umpire.Architecture.TypeTag@Umpire.Architecture",
+        "expose:public:'Tags' Umpire.Architecture.IReadOnlyTagSet`1@Umpire.Tags Umpire.Architecture.TypeTag@Umpire.Architecture",
         "expose:public:'Ref' Umpire.Architecture.TypeRef@Umpire.Architecture",
         "use Umpire.Architecture.ArchType"
       ]
@@ -596,16 +596,16 @@
       "tags": ["kind:class", "visibility:public", "static"],
       "relations": [
         "base System.Object@netstandard",
-        "expose:public:'Fits(TraitTerm,IReadOnlyTagSet`1<TypeTag>)' System.Boolean@netstandard Umpire.Architecture.IReadOnlyTagSet`1@Umpire.Architecture Umpire.Architecture.TraitTerm@Umpire.Architecture Umpire.Architecture.TypeTag@Umpire.Architecture",
-        "expose:internal:'MutableMembers(IReadOnlyTagSet`1<TypeTag>)' System.Collections.Generic.IReadOnlyList`1@netstandard System.String@netstandard Umpire.Architecture.IReadOnlyTagSet`1@Umpire.Architecture Umpire.Architecture.TypeTag@Umpire.Architecture",
-        "expose:public:'Miss(TraitTerm,IReadOnlyTagSet`1<TypeTag>)' System.String@netstandard Umpire.Architecture.IReadOnlyTagSet`1@Umpire.Architecture Umpire.Architecture.TraitTerm@Umpire.Architecture Umpire.Architecture.TypeTag@Umpire.Architecture",
+        "expose:public:'Fits(TraitTerm,IReadOnlyTagSet`1<TypeTag>)' System.Boolean@netstandard Umpire.Architecture.IReadOnlyTagSet`1@Umpire.Tags Umpire.Architecture.TraitTerm@Umpire.Architecture Umpire.Architecture.TypeTag@Umpire.Architecture",
+        "expose:internal:'MutableMembers(IReadOnlyTagSet`1<TypeTag>)' System.Collections.Generic.IReadOnlyList`1@netstandard System.String@netstandard Umpire.Architecture.IReadOnlyTagSet`1@Umpire.Tags Umpire.Architecture.TypeTag@Umpire.Architecture",
+        "expose:public:'Miss(TraitTerm,IReadOnlyTagSet`1<TypeTag>)' System.String@netstandard Umpire.Architecture.IReadOnlyTagSet`1@Umpire.Tags Umpire.Architecture.TraitTerm@Umpire.Architecture Umpire.Architecture.TypeTag@Umpire.Architecture",
         "use System.InvalidOperationException@netstandard",
         "use System.Linq.Enumerable@netstandard",
         "use System.Reflection.MemberInfo@netstandard",
         "use System.Type@netstandard",
         "use Umpire.Architecture.AllOfTerm@Umpire.Architecture",
         "use Umpire.Architecture.AnyOfTerm@Umpire.Architecture",
-        "use Umpire.Architecture.ITag@Umpire.Architecture",
+        "use Umpire.Architecture.ITag@Umpire.Tags",
         "use Umpire.Architecture.NotTerm@Umpire.Architecture",
         "use Umpire.Architecture.TagTerm@Umpire.Architecture",
         "use Umpire.Architecture.TypeTag+Mutable@Umpire.Architecture"

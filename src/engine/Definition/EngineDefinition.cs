@@ -8,6 +8,7 @@ using Core = Umpire.Kernels.Blocks.Core;
 using KernelParts = Umpire.Kernels.KernelParts;
 using MessagesParts = Umpire.Kernels.MessagesParts;
 using Module = Umpire.Kernels.Blocks.Module;
+using UmpireDll = Umpire.Kernels.UmpireDll;
 
 public sealed class EngineDefinition : VsaDefinition {
     protected override void Configure(DefinitionConfig config) => config.Roots.Add<Entries>();
@@ -22,7 +23,7 @@ public sealed class EngineDefinition : VsaDefinition {
         rules.For<Host>().And<App>(Depth.Self).Uses<EngineLibraries>().And<VersionLibraries>();
         rules.For<Host>().Uses<Commands.Contracts>().And<Domain.Shared>().And<Infrastructure>().Under<Plugin>();
         rules.For<DefinitionRoot>().Uses<EngineLibraries>();
-        rules.For<Entries>().Uses<App>(Depth.Self).And<Core>().And<UmpireLibraries>()
+        rules.For<Entries>().Uses<App>(Depth.Self).And<Core>().And<UmpireDll>()
             .And<EngineLibraries>().And<VersionLibraries>().And<ConfigLibraries>();
         rules.For<Entries>().Uses<Domain.Shared>().And<Infrastructure>().Under<Plugin>();
         rules.For<Entries>().Uses<Module>(Depth.Self).And<Commands.Contracts>().And<MessagesParts.Contracts>();
