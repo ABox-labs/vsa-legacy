@@ -55,6 +55,20 @@ The orchestrator watches all lanes during the whole run. Each lane can do unexpe
 - After each group of tasks, run the trace (`trace.py`) on the transcripts of the run. It gives the time of each build, full set, review and wait.
 - During a run that nobody watches, turn on "keep awake" in the Code settings of the app.
 
+## End of the run
+
+Do these steps when each pull request of the plan is merged and the last CI run of the trunk is green.
+
+1. Check that all is merged, and report where:
+   - Each pull request of the plan is merged into the trunk (`gh pr list --base integration/stop-1 --state all`).
+   - The tree of the trunk head is the tree of the commit that the last full set tested (`git rev-parse <commit>^{tree}`).
+   - The CI run of the trunk head is green.
+   - Report the trunk commit, the counts of the last full set, the CI run, and each pull request that is still open, with its base branch.
+2. Clean the branches:
+   - Delete each branch of the run on the remote and in the local clone, if all its commits are in the trunk. Keep a branch that has a commit outside the trunk, and name it in the report.
+   - Remove each worktree of the run that has no change. Keep a worktree with a change, and name it in the report.
+3. Clean the sessions: archive each worker, the merger and each other session of the run, in one batch. Do this last, when no work waits.
+
 ## Ask the user only for
 
 - A design change.
