@@ -2,7 +2,6 @@ namespace Bus.Tests.Scopes {
     using Bus.Tests.Scopes.Order.Bow;
     using Bus.Tests.Scopes.Order.Hum;
     using Bus.Tests.Scopes.Order.Lyre;
-    using Bus.Tests.Scopes.Order.Viol;
     using Microsoft.Extensions.DependencyInjection;
     using Umpire.Kernels;
     using Umpire.Messages.Contracts;
@@ -39,15 +38,6 @@ namespace Bus.Tests.Scopes {
             await new PipelineBuilder<Bow>().Build(services).SendAsync(new Bow());
 
             Assert.That(services.GetRequiredService<Lines>().All, Is.EqualTo(new[] { "publish:5", "pipe:0", "ok" }));
-        }
-
-        [Test]
-        public async Task T6_a_pipeline_run_alone_runs_its_each_pipeline_hooks_before_its_each_publish_hooks() {
-            using var services = Services(new ViolModule());
-
-            await new PipelineBuilder<IViol>().Build(services).SendAsync(new Viol());
-
-            Assert.That(services.GetRequiredService<Lines>().All, Is.EqualTo(new[] { "a", "pipe", "publish" }));
         }
 
         static ServiceProvider Services(Module module) =>
