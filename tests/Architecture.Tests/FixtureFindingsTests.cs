@@ -49,7 +49,7 @@ public sealed class FixtureFindingsTests {
     }
 
     static CheckedApp App(Umpire.Architecture.Definition definition, string block) =>
-        FixtureApps.Load(definition, AppContext.BaseDirectory, FixtureApps.Block(block));
+        FixtureApps.Load(definition, FixtureApps.Block(block));
 
     static IReadOnlyList<string> Sorted(Model.Report report) =>
         [.. report.Findings.Select(f => f.ToString()).OrderBy(l => l, StringComparer.Ordinal)];
