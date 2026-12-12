@@ -27,6 +27,7 @@
     </UmpireBundle>
     <UmpireBundle Include="Umpire.Definition" ProjectFile="$(_UmpireBundleDir)Definition/Umpire.Definition.csproj" DependsOn="Umpire">
       <Parts>
+        $(_UmpireBundleSrc)libraries/Tags/Umpire.Tags.csproj;
         $(_UmpireBundleSrc)architecture/Umpire.Architecture.csproj;
         $(_UmpireBundleSrc)check/Umpire.Check.csproj;
         $(_UmpireBundleSrc)framework/Kernel/Definition/Umpire.Kernels.Definition.csproj
