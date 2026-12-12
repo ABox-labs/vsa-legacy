@@ -2,10 +2,15 @@
   <!-- The VSA kernel: VsaKernel, the contract and handler bases of each message kind (Commands/, Events/,
        Requests/) and each other layer base (Domain/, Infrastructure/, Presenters/). The views (Views/) need ASP.NET Core, so the project Umpire.Vsa.Blazor (../Blazor/) compiles them. The library
        Umpire.Messages holds the message bus, and a module project uses the bus types, for example
-       Validator<T>, so the reference to Umpire.Messages is not private. -->
+       Validator<T>, so the reference to Umpire.Messages is not private. The package Umpire.Vsa
+       names the definition of its pack for the architecture check (../../../packages/Vsa/build/Umpire.Vsa.props). -->
   <PropertyGroup>
     <TargetFramework>netstandard2.0</TargetFramework>
+    <Description>The Umpire VSA kernel: VsaKernel and the VSA layer bases.</Description>
   </PropertyGroup>
+  <ItemGroup>
+    <None Include="../../../packages/Vsa/build/*" Pack="true" PackagePath="build;buildTransitive" Visible="false" />
+  </ItemGroup>
   <ItemGroup>
     <Compile Remove="Views/**" />
     <None Remove="Views/**" />
@@ -14,7 +19,7 @@
     <PackageReference Include="Microsoft.Extensions.Logging.Abstractions" />
   </ItemGroup>
   <ItemGroup>
-    <ProjectReference Include="../../../framework/Kernel/Core/Umpire.Kernels.csproj" />
+    <ProjectReference Include="../../../framework/Kernel/Core/Umpire.csproj" />
     <ProjectReference Include="../../../libraries/Messages/Umpire.Messages.csproj" />
   </ItemGroup>
 </Project>

@@ -1,7 +1,7 @@
 {
   "version": 11,
-  "id": {"project": "Umpire.Components.Binding"},
-  "projectFile": "Binding/Umpire.Components.Binding.csproj",
+  "id": {"project": "Umpire.Binding"},
+  "projectFile": "Binding/Umpire.Binding.csproj",
   "references": ["Microsoft.Extensions.DependencyInjection.Abstractions", "netstandard"],
   "types": [
     {

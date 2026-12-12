@@ -1,7 +1,7 @@
 {
   "version": 11,
-  "id": {"project": "Umpire.Kernels"},
-  "projectFile": "Kernel/Core/Umpire.Kernels.csproj",
+  "id": {"project": "Umpire"},
+  "projectFile": "Kernel/Core/Umpire.csproj",
   "references": [
     "Microsoft.Extensions.DependencyInjection",
     "Microsoft.Extensions.DependencyInjection.Abstractions",

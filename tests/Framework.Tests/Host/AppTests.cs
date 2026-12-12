@@ -172,14 +172,14 @@ public sealed class AppTests {
 
         Assert.That(references, Does.Not.Contain("Umpire.Kernels.Definition"));
         Assert.That(references, Does.Not.Contain("Umpire.Vsa.Definition"));
-        Assert.That(references, Does.Not.Contain("Umpire.Architecture"));
+        Assert.That(references, Does.Not.Contain("Umpire.Definition"));
     }
 
     [Test]
     public void The_definition_api_does_not_reference_the_kernel() {
         var references = typeof(Definition).Assembly.GetReferencedAssemblies().Select(reference => reference.Name);
 
-        Assert.That(references, Does.Not.Contain("Umpire.Kernels"));
+        Assert.That(references, Does.Not.Contain("Umpire"));
     }
 
     static async Task<int> RunUntilStop(LifecycleApp app) {

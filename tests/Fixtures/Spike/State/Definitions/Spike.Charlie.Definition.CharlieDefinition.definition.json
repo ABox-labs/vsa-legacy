@@ -15,8 +15,8 @@
       "Spike.Charlie.Definition.CharlieDefinition@Spike.Charlie",
       "Spike.Charlie.Definition.CharlieParts+C1@Spike.Charlie",
       "Spike.Charlie.Definition.CharlieParts+Z3@Spike.Charlie",
-      "Umpire.Architecture.Blocks.App@Umpire.Architecture",
-      "Umpire.Architecture.Blocks.Definition@Umpire.Architecture"
+      "Umpire.Architecture.Blocks.App@Umpire.Definition",
+      "Umpire.Architecture.Blocks.Definition@Umpire.Definition"
     ],
     "parts": [
       {

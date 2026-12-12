@@ -40,9 +40,9 @@
       "relations": [
         "base System.Object@System.Runtime",
         "use SampleApp.Host.SampleAppApp",
-        "use Umpire.Hosts.Web.WebHost@Umpire.Hosts.Web",
-        "use Umpire.Kernels.App@Umpire.Kernels",
-        "use Umpire.Kernels.AppBuilder`1@Umpire.Kernels"
+        "use Umpire.Hosts.Web.WebHost@Umpire.Web",
+        "use Umpire.Kernels.App@Umpire",
+        "use Umpire.Kernels.AppBuilder`1@Umpire"
       ]
     },
     {
@@ -79,7 +79,7 @@
       "paths": ["Templates/App/Features/SampleModule/SampleModuleModule.cs"],
       "tags": ["kind:class", "visibility:public", "sealed"],
       "relations": [
-        "base Umpire.Kernels.Module@Umpire.Kernels"
+        "base Umpire.Kernels.Module@Umpire"
       ]
     },
     {
@@ -207,9 +207,9 @@
       "paths": ["Templates/App/SampleAppApp.cs"],
       "tags": ["kind:class", "visibility:public"],
       "relations": [
-        "base Umpire.Kernels.App`1@Umpire.Kernels<Umpire.Vsa.VsaKernel@Umpire.Vsa>",
-        "implements Umpire.Kernels.IApp@Umpire.Kernels",
-        "implements Umpire.Kernels.IAppEntry`1@Umpire.Kernels<Umpire.Vsa.VsaKernel@Umpire.Vsa>",
+        "base Umpire.Kernels.App`1@Umpire<Umpire.Vsa.VsaKernel@Umpire.Vsa>",
+        "implements Umpire.Kernels.IApp@Umpire",
+        "implements Umpire.Kernels.IAppEntry`1@Umpire<Umpire.Vsa.VsaKernel@Umpire.Vsa>",
         "use Umpire.Vsa.VsaKernel@Umpire.Vsa"
       ]
     },
@@ -232,7 +232,7 @@
       "paths": ["Templates/App/Plugins/SamplePlugin/SamplePluginPlugin.cs"],
       "tags": ["kind:class", "visibility:public", "sealed"],
       "relations": [
-        "base Umpire.Kernels.Module@Umpire.Kernels"
+        "base Umpire.Kernels.Module@Umpire"
       ]
     },
     {
@@ -240,7 +240,7 @@
       "paths": ["Templates/Views/App.razor"],
       "tags": ["kind:class", "visibility:public", "partial"],
       "relations": [
-        "base Umpire.Hosts.Web.ViewsRoot@Umpire.Hosts.Web",
+        "base Umpire.Hosts.Web.ViewsRoot@Umpire.Web",
         "implements Microsoft.AspNetCore.Components.IComponent@Microsoft.AspNetCore.Components",
         "implements Microsoft.AspNetCore.Components.IHandleAfterRender@Microsoft.AspNetCore.Components",
         "implements Microsoft.AspNetCore.Components.IHandleEvent@Microsoft.AspNetCore.Components",
@@ -320,25 +320,25 @@
       ]
     },
     {
-      "ref": "Umpire.Hosts.Web.ViewsRoot@Umpire.Hosts.Web",
+      "ref": "Umpire.Hosts.Web.ViewsRoot@Umpire.Web",
       "relations": [
         "base Microsoft.AspNetCore.Components.ComponentBase@Microsoft.AspNetCore.Components"
       ]
     },
     {
-      "ref": "Umpire.Kernels.App@Umpire.Kernels",
+      "ref": "Umpire.Kernels.App@Umpire",
       "relations": [
         "base System.Object@System.Runtime"
       ]
     },
     {
-      "ref": "Umpire.Kernels.App`1@Umpire.Kernels",
+      "ref": "Umpire.Kernels.App`1@Umpire",
       "relations": [
-        "base Umpire.Kernels.App@Umpire.Kernels"
+        "base Umpire.Kernels.App@Umpire"
       ]
     },
     {
-      "ref": "Umpire.Kernels.Module@Umpire.Kernels",
+      "ref": "Umpire.Kernels.Module@Umpire",
       "relations": [
         "base System.Object@System.Runtime"
       ]

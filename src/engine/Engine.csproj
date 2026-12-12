@@ -15,17 +15,12 @@
     <ProjectReference Include="$(UmpireFrameworkSourceDir)src/engine/Versions/Umpire.Engine.Versions.csproj" />
     <ProjectReference Include="$(UmpireFrameworkSourceDir)src/tooling/Files/Umpire.Files.csproj" />
   </ItemGroup>
-  <!-- The engine of the package Umpire.Engine builds on the bundles (_UmpireUseBundle, Umpire.Engine.csproj): it loads the
-       definition of an app, so its Definition type must come from the same Umpire.Definition.dll as the app. -->
-  <ItemGroup Condition="'$(_UmpireUseBundle)' != 'true'">
-    <ProjectReference Include="$(UmpireFrameworkSourceDir)src/architecture/Umpire.Architecture.csproj" />
+  <!-- The engine loads the definition of an app, so its Definition type comes from Umpire.Definition.dll, as in the app. -->
+  <ItemGroup>
+    <ProjectReference Include="$(UmpireFrameworkSourceDir)src/architecture/Umpire.Definition.csproj" />
     <ProjectReference Include="$(UmpireFrameworkSourceDir)src/check/Umpire.Check.csproj" />
     <ProjectReference Include="$(UmpireFrameworkSourceDir)src/packs/Vsa/Definition/Umpire.Vsa.Definition.csproj" />
     <ProjectReference Include="$(UmpireFrameworkSourceDir)src/libraries/Config/Umpire.Config.csproj" />
-  </ItemGroup>
-  <ItemGroup Condition="'$(_UmpireUseBundle)' == 'true'">
-    <ProjectReference Include="$(UmpireFrameworkSourceDir)src/packages/Definition/Umpire.Definition.csproj" GlobalPropertiesToRemove="UmpireAnalyzerBuild" />
-    <ProjectReference Include="$(UmpireFrameworkSourceDir)src/packages/VsaDefinition/Umpire.Vsa.Definition.Bundle.csproj" GlobalPropertiesToRemove="UmpireAnalyzerBuild" />
   </ItemGroup>
   <ItemGroup>
     <!-- The C# parser of SourceSearch, as in the analyzer entry: the compiler gives it in the analyzer. The console entry

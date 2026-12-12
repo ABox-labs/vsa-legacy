@@ -6,7 +6,7 @@
     <Description>Reads the .umpireconfig file of an Umpire block (TOML).</Description>
   </PropertyGroup>
   <ItemGroup>
-    <InternalsVisibleTo Include="Umpire.Kernels" />
+    <InternalsVisibleTo Include="Umpire" />
   </ItemGroup>
   <!-- The check entry of this block: the engine checks it with this definition when a checked block uses it. -->
   <ItemGroup>

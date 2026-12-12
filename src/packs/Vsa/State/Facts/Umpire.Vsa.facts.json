@@ -21,7 +21,7 @@
       ]
     },
     {
-      "ref": "Umpire.Kernels.Kernel@Umpire.Kernels",
+      "ref": "Umpire.Kernels.Kernel@Umpire",
       "relations": [
         "base System.Object@netstandard"
       ]
@@ -428,8 +428,8 @@
       "paths": ["Kernel/VsaKernel.cs"],
       "tags": ["kind:class", "visibility:public"],
       "relations": [
-        "base Umpire.Kernels.Kernel@Umpire.Kernels",
-        "expose:public:'Configure(IServiceCollection,AppTypes)' Microsoft.Extensions.DependencyInjection.IServiceCollection@Microsoft.Extensions.DependencyInjection.Abstractions System.Void@netstandard Umpire.Kernels.AppTypes@Umpire.Kernels",
+        "base Umpire.Kernels.Kernel@Umpire",
+        "expose:public:'Configure(IServiceCollection,AppTypes)' Microsoft.Extensions.DependencyInjection.IServiceCollection@Microsoft.Extensions.DependencyInjection.Abstractions System.Void@netstandard Umpire.Kernels.AppTypes@Umpire",
         "use Microsoft.Extensions.DependencyInjection.ServiceCollectionServiceExtensions@Microsoft.Extensions.DependencyInjection.Abstractions",
         "use Umpire.Vsa.Commands.CommandHandlerServiceCollectionExtensions",
         "use Umpire.Vsa.Events.EventHandlerServiceCollectionExtensions",

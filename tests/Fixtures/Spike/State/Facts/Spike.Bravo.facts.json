@@ -21,16 +21,16 @@
       "paths": ["Bravo/Definition/BravoDefinition.cs"],
       "tags": ["kind:class", "visibility:public", "sealed"],
       "relations": [
-        "base Umpire.Architecture.Definition@Umpire.Architecture",
-        "expose:public:'Configure(DefinitionConfig)' System.Void@System.Runtime Umpire.Architecture.DefinitionConfig@Umpire.Architecture",
-        "expose:public:'Define(Part,Part)' System.Void@System.Runtime Umpire.Architecture.Part@Umpire.Architecture",
-        "expose:public:'Rules(RuleBook)' System.Void@System.Runtime Umpire.Architecture.RuleBook@Umpire.Architecture",
+        "base Umpire.Architecture.Definition@Umpire.Definition",
+        "expose:public:'Configure(DefinitionConfig)' System.Void@System.Runtime Umpire.Architecture.DefinitionConfig@Umpire.Definition",
+        "expose:public:'Define(Part,Part)' System.Void@System.Runtime Umpire.Architecture.Part@Umpire.Definition",
+        "expose:public:'Rules(RuleBook)' System.Void@System.Runtime Umpire.Architecture.RuleBook@Umpire.Definition",
         "use Spike.Bravo.Definition.BravoDefinition+B1",
         "use Spike.Bravo.Definition.BravoDefinition+Plugin",
         "use Spike.Bravo.Definition.Zulu",
-        "use Umpire.Architecture.From@Umpire.Architecture",
-        "use Umpire.Architecture.PartOptions@Umpire.Architecture",
-        "use Umpire.Architecture.Permission@Umpire.Architecture"
+        "use Umpire.Architecture.From@Umpire.Definition",
+        "use Umpire.Architecture.PartOptions@Umpire.Definition",
+        "use Umpire.Architecture.Permission@Umpire.Definition"
       ]
     },
     {
@@ -38,9 +38,9 @@
       "paths": ["Bravo/Definition/BravoDefinition.cs"],
       "tags": ["kind:class", "visibility:public", "sealed", "record"],
       "relations": [
-        "base Umpire.Architecture.Concept@Umpire.Architecture",
+        "base Umpire.Architecture.Concept@Umpire.Definition",
         "implements System.IEquatable`1@System.Runtime<Spike.Bravo.Definition.BravoDefinition+B1>",
-        "implements System.IEquatable`1@System.Runtime<Umpire.Architecture.Concept@Umpire.Architecture>",
+        "implements System.IEquatable`1@System.Runtime<Umpire.Architecture.Concept@Umpire.Definition>",
         "use Spike.Bravo.Definition.BravoDefinition+B1"
       ]
     },
@@ -49,16 +49,16 @@
       "paths": ["Bravo/Definition/BravoDefinition.cs"],
       "tags": ["kind:class", "visibility:public", "sealed", "record"],
       "relations": [
-        "base Umpire.Architecture.Blocks.Block@Umpire.Architecture",
+        "base Umpire.Architecture.Blocks.Block@Umpire.Definition",
         "implements System.IEquatable`1@System.Runtime<Spike.Bravo.Definition.BravoDefinition+Plugin>",
-        "implements System.IEquatable`1@System.Runtime<Umpire.Architecture.Blocks.Block@Umpire.Architecture>",
-        "implements System.IEquatable`1@System.Runtime<Umpire.Architecture.Concept@Umpire.Architecture>",
+        "implements System.IEquatable`1@System.Runtime<Umpire.Architecture.Blocks.Block@Umpire.Definition>",
+        "implements System.IEquatable`1@System.Runtime<Umpire.Architecture.Concept@Umpire.Definition>",
         "expose:public:'OwnedBy' System.Collections.Generic.IReadOnlyList`1@System.Runtime System.Type@System.Runtime",
         "expose:public:'Folder' System.String@System.Runtime",
-        "expose:public:'Define(Part)' System.Void@System.Runtime Umpire.Architecture.Part@Umpire.Architecture",
+        "expose:public:'Define(Part)' System.Void@System.Runtime Umpire.Architecture.Part@Umpire.Definition",
         "use Spike.Bravo.Definition.BravoDefinition+B1",
         "use Spike.Bravo.Definition.BravoDefinition+Plugin",
-        "use Umpire.Architecture.Concept@Umpire.Architecture"
+        "use Umpire.Architecture.Concept@Umpire.Definition"
       ]
     },
     {
@@ -74,17 +74,17 @@
       "paths": ["Bravo/Definition/Zulu.cs"],
       "tags": ["kind:class", "visibility:public", "sealed", "record"],
       "relations": [
-        "base Umpire.Architecture.Blocks.Block@Umpire.Architecture",
+        "base Umpire.Architecture.Blocks.Block@Umpire.Definition",
         "implements System.IEquatable`1@System.Runtime<Spike.Bravo.Definition.Zulu>",
-        "implements System.IEquatable`1@System.Runtime<Umpire.Architecture.Blocks.Block@Umpire.Architecture>",
-        "implements System.IEquatable`1@System.Runtime<Umpire.Architecture.Concept@Umpire.Architecture>",
-        "expose:public:'Define(Part)' System.Void@System.Runtime Umpire.Architecture.Part@Umpire.Architecture",
-        "expose:public:'Rules(RuleBook)' System.Void@System.Runtime Umpire.Architecture.RuleBook@Umpire.Architecture",
+        "implements System.IEquatable`1@System.Runtime<Umpire.Architecture.Blocks.Block@Umpire.Definition>",
+        "implements System.IEquatable`1@System.Runtime<Umpire.Architecture.Concept@Umpire.Definition>",
+        "expose:public:'Define(Part)' System.Void@System.Runtime Umpire.Architecture.Part@Umpire.Definition",
+        "expose:public:'Rules(RuleBook)' System.Void@System.Runtime Umpire.Architecture.RuleBook@Umpire.Definition",
         "use Spike.Bravo.Definition.Zulu+Z1",
         "use Spike.Bravo.Definition.Zulu+Z2",
         "use Spike.Bravo.Definition.Zulu",
-        "use Umpire.Architecture.Concept@Umpire.Architecture",
-        "use Umpire.Architecture.From@Umpire.Architecture"
+        "use Umpire.Architecture.Concept@Umpire.Definition",
+        "use Umpire.Architecture.From@Umpire.Definition"
       ]
     },
     {
@@ -92,9 +92,9 @@
       "paths": ["Bravo/Definition/Zulu.cs"],
       "tags": ["kind:class", "visibility:public", "sealed", "record"],
       "relations": [
-        "base Umpire.Architecture.Concept@Umpire.Architecture",
+        "base Umpire.Architecture.Concept@Umpire.Definition",
         "implements System.IEquatable`1@System.Runtime<Spike.Bravo.Definition.Zulu+Z1>",
-        "implements System.IEquatable`1@System.Runtime<Umpire.Architecture.Concept@Umpire.Architecture>",
+        "implements System.IEquatable`1@System.Runtime<Umpire.Architecture.Concept@Umpire.Definition>",
         "use Spike.Bravo.Definition.Zulu+Z1"
       ]
     },
@@ -103,9 +103,9 @@
       "paths": ["Bravo/Definition/Zulu.cs"],
       "tags": ["kind:class", "visibility:public", "sealed", "record"],
       "relations": [
-        "base Umpire.Architecture.Concept@Umpire.Architecture",
+        "base Umpire.Architecture.Concept@Umpire.Definition",
         "implements System.IEquatable`1@System.Runtime<Spike.Bravo.Definition.Zulu+Z2>",
-        "implements System.IEquatable`1@System.Runtime<Umpire.Architecture.Concept@Umpire.Architecture>",
+        "implements System.IEquatable`1@System.Runtime<Umpire.Architecture.Concept@Umpire.Definition>",
         "use Spike.Bravo.Definition.Zulu+Z2"
       ]
     },
@@ -146,19 +146,19 @@
       ]
     },
     {
-      "ref": "Umpire.Architecture.Blocks.Block@Umpire.Architecture",
+      "ref": "Umpire.Architecture.Blocks.Block@Umpire.Definition",
       "relations": [
-        "base Umpire.Architecture.Concept@Umpire.Architecture"
+        "base Umpire.Architecture.Concept@Umpire.Definition"
       ]
     },
     {
-      "ref": "Umpire.Architecture.Concept@Umpire.Architecture",
+      "ref": "Umpire.Architecture.Concept@Umpire.Definition",
       "relations": [
         "base System.Object@System.Runtime"
       ]
     },
     {
-      "ref": "Umpire.Architecture.Definition@Umpire.Architecture",
+      "ref": "Umpire.Architecture.Definition@Umpire.Definition",
       "relations": [
         "base System.Object@System.Runtime"
       ]

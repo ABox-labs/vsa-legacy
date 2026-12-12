@@ -22,7 +22,7 @@
     <ProjectReference Include="$(RepoRoot)src/engine/Entries/Analyzer/Engine.Analyzer.csproj" />
     <ProjectReference Include="$(RepoRoot)tests/Shared/Tests.Shared.csproj" />
     <ProjectReference Include="$(RepoRoot)tests/Apps/Tests.Apps.csproj" />
-    <ProjectReference Include="$(RepoRoot)src/packs/Vsa/Tests/Unit/Umpire.Vsa.Testing.Unit.csproj" Aliases="testing" />
+    <ProjectReference Include="$(RepoRoot)src/packs/Vsa/Tests/Unit/Umpire.Testing.csproj" Aliases="testing" />
     <ProjectReference Include="$(RepoRoot)src/packs/Vsa/Definition/Umpire.Vsa.Definition.csproj" />
     <ProjectReference Include="$(RepoRoot)tests/Fixtures/Architecture/*/*.csproj" />
     <ProjectReference Include="$(RepoRoot)tests/Fixtures/PackVariant/PackVariant.csproj" />

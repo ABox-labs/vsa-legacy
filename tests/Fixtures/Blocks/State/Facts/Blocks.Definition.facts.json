@@ -10,7 +10,7 @@
       "tags": ["kind:class", "visibility:public", "sealed"],
       "relations": [
         "base Umpire.Vsa.Definition.VsaDefinition@Umpire.Vsa.Definition<Umpire.Vsa.VsaKernel@Umpire.Vsa>",
-        "expose:public:'Define(Part,Part)' System.Void@System.Runtime Umpire.Architecture.Part@Umpire.Architecture",
+        "expose:public:'Define(Part,Part)' System.Void@System.Runtime Umpire.Architecture.Part@Umpire.Definition",
         "use Blocks.Host.LibPlace",
         "use Blocks.Host.ToolPlace",
         "use Umpire.Vsa.VsaKernel@Umpire.Vsa"
@@ -21,9 +21,9 @@
       "paths": ["Definition/LibPlace.cs"],
       "tags": ["kind:class", "visibility:public", "sealed", "record"],
       "relations": [
-        "base Umpire.Architecture.Concept@Umpire.Architecture",
+        "base Umpire.Architecture.Concept@Umpire.Definition",
         "implements System.IEquatable`1@System.Runtime<Blocks.Host.LibPlace>",
-        "implements System.IEquatable`1@System.Runtime<Umpire.Architecture.Concept@Umpire.Architecture>",
+        "implements System.IEquatable`1@System.Runtime<Umpire.Architecture.Concept@Umpire.Definition>",
         "expose:public:'Folder' System.String@System.Runtime",
         "use Blocks.Host.LibPlace"
       ]
@@ -33,21 +33,21 @@
       "paths": ["Definition/ToolPlace.cs"],
       "tags": ["kind:class", "visibility:public", "sealed", "record"],
       "relations": [
-        "base Umpire.Architecture.Concept@Umpire.Architecture",
+        "base Umpire.Architecture.Concept@Umpire.Definition",
         "implements System.IEquatable`1@System.Runtime<Blocks.Host.ToolPlace>",
-        "implements System.IEquatable`1@System.Runtime<Umpire.Architecture.Concept@Umpire.Architecture>",
+        "implements System.IEquatable`1@System.Runtime<Umpire.Architecture.Concept@Umpire.Definition>",
         "expose:public:'Folder' System.String@System.Runtime",
         "use Blocks.Host.ToolPlace"
       ]
     },
     {
-      "ref": "Umpire.Architecture.Concept@Umpire.Architecture",
+      "ref": "Umpire.Architecture.Concept@Umpire.Definition",
       "relations": [
         "base System.Object@System.Runtime"
       ]
     },
     {
-      "ref": "Umpire.Architecture.Definition@Umpire.Architecture",
+      "ref": "Umpire.Architecture.Definition@Umpire.Definition",
       "relations": [
         "base System.Object@System.Runtime"
       ]
@@ -55,7 +55,7 @@
     {
       "ref": "Umpire.Kernels.Definition`1@Umpire.Kernels.Definition",
       "relations": [
-        "base Umpire.Architecture.Definition@Umpire.Architecture"
+        "base Umpire.Architecture.Definition@Umpire.Definition"
       ]
     },
     {

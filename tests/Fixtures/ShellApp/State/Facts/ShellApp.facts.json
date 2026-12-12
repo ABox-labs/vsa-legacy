@@ -10,7 +10,7 @@
       "tags": ["kind:class", "visibility:public", "sealed"],
       "relations": [
         "base ShellApp.Host.Launcher`1<Umpire.Vsa.VsaKernel@Umpire.Vsa>",
-        "implements Umpire.Kernels.IAppEntry`1@Umpire.Kernels<Umpire.Vsa.VsaKernel@Umpire.Vsa>",
+        "implements Umpire.Kernels.IAppEntry`1@Umpire<Umpire.Vsa.VsaKernel@Umpire.Vsa>",
         "expose:public:'.ctor(String)' System.String@System.Runtime",
         "expose:public:'Name' System.String@System.Runtime",
         "use Umpire.Vsa.VsaKernel@Umpire.Vsa"
@@ -21,9 +21,9 @@
       "paths": ["App/GameLauncher.cs"],
       "tags": ["kind:class", "visibility:private", "sealed"],
       "relations": [
-        "base Umpire.Kernels.App`1@Umpire.Kernels<Umpire.Vsa.VsaKernel@Umpire.Vsa>",
-        "implements Umpire.Kernels.IApp@Umpire.Kernels",
-        "implements Umpire.Kernels.IAppEntry`1@Umpire.Kernels<Umpire.Vsa.VsaKernel@Umpire.Vsa>",
+        "base Umpire.Kernels.App`1@Umpire<Umpire.Vsa.VsaKernel@Umpire.Vsa>",
+        "implements Umpire.Kernels.IApp@Umpire",
+        "implements Umpire.Kernels.IAppEntry`1@Umpire<Umpire.Vsa.VsaKernel@Umpire.Vsa>",
         "use Umpire.Vsa.VsaKernel@Umpire.Vsa"
       ]
     },
@@ -33,11 +33,11 @@
       "tags": ["kind:class", "visibility:public", "abstract"],
       "relations": [
         "base System.Object@System.Runtime",
-        "implements Umpire.Kernels.IAppEntry`1@Umpire.Kernels",
-        "expose:public:'Run(AppHost)' Umpire.Kernels.AppHost@Umpire.Kernels Umpire.Kernels.IApp@Umpire.Kernels",
+        "implements Umpire.Kernels.IAppEntry`1@Umpire",
+        "expose:public:'Run(AppHost)' Umpire.Kernels.AppHost@Umpire Umpire.Kernels.IApp@Umpire",
         "use ShellApp.Host.Launcher`1+LauncherApp",
-        "use Umpire.Kernels.AppBuilder`1@Umpire.Kernels",
-        "use Umpire.Kernels.Kernel@Umpire.Kernels"
+        "use Umpire.Kernels.AppBuilder`1@Umpire",
+        "use Umpire.Kernels.Kernel@Umpire"
       ]
     },
     {
@@ -45,21 +45,21 @@
       "paths": ["App/Launcher.cs"],
       "tags": ["kind:class", "visibility:private", "sealed"],
       "relations": [
-        "base Umpire.Kernels.App`1@Umpire.Kernels",
-        "implements Umpire.Kernels.IApp@Umpire.Kernels",
-        "implements Umpire.Kernels.IAppEntry`1@Umpire.Kernels"
+        "base Umpire.Kernels.App`1@Umpire",
+        "implements Umpire.Kernels.IApp@Umpire",
+        "implements Umpire.Kernels.IAppEntry`1@Umpire"
       ]
     },
     {
-      "ref": "Umpire.Kernels.App@Umpire.Kernels",
+      "ref": "Umpire.Kernels.App@Umpire",
       "relations": [
         "base System.Object@System.Runtime"
       ]
     },
     {
-      "ref": "Umpire.Kernels.App`1@Umpire.Kernels",
+      "ref": "Umpire.Kernels.App`1@Umpire",
       "relations": [
-        "base Umpire.Kernels.App@Umpire.Kernels"
+        "base Umpire.Kernels.App@Umpire"
       ]
     }
   ]

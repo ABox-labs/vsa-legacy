@@ -14,7 +14,7 @@
   <ItemGroup>
     <ProjectReference Include="$(RepoRoot)tests/Shared/Tests.Shared.csproj" />
     <ProjectReference Include="$(RepoRoot)src/engine/Entries/Analyzer/Engine.Analyzer.csproj" />
-    <ProjectReference Include="$(RepoRoot)src/packs/Vsa/Tests/Unit/Umpire.Vsa.Testing.Unit.csproj" />
+    <ProjectReference Include="$(RepoRoot)src/packs/Vsa/Tests/Unit/Umpire.Testing.csproj" />
     <!-- The analyzer tests compile code against these assemblies. -->
     <ProjectReference Include="$(RepoRoot)src/packs/Vsa/Kernel/Umpire.Vsa.csproj" />
     <!-- The fixture module of the unit test base (UnitBaseTests). -->

@@ -4,9 +4,10 @@
        It has no test framework and no Mono.Cecil. -->
   <PropertyGroup>
     <TargetFramework>netstandard2.0</TargetFramework>
+    <Description>The Umpire VSA definition: the VSA layers and rules.</Description>
   </PropertyGroup>
   <ItemGroup>
-    <ProjectReference Include="../../../architecture/Umpire.Architecture.csproj" />
+    <ProjectReference Include="../../../architecture/Umpire.Definition.csproj" />
     <ProjectReference Include="../../../framework/Kernel/Definition/Umpire.Kernels.Definition.csproj" />
     <ProjectReference Include="../Kernel/Umpire.Vsa.csproj" />
   </ItemGroup>

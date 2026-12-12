@@ -5,21 +5,21 @@
   "references": ["System.Runtime", "Umpire.Vsa"],
   "types": [
     {
-      "ref": "Umpire.Architecture.Concept@Umpire.Architecture",
+      "ref": "Umpire.Architecture.Concept@Umpire.Definition",
       "relations": [
         "base System.Object@System.Runtime"
       ]
     },
     {
-      "ref": "Umpire.Architecture.Definition@Umpire.Architecture",
+      "ref": "Umpire.Architecture.Definition@Umpire.Definition",
       "relations": [
         "base System.Object@System.Runtime"
       ]
     },
     {
-      "ref": "Umpire.Architecture.External@Umpire.Architecture",
+      "ref": "Umpire.Architecture.External@Umpire.Definition",
       "relations": [
-        "base Umpire.Architecture.Concept@Umpire.Architecture"
+        "base Umpire.Architecture.Concept@Umpire.Definition"
       ]
     },
     {
@@ -27,12 +27,12 @@
       "paths": ["Definition/ConfigLibraries.cs"],
       "tags": ["kind:class", "visibility:public", "sealed", "record"],
       "relations": [
-        "base Umpire.Architecture.External@Umpire.Architecture",
-        "implements System.IEquatable`1@System.Runtime<Umpire.Architecture.Concept@Umpire.Architecture>",
-        "implements System.IEquatable`1@System.Runtime<Umpire.Architecture.External@Umpire.Architecture>",
+        "base Umpire.Architecture.External@Umpire.Definition",
+        "implements System.IEquatable`1@System.Runtime<Umpire.Architecture.Concept@Umpire.Definition>",
+        "implements System.IEquatable`1@System.Runtime<Umpire.Architecture.External@Umpire.Definition>",
         "implements System.IEquatable`1@System.Runtime<Umpire.Cli.ConfigLibraries>",
         "expose:public:'Assembly' System.String@System.Runtime",
-        "use Umpire.Architecture.Concept@Umpire.Architecture",
+        "use Umpire.Architecture.Concept@Umpire.Definition",
         "use Umpire.Cli.ConfigLibraries"
       ]
     },
@@ -41,12 +41,12 @@
       "paths": ["Definition/FilesLibraries.cs"],
       "tags": ["kind:class", "visibility:public", "sealed", "record"],
       "relations": [
-        "base Umpire.Architecture.External@Umpire.Architecture",
-        "implements System.IEquatable`1@System.Runtime<Umpire.Architecture.Concept@Umpire.Architecture>",
-        "implements System.IEquatable`1@System.Runtime<Umpire.Architecture.External@Umpire.Architecture>",
+        "base Umpire.Architecture.External@Umpire.Definition",
+        "implements System.IEquatable`1@System.Runtime<Umpire.Architecture.Concept@Umpire.Definition>",
+        "implements System.IEquatable`1@System.Runtime<Umpire.Architecture.External@Umpire.Definition>",
         "implements System.IEquatable`1@System.Runtime<Umpire.Cli.FilesLibraries>",
         "expose:public:'Assembly' System.String@System.Runtime",
-        "use Umpire.Architecture.Concept@Umpire.Architecture",
+        "use Umpire.Architecture.Concept@Umpire.Definition",
         "use Umpire.Cli.FilesLibraries"
       ]
     },
@@ -56,11 +56,11 @@
       "tags": ["kind:class", "visibility:public", "sealed"],
       "relations": [
         "base Umpire.Vsa.Definition.VsaDefinition@Umpire.Vsa.Definition<Umpire.Vsa.VsaKernel@Umpire.Vsa>",
-        "expose:public:'Rules(RuleBook)' System.Void@System.Runtime Umpire.Architecture.RuleBook@Umpire.Architecture",
-        "use Umpire.Architecture.Chain`1@Umpire.Architecture",
-        "use Umpire.Architecture.From@Umpire.Architecture",
-        "use Umpire.Architecture.Host@Umpire.Architecture",
-        "use Umpire.Architecture.Rule@Umpire.Architecture",
+        "expose:public:'Rules(RuleBook)' System.Void@System.Runtime Umpire.Architecture.RuleBook@Umpire.Definition",
+        "use Umpire.Architecture.Chain`1@Umpire.Definition",
+        "use Umpire.Architecture.From@Umpire.Definition",
+        "use Umpire.Architecture.Host@Umpire.Definition",
+        "use Umpire.Architecture.Rule@Umpire.Definition",
         "use Umpire.Cli.ConfigLibraries",
         "use Umpire.Cli.FilesLibraries",
         "use Umpire.Cli.VersionLibraries",
@@ -78,19 +78,19 @@
       "paths": ["Definition/VersionLibraries.cs"],
       "tags": ["kind:class", "visibility:public", "sealed", "record"],
       "relations": [
-        "base Umpire.Architecture.External@Umpire.Architecture",
-        "implements System.IEquatable`1@System.Runtime<Umpire.Architecture.Concept@Umpire.Architecture>",
-        "implements System.IEquatable`1@System.Runtime<Umpire.Architecture.External@Umpire.Architecture>",
+        "base Umpire.Architecture.External@Umpire.Definition",
+        "implements System.IEquatable`1@System.Runtime<Umpire.Architecture.Concept@Umpire.Definition>",
+        "implements System.IEquatable`1@System.Runtime<Umpire.Architecture.External@Umpire.Definition>",
         "implements System.IEquatable`1@System.Runtime<Umpire.Cli.VersionLibraries>",
         "expose:public:'Assembly' System.String@System.Runtime",
-        "use Umpire.Architecture.Concept@Umpire.Architecture",
+        "use Umpire.Architecture.Concept@Umpire.Definition",
         "use Umpire.Cli.VersionLibraries"
       ]
     },
     {
       "ref": "Umpire.Kernels.Definition`1@Umpire.Kernels.Definition",
       "relations": [
-        "base Umpire.Architecture.Definition@Umpire.Architecture"
+        "base Umpire.Architecture.Definition@Umpire.Definition"
       ]
     },
     {

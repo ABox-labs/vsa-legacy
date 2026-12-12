@@ -2,12 +2,13 @@
   <!-- The web host: WebHost and ViewsRoot. It needs ASP.NET Core, so it is a block of its own and ships in Umpire.Web.dll. -->
   <PropertyGroup>
     <TargetFramework>net9.0</TargetFramework>
+    <Description>The Umpire web host.</Description>
   </PropertyGroup>
   <ItemGroup>
     <FrameworkReference Include="Microsoft.AspNetCore.App" />
   </ItemGroup>
   <ItemGroup>
-    <ProjectReference Include="../../Kernel/Core/Umpire.Kernels.csproj" />
+    <ProjectReference Include="../../Kernel/Core/Umpire.csproj" />
   </ItemGroup>
   <ItemGroup>
     <InternalsVisibleTo Include="Framework.Tests" />

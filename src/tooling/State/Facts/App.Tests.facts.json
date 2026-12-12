@@ -5,8 +5,8 @@
   "references": [
     "SampleApp",
     "System.Runtime",
-    "Umpire.Architecture",
     "Umpire.Check",
+    "Umpire.Definition",
     "Umpire.Messages",
     "Umpire.Vsa.Definition"
   ],
@@ -40,7 +40,7 @@
       "paths": ["Templates/App/Tests/SampleAppArchitectureTests.cs"],
       "tags": ["kind:class", "visibility:public", "sealed"],
       "relations": [
-        "base Umpire.Vsa.Testing.Unit.VsaArchitectureTest@Umpire.Vsa.Testing.Unit<Umpire.Vsa.Definition.VsaDefinition@Umpire.Vsa.Definition>",
+        "base Umpire.Vsa.Testing.Unit.VsaArchitectureTest@Umpire.Testing<Umpire.Vsa.Definition.VsaDefinition@Umpire.Vsa.Definition>",
         "expose:public:'A_view_does_not_use_the_infrastructure_of_a_module()' System.Void@System.Runtime",
         "expose:public:'The_app_class_binds_to_the_app_root()' System.Void@System.Runtime",
         "memberAttribute:'A_view_does_not_use_the_infrastructure_of_a_module' NUnit.Framework.TestAttribute@nunit.framework",
@@ -49,12 +49,12 @@
         "use NUnit.Framework.Is@nunit.framework",
         "use SampleApp.Host.SampleAppApp@SampleApp",
         "use System.String@System.Runtime",
-        "use Umpire.Architecture.ArchitectureTest`1@Umpire.Vsa.Testing.Unit",
+        "use Umpire.Architecture.ArchitectureTest`1@Umpire.Testing",
         "use Umpire.Architecture.Decision@Umpire.Check",
-        "use Umpire.Architecture.Permission@Umpire.Architecture",
-        "use Umpire.Architecture.Place@Umpire.Vsa.Testing.Unit",
+        "use Umpire.Architecture.Permission@Umpire.Definition",
+        "use Umpire.Architecture.Place@Umpire.Testing",
         "use Umpire.Vsa.Definition.VsaDefinition@Umpire.Vsa.Definition",
-        "use Umpire.Vsa.Testing.Unit.VsaArchitectureTest`1@Umpire.Vsa.Testing.Unit"
+        "use Umpire.Vsa.Testing.Unit.VsaArchitectureTest`1@Umpire.Testing"
       ]
     },
     {
@@ -62,7 +62,7 @@
       "paths": ["Templates/App/Tests/SampleModuleStatusTests.cs"],
       "tags": ["kind:class", "visibility:public", "sealed"],
       "relations": [
-        "base Umpire.Vsa.Testing.Unit.VsaUnitTest@Umpire.Vsa.Testing.Unit",
+        "base Umpire.Vsa.Testing.Unit.VsaUnitTest@Umpire.Testing",
         "expose:public:'The_module_is_ready()' System.Threading.Tasks.Task@System.Runtime",
         "memberAttribute:'The_module_is_ready' NUnit.Framework.TestAttribute@nunit.framework",
         "use NUnit.Framework.Assert@nunit.framework",
@@ -74,25 +74,25 @@
       ]
     },
     {
-      "ref": "Umpire.Architecture.ArchitectureTest`1@Umpire.Vsa.Testing.Unit",
+      "ref": "Umpire.Architecture.ArchitectureTest`1@Umpire.Testing",
       "relations": [
         "base System.Object@System.Runtime"
       ]
     },
     {
-      "ref": "Umpire.Vsa.Testing.Unit.VsaArchitectureTest@Umpire.Vsa.Testing.Unit",
+      "ref": "Umpire.Vsa.Testing.Unit.VsaArchitectureTest@Umpire.Testing",
       "relations": [
-        "base Umpire.Vsa.Testing.Unit.VsaArchitectureTest`1@Umpire.Vsa.Testing.Unit"
+        "base Umpire.Vsa.Testing.Unit.VsaArchitectureTest`1@Umpire.Testing"
       ]
     },
     {
-      "ref": "Umpire.Vsa.Testing.Unit.VsaArchitectureTest`1@Umpire.Vsa.Testing.Unit",
+      "ref": "Umpire.Vsa.Testing.Unit.VsaArchitectureTest`1@Umpire.Testing",
       "relations": [
-        "base Umpire.Architecture.ArchitectureTest`1@Umpire.Vsa.Testing.Unit"
+        "base Umpire.Architecture.ArchitectureTest`1@Umpire.Testing"
       ]
     },
     {
-      "ref": "Umpire.Vsa.Testing.Unit.VsaUnitTest@Umpire.Vsa.Testing.Unit",
+      "ref": "Umpire.Vsa.Testing.Unit.VsaUnitTest@Umpire.Testing",
       "relations": [
         "base System.Object@System.Runtime"
       ]

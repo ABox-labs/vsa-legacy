@@ -5,14 +5,14 @@
     "tags": ["permission:allow"],
     "types": [
       "System.Object@System.Private.CoreLib",
-      "Umpire.Architecture.Blocks.App@Umpire.Architecture",
-      "Umpire.Architecture.Blocks.Component@Umpire.Architecture",
-      "Umpire.Architecture.Blocks.Definition@Umpire.Architecture",
-      "Umpire.Kernels.ApiDefinition@Umpire.Architecture",
-      "Umpire.Kernels.ApiParts+Concepts@Umpire.Architecture",
-      "Umpire.Kernels.ApiParts+Options@Umpire.Architecture",
-      "Umpire.Kernels.ApiParts+Parts@Umpire.Architecture",
-      "Umpire.Kernels.ApiParts+Rules@Umpire.Architecture"
+      "Umpire.Architecture.Blocks.App@Umpire.Definition",
+      "Umpire.Architecture.Blocks.Component@Umpire.Definition",
+      "Umpire.Architecture.Blocks.Definition@Umpire.Definition",
+      "Umpire.Kernels.ApiDefinition@Umpire.Definition",
+      "Umpire.Kernels.ApiParts+Concepts@Umpire.Definition",
+      "Umpire.Kernels.ApiParts+Options@Umpire.Definition",
+      "Umpire.Kernels.ApiParts+Parts@Umpire.Definition",
+      "Umpire.Kernels.ApiParts+Rules@Umpire.Definition"
     ],
     "parts": [
       {

@@ -7,7 +7,7 @@ public sealed class KernelReflectionTests {
         "System.ComponentModel.DataAnnotations",
     ];
 
-    static readonly string[] CoreRuntimeProjects = ["Umpire.Kernels", "Umpire"];
+    static readonly string[] CoreRuntimeProjects = ["Umpire"];
 
     static readonly string[] ConfigurationAndLoggingLibraries = [
         "Microsoft.Extensions.Configuration",
@@ -20,11 +20,11 @@ public sealed class KernelReflectionTests {
 
     [Test]
     public void The_kernel_does_not_reference_a_reflection_binder() {
-        var references = ReferenceNames("Umpire.Kernels");
+        var references = ReferenceNames("Umpire");
 
         Assert.Multiple(() => {
             foreach (var binder in ReflectionBinders) {
-                Assert.That(references, Has.No.Member(binder), $"Umpire.Kernels references {binder}");
+                Assert.That(references, Has.No.Member(binder), $"Umpire references {binder}");
             }
         });
     }

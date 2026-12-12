@@ -9,8 +9,8 @@
     "Notes",
     "System.Linq",
     "System.Runtime",
-    "Umpire.Architecture",
     "Umpire.Check",
+    "Umpire.Definition",
     "Umpire.Messages",
     "Umpire.Vsa",
     "Umpire.Vsa.Definition"
@@ -36,7 +36,7 @@
       "paths": ["App/Tests/CreateNotePublisherTests.cs"],
       "tags": ["kind:class", "visibility:public", "sealed", "mutable:members:'bus'"],
       "relations": [
-        "base Umpire.Vsa.Testing.Unit.VsaUnitTest@Umpire.Vsa.Testing.Unit",
+        "base Umpire.Vsa.Testing.Unit.VsaUnitTest@Umpire.Testing",
         "expose:public:'Configure(IServiceCollection)' Microsoft.Extensions.DependencyInjection.IServiceCollection@Microsoft.Extensions.DependencyInjection.Abstractions System.Void@System.Runtime",
         "expose:public:'Failure_of_the_publisher_stops_the_command()' System.Void@System.Runtime",
         "expose:internal:'bus' Umpire.Messages.Contracts.IBus@Umpire.Messages",
@@ -58,7 +58,7 @@
       "paths": ["App/Tests/CreateNoteTests.cs"],
       "tags": ["kind:class", "visibility:public", "sealed"],
       "relations": [
-        "base Umpire.Vsa.Testing.Unit.VsaUnitTest@Umpire.Vsa.Testing.Unit",
+        "base Umpire.Vsa.Testing.Unit.VsaUnitTest@Umpire.Testing",
         "expose:public:'Creates_the_note_and_publishes_NoteCreated()' System.Threading.Tasks.Task@System.Runtime",
         "expose:public:'Empty_title_fails_and_saves_nothing()' System.Threading.Tasks.Task@System.Runtime",
         "memberAttribute:'Creates_the_note_and_publishes_NoteCreated' NUnit.Framework.TestAttribute@nunit.framework",
@@ -79,8 +79,8 @@
         "use Umpire.Messages.Contracts.Error@Umpire.Messages",
         "use Umpire.Messages.Contracts.Result`1@Umpire.Messages",
         "use Umpire.Vsa.Infrastructure.InMemoryRepository`2@Umpire.Vsa",
-        "use Umpire.Vsa.Testing.Unit.InMemoryRepository`2@Umpire.Vsa.Testing.Unit",
-        "use Umpire.Vsa.Testing.Unit.RecordedEvents@Umpire.Vsa.Testing.Unit"
+        "use Umpire.Vsa.Testing.Unit.InMemoryRepository`2@Umpire.Testing",
+        "use Umpire.Vsa.Testing.Unit.RecordedEvents@Umpire.Testing"
       ]
     },
     {
@@ -88,7 +88,7 @@
       "paths": ["App/Tests/DeleteNoteTests.cs"],
       "tags": ["kind:class", "visibility:public", "sealed"],
       "relations": [
-        "base Umpire.Vsa.Testing.Unit.VsaUnitTest@Umpire.Vsa.Testing.Unit",
+        "base Umpire.Vsa.Testing.Unit.VsaUnitTest@Umpire.Testing",
         "expose:public:'Deletes_the_note_and_publishes_NoteDeleted()' System.Threading.Tasks.Task@System.Runtime",
         "expose:public:'Unknown_note_fails()' System.Threading.Tasks.Task@System.Runtime",
         "memberAttribute:'Deletes_the_note_and_publishes_NoteDeleted' NUnit.Framework.TestAttribute@nunit.framework",
@@ -111,8 +111,8 @@
         "use Umpire.Messages.Contracts.Result`1@Umpire.Messages",
         "use Umpire.Vsa.Domain.Entity`1@Umpire.Vsa",
         "use Umpire.Vsa.Infrastructure.InMemoryRepository`2@Umpire.Vsa",
-        "use Umpire.Vsa.Testing.Unit.InMemoryRepository`2@Umpire.Vsa.Testing.Unit",
-        "use Umpire.Vsa.Testing.Unit.RecordedEvents@Umpire.Vsa.Testing.Unit"
+        "use Umpire.Vsa.Testing.Unit.InMemoryRepository`2@Umpire.Testing",
+        "use Umpire.Vsa.Testing.Unit.RecordedEvents@Umpire.Testing"
       ]
     },
     {
@@ -126,7 +126,7 @@
       "paths": ["App/Tests/NotebookPresenterTests.cs"],
       "tags": ["kind:class", "visibility:public", "sealed"],
       "relations": [
-        "base Umpire.Vsa.Testing.Unit.VsaUnitTest@Umpire.Vsa.Testing.Unit",
+        "base Umpire.Vsa.Testing.Unit.VsaUnitTest@Umpire.Testing",
         "expose:public:'A_unit_test_records_the_event_and_runs_its_handlers()' System.Threading.Tasks.Task@System.Runtime",
         "expose:public:'The_presenter_of_another_scope_does_not_get_the_event()' System.Threading.Tasks.Task@System.Runtime",
         "expose:public:'The_presenter_shows_the_note_from_the_event_of_its_own_request()' System.Threading.Tasks.Task@System.Runtime",
@@ -148,7 +148,7 @@
         "use Umpire.Vsa.Events.IntegrationEvent@Umpire.Vsa",
         "use Umpire.Vsa.Presenters.OpState@Umpire.Vsa",
         "use Umpire.Vsa.Presenters.Presenter@Umpire.Vsa",
-        "use Umpire.Vsa.Testing.Unit.RecordedEvents@Umpire.Vsa.Testing.Unit"
+        "use Umpire.Vsa.Testing.Unit.RecordedEvents@Umpire.Testing"
       ]
     },
     {
@@ -156,7 +156,7 @@
       "paths": ["App/Tests/NotesArchitectureTests.cs"],
       "tags": ["kind:class", "visibility:public", "sealed"],
       "relations": [
-        "base Umpire.Vsa.Testing.Unit.VsaArchitectureTest@Umpire.Vsa.Testing.Unit<Umpire.Vsa.Definition.VsaDefinition@Umpire.Vsa.Definition>",
+        "base Umpire.Vsa.Testing.Unit.VsaArchitectureTest@Umpire.Testing<Umpire.Vsa.Definition.VsaDefinition@Umpire.Vsa.Definition>",
         "expose:public:'A_request_binds_to_the_request_contracts_of_its_slice()' System.Void@System.Runtime",
         "expose:public:'An_event_does_not_use_the_infrastructure()' System.Void@System.Runtime",
         "expose:public:'The_module_class_binds_to_the_module_root()' System.Void@System.Runtime",
@@ -173,37 +173,37 @@
         "use Notes.Features.Notebook.Slices.CreateNote.NoteCreated@Notes",
         "use System.Collections.Generic.IReadOnlyDictionary`2@System.Runtime",
         "use System.String@System.Runtime",
-        "use Umpire.Architecture.ArchitectureTest`1@Umpire.Vsa.Testing.Unit",
+        "use Umpire.Architecture.ArchitectureTest`1@Umpire.Testing",
         "use Umpire.Architecture.Decision@Umpire.Check",
-        "use Umpire.Architecture.Permission@Umpire.Architecture",
-        "use Umpire.Architecture.Place@Umpire.Vsa.Testing.Unit",
+        "use Umpire.Architecture.Permission@Umpire.Definition",
+        "use Umpire.Architecture.Place@Umpire.Testing",
         "use Umpire.Vsa.Definition.VsaDefinition@Umpire.Vsa.Definition",
-        "use Umpire.Vsa.Testing.Unit.VsaArchitectureTest`1@Umpire.Vsa.Testing.Unit"
+        "use Umpire.Vsa.Testing.Unit.VsaArchitectureTest`1@Umpire.Testing"
       ]
     },
     {
       "ref": "Notes.Tests.SelfRegisteredExtensions"
     },
     {
-      "ref": "Umpire.Architecture.ArchitectureTest`1@Umpire.Vsa.Testing.Unit",
+      "ref": "Umpire.Architecture.ArchitectureTest`1@Umpire.Testing",
       "relations": [
         "base System.Object@System.Runtime"
       ]
     },
     {
-      "ref": "Umpire.Vsa.Testing.Unit.VsaArchitectureTest@Umpire.Vsa.Testing.Unit",
+      "ref": "Umpire.Vsa.Testing.Unit.VsaArchitectureTest@Umpire.Testing",
       "relations": [
-        "base Umpire.Vsa.Testing.Unit.VsaArchitectureTest`1@Umpire.Vsa.Testing.Unit"
+        "base Umpire.Vsa.Testing.Unit.VsaArchitectureTest`1@Umpire.Testing"
       ]
     },
     {
-      "ref": "Umpire.Vsa.Testing.Unit.VsaArchitectureTest`1@Umpire.Vsa.Testing.Unit",
+      "ref": "Umpire.Vsa.Testing.Unit.VsaArchitectureTest`1@Umpire.Testing",
       "relations": [
-        "base Umpire.Architecture.ArchitectureTest`1@Umpire.Vsa.Testing.Unit"
+        "base Umpire.Architecture.ArchitectureTest`1@Umpire.Testing"
       ]
     },
     {
-      "ref": "Umpire.Vsa.Testing.Unit.VsaUnitTest@Umpire.Vsa.Testing.Unit",
+      "ref": "Umpire.Vsa.Testing.Unit.VsaUnitTest@Umpire.Testing",
       "relations": [
         "base System.Object@System.Runtime"
       ]

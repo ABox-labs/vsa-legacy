@@ -4,9 +4,9 @@
     "name": "KernelDefinition",
     "tags": ["permission:allow"],
     "types": [
-      "Umpire.Architecture.Blocks.App@Umpire.Architecture",
-      "Umpire.Architecture.Blocks.Definition@Umpire.Architecture",
-      "Umpire.Architecture.Hosts@Umpire.Architecture",
+      "Umpire.Architecture.Blocks.App@Umpire.Definition",
+      "Umpire.Architecture.Blocks.Definition@Umpire.Definition",
+      "Umpire.Architecture.Hosts@Umpire.Definition",
       "Umpire.Kernels.Blocks.Core@Umpire.Kernels.Definition",
       "Umpire.Kernels.KernelDefinition@Umpire.Kernels.Definition",
       "Umpire.Kernels.KernelParts+Analyzers@Umpire.Kernels.Definition",

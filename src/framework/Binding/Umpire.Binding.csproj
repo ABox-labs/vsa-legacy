@@ -4,6 +4,7 @@
        for example the Unity host. It is a portable layer, so it targets netstandard2.0. -->
   <PropertyGroup>
     <TargetFramework>netstandard2.0</TargetFramework>
+    <Description>The Umpire binder and factories: IBinder, IBindable, IFactory and AddFactory.</Description>
     <RootNamespace>Umpire.Binding</RootNamespace>
   </PropertyGroup>
   <ItemGroup>

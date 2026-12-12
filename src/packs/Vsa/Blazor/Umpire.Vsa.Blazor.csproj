@@ -5,6 +5,7 @@
        source path, so this project compiles them from there. -->
   <PropertyGroup>
     <TargetFramework>net9.0</TargetFramework>
+    <Description>The Umpire VSA views and the JsInterop plugin for Blazor.</Description>
   </PropertyGroup>
   <ItemGroup>
     <Compile Include="../Kernel/Views/*.cs" />

@@ -9,23 +9,23 @@
       "paths": ["App/OpenHostApp.cs"],
       "tags": ["kind:class", "visibility:public"],
       "relations": [
-        "base Umpire.Kernels.App`1@Umpire.Kernels<Umpire.Vsa.VsaKernel@Umpire.Vsa>",
-        "implements Umpire.Kernels.IApp@Umpire.Kernels",
-        "implements Umpire.Kernels.IAppEntry`1@Umpire.Kernels<Umpire.Vsa.VsaKernel@Umpire.Vsa>",
-        "use Umpire.Kernels.AppHost@Umpire.Kernels",
+        "base Umpire.Kernels.App`1@Umpire<Umpire.Vsa.VsaKernel@Umpire.Vsa>",
+        "implements Umpire.Kernels.IApp@Umpire",
+        "implements Umpire.Kernels.IAppEntry`1@Umpire<Umpire.Vsa.VsaKernel@Umpire.Vsa>",
+        "use Umpire.Kernels.AppHost@Umpire",
         "use Umpire.Vsa.VsaKernel@Umpire.Vsa"
       ]
     },
     {
-      "ref": "Umpire.Kernels.App@Umpire.Kernels",
+      "ref": "Umpire.Kernels.App@Umpire",
       "relations": [
         "base System.Object@System.Runtime"
       ]
     },
     {
-      "ref": "Umpire.Kernels.App`1@Umpire.Kernels",
+      "ref": "Umpire.Kernels.App`1@Umpire",
       "relations": [
-        "base Umpire.Kernels.App@Umpire.Kernels"
+        "base Umpire.Kernels.App@Umpire"
       ]
     }
   ]

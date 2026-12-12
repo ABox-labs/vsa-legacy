@@ -1,7 +1,7 @@
 {
   "version": 11,
-  "id": {"project": "Umpire.Architecture"},
-  "projectFile": "Umpire.Architecture.csproj",
+  "id": {"project": "Umpire.Definition"},
+  "projectFile": "Umpire.Definition.csproj",
   "types": [
     {
       "ref": "System.Diagnostics.CodeAnalysis.SuppressMessageAttribute@netstandard",

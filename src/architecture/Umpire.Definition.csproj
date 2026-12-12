@@ -4,12 +4,13 @@
        and the definition test base see the internals. -->
   <PropertyGroup>
     <TargetFramework>netstandard2.0</TargetFramework>
+    <Description>The Umpire architecture definition API.</Description>
   </PropertyGroup>
   <ItemGroup>
     <InternalsVisibleTo Include="Umpire.Kernels.Definition" />
     <InternalsVisibleTo Include="Umpire.Check" />
     <InternalsVisibleTo Include="Umpire.Engine" />
-    <InternalsVisibleTo Include="Umpire.Vsa.Testing.Unit" />
+    <InternalsVisibleTo Include="Umpire.Testing" />
     <InternalsVisibleTo Include="Engine.Tests" />
     <InternalsVisibleTo Include="Architecture.Tests" />
   </ItemGroup>
@@ -18,6 +19,6 @@
   </ItemGroup>
   <!-- The check entry of this block: the engine checks it with this definition when a checked block uses it. -->
   <ItemGroup>
-    <AssemblyMetadata Include="Umpire.Architecture" Value="Umpire.Kernels.ApiDefinition, Umpire.Architecture" />
+    <AssemblyMetadata Include="Umpire.Architecture" Value="Umpire.Kernels.ApiDefinition, Umpire.Definition" />
   </ItemGroup>
 </Project>

@@ -14,7 +14,7 @@
       ]
     },
     {
-      "ref": "Umpire.Architecture.Definition@Umpire.Architecture",
+      "ref": "Umpire.Architecture.Definition@Umpire.Definition",
       "relations": [
         "base System.Object@System.Runtime"
       ]
@@ -22,7 +22,7 @@
     {
       "ref": "Umpire.Kernels.Definition`1@Umpire.Kernels.Definition",
       "relations": [
-        "base Umpire.Architecture.Definition@Umpire.Architecture"
+        "base Umpire.Architecture.Definition@Umpire.Definition"
       ]
     },
     {

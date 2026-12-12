@@ -28,9 +28,9 @@
         "use Umpire.Cli.Host.ToolHost",
         "use Umpire.Cli.Host.ToolModules",
         "use Umpire.Cli.UmpireTool",
-        "use Umpire.Kernels.App@Umpire.Kernels",
-        "use Umpire.Kernels.AppBuilder`1@Umpire.Kernels",
-        "use Umpire.Kernels.NoSettings@Umpire.Kernels"
+        "use Umpire.Kernels.App@Umpire",
+        "use Umpire.Kernels.AppBuilder`1@Umpire",
+        "use Umpire.Kernels.NoSettings@Umpire"
       ]
     },
     {
@@ -56,7 +56,7 @@
       "paths": ["App/Features/Checks/ChecksModule.cs"],
       "tags": ["kind:class", "visibility:public", "sealed"],
       "relations": [
-        "base Umpire.Kernels.Module@Umpire.Kernels"
+        "base Umpire.Kernels.Module@Umpire"
       ]
     },
     {
@@ -251,7 +251,7 @@
         "use Umpire.Cli.Features.Scaffold.Domain.Templates",
         "use Umpire.Cli.Plugins.Commands.Domain.Shared.RootProject",
         "use Umpire.Cli.Plugins.Commands.Domain.Shared.UmpireException",
-        "use Umpire.Utility.KebabCase@Umpire.Kernels"
+        "use Umpire.Utility.KebabCase@Umpire"
       ]
     },
     {
@@ -733,7 +733,7 @@
         "use Umpire.Cli.Plugins.Commands.Domain.Shared.ToolVersion",
         "use Umpire.Cli.Plugins.Commands.Domain.Shared.UmpireException",
         "use Umpire.IO.XmlFile@Umpire.Files",
-        "use Umpire.Utility.KebabCase@Umpire.Kernels"
+        "use Umpire.Utility.KebabCase@Umpire"
       ]
     },
     {
@@ -741,7 +741,7 @@
       "paths": ["App/Features/Scaffold/ScaffoldModule.cs"],
       "tags": ["kind:class", "visibility:public", "sealed"],
       "relations": [
-        "base Umpire.Kernels.Module@Umpire.Kernels"
+        "base Umpire.Kernels.Module@Umpire"
       ]
     },
     {
@@ -1150,7 +1150,7 @@
         "implements Umpire.Messages.Contracts.IHandler`2@Umpire.Messages<Umpire.Cli.Features.Tool.Slices.Help.HelpCommand,Umpire.Cli.Features.Tool.Slices.Help.HelpResponse>",
         "expose:internal:'Usage(IReadOnlyList`1<CommandForm>)' System.Collections.Generic.IReadOnlyList`1@System.Runtime System.String@System.Runtime Umpire.Cli.Plugins.Commands.Domain.Shared.CommandForm",
         "expose:public:'Run(HelpCommand,CancellationToken)' System.Threading.CancellationToken@System.Runtime System.Threading.Tasks.Task`1@System.Runtime Umpire.Cli.Features.Tool.Slices.Help.HelpCommand Umpire.Cli.Features.Tool.Slices.Help.HelpResponse",
-        "expose:public:'.ctor(AppTypes)' Umpire.Kernels.AppTypes@Umpire.Kernels",
+        "expose:public:'.ctor(AppTypes)' Umpire.Kernels.AppTypes@Umpire",
         "use System.Collections.Generic.IEnumerable`1@System.Runtime",
         "use System.Collections.Generic.List`1@System.Collections",
         "use System.Console@System.Console",
@@ -1230,7 +1230,7 @@
       "paths": ["App/Features/Tool/ToolModule.cs"],
       "tags": ["kind:class", "visibility:public", "sealed"],
       "relations": [
-        "base Umpire.Kernels.Module@Umpire.Kernels"
+        "base Umpire.Kernels.Module@Umpire"
       ]
     },
     {
@@ -1354,7 +1354,7 @@
       "paths": ["App/Features/Versions/VersionsModule.cs"],
       "tags": ["kind:class", "visibility:public", "sealed"],
       "relations": [
-        "base Umpire.Kernels.Module@Umpire.Kernels"
+        "base Umpire.Kernels.Module@Umpire"
       ]
     },
     {
@@ -1384,14 +1384,14 @@
         "use Umpire.Cli.Plugins.Commands.Domain.Shared.CommandForms",
         "use Umpire.Cli.Plugins.Commands.Domain.Shared.CommandInput",
         "use Umpire.Cli.Plugins.Commands.Domain.Shared.CommandOption",
-        "use Umpire.Kernels.AppTypes@Umpire.Kernels",
+        "use Umpire.Kernels.AppTypes@Umpire",
         "use Umpire.Messages.Contracts.Error@Umpire.Messages",
         "use Umpire.Messages.Contracts.ICommand@Umpire.Messages",
-        "use Umpire.Serialization.ISerializer@Umpire.Kernels",
-        "use Umpire.Serialization.Serialized@Umpire.Kernels",
-        "use Umpire.Serialization.SerializerFormats@Umpire.Kernels",
-        "use Umpire.Serialization.TypeKeys@Umpire.Kernels",
-        "use Umpire.Utility.KebabCase@Umpire.Kernels"
+        "use Umpire.Serialization.ISerializer@Umpire",
+        "use Umpire.Serialization.Serialized@Umpire",
+        "use Umpire.Serialization.SerializerFormats@Umpire",
+        "use Umpire.Serialization.TypeKeys@Umpire",
+        "use Umpire.Utility.KebabCase@Umpire"
       ]
     },
     {
@@ -1399,9 +1399,9 @@
       "paths": ["App/Host/ToolHost.cs"],
       "tags": ["kind:class", "visibility:public", "sealed", "mutable:members:'line':'commands'"],
       "relations": [
-        "base Umpire.Hosts.Console.ConsoleHost@Umpire.Hosts.Console",
+        "base Umpire.Hosts.Console.ConsoleHost@Umpire.Console",
         "implements System.IDisposable@System.Runtime",
-        "expose:public:'Configure(IServiceCollection,AppTypes)' Microsoft.Extensions.DependencyInjection.IServiceCollection@Microsoft.Extensions.DependencyInjection.Abstractions System.Void@System.Runtime Umpire.Kernels.AppTypes@Umpire.Kernels",
+        "expose:public:'Configure(IServiceCollection,AppTypes)' Microsoft.Extensions.DependencyInjection.IServiceCollection@Microsoft.Extensions.DependencyInjection.Abstractions System.Void@System.Runtime Umpire.Kernels.AppTypes@Umpire",
         "expose:public:'CreateServices()' Microsoft.Extensions.DependencyInjection.IServiceCollection@Microsoft.Extensions.DependencyInjection.Abstractions",
         "expose:public:'CancelsOnSignal(Object)' System.Boolean@System.Runtime System.Object@System.Runtime",
         "expose:internal:'line' System.Collections.Generic.IReadOnlyList`1@System.Runtime System.String@System.Runtime",
@@ -1411,7 +1411,7 @@
         "use System.Exception@System.Runtime",
         "use System.Type@System.Runtime",
         "use Umpire.Cli.Plugins.Commands.Domain.Shared.UmpireException",
-        "use Umpire.Kernels.AppHost@Umpire.Kernels",
+        "use Umpire.Kernels.AppHost@Umpire",
         "use Umpire.Messages.Contracts.Error@Umpire.Messages"
       ]
     },
@@ -1421,7 +1421,7 @@
       "tags": ["kind:class", "visibility:public", "static"],
       "relations": [
         "base System.Object@System.Runtime",
-        "expose:public:'All()' Umpire.Kernels.FixedModules@Umpire.Kernels",
+        "expose:public:'All()' Umpire.Kernels.FixedModules@Umpire",
         "use Umpire.Cli.Features.Checks.ChecksModule",
         "use Umpire.Cli.Features.Scaffold.ScaffoldModule",
         "use Umpire.Cli.Features.Tool.ToolModule",
@@ -1493,7 +1493,7 @@
       "paths": ["App/Plugins/Commands/CommandsPlugin.cs"],
       "tags": ["kind:class", "visibility:public", "sealed"],
       "relations": [
-        "base Umpire.Kernels.Module@Umpire.Kernels"
+        "base Umpire.Kernels.Module@Umpire"
       ]
     },
     {
@@ -1689,38 +1689,38 @@
       "paths": ["App/UmpireTool.cs"],
       "tags": ["kind:class", "visibility:public", "sealed"],
       "relations": [
-        "base Umpire.Kernels.App`1@Umpire.Kernels<Umpire.Vsa.VsaKernel@Umpire.Vsa>",
-        "implements Umpire.Kernels.IApp@Umpire.Kernels",
-        "implements Umpire.Kernels.IAppEntry`1@Umpire.Kernels<Umpire.Vsa.VsaKernel@Umpire.Vsa>",
+        "base Umpire.Kernels.App`1@Umpire<Umpire.Vsa.VsaKernel@Umpire.Vsa>",
+        "implements Umpire.Kernels.IApp@Umpire",
+        "implements Umpire.Kernels.IAppEntry`1@Umpire<Umpire.Vsa.VsaKernel@Umpire.Vsa>",
         "use Umpire.Vsa.VsaKernel@Umpire.Vsa"
       ]
     },
     {
-      "ref": "Umpire.Hosts.Console.ConsoleHost@Umpire.Hosts.Console",
+      "ref": "Umpire.Hosts.Console.ConsoleHost@Umpire.Console",
       "relations": [
-        "base Umpire.Kernels.AppHost@Umpire.Kernels"
+        "base Umpire.Kernels.AppHost@Umpire"
       ]
     },
     {
-      "ref": "Umpire.Kernels.App@Umpire.Kernels",
-      "relations": [
-        "base System.Object@System.Runtime"
-      ]
-    },
-    {
-      "ref": "Umpire.Kernels.AppHost@Umpire.Kernels",
+      "ref": "Umpire.Kernels.App@Umpire",
       "relations": [
         "base System.Object@System.Runtime"
       ]
     },
     {
-      "ref": "Umpire.Kernels.App`1@Umpire.Kernels",
+      "ref": "Umpire.Kernels.AppHost@Umpire",
       "relations": [
-        "base Umpire.Kernels.App@Umpire.Kernels"
+        "base System.Object@System.Runtime"
       ]
     },
     {
-      "ref": "Umpire.Kernels.Module@Umpire.Kernels",
+      "ref": "Umpire.Kernels.App`1@Umpire",
+      "relations": [
+        "base Umpire.Kernels.App@Umpire"
+      ]
+    },
+    {
+      "ref": "Umpire.Kernels.Module@Umpire",
       "relations": [
         "base System.Object@System.Runtime"
       ]

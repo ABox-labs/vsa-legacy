@@ -8,7 +8,7 @@
   <!-- The facts of each Umpire DLL in source mode (CR35, step 2): the compile job saves <Assembly>.facts.json next to the DLL, with the
        source paths under /_/ as in the library facts of the package. MSBuild copies the file with the DLL into each bin that references
        it, and the check reads it there, so a check in source mode reads no PDB. -->
-  <PropertyGroup Condition="'$(UsingUmpireBuild)' != 'true' and '$(_UmpireGetsAnalyzer)' == 'true' and '$(UmpireLibrary)' == '' and $(AssemblyName.StartsWith('Umpire.')) and !$(AssemblyName.StartsWith('Umpire.Engine')) and $(MSBuildProjectDirectory.StartsWith('$(MSBuildThisFileDirectory)src'))">
+  <PropertyGroup Condition="'$(UsingUmpireBuild)' != 'true' and '$(_UmpireGetsAnalyzer)' == 'true' and '$(UmpireLibrary)' == '' and ('$(AssemblyName)' == 'Umpire' or $(AssemblyName.StartsWith('Umpire.'))) and !$(AssemblyName.StartsWith('Umpire.Engine')) and $(MSBuildProjectDirectory.StartsWith('$(MSBuildThisFileDirectory)src'))">
     <UmpireLibrary>$([MSBuild]::NormalizePath('$(MSBuildProjectDirectory)', '$(OutDir)', '$(AssemblyName)$(_UmpireFactsExtension)'))</UmpireLibrary>
     <UmpireLibraryRoot>$([MSBuild]::NormalizeDirectory('$(MSBuildThisFileDirectory)', 'src'))</UmpireLibraryRoot>
   </PropertyGroup>
@@ -18,6 +18,12 @@
   <Target Name="_UmpireLibraryFileWrites" AfterTargets="CoreCompile" Condition="'$(UmpireLibrary)' != ''">
     <ItemGroup>
       <FileWrites Include="$(UmpireLibrary)" />
+    </ItemGroup>
+  </Target>
+  <!-- Each package packs the facts of its DLL next to the DLL, in lib/<tfm>/. -->
+  <Target Name="_UmpireLibraryInPackage" BeforeTargets="_GetPackageFiles" Condition="'$(_UmpireIsPackage)' == 'true' and '$(UmpireLibrary)' != ''">
+    <ItemGroup>
+      <None Include="$(UmpireLibrary)" Pack="true" PackagePath="lib/$(TargetFramework)" Visible="false" />
     </ItemGroup>
   </Target>
   <PropertyGroup>
@@ -44,16 +50,6 @@
   <ItemGroup Condition="'$(TargetFramework)' == 'netstandard2.0' and '$(UsingUmpireBuild)' != 'true' and '$(UmpireEnginePolyfill)' != 'true'">
     <Compile Include="$(MSBuildThisFileDirectory)src/packages/Umpire/build/Polyfills~/*.cs" />
   </ItemGroup>
-
-  <!-- A bundle compiles the source files of its parts (src/packages/Directory.Build.targets). This target gives them. If the
-       part built before in the same build, its Compile items also hold the files that the build made in its obj folder (the
-       assembly attributes), and the bundle makes its own. So the target gives no file of the obj folder. -->
-  <Target Name="UmpireSourceFiles" Returns="@(_UmpireSourceFile)">
-    <ItemGroup>
-      <_UmpireSourceFile Include="@(Compile->'%(FullPath)')"
-                         Exclude="$([MSBuild]::NormalizeDirectory('$(MSBuildProjectDirectory)', '$(BaseIntermediateOutputPath)'))**" />
-    </ItemGroup>
-  </Target>
 
   <!-- The pack takes the documentation file from bin/. The file is not there, so the pack does not take it. -->
   <Target Name="_UmpireKeepDocumentationFileInObj" AfterTargets="DocumentationProjectOutputGroup"

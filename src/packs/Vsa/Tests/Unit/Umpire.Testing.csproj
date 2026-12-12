@@ -2,12 +2,13 @@
   <!-- The base of the unit tests: the test starts the app on a LocalHost and sends a request to the host with host.SendAsync, or runs a command with its handler in that app, with default fakes for the framework services and NSubstitute mocks for other services. ArchitectureTest and VsaArchitectureTest: the bases of the tests of a definition. They ask the answers of the rules (the queries of Umpire.Architecture). The project does not reference the engine, so a test bin gets no engine module. -->
   <PropertyGroup>
     <TargetFramework>net8.0</TargetFramework>
+    <Description>The Umpire test bases: VsaUnitTest and VsaArchitectureTest.</Description>
   </PropertyGroup>
   <ItemGroup>
     <FrameworkReference Include="Microsoft.AspNetCore.App" />
   </ItemGroup>
   <ItemGroup>
-    <ProjectReference Include="../../../../architecture/Umpire.Architecture.csproj" />
+    <ProjectReference Include="../../../../architecture/Umpire.Definition.csproj" />
     <ProjectReference Include="../../../../check/Umpire.Check.csproj" />
     <ProjectReference Include="../../Definition/Umpire.Vsa.Definition.csproj" />
     <ProjectReference Include="../../Kernel/Umpire.Vsa.csproj" />

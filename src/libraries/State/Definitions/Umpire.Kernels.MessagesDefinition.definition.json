@@ -4,8 +4,8 @@
     "name": "MessagesDefinition",
     "tags": ["permission:allow"],
     "types": [
-      "Umpire.Architecture.Blocks.App@Umpire.Architecture",
-      "Umpire.Architecture.Blocks.Definition@Umpire.Architecture",
+      "Umpire.Architecture.Blocks.App@Umpire.Definition",
+      "Umpire.Architecture.Blocks.Definition@Umpire.Definition",
       "Umpire.Kernels.MessagesComponent@Umpire.Kernels.Definition",
       "Umpire.Kernels.MessagesDefinition@Umpire.Kernels.Definition",
       "Umpire.Kernels.MessagesParts+Contracts@Umpire.Kernels.Definition",

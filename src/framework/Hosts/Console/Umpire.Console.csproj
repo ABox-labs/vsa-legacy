@@ -2,9 +2,10 @@
   <!-- The console host: ConsoleHost. It needs SIGTERM from .NET 8, so it is a block of its own and ships in Umpire.Console.dll. -->
   <PropertyGroup>
     <TargetFramework>net8.0</TargetFramework>
+    <Description>The Umpire console host.</Description>
   </PropertyGroup>
   <ItemGroup>
-    <ProjectReference Include="../../Kernel/Core/Umpire.Kernels.csproj" />
+    <ProjectReference Include="../../Kernel/Core/Umpire.csproj" />
   </ItemGroup>
   <!-- The check entry of this block: the engine checks it with this definition when a checked block uses it. -->
   <ItemGroup>

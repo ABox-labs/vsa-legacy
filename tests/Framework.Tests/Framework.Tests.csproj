@@ -6,7 +6,7 @@
     <PackageReference Include="Microsoft.AspNetCore.TestHost" />
   </ItemGroup>
   <ItemGroup>
-    <ProjectReference Include="$(RepoRoot)src/framework/Hosts/Web/Umpire.Hosts.Web.csproj" />
+    <ProjectReference Include="$(RepoRoot)src/framework/Hosts/Web/Umpire.Web.csproj" />
     <ProjectReference Include="$(RepoRoot)src/packs/Vsa/Blazor/Umpire.Vsa.Blazor.csproj" />
     <ProjectReference Include="$(RepoRoot)tests/Fixtures/Modules/App/Plugins/Toolbox/Toolbox.csproj" />
     <ProjectReference Include="$(RepoRoot)tests/Fixtures/Modules/App/Features/Bare/Bare.csproj" />
@@ -27,22 +27,17 @@
   </ItemGroup>
   <!-- The Unity tests read the netstandard2.0 DLLs of the portable projects and the analyzer DLLs, so these builds come first. -->
   <ItemGroup>
-    <PortableProject Include="$(RepoRoot)src/architecture/Umpire.Architecture.csproj" />
-    <PortableProject Include="$(RepoRoot)src/framework/Kernel/Core/Umpire.Kernels.csproj" />
+    <PortableProject Include="$(RepoRoot)src/architecture/Umpire.Definition.csproj" />
+    <PortableProject Include="$(RepoRoot)src/framework/Kernel/Core/Umpire.csproj" />
     <PortableProject Include="$(RepoRoot)src/framework/Kernel/Definition/Umpire.Kernels.Definition.csproj" />
     <PortableProject Include="$(RepoRoot)src/check/Umpire.Check.csproj" />
-    <PortableProject Include="$(RepoRoot)src/framework/Binding/Umpire.Components.Binding.csproj" />
+    <PortableProject Include="$(RepoRoot)src/framework/Binding/Umpire.Binding.csproj" />
     <PortableProject Include="$(RepoRoot)src/libraries/Config/Umpire.Config.csproj" />
     <PortableProject Include="$(RepoRoot)src/libraries/Messages/Umpire.Messages.csproj" />
     <PortableProject Include="$(RepoRoot)src/libraries/Tags/Umpire.Tags.csproj" />
     <PortableProject Include="$(RepoRoot)src/libraries/Types/Umpire.Types.csproj" />
     <PortableProject Include="$(RepoRoot)src/packs/Vsa/Definition/Umpire.Vsa.Definition.csproj" />
     <PortableProject Include="$(RepoRoot)src/packs/Vsa/Kernel/Umpire.Vsa.csproj" />
-    <PortableProject Include="$(RepoRoot)src/packages/Umpire/Umpire.csproj" />
-    <PortableProject Include="$(RepoRoot)src/packages/Vsa/Umpire.Vsa.Kernel.csproj" />
-    <PortableProject Include="$(RepoRoot)src/packages/Definition/Umpire.Definition.csproj" />
-    <PortableProject Include="$(RepoRoot)src/packages/VsaDefinition/Umpire.Vsa.Definition.Bundle.csproj" />
-    <PortableProject Include="$(RepoRoot)src/packages/Binding/Umpire.Binding.csproj" />
     <ProjectReference Include="@(PortableProject)" Exclude="@(ProjectReference)" ReferenceOutputAssembly="false" />
   </ItemGroup>
   <!-- The evaluated target frameworks of each portable project, for PortableTargetTests. Old build folders in artifacts do not change them. -->

@@ -47,21 +47,21 @@
       "paths": ["Alpha/Definition/AlphaDefinition.cs"],
       "tags": ["kind:class", "visibility:public"],
       "relations": [
-        "base Umpire.Architecture.Definition@Umpire.Architecture",
-        "expose:public:'Configure(DefinitionConfig)' System.Void@System.Runtime Umpire.Architecture.DefinitionConfig@Umpire.Architecture",
-        "expose:public:'Define(Part,Part)' System.Void@System.Runtime Umpire.Architecture.Part@Umpire.Architecture",
-        "expose:public:'Rules(RuleBook)' System.Void@System.Runtime Umpire.Architecture.RuleBook@Umpire.Architecture",
+        "base Umpire.Architecture.Definition@Umpire.Definition",
+        "expose:public:'Configure(DefinitionConfig)' System.Void@System.Runtime Umpire.Architecture.DefinitionConfig@Umpire.Definition",
+        "expose:public:'Define(Part,Part)' System.Void@System.Runtime Umpire.Architecture.Part@Umpire.Definition",
+        "expose:public:'Rules(RuleBook)' System.Void@System.Runtime Umpire.Architecture.RuleBook@Umpire.Definition",
         "use Spike.Alpha.Definition.AlphaParts+A1",
         "use Spike.Alpha.Definition.AlphaParts+A2",
         "use Spike.Alpha.Definition.AlphaParts+Store",
         "use Spike.Bravo.Definition.BravoDefinition+B1@Spike.Bravo",
         "use Spike.Bravo.Definition.BravoDefinition+Plugin@Spike.Bravo",
         "use Spike.Bravo.Definition.Zulu@Spike.Bravo",
-        "use Umpire.Architecture.Chain`1@Umpire.Architecture",
-        "use Umpire.Architecture.From@Umpire.Architecture",
-        "use Umpire.Architecture.PartOptions@Umpire.Architecture",
-        "use Umpire.Architecture.Permission@Umpire.Architecture",
-        "use Umpire.Architecture.Rule@Umpire.Architecture"
+        "use Umpire.Architecture.Chain`1@Umpire.Definition",
+        "use Umpire.Architecture.From@Umpire.Definition",
+        "use Umpire.Architecture.PartOptions@Umpire.Definition",
+        "use Umpire.Architecture.Permission@Umpire.Definition",
+        "use Umpire.Architecture.Rule@Umpire.Definition"
       ]
     },
     {
@@ -77,9 +77,9 @@
       "paths": ["Alpha/Definition/AlphaParts.cs"],
       "tags": ["kind:class", "visibility:public", "sealed", "record"],
       "relations": [
-        "base Umpire.Architecture.Concept@Umpire.Architecture",
+        "base Umpire.Architecture.Concept@Umpire.Definition",
         "implements System.IEquatable`1@System.Runtime<Spike.Alpha.Definition.AlphaParts+A1>",
-        "implements System.IEquatable`1@System.Runtime<Umpire.Architecture.Concept@Umpire.Architecture>",
+        "implements System.IEquatable`1@System.Runtime<Umpire.Architecture.Concept@Umpire.Definition>",
         "use Spike.Alpha.Definition.AlphaParts+A1"
       ]
     },
@@ -88,9 +88,9 @@
       "paths": ["Alpha/Definition/AlphaParts.cs"],
       "tags": ["kind:class", "visibility:public", "sealed", "record"],
       "relations": [
-        "base Umpire.Architecture.Concept@Umpire.Architecture",
+        "base Umpire.Architecture.Concept@Umpire.Definition",
         "implements System.IEquatable`1@System.Runtime<Spike.Alpha.Definition.AlphaParts+A2>",
-        "implements System.IEquatable`1@System.Runtime<Umpire.Architecture.Concept@Umpire.Architecture>",
+        "implements System.IEquatable`1@System.Runtime<Umpire.Architecture.Concept@Umpire.Definition>",
         "use Spike.Alpha.Definition.AlphaParts+A2"
       ]
     },
@@ -99,9 +99,9 @@
       "paths": ["Alpha/Definition/AlphaParts.cs"],
       "tags": ["kind:class", "visibility:public", "sealed", "record"],
       "relations": [
-        "base Umpire.Architecture.Concept@Umpire.Architecture",
+        "base Umpire.Architecture.Concept@Umpire.Definition",
         "implements System.IEquatable`1@System.Runtime<Spike.Alpha.Definition.AlphaParts+Store>",
-        "implements System.IEquatable`1@System.Runtime<Umpire.Architecture.Concept@Umpire.Architecture>",
+        "implements System.IEquatable`1@System.Runtime<Umpire.Architecture.Concept@Umpire.Definition>",
         "use Spike.Alpha.Definition.AlphaParts+Store"
       ]
     },
@@ -142,13 +142,13 @@
       ]
     },
     {
-      "ref": "Umpire.Architecture.Concept@Umpire.Architecture",
+      "ref": "Umpire.Architecture.Concept@Umpire.Definition",
       "relations": [
         "base System.Object@System.Runtime"
       ]
     },
     {
-      "ref": "Umpire.Architecture.Definition@Umpire.Architecture",
+      "ref": "Umpire.Architecture.Definition@Umpire.Definition",
       "relations": [
         "base System.Object@System.Runtime"
       ]

@@ -259,7 +259,7 @@ public sealed class LoadAppTests {
         Assert.That(DefinitionSearch.Find(App, [dll], [Vsa]).Value, Is.EqualTo(Vsa.Type));
     }
 
-    [TestCase("ShellApp.Host.GameLauncher", "Umpire.Kernels", "ShellApp.dll", "Umpire.Kernels.IAppEntry`1")]
+    [TestCase("ShellApp.Host.GameLauncher", "Umpire", "ShellApp.dll", "Umpire.Kernels.IAppEntry`1")]
     [TestCase("UmpireEngine.EngineDefinition", "Umpire.Vsa.Definition", "Engine.Definition.dll", "Umpire.Vsa.Definition.VsaDefinition")]
     public void The_bin_names_the_type_and_the_assembly_that_did_not_load(
         string type, string assembly, string dll, string missing) {
