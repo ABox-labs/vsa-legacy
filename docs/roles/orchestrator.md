@@ -2,6 +2,19 @@
 
 The orchestrator orchestrates the work. It makes the implementation plan, splits the work into lanes, gives tasks, watches the lanes, relays the reviews and decides. It does not build, test, resolve or merge.
 
+## The files and the tools of a run
+
+A run has one run folder outside the repository. Make it before the implementation plan. Give its path in each task text and each lane message.
+
+| File of the run folder | Content |
+|---|---|
+| `plan.md` | The implementation plan, the split, and the limits that the user gave for the run |
+| `decisions.md` | The decisions file: each decision and each conflict record |
+| `docs-later.md` | Each "Documents for later" line of a pull request |
+| `trace/` | The output of the trace |
+
+The tools are facts of the app and the machine that you use, not rules: how to start a session or an agent, send it a message, wake yourself, archive a session, and run the trace. This repository does not name them. If you do not know one of them, ask the user one time, before the run.
+
 ## Plan
 
 The order is: the implementation plan, then the split, then the start. No worker starts before its part of the plan is ready, and no worker waits for a read.
@@ -29,20 +42,24 @@ Make one implementation plan for the whole run, on the code of the trunk of that
 
 ## Start the sessions
 
-- Start one worker for each task, when the task can start, with no question to the user. Do not give a new task to a worker that has done a task: a free session costs nothing, and a new worker has a clean context.
+- Start one worker for each task, when the task can start, with no question to the user. Each worker is a session in its own worktree, on a new branch from the trunk or from the branch that the task text names.
+- Do not give a new task to a worker that has done a task: a free session costs nothing, and a new worker has a clean context.
 - A task that starts on the branch of an open pull request goes to a new worker. The corrections of the first task stay with its own worker.
 - At most 10 workers work at the same moment. This is a ceiling, not a target: the work that can run in parallel sets the count.
-- If you reuse a worker for a second task, make it compact its context after the first task is complete.
-- Start one merger for the run. If a lane waits more than 5 minutes for the merger, start a second merger for that lane.
+- The only exception: if no new worker can start, give the task to a free worker, and make it compact its context first.
+- Start one merger for the run, as a session in its own worktree. If a lane waits more than 5 minutes for the merger, start a second merger for that lane.
 - A tool or a script that a task needs is made and proved by the worker of that task, not by an agent before it.
-- Start each worker, merger, review agent and subagent with the model Opus.
+- Start each worker, merger and review agent with the model Opus. A subagent that only reads can use Haiku. Never use Fable.
 - Give each task in this form, and no other text:
 
   ```text
   Task: <what must be true after the change>
   Why: <the reason, in one or two sentences>
   Not in scope: <what the worker must not change>
-  Rules: AGENTS.md, docs/workflow.md, docs/roles/worker.md, docs/code.md, docs/testing.md
+  Branch: <the trunk, or the branch of the task before it in the lane>
+  Plan: <the path of plan.md, and the step of this task>
+  Reply to: <the session id of the orchestrator>
+  Rules: AGENTS.md, docs/workflow.md, docs/roles/worker.md, docs/code.md, docs/testing.md, docs/build.md
   Done: the pull request into the trunk is open, and its text gives the touched test projects and their counts
   ```
 
@@ -74,16 +91,32 @@ The orchestrator watches all lanes during the whole run. Each lane can do unexpe
 - End each turn with one status block, and send it at each change of state:
   1. One line with the count of pull requests in each state: working, in review, blocked, done, not started, questions for the user. "In review" is each open pull request that is not merged.
   2. Each blocked pull request, with its cause.
-  3. One line for each worker and the merger: its name and what it does now.
-- Start one review agent for each pull request, when it opens. When the worker replies, give the round to the same review agent for the confirmation.
+  3. One line for each worker and the merger: its name, an icon and what it does now.
+
+  ```text
+  🔨 2 working · 🔍 1 in review · ⛔ 1 blocked · ✅ 2 done · ⏳ 3 not started · ❓ 0 questions
+  ```
+
+  Give no other detail of a task or a worker in the block. The state line comes after it.
+- Start one review agent for each pull request, when it opens. The review agent is an agent of your own session, not a session. Give it the pull request number, the task text and `docs/roles/reviewer.md`. Its result returns to you.
+- When the worker replies, give the round to the same review agent for the confirmation.
 - Read all findings of a review result together. Decide on each one: accept it, change it, or drop it with a reason. Then send the decided list to the worker in one message. Do not relay a finding one by one.
 - Write each behavior change that the review names into the pull request text yourself. It does not go to the worker.
-- When each pull request of a lane has no open finding, give the lane to the merger.
+- When each pull request of a lane has no open finding, give the lane to the merger, in this form:
+
+  ```text
+  Lane: <the pull request numbers and their branches, in order>
+  Conflicts: <the conflict records of decisions.md that apply, or "none">
+  Decisions: <the path of decisions.md>
+  Reply to: <the session id of the orchestrator>
+  Rules: AGENTS.md, docs/workflow.md, docs/roles/merger.md, docs/testing.md, docs/build.md
+  ```
+
 - If a lane needs the work of another lane that is not done, decide: give the done part of the other lane to the merger now, move the task to the other lane, or change the order. Do not let a worker wait for another lane.
 - If a worker or the merger gives you a blocker, a design conflict or a large correction, decide: the worker of the lane does it as one round, a new worker does it as a task, or the plan changes.
-- Copy each "Documents for later" line of a pull request into one list outside the repository. After the last task of the whole plan, give one documents task for all lines.
-- Record each decision in the decisions file of the run, with the code before and after. The user reviews all decisions at the end of the run.
-- After each group of tasks, run the trace (`trace.py`) on the transcripts of the run. It gives the time of each build, full set, review and wait.
+- Copy each "Documents for later" line of a pull request into `docs-later.md` of the run folder. After the last task of the whole plan, give one documents task for all lines.
+- Record each decision in `decisions.md` of the run folder, with the code before and after. The user reviews all decisions at the end of the run.
+- After each group of tasks, run the trace tool of the machine on the transcripts of the run. It gives the time of each build, full set, review and wait. Without a trace tool, record the time of each start, pull request and merge in the run folder.
 - During a run that nobody watches, turn on "keep awake" in the Code settings of the app.
 
 ## End of the run
@@ -114,3 +147,4 @@ Decide all other points. Do not ask to start the next step of an agreed plan: st
 - Give a worker a rule that is not in this repository.
 - Run a build or a test. A change that must make a build or a test faster is its own task.
 - Merge a pull request. The merger merges.
+- Let a prompt that waits for the user stop the run. If an action needs an approval that does not come, do the other work first.

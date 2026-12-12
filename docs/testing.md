@@ -103,7 +103,7 @@ Read the output before you run again.
 - Do not correct a fault of the base commit in the same pull request.
 - Do not change a gate to make it pass.
 - For the limit of red full sets, see `docs/roles/merger.md`.
-- CI runs on the trunk after the merge. For a red run, run the failed job again one time with `gh run rerun <run> --failed`. If it stays red, its correction is the next task.
+- CI runs on the trunk after the merge. For a red run, run the failed job again one time with `gh run rerun <run> --failed`. If it stays red, the merger merges nothing more, and its correction is the next task.
 - Warnings and skipped tests do not stop a gate. No gate reads the warning count.
 
 To examine one failure, run one project or one class:
@@ -111,7 +111,10 @@ To examine one failure, run one project or one class:
 ```bash
 dotnet test --project tests/Rules.Tests --no-build
 dotnet test --project tests/Rules.Tests --no-build --filter "FullyQualifiedName~FormattingBuildTests"
+dotnet test --project tests/Rules.Tests --no-build --filter "TestCategory!=Package&TestCategory!=Build" --ignore-exit-code 8
 ```
+
+The third command is the inner loop of one project.
 
 ## Choose the kind of a test
 
