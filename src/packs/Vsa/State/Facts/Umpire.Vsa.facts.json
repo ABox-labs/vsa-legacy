@@ -2,6 +2,7 @@
   "version": 11,
   "id": {"project": "Umpire.Vsa"},
   "projectFile": "Kernel/Umpire.Vsa.csproj",
+  "notCompiled": ["Kernel/Views/PresenterComponent.cs", "Kernel/Views/PresenterWatcher.cs"],
   "references": [
     "Microsoft.Extensions.DependencyInjection.Abstractions",
     "System.Text.Encodings.Web",

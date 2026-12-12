@@ -13,6 +13,7 @@
     "Umpire.Architecture",
     "Umpire.Check",
     "Umpire.Messages",
+    "Umpire.Tags",
     "Umpire.Types",
     "Umpire.Vsa.Definition"
   ],
@@ -41,7 +42,7 @@
       "tags": ["kind:class", "visibility:internal", "static"],
       "relations": [
         "base System.Object@System.Runtime",
-        "expose:internal:'AddIf(TagSet`1<TypeTag>,Boolean,TypeTag)' System.Boolean@System.Runtime System.Void@System.Runtime Umpire.Architecture.TagSet`1@Umpire.Architecture Umpire.Architecture.TypeTag@Umpire.Architecture",
+        "expose:internal:'AddIf(TagSet`1<TypeTag>,Boolean,TypeTag)' System.Boolean@System.Runtime System.Void@System.Runtime Umpire.Architecture.TagSet`1@Umpire.Tags Umpire.Architecture.TypeTag@Umpire.Architecture",
         "expose:internal:'IsDelegate(Type)' System.Boolean@System.Runtime System.Type@System.Runtime",
         "expose:internal:'IsRecord(Type)' System.Boolean@System.Runtime System.Type@System.Runtime",
         "expose:internal:'IsSettable(PropertyInfo)' System.Boolean@System.Runtime System.Reflection.PropertyInfo@System.Runtime",
@@ -68,7 +69,7 @@
         "expose:internal:'KindOf(Type)' System.Type@System.Runtime Umpire.Architecture.TypeTag+Kind@Umpire.Architecture",
         "expose:internal:'Open(Type)' System.Type@System.Runtime",
         "expose:internal:'RefOf(Type)' System.Type@System.Runtime Umpire.Architecture.TypeRef@Umpire.Architecture",
-        "expose:internal:'Tags(Type)' System.Type@System.Runtime Umpire.Architecture.IReadOnlyTagSet`1@Umpire.Architecture Umpire.Architecture.TypeTag@Umpire.Architecture",
+        "expose:internal:'Tags(Type)' System.Type@System.Runtime Umpire.Architecture.IReadOnlyTagSet`1@Umpire.Tags Umpire.Architecture.TypeTag@Umpire.Architecture",
         "use System.Collections.Generic.List`1@System.Collections",
         "use System.Linq.Enumerable@System.Linq",
         "use System.Linq.IGrouping`2@System.Linq",

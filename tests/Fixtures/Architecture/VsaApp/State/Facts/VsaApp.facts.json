@@ -5,8 +5,7 @@
   "references": [
     "Microsoft.Extensions.DependencyInjection.Abstractions",
     "System.ComponentModel",
-    "System.Linq",
-    "Umpire.Messages.Contracts"
+    "System.Linq"
   ],
   "types": [
     {
@@ -34,7 +33,7 @@
       ]
     },
     {
-      "ref": "Umpire.Messages.Handlers.Validator`1@Umpire.Kernels",
+      "ref": "Umpire.Messages.Handlers.Validator`1@Umpire.Messages",
       "relations": [
         "base System.Object@System.Runtime"
       ]
@@ -105,10 +104,10 @@
       "tags": ["kind:class", "visibility:internal", "sealed"],
       "relations": [
         "base Umpire.Vsa.Requests.RequestHandler`2@Umpire.Vsa<VsaApp.Features.Notebook.Slices.Archive.ArchiveRequest,VsaApp.Features.Notebook.Slices.Archive.ArchiveResult>",
-        "implements Umpire.Messages.Contracts.IBehaviour@Umpire.Messages.Contracts",
-        "implements Umpire.Messages.Contracts.IHandler@Umpire.Messages.Contracts",
-        "implements Umpire.Messages.Contracts.IHandler`2@Umpire.Messages.Contracts<VsaApp.Features.Notebook.Slices.Archive.ArchiveRequest,VsaApp.Features.Notebook.Slices.Archive.ArchiveResult>",
-        "expose:public:'HandleAsync(IEnvelope`1<ArchiveRequest>)' System.Threading.Tasks.Task`1@System.Runtime Umpire.Messages.Contracts.IEnvelope`1@Umpire.Messages.Contracts Umpire.Messages.Contracts.Result`1@Umpire.Messages.Contracts VsaApp.Features.Notebook.Slices.Archive.ArchiveRequest VsaApp.Features.Notebook.Slices.Archive.ArchiveResult",
+        "implements Umpire.Messages.Contracts.IBehaviour@Umpire.Messages",
+        "implements Umpire.Messages.Contracts.IHandler@Umpire.Messages",
+        "implements Umpire.Messages.Contracts.IHandler`2@Umpire.Messages<VsaApp.Features.Notebook.Slices.Archive.ArchiveRequest,VsaApp.Features.Notebook.Slices.Archive.ArchiveResult>",
+        "expose:public:'HandleAsync(IEnvelope`1<ArchiveRequest>)' System.Threading.Tasks.Task`1@System.Runtime Umpire.Messages.Contracts.IEnvelope`1@Umpire.Messages Umpire.Messages.Contracts.Result`1@Umpire.Messages VsaApp.Features.Notebook.Slices.Archive.ArchiveRequest VsaApp.Features.Notebook.Slices.Archive.ArchiveResult",
         "use System.Threading.Tasks.Task@System.Runtime"
       ]
     },
@@ -119,8 +118,8 @@
       "relations": [
         "base System.Object@System.Runtime",
         "implements System.IEquatable`1@System.Runtime<VsaApp.Features.Notebook.Slices.Archive.ArchiveRequest>",
-        "implements Umpire.Messages.Contracts.IMessage@Umpire.Messages.Contracts",
-        "implements Umpire.Messages.Contracts.IMessage`1@Umpire.Messages.Contracts<VsaApp.Features.Notebook.Slices.Archive.ArchiveResult>",
+        "implements Umpire.Messages.Contracts.IMessage@Umpire.Messages",
+        "implements Umpire.Messages.Contracts.IMessage`1@Umpire.Messages<VsaApp.Features.Notebook.Slices.Archive.ArchiveResult>",
         "implements Umpire.Vsa.Requests.IRequest@Umpire.Vsa",
         "implements Umpire.Vsa.Requests.IRequest`1@Umpire.Vsa<VsaApp.Features.Notebook.Slices.Archive.ArchiveResult>",
         "expose:public:'.ctor(String)' System.String@System.Runtime",
@@ -147,10 +146,10 @@
       "tags": ["kind:class", "visibility:internal", "sealed"],
       "relations": [
         "base Umpire.Vsa.Commands.CommandHandler`2@Umpire.Vsa<VsaApp.Features.Notebook.Slices.Count.CountCommand,VsaApp.Features.Notebook.Slices.Count.CountResponse>",
-        "implements Umpire.Messages.Contracts.IBehaviour@Umpire.Messages.Contracts",
-        "implements Umpire.Messages.Contracts.IHandler@Umpire.Messages.Contracts",
-        "implements Umpire.Messages.Contracts.IHandler`2@Umpire.Messages.Contracts<VsaApp.Features.Notebook.Slices.Count.CountCommand,VsaApp.Features.Notebook.Slices.Count.CountResponse>",
-        "expose:public:'HandleAsync(IEnvelope`1<CountCommand>)' System.Threading.Tasks.Task`1@System.Runtime Umpire.Messages.Contracts.IEnvelope`1@Umpire.Messages.Contracts Umpire.Messages.Contracts.Result`1@Umpire.Messages.Contracts VsaApp.Features.Notebook.Slices.Count.CountCommand VsaApp.Features.Notebook.Slices.Count.CountResponse",
+        "implements Umpire.Messages.Contracts.IBehaviour@Umpire.Messages",
+        "implements Umpire.Messages.Contracts.IHandler@Umpire.Messages",
+        "implements Umpire.Messages.Contracts.IHandler`2@Umpire.Messages<VsaApp.Features.Notebook.Slices.Count.CountCommand,VsaApp.Features.Notebook.Slices.Count.CountResponse>",
+        "expose:public:'HandleAsync(IEnvelope`1<CountCommand>)' System.Threading.Tasks.Task`1@System.Runtime Umpire.Messages.Contracts.IEnvelope`1@Umpire.Messages Umpire.Messages.Contracts.Result`1@Umpire.Messages VsaApp.Features.Notebook.Slices.Count.CountCommand VsaApp.Features.Notebook.Slices.Count.CountResponse",
         "use System.Threading.Tasks.Task@System.Runtime"
       ]
     },
@@ -161,11 +160,11 @@
       "relations": [
         "base System.Object@System.Runtime",
         "implements System.IEquatable`1@System.Runtime<VsaApp.Features.Notebook.Slices.Count.CountCommand>",
-        "implements Umpire.Messages.Contracts.ICommand@Umpire.Messages.Contracts",
-        "implements Umpire.Messages.Contracts.ICommand`1@Umpire.Messages.Contracts<VsaApp.Features.Notebook.Slices.Count.CountResponse>",
-        "implements Umpire.Messages.Contracts.IMessage@Umpire.Messages.Contracts",
-        "implements Umpire.Messages.Contracts.IMessage`1@Umpire.Messages.Contracts<VsaApp.Features.Notebook.Slices.Count.CountResponse>",
-        "expose:public:'Effect' Umpire.Messages.Contracts.Effect@Umpire.Messages.Contracts",
+        "implements Umpire.Messages.Contracts.ICommand@Umpire.Messages",
+        "implements Umpire.Messages.Contracts.ICommand`1@Umpire.Messages<VsaApp.Features.Notebook.Slices.Count.CountResponse>",
+        "implements Umpire.Messages.Contracts.IMessage@Umpire.Messages",
+        "implements Umpire.Messages.Contracts.IMessage`1@Umpire.Messages<VsaApp.Features.Notebook.Slices.Count.CountResponse>",
+        "expose:public:'Effect' Umpire.Messages.Contracts.Effect@Umpire.Messages",
         "use VsaApp.Features.Notebook.Slices.Count.CountCommand",
         "use VsaApp.Features.Notebook.Slices.Count.CountResponse"
       ]
@@ -176,10 +175,10 @@
       "tags": ["kind:class", "visibility:internal", "sealed"],
       "relations": [
         "base Umpire.Vsa.Commands.CommandHandler`2@Umpire.Vsa<VsaApp.Features.Notebook.Slices.Count.CountCommand,VsaApp.Features.Notebook.Slices.Count.CountResponse>",
-        "implements Umpire.Messages.Contracts.IBehaviour@Umpire.Messages.Contracts",
-        "implements Umpire.Messages.Contracts.IHandler@Umpire.Messages.Contracts",
-        "implements Umpire.Messages.Contracts.IHandler`2@Umpire.Messages.Contracts<VsaApp.Features.Notebook.Slices.Count.CountCommand,VsaApp.Features.Notebook.Slices.Count.CountResponse>",
-        "expose:public:'HandleAsync(IEnvelope`1<CountCommand>)' System.Threading.Tasks.Task`1@System.Runtime Umpire.Messages.Contracts.IEnvelope`1@Umpire.Messages.Contracts Umpire.Messages.Contracts.Result`1@Umpire.Messages.Contracts VsaApp.Features.Notebook.Slices.Count.CountCommand VsaApp.Features.Notebook.Slices.Count.CountResponse",
+        "implements Umpire.Messages.Contracts.IBehaviour@Umpire.Messages",
+        "implements Umpire.Messages.Contracts.IHandler@Umpire.Messages",
+        "implements Umpire.Messages.Contracts.IHandler`2@Umpire.Messages<VsaApp.Features.Notebook.Slices.Count.CountCommand,VsaApp.Features.Notebook.Slices.Count.CountResponse>",
+        "expose:public:'HandleAsync(IEnvelope`1<CountCommand>)' System.Threading.Tasks.Task`1@System.Runtime Umpire.Messages.Contracts.IEnvelope`1@Umpire.Messages Umpire.Messages.Contracts.Result`1@Umpire.Messages VsaApp.Features.Notebook.Slices.Count.CountCommand VsaApp.Features.Notebook.Slices.Count.CountResponse",
         "use System.Threading.Tasks.Task@System.Runtime"
       ]
     },
@@ -190,7 +189,7 @@
       "relations": [
         "base System.Object@System.Runtime",
         "implements System.IEquatable`1@System.Runtime<VsaApp.Features.Notebook.Slices.Count.CountResponse>",
-        "implements Umpire.Messages.Contracts.IResponse@Umpire.Messages.Contracts",
+        "implements Umpire.Messages.Contracts.IResponse@Umpire.Messages",
         "expose:public:'.ctor(Int32)' System.Int32@System.Runtime",
         "expose:public:'Notes' System.Int32@System.Runtime",
         "use VsaApp.Features.Notebook.Slices.Count.CountResponse"
@@ -203,13 +202,13 @@
       "relations": [
         "base System.Object@System.Runtime",
         "implements System.IEquatable`1@System.Runtime<VsaApp.Features.Notebook.Slices.GetNote.GetNoteCommand>",
-        "implements Umpire.Messages.Contracts.ICommand@Umpire.Messages.Contracts",
-        "implements Umpire.Messages.Contracts.ICommand`1@Umpire.Messages.Contracts<VsaApp.Features.Notebook.Slices.GetNote.GetNoteResponse>",
-        "implements Umpire.Messages.Contracts.IMessage@Umpire.Messages.Contracts",
-        "implements Umpire.Messages.Contracts.IMessage`1@Umpire.Messages.Contracts<VsaApp.Features.Notebook.Slices.GetNote.GetNoteResponse>",
+        "implements Umpire.Messages.Contracts.ICommand@Umpire.Messages",
+        "implements Umpire.Messages.Contracts.ICommand`1@Umpire.Messages<VsaApp.Features.Notebook.Slices.GetNote.GetNoteResponse>",
+        "implements Umpire.Messages.Contracts.IMessage@Umpire.Messages",
+        "implements Umpire.Messages.Contracts.IMessage`1@Umpire.Messages<VsaApp.Features.Notebook.Slices.GetNote.GetNoteResponse>",
         "expose:public:'.ctor(String)' System.String@System.Runtime",
         "expose:public:'Title' System.String@System.Runtime",
-        "expose:public:'Effect' Umpire.Messages.Contracts.Effect@Umpire.Messages.Contracts",
+        "expose:public:'Effect' Umpire.Messages.Contracts.Effect@Umpire.Messages",
         "use VsaApp.Features.Notebook.Slices.GetNote.GetNoteCommand",
         "use VsaApp.Features.Notebook.Slices.GetNote.GetNoteResponse"
       ]
@@ -220,14 +219,14 @@
       "tags": ["kind:class", "visibility:internal", "sealed"],
       "relations": [
         "base Umpire.Vsa.Commands.CommandHandler`2@Umpire.Vsa<VsaApp.Features.Notebook.Slices.GetNote.GetNoteCommand,VsaApp.Features.Notebook.Slices.GetNote.GetNoteResponse>",
-        "implements Umpire.Messages.Contracts.IBehaviour@Umpire.Messages.Contracts",
-        "implements Umpire.Messages.Contracts.IHandler@Umpire.Messages.Contracts",
-        "implements Umpire.Messages.Contracts.IHandler`2@Umpire.Messages.Contracts<VsaApp.Features.Notebook.Slices.GetNote.GetNoteCommand,VsaApp.Features.Notebook.Slices.GetNote.GetNoteResponse>",
+        "implements Umpire.Messages.Contracts.IBehaviour@Umpire.Messages",
+        "implements Umpire.Messages.Contracts.IHandler@Umpire.Messages",
+        "implements Umpire.Messages.Contracts.IHandler`2@Umpire.Messages<VsaApp.Features.Notebook.Slices.GetNote.GetNoteCommand,VsaApp.Features.Notebook.Slices.GetNote.GetNoteResponse>",
         "expose:public:'.ctor(IEnumerable`1<TitleCheck>)' System.Collections.Generic.IEnumerable`1@System.Runtime VsaApp.Features.Notebook.Slices.GetNote.TitleCheck",
-        "expose:public:'HandleAsync(IEnvelope`1<GetNoteCommand>)' System.Threading.Tasks.Task`1@System.Runtime Umpire.Messages.Contracts.IEnvelope`1@Umpire.Messages.Contracts Umpire.Messages.Contracts.Result`1@Umpire.Messages.Contracts VsaApp.Features.Notebook.Slices.GetNote.GetNoteCommand VsaApp.Features.Notebook.Slices.GetNote.GetNoteResponse",
+        "expose:public:'HandleAsync(IEnvelope`1<GetNoteCommand>)' System.Threading.Tasks.Task`1@System.Runtime Umpire.Messages.Contracts.IEnvelope`1@Umpire.Messages Umpire.Messages.Contracts.Result`1@Umpire.Messages VsaApp.Features.Notebook.Slices.GetNote.GetNoteCommand VsaApp.Features.Notebook.Slices.GetNote.GetNoteResponse",
         "use System.Linq.Enumerable@System.Linq",
         "use System.Threading.Tasks.Task@System.Runtime",
-        "use Umpire.Messages.Contracts.Error@Umpire.Messages.Contracts",
+        "use Umpire.Messages.Contracts.Error@Umpire.Messages",
         "use VsaApp.Features.Notebook.Slices.Shared.NoteTitle"
       ]
     },
@@ -238,7 +237,7 @@
       "relations": [
         "base System.Object@System.Runtime",
         "implements System.IEquatable`1@System.Runtime<VsaApp.Features.Notebook.Slices.GetNote.GetNoteResponse>",
-        "implements Umpire.Messages.Contracts.IResponse@Umpire.Messages.Contracts",
+        "implements Umpire.Messages.Contracts.IResponse@Umpire.Messages",
         "expose:public:'.ctor(NoteTitle)' VsaApp.Features.Notebook.Slices.Shared.NoteTitle",
         "expose:public:'Title' VsaApp.Features.Notebook.Slices.Shared.NoteTitle",
         "use VsaApp.Features.Notebook.Slices.GetNote.GetNoteResponse"
@@ -249,10 +248,10 @@
       "paths": ["App/Features/Notebook/Slices/GetNote/GetNoteValidator.cs"],
       "tags": ["kind:class", "visibility:internal", "sealed"],
       "relations": [
-        "base Umpire.Messages.Handlers.Validator`1@Umpire.Kernels<VsaApp.Features.Notebook.Slices.GetNote.GetNoteCommand>",
-        "implements Umpire.Messages.Contracts.IBehaviour@Umpire.Messages.Contracts",
-        "implements Umpire.Messages.Handlers.IValidation@Umpire.Kernels",
-        "expose:public:'Validate(IEnvelope`1<GetNoteCommand>)' Umpire.Messages.Contracts.Error@Umpire.Messages.Contracts Umpire.Messages.Contracts.IEnvelope`1@Umpire.Messages.Contracts VsaApp.Features.Notebook.Slices.GetNote.GetNoteCommand",
+        "base Umpire.Messages.Handlers.Validator`1@Umpire.Messages<VsaApp.Features.Notebook.Slices.GetNote.GetNoteCommand>",
+        "implements Umpire.Messages.Contracts.IBehaviour@Umpire.Messages",
+        "implements Umpire.Messages.Handlers.IValidation@Umpire.Messages",
+        "expose:public:'Validate(IEnvelope`1<GetNoteCommand>)' Umpire.Messages.Contracts.Error@Umpire.Messages Umpire.Messages.Contracts.IEnvelope`1@Umpire.Messages VsaApp.Features.Notebook.Slices.GetNote.GetNoteCommand",
         "use System.String@System.Runtime"
       ]
     },
@@ -292,12 +291,12 @@
       "relations": [
         "base System.Object@System.Runtime",
         "implements System.IEquatable`1@System.Runtime<VsaApp.Features.Notebook.Slices.Peek.PeekCommand>",
-        "implements Umpire.Messages.Contracts.ICommand@Umpire.Messages.Contracts",
-        "implements Umpire.Messages.Contracts.ICommand`1@Umpire.Messages.Contracts<VsaApp.Features.Notebook.Slices.Peek.PeekResponse>",
-        "implements Umpire.Messages.Contracts.IMessage@Umpire.Messages.Contracts",
-        "implements Umpire.Messages.Contracts.IMessage`1@Umpire.Messages.Contracts<VsaApp.Features.Notebook.Slices.Peek.PeekResponse>",
+        "implements Umpire.Messages.Contracts.ICommand@Umpire.Messages",
+        "implements Umpire.Messages.Contracts.ICommand`1@Umpire.Messages<VsaApp.Features.Notebook.Slices.Peek.PeekResponse>",
+        "implements Umpire.Messages.Contracts.IMessage@Umpire.Messages",
+        "implements Umpire.Messages.Contracts.IMessage`1@Umpire.Messages<VsaApp.Features.Notebook.Slices.Peek.PeekResponse>",
         "expose:public:'Handler' System.Type@System.Runtime",
-        "expose:public:'Effect' Umpire.Messages.Contracts.Effect@Umpire.Messages.Contracts",
+        "expose:public:'Effect' Umpire.Messages.Contracts.Effect@Umpire.Messages",
         "use VsaApp.Features.Notebook.Slices.Peek.PeekCommand",
         "use VsaApp.Features.Notebook.Slices.Peek.PeekHandler",
         "use VsaApp.Features.Notebook.Slices.Peek.PeekResponse"
@@ -309,10 +308,10 @@
       "tags": ["kind:class", "visibility:internal", "sealed"],
       "relations": [
         "base Umpire.Vsa.Commands.CommandHandler`2@Umpire.Vsa<VsaApp.Features.Notebook.Slices.Peek.PeekCommand,VsaApp.Features.Notebook.Slices.Peek.PeekResponse>",
-        "implements Umpire.Messages.Contracts.IBehaviour@Umpire.Messages.Contracts",
-        "implements Umpire.Messages.Contracts.IHandler@Umpire.Messages.Contracts",
-        "implements Umpire.Messages.Contracts.IHandler`2@Umpire.Messages.Contracts<VsaApp.Features.Notebook.Slices.Peek.PeekCommand,VsaApp.Features.Notebook.Slices.Peek.PeekResponse>",
-        "expose:public:'HandleAsync(IEnvelope`1<PeekCommand>)' System.Threading.Tasks.Task`1@System.Runtime Umpire.Messages.Contracts.IEnvelope`1@Umpire.Messages.Contracts Umpire.Messages.Contracts.Result`1@Umpire.Messages.Contracts VsaApp.Features.Notebook.Slices.Peek.PeekCommand VsaApp.Features.Notebook.Slices.Peek.PeekResponse",
+        "implements Umpire.Messages.Contracts.IBehaviour@Umpire.Messages",
+        "implements Umpire.Messages.Contracts.IHandler@Umpire.Messages",
+        "implements Umpire.Messages.Contracts.IHandler`2@Umpire.Messages<VsaApp.Features.Notebook.Slices.Peek.PeekCommand,VsaApp.Features.Notebook.Slices.Peek.PeekResponse>",
+        "expose:public:'HandleAsync(IEnvelope`1<PeekCommand>)' System.Threading.Tasks.Task`1@System.Runtime Umpire.Messages.Contracts.IEnvelope`1@Umpire.Messages Umpire.Messages.Contracts.Result`1@Umpire.Messages VsaApp.Features.Notebook.Slices.Peek.PeekCommand VsaApp.Features.Notebook.Slices.Peek.PeekResponse",
         "use System.Threading.Tasks.Task@System.Runtime"
       ]
     },
@@ -323,7 +322,7 @@
       "relations": [
         "base System.Object@System.Runtime",
         "implements System.IEquatable`1@System.Runtime<VsaApp.Features.Notebook.Slices.Peek.PeekResponse>",
-        "implements Umpire.Messages.Contracts.IResponse@Umpire.Messages.Contracts",
+        "implements Umpire.Messages.Contracts.IResponse@Umpire.Messages",
         "use VsaApp.Features.Notebook.Slices.Peek.PeekResponse"
       ]
     },
@@ -334,11 +333,11 @@
       "relations": [
         "base System.Object@System.Runtime",
         "implements System.IEquatable`1@System.Runtime<VsaApp.Features.Notebook.Slices.Ping.PingCommand>",
-        "implements Umpire.Messages.Contracts.ICommand@Umpire.Messages.Contracts",
-        "implements Umpire.Messages.Contracts.ICommand`1@Umpire.Messages.Contracts<VsaApp.Features.Notebook.Slices.Ping.PingResponse>",
-        "implements Umpire.Messages.Contracts.IMessage@Umpire.Messages.Contracts",
-        "implements Umpire.Messages.Contracts.IMessage`1@Umpire.Messages.Contracts<VsaApp.Features.Notebook.Slices.Ping.PingResponse>",
-        "expose:public:'Effect' Umpire.Messages.Contracts.Effect@Umpire.Messages.Contracts",
+        "implements Umpire.Messages.Contracts.ICommand@Umpire.Messages",
+        "implements Umpire.Messages.Contracts.ICommand`1@Umpire.Messages<VsaApp.Features.Notebook.Slices.Ping.PingResponse>",
+        "implements Umpire.Messages.Contracts.IMessage@Umpire.Messages",
+        "implements Umpire.Messages.Contracts.IMessage`1@Umpire.Messages<VsaApp.Features.Notebook.Slices.Ping.PingResponse>",
+        "expose:public:'Effect' Umpire.Messages.Contracts.Effect@Umpire.Messages",
         "use VsaApp.Features.Notebook.Slices.Ping.PingCommand",
         "use VsaApp.Features.Notebook.Slices.Ping.PingResponse"
       ]
@@ -350,7 +349,7 @@
       "relations": [
         "base System.Object@System.Runtime",
         "implements System.IEquatable`1@System.Runtime<VsaApp.Features.Notebook.Slices.Ping.PingResponse>",
-        "implements Umpire.Messages.Contracts.IResponse@Umpire.Messages.Contracts",
+        "implements Umpire.Messages.Contracts.IResponse@Umpire.Messages",
         "use VsaApp.Features.Notebook.Slices.Ping.PingResponse"
       ]
     },
@@ -361,11 +360,11 @@
       "relations": [
         "base System.Object@System.Runtime",
         "implements System.IEquatable`1@System.Runtime<VsaApp.Features.Notebook.Slices.ReadNote.ReadNoteCommand>",
-        "implements Umpire.Messages.Contracts.ICommand@Umpire.Messages.Contracts",
-        "implements Umpire.Messages.Contracts.ICommand`1@Umpire.Messages.Contracts<VsaApp.Features.Notebook.Slices.ReadNote.ReadNoteResponse>",
-        "implements Umpire.Messages.Contracts.IMessage@Umpire.Messages.Contracts",
-        "implements Umpire.Messages.Contracts.IMessage`1@Umpire.Messages.Contracts<VsaApp.Features.Notebook.Slices.ReadNote.ReadNoteResponse>",
-        "expose:public:'Effect' Umpire.Messages.Contracts.Effect@Umpire.Messages.Contracts",
+        "implements Umpire.Messages.Contracts.ICommand@Umpire.Messages",
+        "implements Umpire.Messages.Contracts.ICommand`1@Umpire.Messages<VsaApp.Features.Notebook.Slices.ReadNote.ReadNoteResponse>",
+        "implements Umpire.Messages.Contracts.IMessage@Umpire.Messages",
+        "implements Umpire.Messages.Contracts.IMessage`1@Umpire.Messages<VsaApp.Features.Notebook.Slices.ReadNote.ReadNoteResponse>",
+        "expose:public:'Effect' Umpire.Messages.Contracts.Effect@Umpire.Messages",
         "use VsaApp.Features.Notebook.Slices.ReadNote.ReadNoteCommand",
         "use VsaApp.Features.Notebook.Slices.ReadNote.ReadNoteResponse"
       ]
@@ -376,9 +375,9 @@
       "tags": ["kind:class", "visibility:internal", "sealed"],
       "relations": [
         "base VsaApp.Features.Notebook.Slices.ReadNote.ReadNoteHandlerBase",
-        "implements Umpire.Messages.Contracts.IBehaviour@Umpire.Messages.Contracts",
-        "implements Umpire.Messages.Contracts.IHandler@Umpire.Messages.Contracts",
-        "implements Umpire.Messages.Contracts.IHandler`2@Umpire.Messages.Contracts<VsaApp.Features.Notebook.Slices.ReadNote.ReadNoteCommand,VsaApp.Features.Notebook.Slices.ReadNote.ReadNoteResponse>",
+        "implements Umpire.Messages.Contracts.IBehaviour@Umpire.Messages",
+        "implements Umpire.Messages.Contracts.IHandler@Umpire.Messages",
+        "implements Umpire.Messages.Contracts.IHandler`2@Umpire.Messages<VsaApp.Features.Notebook.Slices.ReadNote.ReadNoteCommand,VsaApp.Features.Notebook.Slices.ReadNote.ReadNoteResponse>",
         "use VsaApp.Features.Notebook.Slices.ReadNote.ReadNoteCommand",
         "use VsaApp.Features.Notebook.Slices.ReadNote.ReadNoteResponse"
       ]
@@ -389,10 +388,10 @@
       "tags": ["kind:class", "visibility:internal", "abstract"],
       "relations": [
         "base Umpire.Vsa.Commands.CommandHandler`2@Umpire.Vsa<VsaApp.Features.Notebook.Slices.ReadNote.ReadNoteCommand,VsaApp.Features.Notebook.Slices.ReadNote.ReadNoteResponse>",
-        "implements Umpire.Messages.Contracts.IBehaviour@Umpire.Messages.Contracts",
-        "implements Umpire.Messages.Contracts.IHandler@Umpire.Messages.Contracts",
-        "implements Umpire.Messages.Contracts.IHandler`2@Umpire.Messages.Contracts<VsaApp.Features.Notebook.Slices.ReadNote.ReadNoteCommand,VsaApp.Features.Notebook.Slices.ReadNote.ReadNoteResponse>",
-        "expose:public:'HandleAsync(IEnvelope`1<ReadNoteCommand>)' System.Threading.Tasks.Task`1@System.Runtime Umpire.Messages.Contracts.IEnvelope`1@Umpire.Messages.Contracts Umpire.Messages.Contracts.Result`1@Umpire.Messages.Contracts VsaApp.Features.Notebook.Slices.ReadNote.ReadNoteCommand VsaApp.Features.Notebook.Slices.ReadNote.ReadNoteResponse",
+        "implements Umpire.Messages.Contracts.IBehaviour@Umpire.Messages",
+        "implements Umpire.Messages.Contracts.IHandler@Umpire.Messages",
+        "implements Umpire.Messages.Contracts.IHandler`2@Umpire.Messages<VsaApp.Features.Notebook.Slices.ReadNote.ReadNoteCommand,VsaApp.Features.Notebook.Slices.ReadNote.ReadNoteResponse>",
+        "expose:public:'HandleAsync(IEnvelope`1<ReadNoteCommand>)' System.Threading.Tasks.Task`1@System.Runtime Umpire.Messages.Contracts.IEnvelope`1@Umpire.Messages Umpire.Messages.Contracts.Result`1@Umpire.Messages VsaApp.Features.Notebook.Slices.ReadNote.ReadNoteCommand VsaApp.Features.Notebook.Slices.ReadNote.ReadNoteResponse",
         "use System.Threading.Tasks.Task@System.Runtime"
       ]
     },
@@ -403,7 +402,7 @@
       "relations": [
         "base System.Object@System.Runtime",
         "implements System.IEquatable`1@System.Runtime<VsaApp.Features.Notebook.Slices.ReadNote.ReadNoteResponse>",
-        "implements Umpire.Messages.Contracts.IResponse@Umpire.Messages.Contracts",
+        "implements Umpire.Messages.Contracts.IResponse@Umpire.Messages",
         "use VsaApp.Features.Notebook.Slices.ReadNote.ReadNoteResponse"
       ]
     },
@@ -553,10 +552,10 @@
       "relations": [
         "base Umpire.Vsa.Presenters.Presenter@Umpire.Vsa",
         "implements System.IDisposable@System.Runtime",
-        "expose:internal:'Refund(IBus)' System.Threading.Tasks.Task@System.Runtime Umpire.Messages.Contracts.IBus@Umpire.Messages.Contracts",
-        "expose:public:'.ctor(IBus)' Umpire.Messages.Contracts.IBus@Umpire.Messages.Contracts",
+        "expose:internal:'Refund(IBus)' System.Threading.Tasks.Task@System.Runtime Umpire.Messages.Contracts.IBus@Umpire.Messages",
+        "expose:public:'.ctor(IBus)' Umpire.Messages.Contracts.IBus@Umpire.Messages",
         "use System.Threading.Tasks.Task`1@System.Runtime",
-        "use Umpire.Messages.Contracts.Result`1@Umpire.Messages.Contracts",
+        "use Umpire.Messages.Contracts.Result`1@Umpire.Messages",
         "use VsaApp.Features.Shop.Slices.Refund.RefundCommand",
         "use VsaApp.Features.Shop.Slices.Refund.RefundResponse"
       ]
@@ -575,11 +574,11 @@
       "tags": ["kind:class", "visibility:internal", "sealed"],
       "relations": [
         "base Umpire.Vsa.Events.IntegrationEventHandler`1@Umpire.Vsa<VsaApp.Features.Shop.Slices.Sell.Sold>",
-        "implements Umpire.Messages.Contracts.IBehaviour@Umpire.Messages.Contracts",
-        "implements Umpire.Messages.Contracts.IHandler@Umpire.Messages.Contracts",
-        "implements Umpire.Messages.Contracts.IHandler`1@Umpire.Messages.Contracts<VsaApp.Features.Shop.Slices.Sell.Sold>",
+        "implements Umpire.Messages.Contracts.IBehaviour@Umpire.Messages",
+        "implements Umpire.Messages.Contracts.IHandler@Umpire.Messages",
+        "implements Umpire.Messages.Contracts.IHandler`1@Umpire.Messages<VsaApp.Features.Shop.Slices.Sell.Sold>",
         "implements Umpire.Vsa.Events.IIntegrationEventHandler`1@Umpire.Vsa<VsaApp.Features.Shop.Slices.Sell.Sold>",
-        "expose:public:'HandleAsync(IEnvelope`1<Sold>)' System.Threading.Tasks.Task`1@System.Runtime Umpire.Messages.Contracts.IEnvelope`1@Umpire.Messages.Contracts Umpire.Messages.Contracts.Result@Umpire.Messages.Contracts VsaApp.Features.Shop.Slices.Sell.Sold",
+        "expose:public:'HandleAsync(IEnvelope`1<Sold>)' System.Threading.Tasks.Task`1@System.Runtime Umpire.Messages.Contracts.IEnvelope`1@Umpire.Messages Umpire.Messages.Contracts.Result@Umpire.Messages VsaApp.Features.Shop.Slices.Sell.Sold",
         "use System.Threading.Tasks.Task@System.Runtime"
       ]
     },
@@ -590,11 +589,11 @@
       "relations": [
         "base System.Object@System.Runtime",
         "implements System.IEquatable`1@System.Runtime<VsaApp.Features.Shop.Slices.Refund.RefundCommand>",
-        "implements Umpire.Messages.Contracts.ICommand@Umpire.Messages.Contracts",
-        "implements Umpire.Messages.Contracts.ICommand`1@Umpire.Messages.Contracts<VsaApp.Features.Shop.Slices.Refund.RefundResponse>",
-        "implements Umpire.Messages.Contracts.IMessage@Umpire.Messages.Contracts",
-        "implements Umpire.Messages.Contracts.IMessage`1@Umpire.Messages.Contracts<VsaApp.Features.Shop.Slices.Refund.RefundResponse>",
-        "expose:public:'Effect' Umpire.Messages.Contracts.Effect@Umpire.Messages.Contracts",
+        "implements Umpire.Messages.Contracts.ICommand@Umpire.Messages",
+        "implements Umpire.Messages.Contracts.ICommand`1@Umpire.Messages<VsaApp.Features.Shop.Slices.Refund.RefundResponse>",
+        "implements Umpire.Messages.Contracts.IMessage@Umpire.Messages",
+        "implements Umpire.Messages.Contracts.IMessage`1@Umpire.Messages<VsaApp.Features.Shop.Slices.Refund.RefundResponse>",
+        "expose:public:'Effect' Umpire.Messages.Contracts.Effect@Umpire.Messages",
         "use VsaApp.Features.Shop.Slices.Refund.RefundCommand",
         "use VsaApp.Features.Shop.Slices.Refund.RefundResponse"
       ]
@@ -605,10 +604,10 @@
       "tags": ["kind:class", "visibility:internal", "sealed"],
       "relations": [
         "base Umpire.Vsa.Commands.CommandHandler`2@Umpire.Vsa<VsaApp.Features.Shop.Slices.Refund.RefundCommand,VsaApp.Features.Shop.Slices.Refund.RefundResponse>",
-        "implements Umpire.Messages.Contracts.IBehaviour@Umpire.Messages.Contracts",
-        "implements Umpire.Messages.Contracts.IHandler@Umpire.Messages.Contracts",
-        "implements Umpire.Messages.Contracts.IHandler`2@Umpire.Messages.Contracts<VsaApp.Features.Shop.Slices.Refund.RefundCommand,VsaApp.Features.Shop.Slices.Refund.RefundResponse>",
-        "expose:public:'HandleAsync(IEnvelope`1<RefundCommand>)' System.Threading.Tasks.Task`1@System.Runtime Umpire.Messages.Contracts.IEnvelope`1@Umpire.Messages.Contracts Umpire.Messages.Contracts.Result`1@Umpire.Messages.Contracts VsaApp.Features.Shop.Slices.Refund.RefundCommand VsaApp.Features.Shop.Slices.Refund.RefundResponse",
+        "implements Umpire.Messages.Contracts.IBehaviour@Umpire.Messages",
+        "implements Umpire.Messages.Contracts.IHandler@Umpire.Messages",
+        "implements Umpire.Messages.Contracts.IHandler`2@Umpire.Messages<VsaApp.Features.Shop.Slices.Refund.RefundCommand,VsaApp.Features.Shop.Slices.Refund.RefundResponse>",
+        "expose:public:'HandleAsync(IEnvelope`1<RefundCommand>)' System.Threading.Tasks.Task`1@System.Runtime Umpire.Messages.Contracts.IEnvelope`1@Umpire.Messages Umpire.Messages.Contracts.Result`1@Umpire.Messages VsaApp.Features.Shop.Slices.Refund.RefundCommand VsaApp.Features.Shop.Slices.Refund.RefundResponse",
         "use System.Threading.Tasks.Task@System.Runtime"
       ]
     },
@@ -619,7 +618,7 @@
       "relations": [
         "base System.ValueType@System.Runtime",
         "implements System.IEquatable`1@System.Runtime<VsaApp.Features.Shop.Slices.Refund.RefundResponse>",
-        "implements Umpire.Messages.Contracts.IResponse@Umpire.Messages.Contracts",
+        "implements Umpire.Messages.Contracts.IResponse@Umpire.Messages",
         "expose:public:'.ctor(Int32)' System.Int32@System.Runtime",
         "expose:public:'Amount' System.Int32@System.Runtime",
         "use VsaApp.Features.Shop.Slices.Refund.RefundResponse"
@@ -631,11 +630,11 @@
       "tags": ["kind:class", "visibility:public", "sealed"],
       "relations": [
         "base System.Object@System.Runtime",
-        "implements Umpire.Messages.Contracts.ICommand@Umpire.Messages.Contracts",
-        "implements Umpire.Messages.Contracts.ICommand`1@Umpire.Messages.Contracts<VsaApp.Features.Shop.Slices.Sell.SellResponse>",
-        "implements Umpire.Messages.Contracts.IMessage@Umpire.Messages.Contracts",
-        "implements Umpire.Messages.Contracts.IMessage`1@Umpire.Messages.Contracts<VsaApp.Features.Shop.Slices.Sell.SellResponse>",
-        "expose:public:'Effect' Umpire.Messages.Contracts.Effect@Umpire.Messages.Contracts",
+        "implements Umpire.Messages.Contracts.ICommand@Umpire.Messages",
+        "implements Umpire.Messages.Contracts.ICommand`1@Umpire.Messages<VsaApp.Features.Shop.Slices.Sell.SellResponse>",
+        "implements Umpire.Messages.Contracts.IMessage@Umpire.Messages",
+        "implements Umpire.Messages.Contracts.IMessage`1@Umpire.Messages<VsaApp.Features.Shop.Slices.Sell.SellResponse>",
+        "expose:public:'Effect' Umpire.Messages.Contracts.Effect@Umpire.Messages",
         "use VsaApp.Features.Shop.Slices.Sell.SellResponse"
       ]
     },
@@ -645,13 +644,13 @@
       "tags": ["kind:class", "visibility:internal", "sealed"],
       "relations": [
         "base Umpire.Vsa.Commands.CommandHandler`2@Umpire.Vsa<VsaApp.Features.Shop.Slices.Sell.SellCommand,VsaApp.Features.Shop.Slices.Sell.SellResponse>",
-        "implements Umpire.Messages.Contracts.IBehaviour@Umpire.Messages.Contracts",
-        "implements Umpire.Messages.Contracts.IHandler@Umpire.Messages.Contracts",
-        "implements Umpire.Messages.Contracts.IHandler`2@Umpire.Messages.Contracts<VsaApp.Features.Shop.Slices.Sell.SellCommand,VsaApp.Features.Shop.Slices.Sell.SellResponse>",
-        "expose:public:'HandleAsync(IEnvelope`1<SellCommand>)' System.Threading.Tasks.Task`1@System.Runtime Umpire.Messages.Contracts.IEnvelope`1@Umpire.Messages.Contracts Umpire.Messages.Contracts.Result`1@Umpire.Messages.Contracts VsaApp.Features.Shop.Slices.Sell.SellCommand VsaApp.Features.Shop.Slices.Sell.SellResponse",
-        "expose:public:'.ctor(IBus)' Umpire.Messages.Contracts.IBus@Umpire.Messages.Contracts",
+        "implements Umpire.Messages.Contracts.IBehaviour@Umpire.Messages",
+        "implements Umpire.Messages.Contracts.IHandler@Umpire.Messages",
+        "implements Umpire.Messages.Contracts.IHandler`2@Umpire.Messages<VsaApp.Features.Shop.Slices.Sell.SellCommand,VsaApp.Features.Shop.Slices.Sell.SellResponse>",
+        "expose:public:'HandleAsync(IEnvelope`1<SellCommand>)' System.Threading.Tasks.Task`1@System.Runtime Umpire.Messages.Contracts.IEnvelope`1@Umpire.Messages Umpire.Messages.Contracts.Result`1@Umpire.Messages VsaApp.Features.Shop.Slices.Sell.SellCommand VsaApp.Features.Shop.Slices.Sell.SellResponse",
+        "expose:public:'.ctor(IBus)' Umpire.Messages.Contracts.IBus@Umpire.Messages",
         "use System.Threading.CancellationToken@System.Runtime",
-        "use Umpire.Messages.Contracts.Result@Umpire.Messages.Contracts",
+        "use Umpire.Messages.Contracts.Result@Umpire.Messages",
         "use VsaApp.Features.Shop.Slices.Sell.Sold"
       ]
     },
@@ -661,7 +660,7 @@
       "tags": ["kind:class", "visibility:public", "sealed"],
       "relations": [
         "base System.Object@System.Runtime",
-        "implements Umpire.Messages.Contracts.IResponse@Umpire.Messages.Contracts"
+        "implements Umpire.Messages.Contracts.IResponse@Umpire.Messages"
       ]
     },
     {
@@ -672,8 +671,8 @@
         "base Umpire.Vsa.Events.IntegrationEvent@Umpire.Vsa",
         "implements System.IEquatable`1@System.Runtime<Umpire.Vsa.Events.IntegrationEvent@Umpire.Vsa>",
         "implements System.IEquatable`1@System.Runtime<VsaApp.Features.Shop.Slices.Sell.Sold>",
-        "implements Umpire.Messages.Contracts.IEvent@Umpire.Messages.Contracts",
-        "implements Umpire.Messages.Contracts.IMessage@Umpire.Messages.Contracts",
+        "implements Umpire.Messages.Contracts.IEvent@Umpire.Messages",
+        "implements Umpire.Messages.Contracts.IMessage@Umpire.Messages",
         "use VsaApp.Features.Shop.Slices.Sell.Sold"
       ]
     },

@@ -5,7 +5,7 @@
   "references": [
     "Microsoft.Extensions.DependencyInjection.Abstractions",
     "System.Runtime",
-    "Umpire.Messages.Contracts"
+    "Umpire.Messages"
   ],
   "types": [
     {
@@ -55,10 +55,10 @@
       "tags": ["kind:class", "visibility:internal", "sealed"],
       "relations": [
         "base Umpire.Vsa.Requests.RequestHandler`2@Umpire.Vsa<PackVariant.Features.Inventory.Slices.AddItem.AddItemRequest,PackVariant.Features.Inventory.Slices.AddItem.AddItemResult>",
-        "implements Umpire.Messages.Contracts.IBehaviour@Umpire.Messages.Contracts",
-        "implements Umpire.Messages.Contracts.IHandler@Umpire.Messages.Contracts",
-        "implements Umpire.Messages.Contracts.IHandler`2@Umpire.Messages.Contracts<PackVariant.Features.Inventory.Slices.AddItem.AddItemRequest,PackVariant.Features.Inventory.Slices.AddItem.AddItemResult>",
-        "expose:public:'HandleAsync(IEnvelope`1<AddItemRequest>)' PackVariant.Features.Inventory.Slices.AddItem.AddItemRequest PackVariant.Features.Inventory.Slices.AddItem.AddItemResult System.Threading.Tasks.Task`1@System.Runtime Umpire.Messages.Contracts.IEnvelope`1@Umpire.Messages.Contracts Umpire.Messages.Contracts.Result`1@Umpire.Messages.Contracts",
+        "implements Umpire.Messages.Contracts.IBehaviour@Umpire.Messages",
+        "implements Umpire.Messages.Contracts.IHandler@Umpire.Messages",
+        "implements Umpire.Messages.Contracts.IHandler`2@Umpire.Messages<PackVariant.Features.Inventory.Slices.AddItem.AddItemRequest,PackVariant.Features.Inventory.Slices.AddItem.AddItemResult>",
+        "expose:public:'HandleAsync(IEnvelope`1<AddItemRequest>)' PackVariant.Features.Inventory.Slices.AddItem.AddItemRequest PackVariant.Features.Inventory.Slices.AddItem.AddItemResult System.Threading.Tasks.Task`1@System.Runtime Umpire.Messages.Contracts.IEnvelope`1@Umpire.Messages Umpire.Messages.Contracts.Result`1@Umpire.Messages",
         "use System.Threading.Tasks.Task@System.Runtime"
       ]
     },
@@ -69,8 +69,8 @@
       "relations": [
         "base System.Object@System.Runtime",
         "implements System.IEquatable`1@System.Runtime<PackVariant.Features.Inventory.Slices.AddItem.AddItemRequest>",
-        "implements Umpire.Messages.Contracts.IMessage@Umpire.Messages.Contracts",
-        "implements Umpire.Messages.Contracts.IMessage`1@Umpire.Messages.Contracts<PackVariant.Features.Inventory.Slices.AddItem.AddItemResult>",
+        "implements Umpire.Messages.Contracts.IMessage@Umpire.Messages",
+        "implements Umpire.Messages.Contracts.IMessage`1@Umpire.Messages<PackVariant.Features.Inventory.Slices.AddItem.AddItemResult>",
         "implements Umpire.Vsa.Requests.IRequest@Umpire.Vsa",
         "implements Umpire.Vsa.Requests.IRequest`1@Umpire.Vsa<PackVariant.Features.Inventory.Slices.AddItem.AddItemResult>",
         "expose:public:'.ctor(String)' System.String@System.Runtime",
