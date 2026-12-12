@@ -7,7 +7,7 @@
     "System.Runtime",
     "Umpire.Architecture",
     "Umpire.Check",
-    "Umpire.Messages.Contracts",
+    "Umpire.Messages",
     "Umpire.Vsa.Definition"
   ],
   "types": [
@@ -70,7 +70,7 @@
         "use SampleApp.Features.SampleModule.Slices.GetStatus.GetStatusCommand@SampleApp",
         "use SampleApp.Features.SampleModule.Slices.GetStatus.GetStatusResponse@SampleApp",
         "use System.Threading.Tasks.Task`1@System.Runtime",
-        "use Umpire.Messages.Contracts.Result`1@Umpire.Messages.Contracts"
+        "use Umpire.Messages.Contracts.Result`1@Umpire.Messages"
       ]
     },
     {

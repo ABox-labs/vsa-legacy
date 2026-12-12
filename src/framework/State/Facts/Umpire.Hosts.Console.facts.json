@@ -11,7 +11,7 @@
     "System.Runtime",
     "System.Runtime.InteropServices",
     "System.Text.Json",
-    "Umpire.Messages.Contracts"
+    "Umpire.Messages"
   ],
   "types": [
     {
@@ -47,11 +47,11 @@
         "expose:public:'BuildProvider(IServiceCollection)' Microsoft.Extensions.DependencyInjection.IServiceCollection@Microsoft.Extensions.DependencyInjection.Abstractions System.IServiceProvider@System.ComponentModel",
         "expose:public:'CancelsOnSignal(Object)' System.Boolean@System.Runtime System.Object@System.Runtime",
         "expose:public:'Exposes(Type)' System.Boolean@System.Runtime System.Type@System.Runtime",
-        "expose:internal:'Run(IServiceProvider,Result`1<Object>,AppStop)' System.IServiceProvider@System.ComponentModel System.Object@System.Runtime System.Threading.Tasks.Task@System.Runtime Umpire.Kernels.AppStop@Umpire.Kernels Umpire.Messages.Contracts.Result`1@Umpire.Messages.Contracts",
-        "expose:public:'CommandOf(IServiceProvider)' System.IServiceProvider@System.ComponentModel System.Object@System.Runtime Umpire.Messages.Contracts.Result`1@Umpire.Messages.Contracts",
+        "expose:internal:'Run(IServiceProvider,Result`1<Object>,AppStop)' System.IServiceProvider@System.ComponentModel System.Object@System.Runtime System.Threading.Tasks.Task@System.Runtime Umpire.Kernels.AppStop@Umpire.Kernels Umpire.Messages.Contracts.Result`1@Umpire.Messages",
+        "expose:public:'CommandOf(IServiceProvider)' System.IServiceProvider@System.ComponentModel System.Object@System.Runtime Umpire.Messages.Contracts.Result`1@Umpire.Messages",
         "expose:public:'Start(IServiceProvider,AppStop)' System.IServiceProvider@System.ComponentModel System.Void@System.Runtime Umpire.Kernels.AppStop@Umpire.Kernels",
-        "expose:public:'ExitCodeOf(IMessageResult)' System.Int32@System.Runtime Umpire.Messages.Contracts.IMessageResult@Umpire.Messages.Contracts",
-        "expose:internal:'request' System.Object@System.Runtime Umpire.Messages.Contracts.Result`1@Umpire.Messages.Contracts",
+        "expose:public:'ExitCodeOf(IMessageResult)' System.Int32@System.Runtime Umpire.Messages.Contracts.IMessageResult@Umpire.Messages",
+        "expose:internal:'request' System.Object@System.Runtime Umpire.Messages.Contracts.Result`1@Umpire.Messages",
         "expose:internal:'terminate' System.Runtime.InteropServices.PosixSignalRegistration@System.Runtime.InteropServices",
         "expose:public:'.ctor(String[])' System.String@System.Runtime",
         "expose:public:'Arguments(String[])' System.String@System.Runtime Umpire.Kernels.HostArguments@Umpire.Kernels",
@@ -80,11 +80,11 @@
         "use System.Threading.Tasks.Task`1@System.Runtime",
         "use Umpire.Hosts.Console.CommandLine",
         "use Umpire.Kernels.HostWork@Umpire.Kernels",
-        "use Umpire.Messages.Contracts.Error@Umpire.Messages.Contracts",
-        "use Umpire.Messages.Contracts.ICommand@Umpire.Messages.Contracts",
-        "use Umpire.Messages.Contracts.IExitCode@Umpire.Messages.Contracts",
-        "use Umpire.Messages.Contracts.Unit@Umpire.Messages.Contracts",
-        "use Umpire.Messages.Handlers.Bus@Umpire.Kernels",
+        "use Umpire.Messages.Contracts.Error@Umpire.Messages",
+        "use Umpire.Messages.Contracts.ICommand@Umpire.Messages",
+        "use Umpire.Messages.Contracts.IExitCode@Umpire.Messages",
+        "use Umpire.Messages.Contracts.Unit@Umpire.Messages",
+        "use Umpire.Messages.Handlers.Bus@Umpire.Messages",
         "use Umpire.Serialization.ISerializer@Umpire.Kernels",
         "use Umpire.Serialization.Serialized@Umpire.Kernels",
         "use Umpire.Serialization.SerializerFormats@Umpire.Kernels"

@@ -3,7 +3,7 @@ namespace Umpire.Kernels;
 using System.Reflection;
 using System.Runtime.CompilerServices;
 using Microsoft.Extensions.DependencyInjection;
-using Umpire.Messages.Handlers;
+using Umpire.Messages.Contracts;
 
 sealed class OpenDescriptors {
     readonly IServiceCollection services;
@@ -11,7 +11,7 @@ sealed class OpenDescriptors {
     readonly TypeRegistrations? registrations;
     readonly IReadOnlyList<Type> openRegistered;
     readonly List<ServiceDescriptor> open;
-    readonly List<IDispatchClose> dispatch;
+    readonly HashSet<Type> kept;
     readonly HashSet<ServiceDescriptor> closedSome = new(ByReference.Instance);
     readonly HashSet<ServicePair> known = [];
     readonly HashSet<Type> walked = [];
@@ -22,8 +22,9 @@ sealed class OpenDescriptors {
         this.types = types;
         registrations = TypesOf.In(services)?.Registrations;
         openRegistered = registrations?.Open() ?? [];
-        open = [.. services.Where(d => !kernelServices.Contains(d) && IsOpen(d) && !IsOfMicrosoftExtensions(d))];
-        dispatch = DispatchClosesOf(services);
+        open = [.. services.Where(d => !kernelServices.Contains(d) && IsOpen(d) && !IsOfMicrosoftExtensions(d)
+            && !IsOpenRegisteredSelf(d))];
+        kept = OpenDependenciesOfOpenBehaviours();
         foreach (var descriptor in services) {
             if (Pair(descriptor) is { } pair) {
                 known.Add(pair);
@@ -32,6 +33,9 @@ sealed class OpenDescriptors {
         }
     }
 
+    bool IsOpenRegisteredSelf(ServiceDescriptor descriptor) =>
+        descriptor.ServiceType == descriptor.ImplementationType && openRegistered.Contains(descriptor.ImplementationType);
+
     internal static HashSet<ServiceDescriptor> Snapshot(IServiceCollection services) =>
         new(services, ByReference.Instance);
 
@@ -39,7 +43,6 @@ sealed class OpenDescriptors {
         IServiceCollection services, AppTypes types, HashSet<ServiceDescriptor> kernelServices) {
         var closing = new OpenDescriptors(services, types, kernelServices);
         closing.CloseOverAutoCloseTypes();
-        closing.CloseOverDeclaredMessages();
         closing.Walk();
         closing.RemoveClosedOpenDescriptors();
         RemoveDuplicates(services);
@@ -54,16 +57,6 @@ sealed class OpenDescriptors {
             }
         }
     }
-
-    static List<IDispatchClose> DispatchClosesOf(IServiceCollection services) =>
-        [.. services.Where(d => !d.IsKeyedService).Select(d => d.ImplementationInstance).OfType<IDispatchClose>()];
-
-    static IEnumerable<DispatchShape> DispatchShapesOf(Type definition, IReadOnlyList<IDispatchClose> closes) =>
-        closes.SelectMany(close => close.ClosedServices.SelectMany(service => OpenGenerics.Implemented(definition)
-            .Where(c => c.IsGenericType && c.GetGenericTypeDefinition() == service)
-            .Select(c => c.GetGenericArguments()[0])
-            .Where(pattern => OpenGenerics.UsesEachParameter(definition, pattern))
-            .Select(pattern => new DispatchShape(close.Message, pattern))));
 
     static bool IsOpen(ServiceDescriptor descriptor) =>
         !descriptor.IsKeyedService
@@ -97,7 +90,7 @@ sealed class OpenDescriptors {
     }
 
     void CloseOverAutoCloseTypes() {
-        foreach (var source in open) {
+        foreach (var source in open.Where(d => !kept.Contains(d.ServiceType))) {
             foreach (var closed in OpenGenerics.CloseOver(source.ImplementationType!, types.AutoCloseTypes())) {
                 var matching = OpenGenerics.Implemented(closed).Where(s => DefinitionOf(s) == source.ServiceType);
                 foreach (var service in matching) {
@@ -110,19 +103,6 @@ sealed class OpenDescriptors {
                 if (Pair(descriptor) is { } pair && DefinitionOf(pair.Service) == source.ServiceType
                     && DefinitionOf(pair.Implementation) == source.ImplementationType) {
                     closedSome.Add(source);
-                }
-            }
-        }
-    }
-
-    void CloseOverDeclaredMessages() {
-        foreach (var definition in openRegistered) {
-            foreach (var shape in DispatchShapesOf(definition, dispatch).Distinct()) {
-                foreach (var message in types.Declared().Where(m => MessageTypes.Reaches(m, shape.Message))) {
-                    foreach (var closed in OpenGenerics.ForArgument(definition, shape.Pattern, message)
-                        .Where(closed => !IsRegistered(closed))) {
-                        AddRegistered(closed);
-                    }
                 }
             }
         }
@@ -147,7 +127,7 @@ sealed class OpenDescriptors {
             return;
         }
         var definition = service.GetGenericTypeDefinition();
-        foreach (var source in open.Where(d => d.ServiceType == definition)) {
+        foreach (var source in open.Where(d => d.ServiceType == definition && !kept.Contains(definition))) {
             if (OpenGenerics.Unify(source.ImplementationType!, service) is { } implementation) {
                 Add(source, service, implementation);
             }
@@ -180,9 +160,33 @@ sealed class OpenDescriptors {
     }
 
     void RemoveClosedOpenDescriptors() {
-        foreach (var source in open.Where(closedSome.Contains)) {
+        foreach (var source in open.Where(d => closedSome.Contains(d) && !kept.Contains(d.ServiceType))) {
             services.Remove(source);
         }
+    }
+
+    // The bus closes an open behaviour at the publish, for any message type. So each open service that its
+    // constructor needs, and each open service that those need, keeps only its open descriptor: no closed
+    // descriptor, so a list resolve gives one instance.
+    HashSet<Type> OpenDependenciesOfOpenBehaviours() {
+        var needed = new HashSet<Type>();
+        var pending = new Queue<Type>(openRegistered.Where(typeof(IBehaviour).IsAssignableFrom));
+        var seen = new HashSet<Type>();
+        while (pending.Count > 0) {
+            var type = pending.Dequeue();
+            if (!seen.Add(type)) {
+                continue;
+            }
+            foreach (var parameter in ParametersOf(type).Select(p => ItemOf(p.ParameterType))
+                .Where(t => t.IsConstructedGenericType && t.ContainsGenericParameters)) {
+                var definition = parameter.GetGenericTypeDefinition();
+                needed.Add(definition);
+                foreach (var source in open.Where(d => d.ServiceType == definition)) {
+                    pending.Enqueue(source.ImplementationType!);
+                }
+            }
+        }
+        return needed;
     }
 
     void StopIfAnOpenClassHasNoClosedType() {
@@ -190,7 +194,7 @@ sealed class OpenDescriptors {
             .Where(d => !d.IsKeyedService && d.ServiceType.IsConstructedGenericType)
             .Select(d => d.ServiceType.GetGenericTypeDefinition()));
         var unclosed = openRegistered.FirstOrDefault(definition =>
-            !closedDefinitions.Contains(definition) && !DispatchShapesOf(definition, dispatch).Any());
+            !closedDefinitions.Contains(definition) && !typeof(IBehaviour).IsAssignableFrom(definition));
         if (unclosed is not null) {
             var parameters = string.Join(", ", unclosed.GetGenericArguments().Select(p => p.Name));
             throw new InvalidOperationException(
@@ -201,8 +205,6 @@ sealed class OpenDescriptors {
     }
 
     readonly record struct ServicePair(Type Service, Type Implementation);
-
-    readonly record struct DispatchShape(Type Message, Type Pattern);
 
     sealed class ByReference : IEqualityComparer<ServiceDescriptor> {
         public static readonly ByReference Instance = new();

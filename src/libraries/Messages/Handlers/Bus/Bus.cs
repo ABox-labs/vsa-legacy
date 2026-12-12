@@ -2,10 +2,19 @@ namespace Umpire.Messages.Handlers;
 
 using Umpire.Messages.Contracts;
 
-sealed class Bus(IServiceProvider services, Pipelines hub, ScopeContext context) : IBus, IDisposable {
+public sealed class Bus : IBus, IDisposable {
     readonly object gate = new();
+    readonly IServiceProvider services;
+    readonly Pipelines hub;
+    readonly ScopeContext context;
     Task routed = Task.CompletedTask;
     PostedRun[] posts = [];
+
+    internal Bus(IServiceProvider services, Pipelines hub, ScopeContext context) {
+        this.services = services;
+        this.hub = hub;
+        this.context = context;
+    }
 
     internal IServiceProvider Services => services;
 
@@ -23,7 +32,7 @@ sealed class Bus(IServiceProvider services, Pipelines hub, ScopeContext context)
         return OnContext(() => hub.PublishAsync(message, this, ct));
     }
 
-    internal Task<IMessageResult> PublishObject(object message, CancellationToken ct = default) {
+    public Task<IMessageResult> PublishObject(object message, CancellationToken ct = default) {
         if (message is null) {
             throw new ArgumentNullException(nameof(message));
         }
@@ -49,7 +58,7 @@ sealed class Bus(IServiceProvider services, Pipelines hub, ScopeContext context)
         return Post(target, run);
     }
 
-    internal void CancelPosts() {
+    public void CancelPosts() {
         PostedRun[] waiting;
         lock (gate) {
             waiting = posts;

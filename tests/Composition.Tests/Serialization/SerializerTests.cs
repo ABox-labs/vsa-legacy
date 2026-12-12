@@ -5,6 +5,7 @@ using System.Text.Json.Nodes;
 using Microsoft.Extensions.DependencyInjection;
 using Umpire.Kernels;
 using Umpire.Messages.Contracts;
+using Umpire.Messages.Handlers;
 using Umpire.Serialization;
 using Umpire.Vsa.Commands;
 
@@ -81,7 +82,7 @@ public sealed class SerializerTests {
     }
 
     static ISerializer Serializer() =>
-        new ServiceCollection().AddSingleton(appTypes).AddTypeScan(appTypes.Scope).AddSerializer(appTypes).BuildServiceProvider()
+        new ServiceCollection().AddSingleton(appTypes).AddTypeScan(appTypes.Scope).AddBus().AddSerializer(appTypes).BuildServiceProvider()
             .GetRequiredService<ISerializer>();
 
     public enum Size {

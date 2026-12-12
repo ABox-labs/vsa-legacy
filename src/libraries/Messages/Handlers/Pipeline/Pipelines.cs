@@ -21,6 +21,8 @@ public sealed class Pipelines {
     readonly HandlerSource appTypes;
     readonly BusSettings settings;
     readonly ConcurrentDictionary<Type, ScopeLists> eachPublish = new();
+    readonly Lazy<IReadOnlyList<Type>> handled;
+    readonly ConcurrentDictionary<Type, bool> handles = new();
 
     internal Pipelines(
         IServiceProvider root, IEnumerable<PipelineDefinition> definitions, BusSettings settings) {
@@ -33,6 +35,10 @@ public sealed class Pipelines {
         List<Type> listed = [.. all.SelectMany(d => d.Handlers)];
         listed.Where(h => h.IsGenericTypeDefinition).ToList().ForEach(MessageTypes.CheckOpenHandler);
         appTypes = new HandlerSource([.. (types is null ? [] : MessageTypes.HandlersIn(types)).Concat(listed).Distinct()]);
+        handled = new(() => [.. (types is null ? [] : MessageTypes.HandlersIn(types))
+            .SelectMany(MessageTypes.OfHandler)
+            .SelectMany(OpenFormsOf)
+            .Distinct()]);
         Router = new ScopeRouter(
             root.GetService<ILoggerFactory>()?.CreateLogger("Umpire.Messages.ScopeRouter") ?? NullLogger.Instance);
     }
@@ -46,7 +52,7 @@ public sealed class Pipelines {
         if (message is null) {
             throw new ArgumentNullException(nameof(message));
         }
-        return Typed<TResponse>(await RunPublishAsync(message, bus, ct));
+        return PublishResults.Typed<TResponse>(await RunPublishAsync(message, bus, ct));
     }
 
     internal Task<Result> PublishAsync(IMessage message, Bus bus, CancellationToken ct) {
@@ -60,7 +66,7 @@ public sealed class Pipelines {
     }
 
     async Task<Result> WithoutResponseAsync(IMessage message, Bus bus, CancellationToken ct) =>
-        Untyped(await RunPublishAsync(message, bus, ct));
+        PublishResults.Untyped(await RunPublishAsync(message, bus, ct));
 
     static async Task<Result> WithNoValueAsync(Task<IMessageResult> typed) {
         var result = await typed;
@@ -75,11 +81,33 @@ public sealed class Pipelines {
         return untypedRuns.GetOrAdd(message.GetType(), UntypedRun)(message, bus, ct);
     }
 
-    internal void CheckStart(MessageChecks checks, Action<MessageCheckLevel, string> report) {
-        var types = root.GetRequiredService<TypesOf>();
+    public bool Handles(Type message) =>
+        handles.GetOrAdd(message, type => handled.Value.Any(handledType => MessageTypes.Reaches(type, handledType)));
+
+    public void CheckStart() {
+        if (root.GetService<TypesOf>() is not { } types) {
+            return;
+        }
+        var checks = root.GetService<MessageChecks>() ?? new MessageChecks();
+        var log = root.GetService<ILoggerFactory>()?.CreateLogger("Umpire.Messages");
+        ThrowIfAny([.. MessageTypes.UnclosedErrors(types)]);
         var known = MessageTypes.MessagesIn(types).ToList();
         ThrowIfAny(ShapeErrors(types, known));
-        ThrowIfAny(PlanErrors(known, checks, report));
+        var reported = new List<string>();
+        ThrowIfAny(PlanErrors(known, checks, (level, text) => {
+            switch (level) {
+                case MessageCheckLevel.Error:
+                    reported.Add(text);
+                    break;
+                case MessageCheckLevel.Warning:
+                    log?.LogWarning("{Check}", text);
+                    break;
+                case MessageCheckLevel.Info:
+                    log?.LogInformation("{Check}", text);
+                    break;
+            }
+        }));
+        ThrowIfAny(reported);
     }
 
     static void ThrowIfAny(List<string> errors) {
@@ -87,6 +115,11 @@ public sealed class Pipelines {
             throw new InvalidOperationException(string.Join(Environment.NewLine, errors));
         }
     }
+
+    static IEnumerable<Type> OpenFormsOf(Type message) =>
+        message.IsGenericParameter ? message.GetGenericParameterConstraints()
+        : message.ContainsGenericParameters ? [message.GetGenericTypeDefinition()]
+        : [message];
 
     List<string> ShapeErrors(TypesOf types, List<Type> known) {
         var errors = new List<string>();
@@ -188,7 +221,7 @@ public sealed class Pipelines {
             run.Fail(stopped);
         }
         if (afterHooks.Count > 0) {
-            Settle(run);
+            PublishResults.Settle(run);
             envelope.Stage = EnvelopeStage.AfterHooks;
             await PipelineRun.EachAfterAsync(afterHooks, envelope, fault);
         }
@@ -224,50 +257,6 @@ public sealed class Pipelines {
         List<ScopedRoute> routes = [.. runs.Select(local => local.Pipeline.ScopedOf(envelope))];
         var made = routes.Aggregate(ScopeLists.None, (each, route) => each.And(route.At(TriggerScope.EachPublish)));
         return routes.TrueForAll(route => route.Complete) ? eachPublish.GetOrAdd(type, made) : made;
-    }
-
-    static void Settle(PublishRun run) {
-        var envelope = run.Envelope;
-        if (envelope.State is EnvelopeState.Rejected or EnvelopeState.Faulted) {
-            return;
-        }
-        var type = envelope.Message.GetType();
-        if (run.Response is { } response && run.OfResponder) {
-            envelope.AcceptResponse(response);
-            return;
-        }
-        envelope.Accept(run.Response ?? (run.FirstError is { } error ? EnvelopeResults.Failed(type, error) : EnvelopeResults.Done(type)));
-    }
-
-    static Result Untyped(PublishRun run) {
-        var envelope = run.Envelope;
-        return run.FirstError is { } error ? ((Result)error).On(envelope) : Result.Success.On(envelope);
-    }
-
-    static Result<TResponse> Typed<TResponse>(PublishRun run) {
-        var envelope = run.Envelope;
-        var message = envelope.Message.GetType();
-        if (envelope.State == EnvelopeState.Rejected) {
-            return ((Result<TResponse>)envelope.Error!).On(envelope);
-        }
-        if (run.Response is { } response) {
-            return response switch {
-                Result<TResponse> value => value.On(envelope),
-                { Error: { } error } => ((Result<TResponse>)error).On(envelope),
-                _ => throw new InvalidOperationException(
-                    $"The responder of {message.Name} returned {response.GetType().Name}, "
-                    + $"and the sender expects Result<{typeof(TResponse).Name}>."),
-            };
-        }
-        if (run.FirstError is { } failed) {
-            return ((Result<TResponse>)failed).On(envelope);
-        }
-        if (typeof(TResponse) == typeof(Unit)) {
-            return ((Result<TResponse>)(object)(Result<Unit>)Unit.Value).On(envelope);
-        }
-        return new Error(EnvelopeResults.FaultCode,
-            $"{message.FullName} returns {typeof(TResponse).Name}, and its run ended before the responder with no error, "
-            + "for example a runner swallowed a fault, so the publish has no value.");
     }
 
     PublishPlan PlanOf(Type message) => plans.GetOrAdd(message, m => PublishPlan.Of(

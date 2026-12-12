@@ -25,7 +25,7 @@ sealed class WebTestApp : App {
         IServiceProvider services;
         try {
             services = Provider(host);
-            MessageStart.Check(services);
+            services.GetService<Pipelines>()?.CheckStart();
         } catch {
             host.Dispose();
             throw;

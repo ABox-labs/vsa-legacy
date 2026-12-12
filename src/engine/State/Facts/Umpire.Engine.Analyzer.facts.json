@@ -9,8 +9,7 @@
     "Umpire.Architecture",
     "Umpire.Check",
     "Umpire.Engine",
-    "Umpire.Messages.Contracts",
-    "Umpire.Tags"
+    "Umpire.Messages"
   ],
   "types": [
     {
@@ -237,8 +236,8 @@
         "use Umpire.Kernels.AppBuilder`1@Umpire.Kernels",
         "use Umpire.Kernels.FixedModules@Umpire.Kernels",
         "use Umpire.Kernels.NoSettings@Umpire.Kernels",
-        "use Umpire.Messages.Contracts.Error@Umpire.Messages.Contracts",
-        "use Umpire.Messages.Contracts.Result`1@Umpire.Messages.Contracts",
+        "use Umpire.Messages.Contracts.Error@Umpire.Messages",
+        "use Umpire.Messages.Contracts.Result`1@Umpire.Messages",
         "use UmpireEngine.EngineApp@Umpire.Engine"
       ]
     },
@@ -370,10 +369,10 @@
         "expose:public:'Configure(IServiceCollection,AppTypes)' Microsoft.Extensions.DependencyInjection.IServiceCollection@Microsoft.Extensions.DependencyInjection.Abstractions System.Void@netstandard Umpire.Kernels.AppTypes@Umpire.Kernels",
         "expose:internal:'services' System.IServiceProvider@netstandard",
         "expose:public:'Start(IServiceProvider,AppStop)' System.IServiceProvider@netstandard System.Void@netstandard Umpire.Kernels.AppStop@Umpire.Kernels",
-        "expose:public:'SendAsync(IMessage`1<TResponse>,CancellationToken)' System.Threading.CancellationToken@netstandard System.Threading.Tasks.Task`1@netstandard Umpire.Messages.Contracts.IMessage`1@Umpire.Messages.Contracts Umpire.Messages.Contracts.Result`1@Umpire.Messages.Contracts",
+        "expose:public:'SendAsync(IMessage`1<TResponse>,CancellationToken)' System.Threading.CancellationToken@netstandard System.Threading.Tasks.Task`1@netstandard Umpire.Messages.Contracts.IMessage`1@Umpire.Messages Umpire.Messages.Contracts.Result`1@Umpire.Messages",
         "expose:public:'Dispose()' System.Void@netstandard",
         "expose:public:'Modules()' Umpire.Kernels.Module@Umpire.Kernels",
-        "expose:public:'Send(IMessage`1<TResponse>)' Umpire.Messages.Contracts.IMessage`1@Umpire.Messages.Contracts Umpire.Messages.Contracts.Result`1@Umpire.Messages.Contracts",
+        "expose:public:'Send(IMessage`1<TResponse>)' Umpire.Messages.Contracts.IMessage`1@Umpire.Messages Umpire.Messages.Contracts.Result`1@Umpire.Messages",
         "use Blocks.BlocksModule@Umpire.Engine",
         "use Build.BuildModule@Umpire.Engine",
         "use CodeCheck.CodeCheckModule@Umpire.Engine",
@@ -395,7 +394,7 @@
         "use System.Runtime.CompilerServices.TaskAwaiter`1@netstandard",
         "use System.String@netstandard",
         "use System.Threading.Volatile@netstandard",
-        "use Umpire.Messages.Contracts.IBus@Umpire.Messages.Contracts",
+        "use Umpire.Messages.Contracts.IBus@Umpire.Messages",
         "use UmpireEngine.ModelSource",
         "use UmpireEngine.PackSource",
         "use Versions.VersionsModule@Umpire.Engine"
@@ -965,9 +964,9 @@
         "expose:internal:'IsExposed(ISymbol)' Microsoft.CodeAnalysis.ISymbol@Microsoft.CodeAnalysis System.Boolean@netstandard",
         "expose:internal:'IsIn(ISymbol,PlacedType)' Microsoft.CodeAnalysis.ISymbol@Microsoft.CodeAnalysis System.Boolean@netstandard UmpireEngine.PlacedType",
         "expose:internal:'implements' Microsoft.CodeAnalysis.ISymbol@Microsoft.CodeAnalysis System.Lazy`1@netstandard System.Linq.ILookup`2@netstandard Umpire.CheckModel.TypeName@Umpire.Engine",
-        "expose:internal:'AddIf(TagSet`1<TypeTag>,Boolean,TypeTag)' System.Boolean@netstandard System.Void@netstandard Umpire.Architecture.TagSet`1@Umpire.Tags Umpire.Architecture.TypeTag@Umpire.Architecture",
+        "expose:internal:'AddIf(TagSet`1<TypeTag>,Boolean,TypeTag)' System.Boolean@netstandard System.Void@netstandard Umpire.Architecture.TagSet`1@Umpire.Architecture Umpire.Architecture.TypeTag@Umpire.Architecture",
         "expose:internal:'IsPartial' System.Boolean@netstandard",
-        "expose:internal:'Tags(Boolean)' System.Boolean@netstandard Umpire.Architecture.IReadOnlyTagSet`1@Umpire.Tags Umpire.Architecture.TypeTag@Umpire.Architecture",
+        "expose:internal:'Tags(Boolean)' System.Boolean@netstandard Umpire.Architecture.IReadOnlyTagSet`1@Umpire.Architecture Umpire.Architecture.TypeTag@Umpire.Architecture",
         "expose:internal:'Implemented()' System.Collections.Generic.IEnumerable`1@netstandard UmpireEngine.RowReader+Implementation",
         "expose:internal:'bases' System.Lazy`1@netstandard UmpireEngine.RowReader+TypeBases",
         "expose:public:'Write(FactsRows,PlacedType,RowParts)' System.Void@netstandard Umpire.CheckModel.FactsRows@Umpire.Engine UmpireEngine.PlacedType UmpireEngine.RowParts",

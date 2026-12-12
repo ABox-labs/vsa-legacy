@@ -146,7 +146,7 @@ public abstract class App : IApp {
     }
 
     void Launch(AppHost runHost, IServiceProvider provider) {
-        MessageStart.Check(provider);
+        provider.GetService<Pipelines>()?.CheckStart();
         var stop = provider.GetRequiredService<AppStop>();
         lock (gate) {
             host = runHost;

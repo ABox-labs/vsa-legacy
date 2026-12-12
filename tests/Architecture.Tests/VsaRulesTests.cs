@@ -151,13 +151,13 @@ public sealed class VsaRulesTests {
         Assert.That(kind.IsAssignableTo(typeof(Layer)), Is.False);
     }
 
-    [TestCase("/_/framework/Components/Messages/Contracts/IRequest.cs", "MessagesParts.Contracts", "MessagesComponent")]
+    [TestCase("/_/libraries/Messages/Contracts/IRequest.cs", "MessagesParts.Contracts", "MessagesComponent")]
     [TestCase("/_/packs/Vsa/Kernel/Requests/RequestHandler.cs", "Requests", "Kernel")]
-    [TestCase("/_/framework/Components/Messages/Contracts/Envelope.cs", "MessagesParts.Contracts", "MessagesComponent")]
+    [TestCase("/_/libraries/Messages/Contracts/Envelope.cs", "MessagesParts.Contracts", "MessagesComponent")]
     [TestCase("C:/repo/packs/Vsa/Kernel/Domain/Entity.cs", "Domain", "Kernel")]
     [TestCase("/_/framework/Kernel/Hosts/AppHost.cs", "Hosts", "Core")]
     [TestCase("/_/framework/Kernel/App/App.cs", "KernelParts.App", "Core")]
-    [TestCase("/_/framework/Kernel/Messages/Pipeline/Pipelines.cs", "KernelParts.Messages", "Core")]
+    [TestCase("/_/libraries/Messages/Handlers/Pipeline/Pipelines.cs", "MessagesParts.Handlers", "MessagesComponent")]
     public void A_type_of_a_DLL_binds_to_the_body_part_of_its_source_path(string file, string part, string block) {
         var type = TestTypes.Of("Umpire.Some.Type", "Umpire", file);
 
