@@ -14,7 +14,7 @@ public sealed class UnitBaseTests : VsaUnitTest {
     protected override IModuleProvider Modules => new FixedModules(new GoodModule());
 
     [Test]
-    public async Task Handle_runs_the_handler_of_the_request() {
+    public async Task Handle_runs_the_handler_of_the_command() {
         var id = Guid.NewGuid();
         var result = await Handle(new GetItemCommand(id));
         Assert.That(result.IsSuccess, Is.True);

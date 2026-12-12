@@ -51,8 +51,8 @@ public sealed class NewCheckTests {
     static async Task<JobReport> Run(string block, string? findings) {
         using var host = new EngineTestApp([.. RunEngineTests.EngineModules(), new ProbeModule()]).Build();
         await using var scope = host.Services.CreateAsyncScope();
-        var request = new CheckJobCommand(Project: block, Bin: block, Block: block, Model: true, Findings: findings ?? "");
-        var result = await scope.ServiceProvider.GetRequiredService<IBus>().Publish(request);
+        var command = new CheckJobCommand(Project: block, Bin: block, Block: block, Model: true, Findings: findings ?? "");
+        var result = await scope.ServiceProvider.GetRequiredService<IBus>().Publish(command);
         Assert.That(result.Error, Is.Null, result.Error?.Message);
         return result.Value;
     }

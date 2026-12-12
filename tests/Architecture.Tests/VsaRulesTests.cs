@@ -39,7 +39,7 @@ public sealed class VsaRulesTests {
 
     [TestCase(typeof(Umpire.Messages.Contracts.ICommand<>))]
     [TestCase(typeof(Umpire.Messages.Contracts.IResponse))]
-    public void The_request_bases_bind_to_the_message_contracts_of_the_core(Type requestBase) {
+    public void The_command_bases_bind_to_the_message_contracts_of_the_core(Type requestBase) {
         var owners = Resolved.Parts.Where(p => p.Types.Contains(requestBase)).Select(p => p.Name).Distinct();
 
         Assert.That(owners, Is.EqualTo(new[] { "Commands.Contracts" }));
@@ -196,15 +196,15 @@ public sealed class VsaRulesTests {
     public void A_helper_follows_a_neighbor_that_names_it_in_a_relation_of_any_kind(RelationKind kind) {
         var block = Path.GetFullPath("Demo");
         var helper = AppType(block, "Demo.Features.Shop.Slices.Buy.BuyDetail", "App/Features/Shop/Slices/Buy/BuyDetail.cs");
-        var request = AppType(block, "Demo.Features.Shop.Slices.Buy.BuyCommand", "App/Features/Shop/Slices/Buy/BuyCommand.cs")
+        var command = AppType(block, "Demo.Features.Shop.Slices.Buy.BuyCommand", "App/Features/Shop/Slices/Buy/BuyCommand.cs")
             .Linked(RelationKind.Implements, typeof(Umpire.Messages.Contracts.ICommand<>).FullName!)
             .Linked(kind, helper.Ref.FullName);
 
-        var bindings = Resolved.Place([request, helper], block);
+        var bindings = Resolved.Place([command, helper], block);
 
         Assert.Multiple(() => {
-            Assert.That(request.Mentions(helper.Ref), Is.True);
-            Assert.That(bindings.Of(request.Ref.FullName)?.Part.Name, Is.EqualTo("Commands.Contracts"));
+            Assert.That(command.Mentions(helper.Ref), Is.True);
+            Assert.That(bindings.Of(command.Ref.FullName)?.Part.Name, Is.EqualTo("Commands.Contracts"));
             Assert.That(bindings.Of(helper.Ref.FullName)?.Part.Name, Is.EqualTo("Commands.Contracts"));
         });
     }

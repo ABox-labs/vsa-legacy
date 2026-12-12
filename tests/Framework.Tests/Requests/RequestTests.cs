@@ -38,7 +38,7 @@ public sealed class RequestTests {
     }
 
     [Test]
-    public async Task A_command_with_no_handler_is_an_error() {
+    public async Task A_request_with_no_handler_is_an_error() {
         using var app = await Start(new CardsModule());
         await using var scope = app.Services.CreateAsyncScope();
         var sender = scope.ServiceProvider.GetRequiredService<IBus>();

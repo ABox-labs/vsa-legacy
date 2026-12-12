@@ -326,10 +326,10 @@ public sealed class RunEngineTests {
                 ProjectChecks: projectChecks, Findings: findings);
             return (await EngineTestApp.Publish(check)).Value;
         }
-        var request = new BuildJobCommand(
+        var command = new BuildJobCommand(
             folder, output, declared, mode, FailFast: failFast, Skip: skip, IgnoredFolders: ignoredFolders,
             ProjectChecks: projectChecks, Findings: findings);
-        return (await EngineTestApp.Publish(request)).Value;
+        return (await EngineTestApp.Publish(command)).Value;
     }
 
     static string FindingsOf(string bin, string folder) {

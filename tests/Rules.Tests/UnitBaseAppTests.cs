@@ -15,7 +15,7 @@ public sealed class UnitBaseAppTests : VsaUnitTest {
         Assert.That(Provider.GetService<Wallet>(), Is.Not.Null);
 
     [Test]
-    public void A_request_with_no_handler_in_the_app_gives_the_error_of_the_local_host() {
+    public void A_command_with_no_handler_in_the_app_gives_the_error_of_the_local_host() {
         var error = Assert.ThrowsAsync<InvalidOperationException>(() => Handle(new UnhandledCommand()));
 
         Assert.That(error!.Message, Does.StartWith($"UnitTestHost does not expose {typeof(UnhandledCommand).FullName}."));
