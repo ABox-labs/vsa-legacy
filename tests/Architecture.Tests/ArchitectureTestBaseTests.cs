@@ -13,7 +13,7 @@ public sealed class ArchitectureTestBaseTests : ArchitectureTest<VsaDefinition> 
     const string Slice = "App/Features/Notebook/Slices/Archive";
 
     [Test]
-    public void A_command_handler_in_a_slice_binds_to_the_command_handlers() {
+    public void A_request_handler_in_a_slice_binds_to_the_request_handlers() {
         var place = At<SampleRequestHandler>(Slice);
 
         Assert.That(place.Part, Is.EqualTo("Requests.Handlers"));
@@ -88,19 +88,19 @@ public sealed class ArchitectureTestBaseTests : ArchitectureTest<VsaDefinition> 
     }
 
     [Test]
-    public void A_request_handler_does_not_use_a_request_of_another_slice() {
+    public void A_command_handler_does_not_use_a_command_of_another_slice() {
         var handler = At<SampleCommandHandler>(Slice);
-        var request = At<SampleCommand>("App/Features/Notebook/Slices/GetNote");
+        var command = At<SampleCommand>("App/Features/Notebook/Slices/GetNote");
 
-        Assert.That(MayUse(handler, request).Permission, Is.EqualTo(Permission.Deny));
+        Assert.That(MayUse(handler, command).Permission, Is.EqualTo(Permission.Deny));
     }
 
     [Test]
-    public void A_command_handler_uses_a_command_of_another_slice() {
+    public void A_request_handler_uses_a_request_of_another_slice() {
         var handler = At<SampleRequestHandler>(Slice);
-        var command = At<SampleRequest>("App/Features/Notebook/Slices/GetNote");
+        var request = At<SampleRequest>("App/Features/Notebook/Slices/GetNote");
 
-        Assert.That(MayUse(handler, command).Permission, Is.EqualTo(Permission.Allow));
+        Assert.That(MayUse(handler, request).Permission, Is.EqualTo(Permission.Allow));
     }
 
     [Test]
@@ -109,19 +109,19 @@ public sealed class ArchitectureTestBaseTests : ArchitectureTest<VsaDefinition> 
     }
 
     [Test]
-    public void A_validator_uses_the_request_of_its_slice() {
+    public void A_validator_uses_the_command_of_its_slice() {
         var validator = At<SampleValidator>(Slice);
-        var request = At<SampleCommand>(Slice);
+        var command = At<SampleCommand>(Slice);
 
-        Assert.That(MayUse(validator, request).Permission, Is.EqualTo(Permission.Allow));
+        Assert.That(MayUse(validator, command).Permission, Is.EqualTo(Permission.Allow));
     }
 
     [Test]
-    public void A_validator_does_not_use_a_request_of_another_slice() {
+    public void A_validator_does_not_use_a_command_of_another_slice() {
         var validator = At<SampleValidator>(Slice);
-        var request = At<SampleCommand>("App/Features/Notebook/Slices/GetNote");
+        var command = At<SampleCommand>("App/Features/Notebook/Slices/GetNote");
 
-        Assert.That(MayUse(validator, request).Permission, Is.EqualTo(Permission.Deny));
+        Assert.That(MayUse(validator, command).Permission, Is.EqualTo(Permission.Deny));
     }
 
     [Test]
@@ -132,16 +132,16 @@ public sealed class ArchitectureTestBaseTests : ArchitectureTest<VsaDefinition> 
     }
 
     [Test]
-    public void A_validator_uses_a_base_command_of_a_plugin() {
+    public void A_validator_uses_a_base_request_of_a_plugin() {
         var validator = At<SampleValidator>(Slice);
-        var baseCommand = At<SampleRequest>("App/Plugins/Journal/Requests");
+        var baseRequest = At<SampleRequest>("App/Plugins/Journal/Requests");
 
-        Assert.That(baseCommand.Part, Is.EqualTo("Requests.Contracts"));
-        Assert.That(MayUse(validator, baseCommand).Permission, Is.EqualTo(Permission.Allow));
+        Assert.That(baseRequest.Part, Is.EqualTo("Requests.Contracts"));
+        Assert.That(MayUse(validator, baseRequest).Permission, Is.EqualTo(Permission.Allow));
     }
 
     [Test]
-    public void A_validator_uses_a_request_handler_of_a_plugin() {
+    public void A_validator_uses_a_command_handler_of_a_plugin() {
         var validator = At<SampleValidator>(Slice);
         var handler = At<SampleCommandHandler>("App/Plugins/Journal/Commands");
 
@@ -193,11 +193,11 @@ public sealed class ArchitectureTestBaseTests : ArchitectureTest<VsaDefinition> 
     }
 
     public abstract class SampleCheckBase {
-        public abstract bool Passes(SampleCommand request);
+        public abstract bool Passes(SampleCommand command);
     }
 
     public sealed class SampleCheck : SampleCheckBase {
-        public override bool Passes(SampleCommand request) => true;
+        public override bool Passes(SampleCommand command) => true;
     }
 
     public sealed class SampleCheckingHandler(SampleCheckBase check) : CommandHandler<SampleCommand, SampleResponse> {
