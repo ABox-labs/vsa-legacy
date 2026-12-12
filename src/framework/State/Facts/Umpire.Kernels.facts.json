@@ -737,6 +737,7 @@
         "expose:internal:'open' Microsoft.Extensions.DependencyInjection.ServiceDescriptor@Microsoft.Extensions.DependencyInjection.Abstractions System.Collections.Generic.List`1@netstandard",
         "expose:internal:'IsRegistered(Type)' System.Boolean@netstandard System.Type@netstandard",
         "expose:internal:'OpenDependenciesOfOpenBehaviours()' System.Collections.Generic.HashSet`1@netstandard System.Type@netstandard",
+        "expose:internal:'kept' System.Collections.Generic.HashSet`1@netstandard System.Type@netstandard",
         "expose:internal:'known' System.Collections.Generic.HashSet`1@netstandard Umpire.Kernels.OpenDescriptors+ServicePair",
         "expose:internal:'walked' System.Collections.Generic.HashSet`1@netstandard System.Type@netstandard",
         "expose:internal:'ParametersOf(Type)' System.Collections.Generic.IEnumerable`1@netstandard System.Reflection.ParameterInfo@netstandard System.Type@netstandard",
