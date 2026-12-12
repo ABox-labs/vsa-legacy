@@ -4,9 +4,9 @@ using Umpire.Kernels;
 using Umpire.Messages.Contracts;
 using Umpire.Messages.Handlers;
 
-public sealed class DefaultPipelineTests {
+public sealed class DefaultPipelineFlowTests {
     [Test]
-    public async Task G5_validators_and_hooks_run_for_a_message_that_reaches_only_the_default_pipeline() {
+    public async Task G5_the_EachPipeline_and_EachPublish_hooks_run_after_the_EachHandler_hooks_for_a_message_that_reaches_only_the_default_pipeline() {
         await using var bus = TestBus.Start(new DefaultModule());
 
         var result = await bus.Publish(new Lone());
