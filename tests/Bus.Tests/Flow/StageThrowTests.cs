@@ -30,16 +30,21 @@ public sealed class StageThrowTests {
     }
 
     static TestBus Start(ThrowStop stop) =>
-        TestBus.Start(new StageModule(), new PipelineBuilder<Rattle>().StopOnThrow(stop).SetPriority(1), new PipelineBuilder<IRattle>());
+        TestBus.Start(
+            new StageModule(),
+            new PipelineBuilder<Rattle>().StopOnThrow(stop).SetPriority(1),
+            new PipelineBuilder<IRattle>().Where<IBehaviour, IWideOnly>());
 }
 
 public sealed class StageModule : Module;
+
+public interface IWideOnly;
 
 public interface IRattle : IMessage;
 
 public sealed record Rattle(string Throws) : IRattle;
 
-public sealed class RattleWide(Lines lines) : Reaction<IRattle> {
+public sealed class RattleWide(Lines lines) : Reaction<IRattle>, IWideOnly {
     public override Task<Result> HandleAsync(IEnvelope<IRattle> envelope) {
         lines.Add("rattle:wide");
         return Task.FromResult(Result.Success);
