@@ -4,11 +4,11 @@ using Umpire.Architecture;
 using KernelBlock = Umpire.Architecture.Blocks.Kernel;
 
 public sealed record Core : KernelBlock {
-    public override string Folder => "framework/Kernel";
+    public override string Folder => "framework/Kernel/Core";
 
     protected override void Define(Part part) {
-        part.Add<KernelParts.App>().And<KernelParts.Kernels>().And<Hosts>().And<KernelParts.Operations>().And<KernelParts.Messages>()
+        part.Add<KernelParts.App>().And<KernelParts.Kernels>().And<Hosts>().And<KernelParts.Operations>()
             .And<KernelParts.Modules>().And<KernelParts.Scan>().And<KernelParts.Services>()
-            .And<KernelParts.Utility>().And<KernelParts.Paths>().And<KernelParts.Analyzers>().And<KernelParts.Markers>();
+            .And<KernelParts.Utility>().And<KernelParts.Analyzers>().And<KernelParts.Markers>();
     }
 }

@@ -1,0 +1,29 @@
+<Project>
+  <!-- Source mode: the apps of this repository (the engine, the fixtures and the templates) build against the framework
+       source. A Directory.Build.props file of the app imports this file. The project files have the consumer form: the
+       .NET SDK and PackageReference items to the Umpire packages, with Version="$(UmpireVersion)".
+       Umpire.SourceMode.targets changes each Umpire package to the source projects of that package. The package build files
+       come from source by path, so a project gets the same build as a consumer. Each project of the folder uses source mode
+       (UmpireSourceMode). A project with no Umpire package stays a plain .NET project: the Directory.Build.props of its
+       folder sets UmpireSourceMode to false before it imports this file (tests/Fixtures/Directory.Build.props). -->
+  <!-- Each app of this repository is a block: its Directory.Build.props sets UmpireBlock to its folder and then imports this
+       file. A block has its own artifacts folder, and its projects are not packages, except the tool (Umpire.Cli). -->
+  <PropertyGroup>
+    <UmpireFrameworkSourceDir Condition="'$(UmpireFrameworkSourceDir)' == ''">$([MSBuild]::NormalizeDirectory('$(MSBuildThisFileDirectory)', '..', '..'))</UmpireFrameworkSourceDir>
+    <ArtifactsPath Condition="'$(UmpireBlock)' != ''">$(UmpireBlock)artifacts</ArtifactsPath>
+    <IsPackable Condition="'$(IsPackable)' == ''">false</IsPackable>
+  </PropertyGroup>
+  <PropertyGroup>
+    <UmpireSourceMode Condition="'$(UmpireSourceMode)' == ''">true</UmpireSourceMode>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(UmpireSourceMode)' == 'true'">
+    <UmpireVersion Condition="'$(UmpireVersion)' == ''">$(Version)</UmpireVersion>
+    <!-- The apps of this repository also check the recommended .NET rules. The framework projects use the default analysis level. -->
+    <AnalysisLevel Condition="'$(AnalysisLevel)' == ''">latest-recommended</AnalysisLevel>
+  </PropertyGroup>
+  <Import Project="$(MSBuildThisFileDirectory)../build/Umpire.props" Condition="'$(UmpireSourceMode)' == 'true'" />
+  <PropertyGroup Condition="'$(UmpireSourceMode)' == 'true'">
+    <AfterMicrosoftNETSdkTargets>$(AfterMicrosoftNETSdkTargets);$(MSBuildThisFileDirectory)Umpire.SourceMode.targets</AfterMicrosoftNETSdkTargets>
+  </PropertyGroup>
+
+</Project>

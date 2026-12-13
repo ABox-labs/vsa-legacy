@@ -1,17 +1,17 @@
 namespace Umpire.Cli.Features.Checks.Slices.Test;
 
 using Umpire.Cli.Plugins.Commands.Domain.Shared;
-using Umpire.Cli.Plugins.Commands.Handlers.Requests;
+using Umpire.Cli.Plugins.Commands.Commands;
 using Umpire.Cli.Plugins.Commands.Infrastructure;
 using Umpire.Engine.Versions;
 
-sealed class TestHandler : ToolHandler<TestRequest, TestResponse> {
+sealed class TestHandler : ToolHandler<TestCommand, TestResponse> {
     const string TestProjectEnd = ".Tests.csproj";
 
     internal static IReadOnlyList<string> TestProjects(string block) =>
         [.. VersionSlots.ProjectFiles(block).Where(file => file.EndsWith(TestProjectEnd, StringComparison.Ordinal))];
 
-    protected override async Task<TestResponse> Run(TestRequest request, CancellationToken ct) {
+    protected override async Task<TestResponse> Run(TestCommand request, CancellationToken ct) {
         var block = RootProject.AppOfCurrentFolder();
         var projects = TestProjects(block);
         if (projects is []) {

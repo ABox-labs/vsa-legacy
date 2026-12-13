@@ -6,7 +6,7 @@ using Umpire.Vsa.Definition;
 namespace EngineCore.Tests;
 
 public sealed class PackGraphTests {
-    static readonly string[] Transports = ["Umpire.Hosts", "Umpire.Vsa.Views"];
+    static readonly string[] Transports = ["Umpire.Hosts"];
 
     [Test]
     public void The_pack_references_each_kernel_layer_of_its_definition() {
@@ -17,7 +17,7 @@ public sealed class PackGraphTests {
             .Except(Transports)
             .Distinct();
 
-        var pack = Repo.Path("src", "packs", "Vsa", "Definition", "Umpire.Vsa.csproj");
+        var pack = Repo.Path("src", "packs", "Vsa", "Definition", "Umpire.Vsa.Definition.csproj");
 
         Assert.That(ReferenceClosure(pack), Is.SupersetOf(named));
     }

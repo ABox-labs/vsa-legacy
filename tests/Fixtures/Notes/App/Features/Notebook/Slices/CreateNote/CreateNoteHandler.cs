@@ -2,16 +2,16 @@ namespace Notes.Features.Notebook.Slices.CreateNote;
 
 using Notes.Features.Notebook.Domain;
 using Umpire.Messages.Contracts;
-using Umpire.Vsa.Handlers.Requests;
+using Umpire.Vsa.Commands;
 using Umpire.Vsa.Infrastructure;
 
 sealed class CreateNoteHandler(IRepository<Note, NoteId> notes, IBus bus)
-    : RequestHandler<CreateNoteRequest, CreateNoteResponse> {
+    : CommandHandler<CreateNoteCommand, CreateNoteResponse> {
     static readonly Error TitleRequired = new("notes.title_required", "A note must have a title.");
     static readonly Error TitleTooLong =
         new("notes.title_too_long", $"A title must have {Note.MaxTitleLength} characters or fewer.");
 
-    public override async Task<Result<CreateNoteResponse>> HandleAsync(IEnvelope<CreateNoteRequest> envelope) {
+    public override async Task<Result<CreateNoteResponse>> HandleAsync(IEnvelope<CreateNoteCommand> envelope) {
         var title = envelope.Message.Title;
         if (!Note.IsValidTitle(title)) {
             return string.IsNullOrWhiteSpace(title) ? TitleRequired : TitleTooLong;

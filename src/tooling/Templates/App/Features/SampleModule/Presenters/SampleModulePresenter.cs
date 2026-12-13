@@ -9,7 +9,7 @@ public sealed class SampleModulePresenter(IBus bus) : Presenter(bus) {
     public OpState Load { get; } = new();
 
     public Task LoadAsync() => Run(Load, async () => {
-        var status = await Bus.Publish(new GetStatusRequest());
+        var status = await Bus.Publish(new GetStatusCommand());
         if (status.IsSuccess) {
             Status = status.Value.Status;
         }

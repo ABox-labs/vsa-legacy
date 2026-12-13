@@ -1,16 +1,16 @@
 namespace Umpire.Cli.Features.Versions.Slices.Doctor;
 
 using Umpire.Cli.Plugins.Commands.Domain.Shared;
-using Umpire.Cli.Plugins.Commands.Handlers.Requests;
+using Umpire.Cli.Plugins.Commands.Commands;
 using Umpire.Engine.Versions;
 
-sealed class DoctorHandler : ToolHandler<DoctorRequest, DoctorResponse> {
+sealed class DoctorHandler : ToolHandler<DoctorCommand, DoctorResponse> {
     internal static IReadOnlyList<VersionSlot> Slots(string block) {
         var tool = new VersionSlot("this tool", "Umpire.Cli", ToolVersion.Current);
         return [tool, .. VersionSlots.InApp(block).SelectMany(file => file.Slots)];
     }
 
-    protected override Task<DoctorResponse> Run(DoctorRequest request, CancellationToken ct) {
+    protected override Task<DoctorResponse> Run(DoctorCommand request, CancellationToken ct) {
         var block = RootProject.AppOfCurrentFolder();
         var expected = ToolVersion.Current;
         var slots = Slots(block);

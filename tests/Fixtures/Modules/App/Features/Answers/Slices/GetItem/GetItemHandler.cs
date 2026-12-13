@@ -1,9 +1,9 @@
 namespace Answers.Slices.GetItem;
 
 using Umpire.Messages.Contracts;
-using Umpire.Vsa.Handlers.Requests;
+using Umpire.Vsa.Commands;
 
-sealed class GetItemHandler : RequestHandler<GetItemRequest, GetItemResponse> {
-    public override Task<Result<GetItemResponse>> HandleAsync(IEnvelope<GetItemRequest> envelope) =>
+sealed class GetItemHandler : CommandHandler<GetItemCommand, GetItemResponse> {
+    public override Task<Result<GetItemResponse>> HandleAsync(IEnvelope<GetItemCommand> envelope) =>
         Task.FromResult<Result<GetItemResponse>>(new GetItemResponse(envelope.Message.Id, envelope.Message.Count, envelope.Message.Loud));
 }

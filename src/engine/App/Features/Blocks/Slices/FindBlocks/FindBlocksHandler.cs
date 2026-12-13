@@ -9,21 +9,24 @@ using Operations.Domain.Shared;
 using Operations.Infrastructure;
 using Umpire.Config;
 using Umpire.Messages.Contracts;
-using Umpire.Vsa.Handlers.Commands;
+using Umpire.Vsa.Requests;
 
 sealed class FindBlocksHandler(IBus bus, RunOptions options, IFactSource<BinQuery, BinFacts> bins)
-    : CommandHandler<FindBlocksCommand, FindBlocksResult> {
-    public override async Task<Result<FindBlocksResult>> HandleAsync(IEnvelope<FindBlocksCommand> envelope) {
+    : RequestHandler<FindBlocksRequest, FindBlocksResult> {
+    public override async Task<Result<FindBlocksResult>> HandleAsync(IEnvelope<FindBlocksRequest> envelope) {
         var project = Path.GetFullPath(envelope.Message.Project);
-        var sources = await bus.Publish(new ReadSourcesCommand(project), envelope.Cancellation);
+        var sources = await bus.Publish(new ReadSourcesRequest(project), envelope.Cancellation);
         return Find(envelope.Message, project, sources.IsSuccess ? sources.Value.Projects : new Dictionary<string, ProjectSources>());
     }
 
-    Result<FindBlocksResult> Find(FindBlocksCommand command, string project, IReadOnlyDictionary<string, ProjectSources> projects) {
-        if (TargetRuntime.NewerThanEngine(Path.GetFullPath(command.Bin)) is { } newer) {
-            return new Error(BlocksCodes.NewerRuntime, NewerRuntime(newer));
+    Result<FindBlocksResult> Find(FindBlocksRequest command, string project, IReadOnlyDictionary<string, ProjectSources> projects) {
+        if (TargetRuntime.NewerThanEngine(Path.GetFullPath(command.Bin), options.Definitions) is { } newer) {
+            return new Error(FindBlocksRequest.NewerRuntime, NewerRuntime(newer));
         }
-        var read = new ReadOptions(options.References, options.IgnoredFolders) { Projects = projects };
+        var read = new ReadOptions(options.References, options.IgnoredFolders) {
+            Projects = LibrarySources.With(projects, Path.GetFullPath(command.Bin), command.LibraryRoot),
+            Definitions = options.Definitions,
+        };
         using var facts = bins.Read(new BinQuery(Path.GetFullPath(command.Bin), read));
         var bin = facts.Index;
         var above = EntryFiles.Above(BlockSearch.IsDeclared(command.Declared) ? Path.GetFullPath(command.Declared) : project);

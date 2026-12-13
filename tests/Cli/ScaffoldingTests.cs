@@ -1,9 +1,9 @@
-using System.Diagnostics;
 using Tests.Shared;
 using Umpire.Cli.Features.Scaffold.Domain;
 using Umpire.Cli.Features.Scaffold.Slices.NewApp;
 using Umpire.Cli.Plugins.Commands.Domain.Shared;
 using Umpire.Files;
+using Umpire.Utility;
 
 namespace Cli.Tests;
 
@@ -50,9 +50,9 @@ public sealed class ScaffoldingTests {
     public void ModuleNamesThatContainATemplateNameFail() {
         var names = new NameWithSample[] {
             new("MySampleModule", Templates.Module),
-            new("SampleActionLog", Templates.Request),
+            new("SampleActionLog", Templates.Command),
             new("SampleApp", Templates.App),
-            new("SampleChangeLog", Templates.Command),
+            new("SampleChangeLog", Templates.Request),
             new("SamplePluginBase", Templates.Plugin),
             new("SamplePackX", Templates.Pack),
         };
@@ -72,14 +72,14 @@ public sealed class ScaffoldingTests {
             Throws.TypeOf<UmpireException>().With.Message.Contain("X.csproj"));
 
     [Test]
-    public void RequestNamesCannotEndWithRequest() =>
-        Assert.That(() => Names.Check("CreateInvoiceRequest", "request", AddKind.Request.Suffixes), Throws.TypeOf<UmpireException>().With.Message.Contain("CreateInvoice"));
+    public void CommandNamesCannotEndWithCommand() =>
+        Assert.That(() => Names.Check("CreateInvoiceCommand", "command", AddKind.Command.Suffixes), Throws.TypeOf<UmpireException>().With.Message.Contain("CreateInvoice"));
 
     [Test]
-    public void CommandNamesCannotEndWithASuffix() {
+    public void RequestNamesCannotEndWithASuffix() {
         Assert.Multiple(() => {
-            foreach (var name in new[] { "ChangeLimitCommand", "ChangeLimitResult", "ChangeLimitHandler" }) {
-                Assert.That(() => Names.Check(name, "command", AddKind.Command.Suffixes),
+            foreach (var name in new[] { "ChangeLimitRequest", "ChangeLimitResult", "ChangeLimitHandler" }) {
+                Assert.That(() => Names.Check(name, "request", AddKind.Request.Suffixes),
                     Throws.TypeOf<UmpireException>().With.Message.Contain("ChangeLimit"),
                     $"The name '{name}'.");
             }
@@ -89,12 +89,13 @@ public sealed class ScaffoldingTests {
     [TestCase("Billing", "billing")]
     [TestCase("CreateInvoice", "create-invoice")]
     [TestCase("HTTPServer", "http-server")]
+    [TestCase("Get2Items", "get2-items")]
     [TestCase("SampleModule", "sample-module")]
-    public void KebabFormIsForRoutes(string name, string kebab) => Assert.That(Names.Kebab(name), Is.EqualTo(kebab));
+    public void KebabFormIsForRoutes(string name, string kebab) => Assert.That(KebabCase.Of(name), Is.EqualTo(kebab));
 
     [Test]
     public void EachTemplateFileHasOneCommand() {
-        const TemplateGroup App = TemplateGroup.App, Module = TemplateGroup.Module, Request = TemplateGroup.Request, Command = TemplateGroup.Command,
+        const TemplateGroup App = TemplateGroup.App, Module = TemplateGroup.Module, Command = TemplateGroup.Command, Request = TemplateGroup.Request,
             Plugin = TemplateGroup.Plugin, Pack = TemplateGroup.Pack, Setup = TemplateGroup.Setup;
         (string, TemplateGroup)[] expected = [
             (".gitignore.template", Setup),
@@ -104,21 +105,22 @@ public sealed class ScaffoldingTests {
             ("App/Features/SampleModule/Domain/Shared/SampleModuleKey.cs", Module),
             ("App/Features/SampleModule/Presenters/SampleModulePresenter.cs", Module),
             ("App/Features/SampleModule/SampleModuleModule.cs", Module),
+            ("App/Features/SampleModule/Slices/GetStatus/GetStatusCommand.cs", Module),
             ("App/Features/SampleModule/Slices/GetStatus/GetStatusHandler.cs", Module),
-            ("App/Features/SampleModule/Slices/GetStatus/GetStatusRequest.cs", Module),
             ("App/Features/SampleModule/Slices/GetStatus/GetStatusResponse.cs", Module),
-            ("App/Features/SampleModule/Slices/SampleAction/SampleActionHandler.cs", Request),
-            ("App/Features/SampleModule/Slices/SampleAction/SampleActionRequest.cs", Request),
-            ("App/Features/SampleModule/Slices/SampleAction/SampleActionResponse.cs", Request),
-            ("App/Features/SampleModule/Slices/SampleChange/SampleChangeCommand.cs", Command),
-            ("App/Features/SampleModule/Slices/SampleChange/SampleChangeHandler.cs", Command),
-            ("App/Features/SampleModule/Slices/SampleChange/SampleChangeResult.cs", Command),
+            ("App/Features/SampleModule/Slices/SampleAction/SampleActionCommand.cs", Command),
+            ("App/Features/SampleModule/Slices/SampleAction/SampleActionHandler.cs", Command),
+            ("App/Features/SampleModule/Slices/SampleAction/SampleActionResponse.cs", Command),
+            ("App/Features/SampleModule/Slices/SampleChange/SampleChangeHandler.cs", Request),
+            ("App/Features/SampleModule/Slices/SampleChange/SampleChangeRequest.cs", Request),
+            ("App/Features/SampleModule/Slices/SampleChange/SampleChangeResult.cs", Request),
+            ("App/Packs/SamplePack/.umpireconfig", Pack),
             ("App/Packs/SamplePack/Definition/SamplePack.Definition.csproj", Pack),
             ("App/Packs/SamplePack/Definition/SamplePackDefinition.cs", Pack),
             ("App/Packs/SamplePack/Kernel/SamplePack.Kernel.csproj", Pack),
             ("App/Packs/SamplePack/Kernel/SamplePackKernel.cs", Pack),
             ("App/Plugins/.gitkeep", App),
-            ("App/Plugins/SamplePlugin/Contracts/Commands/SamplePluginStep.cs", Plugin),
+            ("App/Plugins/SamplePlugin/Requests/SamplePluginStep.cs", Plugin),
             ("App/Plugins/SamplePlugin/SamplePluginPlugin.cs", Plugin),
             ("App/Program.cs", App),
             ("App/SampleAppApp.cs", App),
@@ -143,12 +145,8 @@ public sealed class ScaffoldingTests {
 
     [Test]
     public void EachTrackedTemplateFileIsInTheTool() {
-        var git = Process.Start(new ProcessStartInfo("git", "ls-files") {
-            WorkingDirectory = Repo.Path("src", "tooling", "Templates"),
-            RedirectStandardOutput = true,
-        })!;
-        var tracked = git.StandardOutput.ReadToEnd().Split('\n', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries);
-        git.WaitForExit();
+        var git = Git.Run(Repo.Path("src", "tooling", "Templates"), "ls-files").EnsureSuccess();
+        var tracked = git.Output.Split('\n', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries);
 
         Assert.That(Templates.All(), Is.EqualTo(tracked.Where(f => f is not "Directory.Build.props").Order(StringComparer.Ordinal)));
     }
@@ -232,7 +230,7 @@ public sealed class ScaffoldingTests {
         var config = NewApp("Hello").Single(f => f.Path == NugetConfig.FileName).Content;
 
         Assert.That(config, Does.Contain($"<add key=\"umpire\" value=\"{GitHubFeed}\" />"));
-        Assert.That(config, Does.Contain("<add key=\"ClearTextPassword\" value=\"%GITHUB_TOKEN%\" />"));
+        Assert.That(config, Does.Not.Contain("packageSourceCredentials"));
     }
 
     [Test]
@@ -293,14 +291,14 @@ public sealed class ScaffoldingTests {
     }
 
     [Test]
-    public void NewRequestHasRequestResponseAndHandler() {
-        var names = new Dictionary<string, string> { [Templates.Request] = "CreateInvoice", [Templates.Module] = "Billing", [Templates.App] = "Shop" };
-        var files = Templates.Files(TemplateGroup.Request, names, Version);
+    public void NewCommandHasCommandResponseAndHandler() {
+        var names = new Dictionary<string, string> { [Templates.Command] = "CreateInvoice", [Templates.Module] = "Billing", [Templates.App] = "Shop" };
+        var files = Templates.Files(TemplateGroup.Command, names, Version);
 
         Assert.That(
             files.Select(f => f.Path).Order(StringComparer.Ordinal),
-            Is.EqualTo(["App/Features/Billing/Slices/CreateInvoice/CreateInvoiceHandler.cs",
-                        "App/Features/Billing/Slices/CreateInvoice/CreateInvoiceRequest.cs",
+            Is.EqualTo(["App/Features/Billing/Slices/CreateInvoice/CreateInvoiceCommand.cs",
+                        "App/Features/Billing/Slices/CreateInvoice/CreateInvoiceHandler.cs",
                         "App/Features/Billing/Slices/CreateInvoice/CreateInvoiceResponse.cs"]));
         Assert.That(string.Concat(files.Select(f => f.Content)), Does.Not.Contain("Route"));
         Assert.That(files.Select(f => f.Content), Has.All.Contain("namespace Shop.Features.Billing.Slices.CreateInvoice;"));
@@ -308,16 +306,16 @@ public sealed class ScaffoldingTests {
     }
 
     [Test]
-    public void NewCommandHasCommandResultAndHandler() {
-        var names = new Dictionary<string, string> { [Templates.Command] = "ChangeLimit", [Templates.Module] = "Billing", [Templates.App] = "Shop" };
-        var files = Templates.Files(TemplateGroup.Command, names, Version);
+    public void NewRequestHasRequestResultAndHandler() {
+        var names = new Dictionary<string, string> { [Templates.Request] = "ChangeLimit", [Templates.Module] = "Billing", [Templates.App] = "Shop" };
+        var files = Templates.Files(TemplateGroup.Request, names, Version);
 
         Assert.That(
             files.Select(f => f.Path).Order(StringComparer.Ordinal),
-            Is.EqualTo(["App/Features/Billing/Slices/ChangeLimit/ChangeLimitCommand.cs",
-                        "App/Features/Billing/Slices/ChangeLimit/ChangeLimitHandler.cs",
+            Is.EqualTo(["App/Features/Billing/Slices/ChangeLimit/ChangeLimitHandler.cs",
+                        "App/Features/Billing/Slices/ChangeLimit/ChangeLimitRequest.cs",
                         "App/Features/Billing/Slices/ChangeLimit/ChangeLimitResult.cs"]));
-        Assert.That(files.Single(f => f.Path.EndsWith("ChangeLimitCommand.cs")).Content, Does.Contain("ChangeLimitCommand : ICommand<ChangeLimitResult>"));
+        Assert.That(files.Single(f => f.Path.EndsWith("ChangeLimitRequest.cs")).Content, Does.Contain("ChangeLimitRequest : IRequest<ChangeLimitResult>"));
         Assert.That(files.Select(f => f.Content), Has.All.Contain("namespace Shop.Features.Billing.Slices.ChangeLimit;"));
         Assert.That(files.Select(f => f.Content), Has.None.Contains("Sample"));
     }
@@ -339,7 +337,7 @@ public sealed class ScaffoldingTests {
     }
 
     [Test]
-    public void EachAddKindHasOneAddCommand() {
+    public void EachAddKindHasOneAddRequest() {
         var adds = Tool.Commands.Forms.Where(c => c.Group == "add").ToList();
 
         Assert.That(adds.Select(c => c.Name), Is.EqualTo(AddKind.All.Select(kind => kind.Noun)));
@@ -347,8 +345,8 @@ public sealed class ScaffoldingTests {
             "umpire add module <Name>",
             "umpire add plugin <Name>",
             "umpire add pack <Name>",
-            "umpire add request <Name> -m <Module>",
             "umpire add command <Name> -m <Module>",
+            "umpire add request <Name> -m <Module>",
         }));
     }
 

@@ -1,0 +1,42 @@
+{
+  "version": 11,
+  "id": {"project": "TwoApps"},
+  "projectFile": "TwoApps.csproj",
+  "references": ["System.Runtime", "Umpire.Vsa"],
+  "types": [
+    {
+      "ref": "TwoApps.Host.FirstApp",
+      "paths": ["App/FirstApp.cs"],
+      "tags": ["kind:class", "visibility:public"],
+      "relations": [
+        "base Umpire.Kernels.App`1@Umpire<Umpire.Vsa.VsaKernel@Umpire.Vsa>",
+        "implements Umpire.Kernels.IApp@Umpire",
+        "implements Umpire.Kernels.IAppEntry`1@Umpire<Umpire.Vsa.VsaKernel@Umpire.Vsa>",
+        "use Umpire.Vsa.VsaKernel@Umpire.Vsa"
+      ]
+    },
+    {
+      "ref": "TwoApps.Host.SecondApp",
+      "paths": ["App/SecondApp.cs"],
+      "tags": ["kind:class", "visibility:public"],
+      "relations": [
+        "base Umpire.Kernels.App`1@Umpire<Umpire.Vsa.VsaKernel@Umpire.Vsa>",
+        "implements Umpire.Kernels.IApp@Umpire",
+        "implements Umpire.Kernels.IAppEntry`1@Umpire<Umpire.Vsa.VsaKernel@Umpire.Vsa>",
+        "use Umpire.Vsa.VsaKernel@Umpire.Vsa"
+      ]
+    },
+    {
+      "ref": "Umpire.Kernels.App@Umpire",
+      "relations": [
+        "base System.Object@System.Runtime"
+      ]
+    },
+    {
+      "ref": "Umpire.Kernels.App`1@Umpire",
+      "relations": [
+        "base Umpire.Kernels.App@Umpire"
+      ]
+    }
+  ]
+}

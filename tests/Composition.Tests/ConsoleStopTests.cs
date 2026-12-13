@@ -3,8 +3,7 @@ namespace Composition.Tests;
 using Greet;
 using Umpire.Kernels;
 using Umpire.Messages.Contracts;
-using Umpire.Vsa.Contracts.Requests;
-using Umpire.Vsa.Handlers.Requests;
+using Umpire.Vsa.Commands;
 
 [NonParallelizable]
 public sealed class ConsoleStopTests {
@@ -33,10 +32,7 @@ public sealed class ConsoleStopTests {
     public void Ctrl_C_ends_the_run_of_a_console_app_with_exit_code_zero() {
         var app = new TestApp<TestConsoleHost>(new WaitModule());
         var run = Task.Run(() => app.RunToEnd("wait"));
-        var deadline = DateTime.UtcNow + limit;
-        while (app.State != AppState.Running && !run.IsCompleted && DateTime.UtcNow < deadline) {
-            Thread.Sleep(5);
-        }
+        SpinWait.SpinUntil(() => app.State == AppState.Running || run.IsCompleted, limit);
 
         AppSignals.InterruptAllListeners();
 
@@ -48,10 +44,7 @@ public sealed class ConsoleStopTests {
     public void A_host_that_cancels_on_a_signal_ends_the_run_with_the_exit_code_of_the_operation() {
         var app = new TestApp<SignalConsoleHost>(new WaitModule());
         var run = Task.Run(() => app.RunToEnd("child"));
-        var deadline = DateTime.UtcNow + limit;
-        while (!ChildHandler.Waiting && !run.IsCompleted && DateTime.UtcNow < deadline) {
-            Thread.Sleep(5);
-        }
+        SpinWait.SpinUntil(() => ChildHandler.Waiting || run.IsCompleted, limit);
 
         AppSignals.InterruptAllListeners();
 
@@ -63,10 +56,7 @@ public sealed class ConsoleStopTests {
     public void A_host_that_cancels_on_a_signal_ends_with_exit_code_zero_if_the_operation_throws_the_cancel() {
         var app = new TestApp<SignalConsoleHost>(new WaitModule());
         var run = Task.Run(() => app.RunToEnd("wait"));
-        var deadline = DateTime.UtcNow + limit;
-        while (app.State != AppState.Running && !run.IsCompleted && DateTime.UtcNow < deadline) {
-            Thread.Sleep(5);
-        }
+        SpinWait.SpinUntil(() => app.State == AppState.Running || run.IsCompleted, limit);
 
         AppSignals.InterruptAllListeners();
 
@@ -115,37 +105,31 @@ public sealed class ConsoleStopTests {
         Assert.That(run.Result, Is.EqualTo(1));
     }
 
-    static bool StopsInTime(IApp app) {
-        var deadline = DateTime.UtcNow + limit;
-        while (app.State != AppState.Stopped && DateTime.UtcNow < deadline) {
-            Thread.Sleep(5);
-        }
-        return app.State == AppState.Stopped;
-    }
+    static bool StopsInTime(IApp app) => SpinWait.SpinUntil(() => app.State == AppState.Stopped, limit);
 
     public sealed class WaitModule : Module;
 
-    public sealed record WaitRequest : IRequest<WaitResponse>;
+    public sealed record WaitCommand : ICommand<WaitResponse>;
 
     public sealed record WaitResponse : IResponse;
 
-    public sealed class WaitHandler : RequestHandler<WaitRequest, WaitResponse> {
-        public override async Task<Result<WaitResponse>> HandleAsync(IEnvelope<WaitRequest> envelope) {
+    public sealed class WaitHandler : CommandHandler<WaitCommand, WaitResponse> {
+        public override async Task<Result<WaitResponse>> HandleAsync(IEnvelope<WaitCommand> envelope) {
             await Task.Delay(Timeout.Infinite, envelope.Cancellation);
             return new WaitResponse();
         }
     }
 
-    public sealed record ChildRequest : IRequest<ChildResponse>;
+    public sealed record ChildCommand : ICommand<ChildResponse>;
 
     public sealed record ChildResponse(int ExitCode) : IResponse, IExitCode;
 
-    public sealed class ChildHandler : RequestHandler<ChildRequest, ChildResponse> {
+    public sealed class ChildHandler : CommandHandler<ChildCommand, ChildResponse> {
         public const int ExitCode = 7;
 
         public static bool Waiting { get; private set; }
 
-        public override async Task<Result<ChildResponse>> HandleAsync(IEnvelope<ChildRequest> envelope) {
+        public override async Task<Result<ChildResponse>> HandleAsync(IEnvelope<ChildCommand> envelope) {
             Waiting = true;
             try {
                 await Task.Delay(Timeout.Infinite, envelope.Cancellation);
@@ -157,14 +141,14 @@ public sealed class ConsoleStopTests {
         }
     }
 
-    public sealed record HaltRequest : IRequest<WaitResponse>;
+    public sealed record HaltCommand : ICommand<WaitResponse>;
 
-    public sealed class HaltHandler : RequestHandler<HaltRequest, WaitResponse> {
+    public sealed class HaltHandler : CommandHandler<HaltCommand, WaitResponse> {
         public static TestApp<TestConsoleHost>? App { get; set; }
 
         public static bool StopReturned { get; private set; }
 
-        public override Task<Result<WaitResponse>> HandleAsync(IEnvelope<HaltRequest> envelope) {
+        public override Task<Result<WaitResponse>> HandleAsync(IEnvelope<HaltCommand> envelope) {
             StopReturned = false;
             if (!SpinWait.SpinUntil(() => App!.Running is not null, TimeSpan.FromSeconds(10))) {
                 throw new TimeoutException("The run did not return its instance.");
@@ -175,10 +159,10 @@ public sealed class ConsoleStopTests {
         }
     }
 
-    public sealed record AbortRequest : IRequest<WaitResponse>;
+    public sealed record AbortCommand : ICommand<WaitResponse>;
 
-    public sealed class AbortHandler : RequestHandler<AbortRequest, WaitResponse> {
-        public override Task<Result<WaitResponse>> HandleAsync(IEnvelope<AbortRequest> envelope) =>
+    public sealed class AbortHandler : CommandHandler<AbortCommand, WaitResponse> {
+        public override Task<Result<WaitResponse>> HandleAsync(IEnvelope<AbortCommand> envelope) =>
             throw new OperationCanceledException("The operation gave up.");
     }
 }

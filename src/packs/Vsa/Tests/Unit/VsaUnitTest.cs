@@ -7,12 +7,10 @@ using Umpire.Kernels;
 using Umpire.Messages.Contracts;
 using Umpire.Messages.Handlers;
 using Umpire.Utility;
-using Umpire.Vsa.Composition;
-using Umpire.Vsa.Contracts.Commands;
-using Umpire.Vsa.Contracts.Events;
-using Umpire.Vsa.Contracts.Requests;
+using Umpire.Vsa;
+using Umpire.Vsa.Requests;
+using Umpire.Vsa.Events;
 using Umpire.Vsa.Domain;
-using Umpire.Vsa.Handlers.Commands;
 using Umpire.Vsa.Infrastructure;
 
 public abstract class VsaUnitTest {
@@ -34,8 +32,6 @@ public abstract class VsaUnitTest {
         services.AddLogging();
         services.AddSingleton(typeof(IRepository<,>), typeof(InMemoryRepository<,>));
         services.AddSingleton<RecordedEvents>();
-        services.AddHubStep<RecordEvents>(int.MinValue);
-        services.AddPipelineStep<HoldEventHandlers>(int.MinValue);
         Configure(services);
     }
 
@@ -59,20 +55,18 @@ public abstract class VsaUnitTest {
         Provider.GetRequiredService<IRepository<T, TId>>() as InMemoryRepository<T, TId>
         ?? throw new InvalidOperationException($"IRepository<{typeof(T).Name}, {typeof(TId).Name}> is replaced. Get it from Provider.");
 
-    protected Task<Result<TResponse>> Handle<TResponse>(IRequest<TResponse> request, CancellationToken ct = default)
+    protected Task<Result<TResponse>> Handle<TResponse>(ICommand<TResponse> request, CancellationToken ct = default)
         where TResponse : IResponse {
         ArgumentNullException.ThrowIfNull(request);
         Started();
         return host!.SendAsync(request, ct);
     }
 
-    protected async Task<Result<TResult>> Send<TResult>(ICommand<TResult> command, CancellationToken ct = default) {
+    protected async Task<Result<TResult>> Send<TResult>(IRequest<TResult> command, CancellationToken ct = default) {
         ArgumentNullException.ThrowIfNull(command);
         using var scope = Provider.CreateScope();
-        var pipeline = new PipelineBuilder(typeof(ICommand<>))
-            .Handlers(HandlerOf(typeof(CommandHandler<,>), command.GetType()))
-            .SingleHandler()
-            .CallsCommandHandlers()
+        var pipeline = new PipelineBuilder(typeof(IRequest<>))
+            .Handlers(HandlerOf(typeof(RequestHandler<,>), command.GetType()))
             .Build(scope.ServiceProvider);
         return await pipeline.SendAsync<TResult>(command, ct).ConfigureAwait(false);
     }

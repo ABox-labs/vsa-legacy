@@ -1,7 +1,7 @@
 namespace UmpireEngine;
 
 using System.Diagnostics;
-using Operations.Contracts.Requests;
+using Operations.Commands;
 using Operations.Domain.Shared;
 
 public static class ConsoleReport {

@@ -1,0 +1,157 @@
+{
+  "version": 11,
+  "id": {"project": "Spike.Alpha"},
+  "projectFile": "Alpha/Spike.Alpha.csproj",
+  "references": ["Spike.Bravo", "System.Runtime"],
+  "types": [
+    {
+      "ref": "Spike.Alpha.A1.AlphaFirst",
+      "paths": ["Alpha/A1/AlphaFirst.cs"],
+      "tags": ["kind:class", "visibility:public", "sealed", "record"],
+      "relations": [
+        "base System.Object@System.Runtime",
+        "implements System.IEquatable`1@System.Runtime<Spike.Alpha.A1.AlphaFirst>",
+        "expose:public:'.ctor(ZuluFirst,EchoFirst)' Spike.Alpha.Plugins.Echo.B1.EchoFirst Spike.Alpha.Zulu.Z1.ZuluFirst",
+        "expose:public:'Echo' Spike.Alpha.Plugins.Echo.B1.EchoFirst",
+        "expose:public:'Zulu' Spike.Alpha.Zulu.Z1.ZuluFirst",
+        "use Spike.Alpha.A1.AlphaFirst"
+      ]
+    },
+    {
+      "ref": "Spike.Alpha.A2.AlphaSecond",
+      "paths": ["Alpha/A2/AlphaSecond.cs"],
+      "tags": ["kind:class", "visibility:public", "sealed", "record"],
+      "relations": [
+        "base System.Object@System.Runtime",
+        "implements System.IEquatable`1@System.Runtime<Spike.Alpha.A2.AlphaSecond>",
+        "expose:public:'.ctor(AlphaFirst,AlphaStore)' Spike.Alpha.A1.AlphaFirst Spike.Alpha.A2.Store.AlphaStore",
+        "expose:public:'First' Spike.Alpha.A1.AlphaFirst",
+        "expose:public:'Store' Spike.Alpha.A2.Store.AlphaStore",
+        "use Spike.Alpha.A2.AlphaSecond"
+      ]
+    },
+    {
+      "ref": "Spike.Alpha.A2.Store.AlphaStore",
+      "paths": ["Alpha/A2/Store/AlphaStore.cs"],
+      "tags": ["kind:class", "visibility:public", "sealed", "record"],
+      "relations": [
+        "base System.Object@System.Runtime",
+        "implements System.IEquatable`1@System.Runtime<Spike.Alpha.A2.Store.AlphaStore>",
+        "expose:public:'.ctor(String)' System.String@System.Runtime",
+        "expose:public:'Key' System.String@System.Runtime",
+        "use Spike.Alpha.A2.Store.AlphaStore"
+      ]
+    },
+    {
+      "ref": "Spike.Alpha.Definition.AlphaDefinition",
+      "paths": ["Alpha/Definition/AlphaDefinition.cs"],
+      "tags": ["kind:class", "visibility:public"],
+      "relations": [
+        "base Umpire.Architecture.Definition@Umpire.Definition",
+        "expose:public:'Configure(DefinitionConfig)' System.Void@System.Runtime Umpire.Architecture.DefinitionConfig@Umpire.Definition",
+        "expose:public:'Define(Part,Part)' System.Void@System.Runtime Umpire.Architecture.Part@Umpire.Definition",
+        "expose:public:'Rules(RuleBook)' System.Void@System.Runtime Umpire.Architecture.RuleBook@Umpire.Definition",
+        "use Spike.Alpha.Definition.AlphaParts+A1",
+        "use Spike.Alpha.Definition.AlphaParts+A2",
+        "use Spike.Alpha.Definition.AlphaParts+Store",
+        "use Spike.Bravo.Definition.BravoDefinition+B1@Spike.Bravo",
+        "use Spike.Bravo.Definition.BravoDefinition+Plugin@Spike.Bravo",
+        "use Spike.Bravo.Definition.Zulu@Spike.Bravo",
+        "use Umpire.Architecture.Chain`1@Umpire.Definition",
+        "use Umpire.Architecture.From@Umpire.Definition",
+        "use Umpire.Architecture.PartOptions@Umpire.Definition",
+        "use Umpire.Architecture.Permission@Umpire.Definition",
+        "use Umpire.Architecture.Rule@Umpire.Definition"
+      ]
+    },
+    {
+      "ref": "Spike.Alpha.Definition.AlphaParts",
+      "paths": ["Alpha/Definition/AlphaParts.cs"],
+      "tags": ["kind:class", "visibility:public", "static"],
+      "relations": [
+        "base System.Object@System.Runtime"
+      ]
+    },
+    {
+      "ref": "Spike.Alpha.Definition.AlphaParts+A1",
+      "paths": ["Alpha/Definition/AlphaParts.cs"],
+      "tags": ["kind:class", "visibility:public", "sealed", "record"],
+      "relations": [
+        "base Umpire.Architecture.Concept@Umpire.Definition",
+        "implements System.IEquatable`1@System.Runtime<Spike.Alpha.Definition.AlphaParts+A1>",
+        "implements System.IEquatable`1@System.Runtime<Umpire.Architecture.Concept@Umpire.Definition>",
+        "use Spike.Alpha.Definition.AlphaParts+A1"
+      ]
+    },
+    {
+      "ref": "Spike.Alpha.Definition.AlphaParts+A2",
+      "paths": ["Alpha/Definition/AlphaParts.cs"],
+      "tags": ["kind:class", "visibility:public", "sealed", "record"],
+      "relations": [
+        "base Umpire.Architecture.Concept@Umpire.Definition",
+        "implements System.IEquatable`1@System.Runtime<Spike.Alpha.Definition.AlphaParts+A2>",
+        "implements System.IEquatable`1@System.Runtime<Umpire.Architecture.Concept@Umpire.Definition>",
+        "use Spike.Alpha.Definition.AlphaParts+A2"
+      ]
+    },
+    {
+      "ref": "Spike.Alpha.Definition.AlphaParts+Store",
+      "paths": ["Alpha/Definition/AlphaParts.cs"],
+      "tags": ["kind:class", "visibility:public", "sealed", "record"],
+      "relations": [
+        "base Umpire.Architecture.Concept@Umpire.Definition",
+        "implements System.IEquatable`1@System.Runtime<Spike.Alpha.Definition.AlphaParts+Store>",
+        "implements System.IEquatable`1@System.Runtime<Umpire.Architecture.Concept@Umpire.Definition>",
+        "use Spike.Alpha.Definition.AlphaParts+Store"
+      ]
+    },
+    {
+      "ref": "Spike.Alpha.Plugins.Echo.B1.EchoFirst",
+      "paths": ["Alpha/Plugins/Echo/B1/EchoFirst.cs"],
+      "tags": ["kind:class", "visibility:public", "sealed", "record"],
+      "relations": [
+        "base System.Object@System.Runtime",
+        "implements System.IEquatable`1@System.Runtime<Spike.Alpha.Plugins.Echo.B1.EchoFirst>",
+        "expose:public:'.ctor(ZuluFirst)' Spike.Alpha.Zulu.Z1.ZuluFirst",
+        "expose:public:'Zulu' Spike.Alpha.Zulu.Z1.ZuluFirst",
+        "use Spike.Alpha.Plugins.Echo.B1.EchoFirst"
+      ]
+    },
+    {
+      "ref": "Spike.Alpha.Zulu.Z1.ZuluFirst",
+      "paths": ["Alpha/Zulu/Z1/ZuluFirst.cs"],
+      "tags": ["kind:class", "visibility:public", "sealed", "record"],
+      "relations": [
+        "base System.Object@System.Runtime",
+        "implements System.IEquatable`1@System.Runtime<Spike.Alpha.Zulu.Z1.ZuluFirst>",
+        "expose:public:'.ctor(String)' System.String@System.Runtime",
+        "expose:public:'Text' System.String@System.Runtime",
+        "use Spike.Alpha.Zulu.Z1.ZuluFirst"
+      ]
+    },
+    {
+      "ref": "Spike.Alpha.Zulu.Z2.ZuluSecond",
+      "paths": ["Alpha/Zulu/Z2/ZuluSecond.cs"],
+      "tags": ["kind:class", "visibility:public", "sealed", "record"],
+      "relations": [
+        "base System.Object@System.Runtime",
+        "implements System.IEquatable`1@System.Runtime<Spike.Alpha.Zulu.Z2.ZuluSecond>",
+        "expose:public:'.ctor(ZuluFirst)' Spike.Alpha.Zulu.Z1.ZuluFirst",
+        "expose:public:'First' Spike.Alpha.Zulu.Z1.ZuluFirst",
+        "use Spike.Alpha.Zulu.Z2.ZuluSecond"
+      ]
+    },
+    {
+      "ref": "Umpire.Architecture.Concept@Umpire.Definition",
+      "relations": [
+        "base System.Object@System.Runtime"
+      ]
+    },
+    {
+      "ref": "Umpire.Architecture.Definition@Umpire.Definition",
+      "relations": [
+        "base System.Object@System.Runtime"
+      ]
+    }
+  ]
+}

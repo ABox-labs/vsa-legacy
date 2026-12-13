@@ -1,6 +1,6 @@
 # Getting started
 
-This guide makes a new app, adds a module and a request, and builds it. Then it plants one rule error, reads the finding of the rule engine, and fixes it. Each step has one command or one file edit, and the output that you get.
+This guide makes a new app, adds a module and a command, and builds it. Then it plants one rule error, reads the finding of the rule engine, and fixes it. Each step has one command or one file edit, and the output that you get.
 
 ```mermaid
 flowchart LR
@@ -19,17 +19,19 @@ Umpire checks the architecture of an app in an engine run. The rule engine reads
 |---|---|
 | .NET 10 SDK | `dotnet --version` gives `10.0.x` |
 | GitHub CLI | `gh --version` |
-| Token for the feed | `gh auth refresh -s read:packages`, then set `GITHUB_TOKEN` to `gh auth token` |
+| Token for the feed | `gh auth refresh -s read:packages`, then set `GITHUB_TOKEN` to `gh auth token` for step 1 |
 
-The Umpire packages are on GitHub Packages. GitHub Packages needs the token also for public packages. If `GITHUB_TOKEN` is not set, the restore fails with 401. See [consumers.md](consumers.md) ("Feed access").
+The Umpire packages are on GitHub Packages. GitHub Packages needs the token also for public packages. If your user NuGet config has no token for the source `umpire`, the restore fails with 401. See [consumers.md](consumers.md) ("Feed access").
 
 ## Make the app
 
-1. Add the Umpire feed to your user NuGet config, so `dotnet` can get the tool:
+1. Add the Umpire feed and its token to your user NuGet config one time, so `dotnet` can get the tool and the packages. Run it in a folder with no `nuget.config`, for example your home folder:
 
    ```bash
    dotnet nuget add source https://nuget.pkg.github.com/MgCohen/index.json -n umpire -u umpire -p "$GITHUB_TOKEN" --store-password-in-clear-text
    ```
+
+   If your user NuGet config already has a source `umpire`, use `dotnet nuget update source umpire -u umpire -p "$GITHUB_TOKEN" --store-password-in-clear-text`.
 
 2. Make the app `Hello`. Replace `<version>` with the latest version of `Umpire.Cli` on the [feed page](https://github.com/MgCohen/vsa-template/pkgs/nuget/Umpire.Cli):
 
@@ -60,7 +62,7 @@ To add Umpire to an existing app, run `init` in the folder of its root project: 
 namespace Shop.Host;
 
 using Umpire.Kernels;
-using Umpire.Vsa.Composition;
+using Umpire.Vsa;
 
 public class ShopApp : App<VsaKernel>;
 ```
@@ -87,8 +89,8 @@ Hello/
 ├─ Views/                  the Views root: the Blazor views
 ├─ AGENTS.md               the instructions for an agent in this app
 ├─ .umpireconfig           the Umpire file (TOML): the anchor of the app, artifacts/ and State/, the rule values and the module settings
-├─ State/                  the check state after the first build: Definitions/, Facts/, Stamps/. Keep it in git
-├─ nuget.config            the Umpire feed, with the token in GITHUB_TOKEN
+├─ State/                  the check state after the first build: Definitions/ and Facts/. Keep it in git
+├─ nuget.config            the Umpire feed, with no token
 └─ .gitignore              the build folders and the local files
 ```
 
@@ -137,7 +139,7 @@ The first build can take some minutes. The next builds take a few seconds.
 
 The build can also show .NET warnings, for example `IDE0005` (an unused `using`) or `CA1812` (a class that the code does not make). The compiler gives them, not the rule engine. They do not fail the build.
 
-## Add a module and a request
+## Add a module and a command
 
 1. Add the module `Billing`:
 
@@ -145,10 +147,10 @@ The build can also show .NET warnings, for example `IDE0005` (an unused `using`)
    dotnet tool exec Umpire.Cli@<version> -y -- add module Billing
    ```
 
-2. Add the request `CreateInvoice` to the module:
+2. Add the command `CreateInvoice` to the module:
 
    ```bash
-   dotnet tool exec Umpire.Cli@<version> -y -- add request CreateInvoice -m Billing
+   dotnet tool exec Umpire.Cli@<version> -y -- add command CreateInvoice -m Billing
    ```
 
 3. Build again. The engine gives `0 errors`.
@@ -161,13 +163,13 @@ App/Features/Billing/
 ├─ Domain/Shared/BillingKey.cs        published domain: other modules read it
 ├─ Presenters/BillingPresenter.cs
 └─ Slices/
-   ├─ GetStatus/                      a status request: request, response, handler
-   └─ CreateInvoice/                  CreateInvoiceRequest.cs, CreateInvoiceResponse.cs, CreateInvoiceHandler.cs
+   ├─ GetStatus/                      a status command: command, response, handler
+   └─ CreateInvoice/                  CreateInvoiceCommand.cs, CreateInvoiceResponse.cs, CreateInvoiceHandler.cs
 Views/Pages/BillingPage.razor     the page of the module, at /billing
-App/Tests/BillingStatusTests.cs       a unit test of the status request
+App/Tests/BillingStatusTests.cs       a unit test of the status command
 ```
 
-Each slice is one folder with its request, its response and its handler. A slice uses only its own types and `Slices/Shared/`. The tool writes only new files: it never writes over a file.
+Each slice is one folder with its command, its response and its handler. A slice uses only its own types and `Slices/Shared/`. The tool writes only new files: it never writes over a file.
 
 ## Plant and fix a rule error
 

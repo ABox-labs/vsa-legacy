@@ -1,0 +1,76 @@
+{
+  "version": 11,
+  "id": {"project": "Ecs.Tests"},
+  "projectFile": "App/Packs/Ecs/Tests/Ecs.Tests.csproj",
+  "references": [
+    "Ecs.Definition",
+    "PackVariant",
+    "System.Runtime",
+    "Umpire.Check",
+    "Umpire.Definition"
+  ],
+  "types": [
+    {
+      "ref": "Ecs.Tests.MicrosoftTestingPlatformApplication"
+    },
+    {
+      "ref": "Ecs.Tests.MicrosoftTestingPlatformEntryPoint"
+    },
+    {
+      "ref": "Ecs.Tests.SelfRegisteredExtensions"
+    },
+    {
+      "ref": "Microsoft.CodeAnalysis.EmbeddedAttribute"
+    },
+    {
+      "ref": "NUnit.Framework.NUnitAttribute@nunit.framework",
+      "relations": [
+        "base System.Attribute@System.Runtime"
+      ]
+    },
+    {
+      "ref": "NUnit.Framework.TestAttribute@nunit.framework",
+      "relations": [
+        "base NUnit.Framework.NUnitAttribute@nunit.framework"
+      ]
+    },
+    {
+      "ref": "PackVariant.Packs.Ecs.Tests.EcsArchitectureTests",
+      "paths": ["App/Packs/Ecs/Tests/EcsArchitectureTests.cs"],
+      "tags": ["kind:class", "visibility:public", "sealed"],
+      "relations": [
+        "base Umpire.Vsa.Testing.Unit.VsaArchitectureTest`1@Umpire.Testing<PackVariant.Packs.Ecs.Definition.EcsDefinition@Ecs.Definition>",
+        "expose:public:'A_feature_module_keeps_the_slices_of_the_VSA_architecture()' System.Void@System.Runtime",
+        "expose:public:'A_system_binds_to_the_systems_of_its_module()' System.Void@System.Runtime",
+        "expose:public:'A_system_uses_the_components_of_its_own_module()' System.Void@System.Runtime",
+        "expose:public:'The_module_class_of_an_ecs_feature_binds_to_its_module_root()' System.Void@System.Runtime",
+        "memberAttribute:'A_feature_module_keeps_the_slices_of_the_VSA_architecture' NUnit.Framework.TestAttribute@nunit.framework",
+        "memberAttribute:'A_system_binds_to_the_systems_of_its_module' NUnit.Framework.TestAttribute@nunit.framework",
+        "memberAttribute:'A_system_uses_the_components_of_its_own_module' NUnit.Framework.TestAttribute@nunit.framework",
+        "memberAttribute:'The_module_class_of_an_ecs_feature_binds_to_its_module_root' NUnit.Framework.TestAttribute@nunit.framework",
+        "use NUnit.Framework.Assert@nunit.framework",
+        "use NUnit.Framework.Is@nunit.framework",
+        "use PackVariant.EcsFeatures.Combat.CombatModule@PackVariant",
+        "use PackVariant.EcsFeatures.Combat.Systems.DamageSystem@PackVariant",
+        "use PackVariant.Packs.Ecs.Definition.EcsDefinition@Ecs.Definition",
+        "use System.String@System.Runtime",
+        "use Umpire.Architecture.ArchitectureTest`1@Umpire.Testing",
+        "use Umpire.Architecture.Decision@Umpire.Check",
+        "use Umpire.Architecture.Permission@Umpire.Definition",
+        "use Umpire.Architecture.Place@Umpire.Testing"
+      ]
+    },
+    {
+      "ref": "Umpire.Architecture.ArchitectureTest`1@Umpire.Testing",
+      "relations": [
+        "base System.Object@System.Runtime"
+      ]
+    },
+    {
+      "ref": "Umpire.Vsa.Testing.Unit.VsaArchitectureTest`1@Umpire.Testing",
+      "relations": [
+        "base Umpire.Architecture.ArchitectureTest`1@Umpire.Testing"
+      ]
+    }
+  ]
+}

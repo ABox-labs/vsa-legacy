@@ -1,9 +1,9 @@
 namespace SampleApp.Features.SampleModule.Slices.SampleAction;
 
 using Umpire.Messages.Contracts;
-using Umpire.Vsa.Handlers.Requests;
+using Umpire.Vsa.Commands;
 
-sealed class SampleActionHandler : RequestHandler<SampleActionRequest, SampleActionResponse> {
-    public override Task<Result<SampleActionResponse>> HandleAsync(IEnvelope<SampleActionRequest> envelope) =>
+sealed class SampleActionHandler : CommandHandler<SampleActionCommand, SampleActionResponse> {
+    public override Task<Result<SampleActionResponse>> HandleAsync(IEnvelope<SampleActionCommand> envelope) =>
         Task.FromResult<Result<SampleActionResponse>>(new SampleActionResponse());
 }

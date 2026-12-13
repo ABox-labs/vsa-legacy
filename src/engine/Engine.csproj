@@ -2,9 +2,10 @@
   <!-- The rule engine: EngineApp, the jobs, the operations and the plugins, as one netstandard2.0 library (decision P2).
        It does no console work: each entry gives the host and converts the report. The console entry is Entries/Console/.
        It is not a package: the package Umpire.Engine holds the console entry in tools/net8.0/ and the analyzer entry in
-       analyzers/dotnet/cs/ (src/packages/Engine/Umpire.Engine.csproj). Its PackageId is not Umpire.Engine, so a restore of the
+       analyzers/dotnet/cs/ (packages/Engine/Umpire.Engine.csproj). Its PackageId is not Umpire.Engine, so a restore of the
        package build does not see two projects with one name. -->
   <PropertyGroup>
+    <TargetFramework>netstandard2.0</TargetFramework>
     <AssemblyName>Umpire.Engine</AssemblyName>
     <PackageId>Umpire.Engine.Core</PackageId>
     <RootNamespace>UmpireEngine</RootNamespace>
@@ -12,24 +13,19 @@
   <ItemGroup>
     <PackageReference Include="Umpire.Vsa" Version="$(UmpireVersion)" />
     <ProjectReference Include="$(UmpireFrameworkSourceDir)src/engine/Versions/Umpire.Engine.Versions.csproj" />
+    <ProjectReference Include="$(UmpireFrameworkSourceDir)src/tooling/Files/Umpire.Files.csproj" />
   </ItemGroup>
-  <!-- The engine of the package Umpire.Engine builds on the bundles (_UmpireUseBundle, Umpire.Engine.csproj): it loads the
-       definition of an app, so its Definition type must come from the same Umpire.Definition.dll as the app. -->
-  <ItemGroup Condition="'$(_UmpireUseBundle)' != 'true'">
-    <ProjectReference Include="$(UmpireFrameworkSourceDir)src/architecture/Umpire.Architecture.csproj" />
-    <ProjectReference Include="$(UmpireFrameworkSourceDir)src/packs/Vsa/Definition/Umpire.Vsa.csproj" />
-    <ProjectReference Include="$(UmpireFrameworkSourceDir)src/framework/Components/Config/Umpire.Config.csproj" />
-  </ItemGroup>
-  <ItemGroup Condition="'$(_UmpireUseBundle)' == 'true'">
-    <ProjectReference Include="$(UmpireFrameworkSourceDir)src/packages/Definition/Umpire.Definition.csproj" GlobalPropertiesToRemove="UmpireAnalyzerBuild" />
-    <ProjectReference Include="$(UmpireFrameworkSourceDir)src/packages/VsaDefinition/Umpire.Vsa.Definition.csproj" GlobalPropertiesToRemove="UmpireAnalyzerBuild" />
-  </ItemGroup>
-  <!-- The polyfills of the netstandard2.0 build: extension methods with the names of the newer .NET APIs. Their folder name
-       ends with ~, so the engine does not check it as a source folder. -->
+  <!-- The engine loads the definition of an app, so its Definition type comes from Umpire.Definition.dll, as in the app. -->
   <ItemGroup>
-    <Using Include="Umpire.Engine.Polyfills" />
+    <ProjectReference Include="$(UmpireFrameworkSourceDir)src/architecture/Umpire.Definition.csproj" />
+    <ProjectReference Include="$(UmpireFrameworkSourceDir)src/check/Umpire.Check.csproj" />
+    <ProjectReference Include="$(UmpireFrameworkSourceDir)src/packs/Vsa/Definition/Umpire.Vsa.Definition.csproj" />
+    <ProjectReference Include="$(UmpireFrameworkSourceDir)src/libraries/Config/Umpire.Config.csproj" />
   </ItemGroup>
   <ItemGroup>
+    <!-- The C# parser of SourceSearch, as in the analyzer entry: the compiler gives it in the analyzer. The console entry
+         references it for its runtime. -->
+    <PackageReference Include="Microsoft.CodeAnalysis.CSharp" VersionOverride="$(UmpireAnalyzerRoslynVersion)" PrivateAssets="all" />
     <PackageReference Include="System.Reflection.MetadataLoadContext" />
     <PackageReference Include="System.Text.Json" />
   </ItemGroup>

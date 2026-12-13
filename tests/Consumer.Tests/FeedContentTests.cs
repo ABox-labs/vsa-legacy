@@ -1,6 +1,7 @@
 using System.IO.Compression;
 using System.Reflection.Metadata;
 using System.Reflection.PortableExecutable;
+using System.Text.Json.Nodes;
 using Tests.Shared;
 
 namespace Consumer.Tests;
@@ -35,10 +36,17 @@ public sealed class FeedContentTests {
     [TestCase("Umpire.Definition", "netstandard2.0")]
     [TestCase("Umpire.Vsa.Definition", "netstandard2.0")]
     [TestCase("Umpire.Web", "net9.0")]
+    [TestCase("Umpire.Vsa.Blazor", "net9.0")]
     [TestCase("Umpire.Console", "net8.0")]
     [TestCase("Umpire.Binding", "netstandard2.0")]
     [TestCase("Umpire.Testing", "net8.0")]
-    public void A_bundle_package_holds_the_facts_of_its_DLL_next_to_the_DLL(string package, string target) =>
+    [TestCase("Umpire.Tags", "netstandard2.0")]
+    [TestCase("Umpire.Types", "netstandard2.0")]
+    [TestCase("Umpire.Config", "netstandard2.0")]
+    [TestCase("Umpire.Messages", "netstandard2.0")]
+    [TestCase("Umpire.Kernels.Definition", "netstandard2.0")]
+    [TestCase("Umpire.Check", "netstandard2.0")]
+    public void Each_package_holds_the_facts_of_its_DLL_next_to_the_DLL(string package, string target) =>
         Assert.That(Entries(package),
             Is.SupersetOf(new[] { $"lib/{target}/{package}.dll", $"lib/{target}/{package}.facts.json" }));
 
@@ -68,10 +76,14 @@ public sealed class FeedContentTests {
         Assert.That(Dependencies("Umpire"), Has.None.StartsWith("Umpire.Vsa").And.None.Contains("Definition"));
 
     [Test]
+    public void The_web_package_depends_on_the_core_and_on_no_pack() =>
+        Assert.That(Dependencies("Umpire.Web"), Has.Member("Umpire").And.None.StartsWith("Umpire.Vsa"));
+
+    [Test]
     public void The_VSA_package_depends_on_the_core_and_on_no_definition_package() =>
         Assert.That(Dependencies("Umpire.Vsa"), Has.Member("Umpire").And.None.Contains("Definition"));
 
-    [TestCase("Umpire.Web")]
+    [TestCase("Umpire.Vsa.Blazor")]
     [TestCase("Umpire.Testing")]
     [TestCase("Umpire.Vsa.Definition")]
     public void A_package_with_VSA_code_depends_on_the_VSA_package(string package) =>
@@ -89,12 +101,52 @@ public sealed class FeedContentTests {
     [TestCase("Umpire.Vsa", "Umpire.Messages")]
     [TestCase("Umpire.Vsa", "Umpire.Vsa.Definition")]
     [TestCase("Umpire.Vsa", "Umpire.Vsa.Views")]
+    [TestCase("Umpire.Web", "Umpire.Vsa")]
     public void A_runtime_DLL_holds_no_namespace_of_another_package(string package, string space) =>
         Assert.That(Namespaces(package), Has.None.EqualTo(space).And.None.StartsWith(space + "."));
+
+    [TestCase("Umpire.Web", "lib/net9.0/Umpire.Web.dll")]
+    [TestCase("Umpire.Vsa.Blazor", "lib/net9.0/Umpire.Vsa.Blazor.dll")]
+    [TestCase("Umpire.Console", "lib/net8.0/Umpire.Console.dll")]
+    [TestCase("Umpire.Binding", "lib/netstandard2.0/Umpire.Binding.dll")]
+    [TestCase("Umpire.Testing", "lib/net8.0/Umpire.Testing.dll")]
+    [TestCase("Umpire.Cli", "tools/net8.0/any/Umpire.Cli.dll")]
+    public void A_dotnet_package_has_only_the_library_of_its_lowest_framework(string package, string library) {
+        var libraries = Entries(package)
+            .Where(name => name.EndsWith($"/{Path.GetFileName(library)}", StringComparison.Ordinal))
+            .ToList();
+
+        Assert.That(libraries, Is.EqualTo(new[] { library }),
+            "Each package targets the lowest framework that its code needs. See \"Runtime targets\" in docs/requirements.md.");
+    }
+
+    [Test]
+    public void The_tool_runs_on_each_newer_runtime() {
+        var options = JsonNode.Parse(Text("Umpire.Cli", "tools/net8.0/any/Umpire.Cli.runtimeconfig.json"))!["runtimeOptions"]!;
+
+        Assert.That(options["rollForward"]?.GetValue<string>(), Is.EqualTo("Major"));
+    }
+
+    [Test]
+    public void The_engine_package_has_the_rule_engine() =>
+        Assert.That(Entries("Umpire.Engine"), Does.Contain("tools/net8.0/umpire-engine.dll"));
+
+    [Test]
+    public void The_engine_of_the_engine_package_targets_net8_with_roll_forward_Major() {
+        var config = Text("Umpire.Engine", "tools/net8.0/umpire-engine.runtimeconfig.json");
+        Assert.That(config, Does.Contain("\"tfm\": \"net8.0\"").And.Contain("\"rollForward\": \"Major\"")
+            .And.Not.Contain("Microsoft.AspNetCore.App"), config);
+    }
 
     static IReadOnlyList<string> Entries(string package) {
         using var nupkg = ZipFile.OpenRead(Path.Combine(LocalFeed.Path, $"{package}.{LocalFeed.Version}.nupkg"));
         return [.. nupkg.Entries.Select(e => e.FullName)];
+    }
+
+    static string Text(string package, string entry) {
+        using var nupkg = ZipFile.OpenRead(Path.Combine(LocalFeed.Path, $"{package}.{LocalFeed.Version}.nupkg"));
+        using var reader = new StreamReader(nupkg.GetEntry(entry)!.Open());
+        return reader.ReadToEnd();
     }
 
     static IReadOnlyList<string> Dependencies(string package) =>
@@ -104,7 +156,7 @@ public sealed class FeedContentTests {
     static IReadOnlyList<string> Namespaces(string package) {
         using var nupkg = ZipFile.OpenRead(Path.Combine(LocalFeed.Path, $"{package}.{LocalFeed.Version}.nupkg"));
         using var stream = new MemoryStream();
-        using (var dll = nupkg.GetEntry($"lib/netstandard2.0/{package}.dll")!.Open()) {
+        using (var dll = nupkg.Entries.Single(entry => entry.FullName.StartsWith("lib/", StringComparison.Ordinal) && entry.Name == $"{package}.dll").Open()) {
             dll.CopyTo(stream);
         }
         stream.Position = 0;

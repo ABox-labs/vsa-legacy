@@ -1,10 +1,10 @@
 namespace Umpire.Cli.Features.Versions.Slices.Update;
 
 using Umpire.Cli.Plugins.Commands.Domain.Shared;
-using Umpire.Cli.Plugins.Commands.Handlers.Requests;
+using Umpire.Cli.Plugins.Commands.Commands;
 using Umpire.Engine.Versions;
 
-sealed class UpdateHandler : ToolHandler<UpdateRequest, UpdateResponse> {
+sealed class UpdateHandler : ToolHandler<UpdateCommand, UpdateResponse> {
     internal static IReadOnlyList<string> SetVersion(string app, string version) {
         var changed = new List<string>();
         foreach (var file in VersionSlots.InApp(app)) {
@@ -15,7 +15,7 @@ sealed class UpdateHandler : ToolHandler<UpdateRequest, UpdateResponse> {
         return changed;
     }
 
-    protected override Task<UpdateResponse> Run(UpdateRequest request, CancellationToken ct) {
+    protected override Task<UpdateResponse> Run(UpdateCommand request, CancellationToken ct) {
         var block = RootProject.AppOfCurrentFolder();
         var target = request.Version ?? ToolVersion.Current;
         var removed = VersionSlots.RemovedSdks(block);

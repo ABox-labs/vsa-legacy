@@ -17,7 +17,7 @@ public sealed class ExportModelTests {
             Projects = ["Sample"],
         };
 
-        var result = await Send(new ExportModelCommand(app, "", ReportMode.Error));
+        var result = await Send(new ExportModelRequest(app, "", ReportMode.Error));
         var architecture = Path.Combine(
             temp.Block, "State", "Definitions", typeof(EveryFormDefinition).FullName + ".definition.json");
 
@@ -30,9 +30,6 @@ public sealed class ExportModelTests {
     }
     static BlockTree Tree(string block) => new(new BlockEntry(block, EntryForm.App, null, block), []);
 
-    static async Task<Umpire.Messages.Contracts.Result<ExportModelResult>> Send(ExportModelCommand command) {
-        using var host = new EngineTestApp(RunEngineTests.EngineModules()).Build();
-        await using var scope = host.Services.CreateAsyncScope();
-        return await scope.ServiceProvider.GetRequiredService<Umpire.Messages.Contracts.IBus>().Publish(command, default);
-    }
+    static Task<Umpire.Messages.Contracts.Result<ExportModelResult>> Send(ExportModelRequest request) =>
+        EngineTestApp.Publish(request);
 }

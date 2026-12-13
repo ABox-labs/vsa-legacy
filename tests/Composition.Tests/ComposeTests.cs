@@ -11,19 +11,18 @@ using Signals;
 using Signals.Presenters;
 using Signals.Slices.Ring;
 using Umpire.Kernels;
-using Umpire.Vsa.Contracts.Commands;
-using Umpire.Vsa.Contracts.Events;
+using Umpire.Vsa.Events;
 using Umpire.Vsa.Presenters;
 using Umpire.Messages.Contracts;
 
 public sealed class ComposeTests {
     [Test]
-    public async Task A_command_goes_through_two_modules_with_no_host() {
+    public async Task A_request_goes_through_two_modules_with_no_host() {
         await using var provider = Compose(new CardsModule(), new ResourcesModule());
         await using var scope = provider.CreateAsyncScope();
 
         var result = await scope.ServiceProvider.GetRequiredService<IBus>()
-            .Publish(new PayCostCommand(new Cost(ResourceKeys.Mana.Name, 3)), default);
+            .Publish(new PayCostRequest(new Cost(ResourceKeys.Mana.Name, 3)), default);
 
         Assert.That(result.Value, Is.EqualTo(new PayCostResult(true, 7)));
     }

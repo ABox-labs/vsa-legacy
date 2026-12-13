@@ -2,6 +2,7 @@ using Tests.Shared;
 
 namespace Rules.Tests;
 
+[Category("Build")]
 public sealed class NestedProjectTests {
     [TestCase(10)]
     [TestCase(110)]
@@ -10,7 +11,7 @@ public sealed class NestedProjectTests {
         try {
             WriteApp(root, files);
 
-            var result = Dotnet.Run(root, null, "msbuild", "Root.csproj", "-getItem:Compile", "-nodeReuse:false").EnsureSuccess();
+            var result = Dotnet.Run(root, null, "msbuild", "Root.csproj", "-getItem:Compile").EnsureSuccess();
 
             Assert.That(result.Output, Does.Contain($"Part{files}.cs").And.Not.Contain("AppTests.cs"), result.Output);
         } finally {
@@ -18,8 +19,26 @@ public sealed class NestedProjectTests {
         }
     }
 
+    [Test]
+    public void The_definition_below_a_nested_test_project_is_a_definition_of_the_outer_project() {
+        var root = TempFolder.Create();
+        try {
+            WriteApp(root, 1);
+            Directory.CreateDirectory(Path.Combine(root, "App", "Packs", "X", "Definition"));
+            File.WriteAllText(Path.Combine(root, "App", "Packs", "X", "X.Tests.csproj"), "<Project Sdk=\"Microsoft.NET.Sdk\" />");
+            File.WriteAllText(Path.Combine(root, "App", "Packs", "X", "Definition", "X.Definition.csproj"),
+                "<Project Sdk=\"Microsoft.NET.Sdk\" />");
+
+            var result = Dotnet.Run(root, null, "msbuild", "Root.csproj", "-getItem:_UmpireDefinitionProject").EnsureSuccess();
+
+            Assert.That(result.Output, Does.Contain("X.Definition.csproj"), result.Output);
+        } finally {
+            TempFolder.Delete(root);
+        }
+    }
+
     static void WriteApp(string root, int files) {
-        var targets = Repo.Path("src", "packages", "Umpire", "build", "Umpire.After.targets");
+        var targets = Repo.Path("packages", "build", "Umpire.After.targets");
         File.WriteAllText(Path.Combine(root, "Root.csproj"), $"""
             <Project>
               <Import Project="Sdk.props" Sdk="Microsoft.NET.Sdk" />

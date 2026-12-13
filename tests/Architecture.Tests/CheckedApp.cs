@@ -1,6 +1,5 @@
 namespace EngineCore.Tests;
 
-using Facts.Domain.Shared.Dll;
 using StateHelpers;
 using Umpire.CheckModel;
 using Finding = Operations.Domain.Shared.Finding;
@@ -8,9 +7,8 @@ using Finding = Operations.Domain.Shared.Finding;
 sealed class CheckedApp {
     readonly Lazy<IReadOnlyList<Finding>> findings;
 
-    public CheckedApp(StateBlock state, StateInput input, IReadOnlyList<DllFacts> facts, IReadOnlyList<Finding> setup) {
+    public CheckedApp(StateBlock state, StateInput input, IReadOnlyList<Finding> setup) {
         State = state;
-        Facts = facts;
         App = StateModel.Load(state.Files, input);
         var files = SourceTypes.Of(App.Model.Inputs.Facts).Local.ToDictionary(t => t.Ref, t => t.File);
         Types = [.. App.Model.Types.Select(t => new CheckedType(
@@ -23,8 +21,6 @@ sealed class CheckedApp {
     }
 
     public StateBlock State { get; }
-
-    public IReadOnlyList<DllFacts> Facts { get; }
 
     public CheckInput App { get; }
 
@@ -42,8 +38,7 @@ sealed class CheckedApp {
 
     public Instance? PlaceOf(string fullName) => Types.FirstOrDefault(t => t.Name.FullName == fullName)?.Instance;
 
-    public TypeFacts FactsOf(string fullName) => App.Model.Inputs.Facts
-        .SelectMany(f => f.ProjectFacts.Files).SelectMany(f => f.Types).First(t => t.Name.FullName == fullName);
+    public FactsEntry FactsOf(string fullName) => App.Model.Inputs.Facts
+        .SelectMany(f => f.ProjectFacts.Local).First(t => t.Paths.Count > 0 && t.Ref.FullName == fullName);
 
-    public DllType Fact(string fullName) => Facts.SelectMany(f => f.Types).First(t => t.Name.FullName == fullName);
 }

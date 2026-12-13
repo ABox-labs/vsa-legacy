@@ -6,24 +6,26 @@ using Microsoft.Extensions.DependencyInjection;
 using Operations.Infrastructure;
 using Tests.Shared;
 using Umpire.Architecture;
+using Umpire.IO;
 using Umpire.Messages.Contracts;
 using UmpireEngine;
 
 namespace Engine.Tests;
 
+[Parallelizable(ParallelScope.Self)]
 public sealed class LoadAppTests {
-    const string VsaDefinition = "Umpire.Vsa.Definition.VsaDefinition, Umpire.Vsa";
+    const string VsaDefinition = "Umpire.Vsa.Definition.VsaDefinition, Umpire.Vsa.Definition";
 
     [Test]
     public void The_definition_of_a_pack_entry_has_the_kernel_of_the_pack_architecture() {
-        using var reader = PdbSources.Reader(AppContext.BaseDirectory);
+        using var reader = RepoSources.Reader(AppContext.BaseDirectory);
         var packs = Repo.Path("src", "packs", "Vsa");
         var entry = reader.Index().Entries.First(e => Same(e.Folder, packs) && e.Packed is not null);
 
         var definition = LoadAppHandler.Definition(new BlockTree(entry, []), [], [], new AppLoader(AppContext.BaseDirectory));
 
         Assert.That(new ResolvedDefinition(definition.Value).Parts.Select(p => p.Path),
-            Does.Contain("Kernel/Domain").And.Contain("Kernel/Handlers/Commands"));
+            Does.Contain("Kernel/Domain").And.Contain("Kernel/Requests"));
     }
 
     [Test]
@@ -199,7 +201,7 @@ public sealed class LoadAppTests {
             Source = Path.GetFullPath(source),
         };
 
-    static TypeName VsaKernel => new("Umpire.Vsa.Composition.VsaKernel", "Umpire.Vsa.Composition");
+    static TypeName VsaKernel => new("Umpire.Vsa.VsaKernel", "Umpire.Vsa");
 
     static TypeName OwnKernel => new("A.MyKernel", "A");
 
@@ -257,8 +259,8 @@ public sealed class LoadAppTests {
         Assert.That(DefinitionSearch.Find(App, [dll], [Vsa]).Value, Is.EqualTo(Vsa.Type));
     }
 
-    [TestCase("ShellApp.Host.GameLauncher", "Umpire.Kernels", "ShellApp.dll", "Umpire.Kernels.IAppEntry`1")]
-    [TestCase("UmpireEngine.EngineDefinition", "Umpire.Vsa", "Engine.Definition.dll", "Umpire.Vsa.Definition.VsaDefinition")]
+    [TestCase("ShellApp.Host.GameLauncher", "Umpire", "ShellApp.dll", "Umpire.Kernels.IAppEntry`1")]
+    [TestCase("UmpireEngine.EngineDefinition", "Umpire.Vsa.Definition", "Engine.Definition.dll", "Umpire.Vsa.Definition.VsaDefinition")]
     public void The_bin_names_the_type_and_the_assembly_that_did_not_load(
         string type, string assembly, string dll, string missing) {
         var bin = TempFolder.Create();
@@ -267,11 +269,9 @@ public sealed class LoadAppTests {
                 .Where(file => Path.GetFileNameWithoutExtension(file) != assembly)) {
                 File.Copy(file, Path.Combine(bin, Path.GetFileName(file)));
             }
-            foreach (var file in new[] { dll, Path.ChangeExtension(dll, ".pdb") }) {
-                File.Copy(Path.Combine(AppContext.BaseDirectory, file), Path.Combine(bin, file));
-            }
+            File.Copy(Path.Combine(AppContext.BaseDirectory, dll), Path.Combine(bin, dll));
 
-            using var reader = PdbSources.Reader(bin);
+            using var reader = RepoSources.Reader(bin);
             var unloaded = reader.Index().Dlls.Single(d => d.Name == Path.GetFileNameWithoutExtension(dll)).Unloaded;
 
             var found = unloaded.Single(u => u.Type.FullName == type);
@@ -317,19 +317,18 @@ public sealed class LoadAppTests {
 
     [Test]
     public async Task The_dlls_to_check_have_each_shared_dll_that_the_block_references_with_no_external_name() {
-        using var reader = PdbSources.Reader(AppContext.BaseDirectory);
+        using var reader = RepoSources.Reader(AppContext.BaseDirectory);
         var bin = reader.Index();
         var kernel = Repo.Path("src", "framework", "Kernel");
         var entry = bin.Entries.Single(e => Same(e.Folder, kernel) && e.Form == EntryForm.Metadata);
-        var command = new LoadAppCommand(new BlockTree(entry, []), bin, "");
+        var request = new LoadAppRequest(new BlockTree(entry, []), bin, "");
         using var services = new ServiceCollection().BuildServiceProvider();
 
-        var input = (await new LoadAppHandler(new RunOptions(), new DefinitionSource()).HandleAsync(Envelope.For(command, services))).Value;
+        var input = (await new LoadAppHandler(new RunOptions(), new DefinitionSource()).HandleAsync(Envelope.For(request, services))).Value;
 
         Assert.That(new ResolvedDefinition(input.Definition).Parts.Where(p => p.IsExternal), Is.Empty);
     }
 
     static bool Same(string a, string b) =>
-        string.Equals(Path.TrimEndingDirectorySeparator(Path.GetFullPath(a)), Path.TrimEndingDirectorySeparator(b),
-            StringComparison.OrdinalIgnoreCase);
+        PathText.Equal(PathText.Full(a), Path.TrimEndingDirectorySeparator(b));
 }

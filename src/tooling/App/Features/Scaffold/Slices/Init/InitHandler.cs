@@ -2,13 +2,13 @@ namespace Umpire.Cli.Features.Scaffold.Slices.Init;
 
 using Umpire.Cli.Features.Scaffold.Domain.Setup;
 using Umpire.Cli.Plugins.Commands.Domain.Shared;
-using Umpire.Cli.Plugins.Commands.Handlers.Requests;
+using Umpire.Cli.Plugins.Commands.Commands;
 
-sealed class InitHandler : ToolHandler<InitRequest, InitResponse> {
-    protected override Task<InitResponse> Run(InitRequest request, CancellationToken ct) =>
+sealed class InitHandler : ToolHandler<InitCommand, InitResponse> {
+    protected override Task<InitResponse> Run(InitCommand request, CancellationToken ct) =>
         Task.FromResult(new InitResponse(Init(request)));
 
-    static int Init(InitRequest request) {
+    static int Init(InitCommand request) {
         var checkOnly = CheckOnly(request.Check);
         var block = Environment.CurrentDirectory;
         if (Directory.GetFiles(block, "*.csproj") is []) {
@@ -18,7 +18,7 @@ sealed class InitHandler : ToolHandler<InitRequest, InitResponse> {
         var project = RootProject.Name(block);
         var version = ToolVersion.Current;
         var plan = SetupTasks.Plan(
-            new SetupContext(block, $"{project}.csproj", version, request.Sources, existingApp: true));
+            new SetupContext(block, $"{project}.csproj", version, request.Source, existingApp: true));
         Console.WriteLine($"Setup of {project} (Umpire {version}):");
         plan.Show();
         if (checkOnly) {

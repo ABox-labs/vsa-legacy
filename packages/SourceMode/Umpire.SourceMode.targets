@@ -1,0 +1,69 @@
+<Project>
+  <!-- Source mode, after Umpire.After.targets: each PackageReference to an Umpire package becomes a project reference to the
+       one project of that package. The restore does not see the PackageReference. The project references of that project
+       give the packages that it depends on. A project reference does not bring analyzers, so Umpire.EngineAnalyzer.targets
+       adds the analyzer entry of the engine, as the package Umpire.Engine gives it. The package Umpire.Engine has no
+       project: source mode runs the engine of the source build (Umpire.After.targets). PackDefinition names the definition
+       project of the pack that a package gives, also through the packages that it depends on. -->
+  <PropertyGroup>
+    <_UmpireSourceDir>$([MSBuild]::NormalizeDirectory('$(MSBuildThisFileDirectory)', '..', '..', 'src'))</_UmpireSourceDir>
+  </PropertyGroup>
+  <ItemGroup>
+    <UmpireSourcePackage Include="Umpire" ProjectFile="$(_UmpireSourceDir)framework/Kernel/Core/Umpire.csproj" />
+    <UmpireSourcePackage Include="Umpire.Tags" ProjectFile="$(_UmpireSourceDir)libraries/Tags/Umpire.Tags.csproj" />
+    <UmpireSourcePackage Include="Umpire.Types" ProjectFile="$(_UmpireSourceDir)libraries/Types/Umpire.Types.csproj" />
+    <UmpireSourcePackage Include="Umpire.Config" ProjectFile="$(_UmpireSourceDir)libraries/Config/Umpire.Config.csproj" />
+    <UmpireSourcePackage Include="Umpire.Messages" ProjectFile="$(_UmpireSourceDir)libraries/Messages/Umpire.Messages.csproj" />
+    <UmpireSourcePackage Include="Umpire.Kernels.Definition" ProjectFile="$(_UmpireSourceDir)framework/Kernel/Definition/Umpire.Kernels.Definition.csproj" />
+    <UmpireSourcePackage Include="Umpire.Binding" ProjectFile="$(_UmpireSourceDir)framework/Binding/Umpire.Binding.csproj" />
+    <UmpireSourcePackage Include="Umpire.Console" ProjectFile="$(_UmpireSourceDir)framework/Hosts/Console/Umpire.Console.csproj" />
+    <UmpireSourcePackage Include="Umpire.Web" ProjectFile="$(_UmpireSourceDir)framework/Hosts/Web/Umpire.Web.csproj" />
+    <UmpireSourcePackage Include="Umpire.Definition" ProjectFile="$(_UmpireSourceDir)architecture/Umpire.Definition.csproj" />
+    <UmpireSourcePackage Include="Umpire.Check" ProjectFile="$(_UmpireSourceDir)check/Umpire.Check.csproj" />
+    <UmpireSourcePackage Include="Umpire.Vsa" ProjectFile="$(_UmpireSourceDir)packs/Vsa/Kernel/Umpire.Vsa.csproj"
+                         PackDefinition="$(_UmpireSourceDir)packs/Vsa/Definition/Umpire.Vsa.Definition.csproj" />
+    <UmpireSourcePackage Include="Umpire.Vsa.Definition" ProjectFile="$(_UmpireSourceDir)packs/Vsa/Definition/Umpire.Vsa.Definition.csproj" />
+    <UmpireSourcePackage Include="Umpire.Vsa.Blazor" ProjectFile="$(_UmpireSourceDir)packs/Vsa/Blazor/Umpire.Vsa.Blazor.csproj"
+                         PackDefinition="$(_UmpireSourceDir)packs/Vsa/Definition/Umpire.Vsa.Definition.csproj" />
+    <UmpireSourcePackage Include="Umpire.Testing" ProjectFile="$(_UmpireSourceDir)packs/Vsa/Tests/Unit/Umpire.Testing.csproj" />
+  </ItemGroup>
+  <!-- An Exclude and a Remove compare the names, so no condition reads item metadata outside a target. -->
+  <ItemGroup>
+    <_UmpireUnreferencedPackage Include="@(UmpireSourcePackage)" Exclude="@(PackageReference)" />
+    <_UmpireReferencedPackage Include="@(UmpireSourcePackage)" />
+    <_UmpireReferencedPackage Remove="@(_UmpireUnreferencedPackage)" />
+    <PackageReference Remove="@(_UmpireReferencedPackage);Umpire.Engine" />
+    <ProjectReference Include="@(_UmpireReferencedPackage->'%(ProjectFile)'->ClearMetadata()->Distinct())" />
+  </ItemGroup>
+  <Import Project="$(MSBuildThisFileDirectory)Umpire.EngineAnalyzer.targets" />
+
+  <!-- The definition of a pack is check-time code (Umpire.After.targets). Source mode builds its project first, with no
+       reference to its assembly. A project with its own reference to that project keeps it. The analyzer build runs no
+       check, and the definition project builds with the analyzer, so the analyzer build does not build it. -->
+  <ItemGroup Condition="'$(UmpireDefinitionProject)' != 'true' and '$(UmpireTestProject)' != 'true' and '$(UmpireAnalyzerBuild)' != 'true'">
+    <_UmpirePackDefinitionProject Include="@(_UmpireReferencedPackage->Metadata('PackDefinition')->ClearMetadata())" />
+    <_UmpirePackDefinitionProject Remove="@(ProjectReference)" />
+    <ProjectReference Include="@(_UmpirePackDefinitionProject->Distinct())" ReferenceOutputAssembly="false" Private="false"
+                      OutputItemType="_UmpirePackDefinitionOutput" SkipGetTargetFrameworkProperties="true"
+                      GlobalPropertiesToRemove="$(_UmpireOwnBuildRemovedProperties);UmpireAnalyzerBuild" />
+  </ItemGroup>
+
+  <!-- A template has no central package versions (ImportDirectoryPackagesProps is false), so its test project gives the NUnit
+       versions as $(UmpireNUnitVersion) and $(UmpireNUnitAdapterVersion), and the tool writes the versions of this repository
+       in their place (Umpire.Cli.csproj). Source mode reads the two versions from Directory.Packages.props of this repository. -->
+  <Target Name="_UmpireRepoNUnitVersions" BeforeTargets="CollectPackageReferences;_GenerateRestoreProjectSpec"
+          Condition="'$(ImportDirectoryPackagesProps)' == 'false' and '$(UmpireNUnitVersion)$(UmpireNUnitAdapterVersion)' == ''">
+    <XmlPeek XmlInputPath="$(UmpireFrameworkSourceDir)Directory.Packages.props" Query="/Project/ItemGroup/PackageVersion[@Include='NUnit']/@Version">
+      <Output TaskParameter="Result" PropertyName="_UmpireRepoNUnitVersion" />
+    </XmlPeek>
+    <XmlPeek XmlInputPath="$(UmpireFrameworkSourceDir)Directory.Packages.props" Query="/Project/ItemGroup/PackageVersion[@Include='NUnit3TestAdapter']/@Version">
+      <Output TaskParameter="Result" PropertyName="_UmpireRepoNUnitAdapterVersion" />
+    </XmlPeek>
+    <Error Condition="'$(_UmpireRepoNUnitVersion)' == '' or '$(_UmpireRepoNUnitAdapterVersion)' == ''"
+           Text="Source mode did not find the versions of NUnit and NUnit3TestAdapter in Directory.Packages.props of this repository. Add the two PackageVersion items, or set UmpireNUnitVersion and UmpireNUnitAdapterVersion." />
+    <ItemGroup>
+      <PackageReference Condition="'%(PackageReference.Identity)' == 'NUnit' and '%(PackageReference.Version)' == ''" Version="$(_UmpireRepoNUnitVersion)" />
+      <PackageReference Condition="'%(PackageReference.Identity)' == 'NUnit3TestAdapter' and '%(PackageReference.Version)' == ''" Version="$(_UmpireRepoNUnitAdapterVersion)" />
+    </ItemGroup>
+  </Target>
+</Project>

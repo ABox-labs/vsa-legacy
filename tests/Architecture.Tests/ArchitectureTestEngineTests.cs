@@ -4,6 +4,7 @@ extern alias testing;
 
 using System.Reflection;
 using Umpire.CheckModel;
+using Umpire.IO;
 using Umpire.Vsa.Definition;
 using testing::Umpire.Architecture;
 
@@ -11,7 +12,7 @@ public sealed class ArchitectureTestEngineTests : ArchitectureTest<VsaDefinition
     static readonly string Block = FixtureApps.Block("VsaApp");
 
     static readonly Lazy<CheckedApp> Check =
-        new(() => FixtureApps.Load(new VsaDefinition(), AppContext.BaseDirectory, Block));
+        new(() => FixtureApps.Load(new VsaDefinition(), Block));
 
     static readonly Assembly App = Assembly.Load("VsaApp");
 
@@ -41,7 +42,7 @@ public sealed class ArchitectureTestEngineTests : ArchitectureTest<VsaDefinition
     }
 
     static string FolderOf(string file) =>
-        Path.GetRelativePath(Block, Path.GetDirectoryName(file)!).Replace('\\', '/');
+        PathText.SlashOf(Block, Path.GetDirectoryName(file)!);
 
     static IEnumerable<string> TypesIn(string folder) =>
         Check.Value.Types.Where(t => FolderOf(t.File) == folder).Select(t => t.Name.FullName);

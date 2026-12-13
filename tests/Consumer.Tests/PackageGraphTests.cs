@@ -3,7 +3,6 @@ using Tests.Shared;
 
 namespace Consumer.Tests;
 
-[NonParallelizable]
 [Category("Package")]
 public sealed class PackageGraphTests {
     DotnetResult build = null!;
@@ -17,12 +16,12 @@ public sealed class PackageGraphTests {
     [OneTimeSetUp]
     public void Build() {
         using var workspace = Workspace.Create(Repo.Path("tests", "Fixtures", "Built", "PackGraph"));
-        build = workspace.Dotnet("build", "PackGraph.csproj", "-nodeReuse:false");
+        build = workspace.Dotnet("build", "PackGraph.csproj");
         analyzers = Analyzers(workspace, "PackGraph.csproj");
         var assetsFile = Path.Combine(workspace.Src, "artifacts", "obj", "PackGraph", "project.assets.json");
         assets = File.ReadAllText(assetsFile);
         using var noPack = Workspace.Create(Repo.Path("tests", "Fixtures", "Built", "NoPack"));
-        noPackBuild = noPack.Dotnet("build", "NoPack.csproj", "-nodeReuse:false");
+        noPackBuild = noPack.Dotnet("build", "NoPack.csproj");
         noPackAnalyzers = Analyzers(noPack, "NoPack.csproj");
         noPackAssets = File.ReadAllText(Path.Combine(noPack.Src, "artifacts", "obj", "NoPack", "project.assets.json"));
     }
@@ -45,7 +44,7 @@ public sealed class PackageGraphTests {
     }
 
     static IReadOnlyList<string> Analyzers(Workspace workspace, string project) {
-        var result = workspace.Dotnet("msbuild", project, "-t:ResolveReferences", "-getItem:Analyzer", "-nodeReuse:false")
+        var result = workspace.Dotnet("msbuild", project, "-t:ResolveReferences", "-getItem:Analyzer")
             .EnsureSuccess();
         using var json = JsonDocument.Parse(result.Output[result.Output.IndexOf('{')..]);
         return [.. json.RootElement.GetProperty("Items").GetProperty("Analyzer").EnumerateArray()
@@ -71,7 +70,7 @@ public sealed class PackageGraphTests {
 
     [Test]
     public void An_app_with_no_pack_line_gets_the_VSA_pack_and_both_rule_sets() {
-        Assert.That(Lines("warning UMP010201", "PeekRequest.cs"), Is.Not.Empty, build.Output);
+        Assert.That(Lines("warning UMP010201", "PeekCommand.cs"), Is.Not.Empty, build.Output);
         Assert.That(Lines("UMP010101", "LongLine.cs"), Is.Not.Empty, build.Output);
         Assert.That(Lines("UMP010001"), Is.Empty, build.Output);
         Assert.That(Lines("CS8032"), Is.Empty, build.Output);

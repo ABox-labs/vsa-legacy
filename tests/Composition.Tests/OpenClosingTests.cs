@@ -14,9 +14,8 @@ using Till.Slices.Swap;
 using Umpire.Kernels;
 using Umpire.Markers;
 using Umpire.Messages.Handlers;
-using Umpire.Vsa.Contracts.Commands;
-using Umpire.Vsa.Contracts.Events;
-using Umpire.Vsa.Handlers.Commands;
+using Umpire.Vsa.Requests;
+using Umpire.Vsa.Events;
 using Relay;
 using Relay.Slices.Pass;
 using Unbound;
@@ -25,14 +24,14 @@ using Umpire.Messages.Contracts;
 
 public sealed class OpenClosingTests {
     [Test]
-    public async Task An_open_command_handler_handles_each_key_that_meets_its_constraints() {
+    public async Task An_open_request_handler_handles_each_key_that_meets_its_constraints() {
         using var host = MetersApp().Build();
         await using var scope = host.Services.CreateAsyncScope();
         var sender = scope.ServiceProvider.GetRequiredService<IBus>();
 
-        var heat = await sender.Publish(new ChangeMeterCommand<Heat>(2), default);
-        var charge = await sender.Publish(new ChangeMeterCommand<Charge>(-1), default);
-        var pressure = await sender.Publish(new ChangeMeterCommand<Pressure>(3), default);
+        var heat = await sender.Publish(new ChangeMeterRequest<Heat>(2), default);
+        var charge = await sender.Publish(new ChangeMeterRequest<Charge>(-1), default);
+        var pressure = await sender.Publish(new ChangeMeterRequest<Pressure>(3), default);
 
         Assert.That(heat.Value, Is.EqualTo("Heat 2"));
         Assert.That(charge.Value, Is.EqualTo("Charge -1"));
@@ -45,7 +44,7 @@ public sealed class OpenClosingTests {
         await using var scope = host.Services.CreateAsyncScope();
         var sender = scope.ServiceProvider.GetRequiredService<IBus>();
 
-        var count = await sender.Publish(new ChangeMeterCommand<int>(4), default);
+        var count = await sender.Publish(new ChangeMeterRequest<int>(4), default);
 
         Assert.That(count.Value, Is.EqualTo("Int32 4"));
     }
@@ -56,11 +55,33 @@ public sealed class OpenClosingTests {
         await using var scope = host.Services.CreateAsyncScope();
         var sender = scope.ServiceProvider.GetRequiredService<IBus>();
 
-        var weight = await sender.Publish(new ChangeMeterCommand<Weight>(1), default);
-        var none = await sender.Publish(new ChangeMeterCommand<Weight>(0), default);
+        var weight = await sender.Publish(new ChangeMeterRequest<Weight>(1), default);
+        var none = await sender.Publish(new ChangeMeterRequest<Weight>(0), default);
 
         Assert.That(weight.Value, Is.EqualTo("Weight 1"));
         Assert.That(none.Error, Is.EqualTo(MeterErrors.NoChange));
+    }
+
+    [Test]
+    public async Task An_open_validator_gets_its_open_module_service_for_a_type_with_no_key_marker() {
+        using var host = MetersApp().Build();
+        await using var scope = host.Services.CreateAsyncScope();
+        var log = Registered("MeterLog`1").MakeGenericType(typeof(Weight));
+
+        await scope.ServiceProvider.GetRequiredService<IBus>().Publish(new ChangeMeterRequest<Weight>(5), default);
+
+        Assert.That(log.GetProperty("Deltas")!.GetValue(scope.ServiceProvider.GetRequiredService(log)), Is.EqualTo(new[] { 5 }));
+    }
+
+    [Test]
+    public void A_kept_open_module_service_gives_one_instance_in_a_list_resolve_of_a_key_type() {
+        using var host = MetersApp().Build();
+        using var scope = host.Services.CreateScope();
+        var log = Registered("MeterLog`1").MakeGenericType(typeof(Heat));
+
+        var all = scope.ServiceProvider.GetServices(log);
+
+        Assert.That(all.Count(), Is.EqualTo(1));
     }
 
     [Test]
@@ -69,44 +90,53 @@ public sealed class OpenClosingTests {
         await using var scope = host.Services.CreateAsyncScope();
         var sender = scope.ServiceProvider.GetRequiredService<IBus>();
 
-        var heat = await sender.Publish(new ChangeMeterCommand<Heat>(0), default);
-        var pressure = await sender.Publish(new ChangeMeterCommand<Pressure>(0), default);
+        var heat = await sender.Publish(new ChangeMeterRequest<Heat>(0), default);
+        var pressure = await sender.Publish(new ChangeMeterRequest<Pressure>(0), default);
 
         Assert.That(heat.Error, Is.EqualTo(MeterErrors.NoChange));
         Assert.That(pressure.Error, Is.EqualTo(MeterErrors.NoChange));
     }
 
     [Test]
-    public void The_module_types_hold_one_closed_type_for_each_key_and_no_generic_definition() {
-        var types = new AppTypes(new FixedModules(new MetersModule()));
+    public void The_registration_holds_one_closed_type_for_each_key_and_each_generic_definition_only_as_itself() {
+        var services = Composed(new MetersModule());
 
-        var handlers = types.Implementations(typeof(CommandHandler<,>));
-        var validators = types.Implementations(typeof(Validator<>));
+        var handlers = ServicesOf(services, typeof(RequestHandler<,>));
+        var validators = ServicesOf(services, typeof(Validator<>));
 
-        Assert.That(handlers.Select(h => h.Service), Is.EquivalentTo(new[] {
-            typeof(CommandHandler<ChangeMeterCommand<Heat>, string>),
-            typeof(CommandHandler<ChangeMeterCommand<Charge>, string>),
-            typeof(CommandHandler<ChangeMeterCommand<Pressure>, string>),
-            typeof(CommandHandler<ChangeMeterCommand<int>, string>),
+        Assert.That(handlers.Select(h => h.ServiceType), Is.EquivalentTo(new[] {
+            typeof(RequestHandler<ChangeMeterRequest<Heat>, string>),
+            typeof(RequestHandler<ChangeMeterRequest<Charge>, string>),
+            typeof(RequestHandler<ChangeMeterRequest<Pressure>, string>),
+            typeof(RequestHandler<ChangeMeterRequest<int>, string>),
         }));
-        Assert.That(validators.Select(v => v.Service), Is.EquivalentTo(new[] {
-            typeof(Validator<ChangeMeterCommand<Heat>>),
-            typeof(Validator<ChangeMeterCommand<Charge>>),
-            typeof(Validator<ChangeMeterCommand<Pressure>>),
-            typeof(Validator<ChangeMeterCommand<int>>),
+        Assert.That(validators.Select(v => v.ServiceType), Is.EquivalentTo(new[] {
+            typeof(Validator<ChangeMeterRequest<Heat>>),
+            typeof(Validator<ChangeMeterRequest<Charge>>),
+            typeof(Validator<ChangeMeterRequest<Pressure>>),
+            typeof(Validator<ChangeMeterRequest<int>>),
         }));
-        Assert.That(handlers.Concat(validators).Select(h => h.Implementation),
-            Has.None.Matches<Type>(t => t.ContainsGenericParameters));
+        Assert.That(services.Where(d => d.ImplementationType is { ContainsGenericParameters: true } t
+                && t.Assembly == typeof(MetersModule).Assembly),
+            Has.All.Matches<ServiceDescriptor>(d => d.ServiceType == d.ImplementationType));
     }
 
     [Test]
-    public void The_services_give_the_module_types_with_the_closed_types() {
-        using var host = MetersApp().Build();
+    public void A_found_open_validator_stays_a_scoped_open_descriptor_of_itself() {
+        var services = Composed(new MetersModule());
+        var open = Registered("ChangeMeterValidator`1");
+        var closed = open.MakeGenericType(typeof(Heat));
+        using var provider = services.BuildServiceProvider();
+        using var one = provider.CreateScope();
+        using var two = provider.CreateScope();
 
-        var types = host.Services.GetRequiredService<AppTypes>();
+        var descriptor = services.Single(d => d.ServiceType == open);
+        var first = one.ServiceProvider.GetRequiredService(closed);
 
-        Assert.That(types.Implementations(typeof(CommandHandler<,>)).Select(h => h.Service),
-            Does.Contain(typeof(CommandHandler<ChangeMeterCommand<Pressure>, string>)));
+        Assert.That(descriptor.ImplementationType, Is.EqualTo(open));
+        Assert.That(descriptor.Lifetime, Is.EqualTo(ServiceLifetime.Scoped));
+        Assert.That(one.ServiceProvider.GetRequiredService(closed), Is.SameAs(first));
+        Assert.That(two.ServiceProvider.GetRequiredService(closed), Is.Not.SameAs(first));
     }
 
     [TestCase(typeof(MarkedStruct), true)]
@@ -142,7 +172,7 @@ public sealed class OpenClosingTests {
     }
 
     [Test]
-    public void An_open_class_with_the_marker_interface_is_closed_and_registered_as_its_marked_interface() {
+    public void An_open_implementation_of_a_registered_interface_is_closed_and_registered_as_that_interface() {
         using var host = MetersApp().Build();
         using var scope = host.Services.CreateScope();
 
@@ -152,20 +182,7 @@ public sealed class OpenClosingTests {
     }
 
     [Test]
-    public void The_lifetime_of_the_attribute_is_the_lifetime_of_the_registration() {
-        using var host = MetersApp().Build();
-        var cache = Registered("MeterCache`1").MakeGenericType(typeof(Heat));
-        using var first = host.Services.CreateScope();
-        using var second = host.Services.CreateScope();
-
-        var a = first.ServiceProvider.GetRequiredService(cache);
-        var b = second.ServiceProvider.GetRequiredService(cache);
-
-        Assert.That(a, Is.SameAs(b));
-    }
-
-    [Test]
-    public void One_instance_in_a_scope_serves_the_type_and_its_marked_interface() {
+    public void One_instance_in_a_scope_serves_the_type_and_its_registered_interface() {
         using var host = MetersApp().Build();
         using var scope = host.Services.CreateScope();
         var rule = Registered("MeterRule`1").MakeGenericType(typeof(Heat));
@@ -177,19 +194,19 @@ public sealed class OpenClosingTests {
     }
 
     [Test]
-    public void An_open_class_with_no_marker_is_not_closed_and_not_registered() {
-        var types = new AppTypes(new FixedModules(new MetersModule()));
+    public void An_open_class_of_no_registered_base_is_not_closed_and_not_registered() {
+        var services = Composed(new MetersModule());
 
-        Assert.That(types.Registered().Select(t => t.Name), Has.None.EqualTo("MeterHelper`1"));
+        Assert.That(services.Select(d => d.ServiceType.Name), Has.None.EqualTo("MeterHelper`1"));
     }
 
     [Test]
-    public async Task An_open_command_handler_of_a_nested_message_handles_the_auto_close_type() {
+    public async Task An_open_request_handler_of_a_nested_message_handles_the_auto_close_type() {
         using var host = TillApp().Build();
         await using var scope = host.Services.CreateAsyncScope();
 
         var put = await scope.ServiceProvider.GetRequiredService<IBus>()
-            .Publish(new PutCommand<Score>(3), default);
+            .Publish(new PutRequest<Score>(3), default);
 
         Assert.That(put.Value, Is.EqualTo(3));
     }
@@ -200,18 +217,18 @@ public sealed class OpenClosingTests {
         await using var scope = host.Services.CreateAsyncScope();
 
         var put = await scope.ServiceProvider.GetRequiredService<IBus>()
-            .Publish(new PutCommand<Score>(-1), default);
+            .Publish(new PutRequest<Score>(-1), default);
 
         Assert.That(put.Error, Is.EqualTo(TillErrors.Negative));
     }
 
     [Test]
-    public async Task The_dispatch_closes_an_open_command_handler_for_a_struct_with_no_attribute() {
+    public async Task The_dispatch_closes_an_open_request_handler_for_a_struct_with_no_attribute() {
         using var host = TillApp().Build();
         await using var scope = host.Services.CreateAsyncScope();
 
         var put = await scope.ServiceProvider.GetRequiredService<IBus>()
-            .Publish(new PutCommand<Coin>(5), default);
+            .Publish(new PutRequest<Coin>(5), default);
 
         Assert.That(put.Value, Is.EqualTo(5));
     }
@@ -238,7 +255,7 @@ public sealed class OpenClosingTests {
     }
 
     [Test]
-    public void The_constructor_walk_closes_an_open_auto_register_class_with_two_type_parameters() {
+    public void The_constructor_walk_closes_an_open_registered_class_with_two_type_parameters() {
         using var host = TillApp().Build();
         using var scope = host.Services.CreateScope();
 
@@ -253,7 +270,7 @@ public sealed class OpenClosingTests {
     public void A_nested_module_registration_gives_the_implementation_closed_over_the_inner_type() {
         using var host = TillApp().Build();
 
-        var entry = host.Services.GetRequiredService<IEntry<PutCommand<Score>>>();
+        var entry = host.Services.GetRequiredService<IEntry<PutRequest<Score>>>();
 
         Assert.That(entry.Entry, Is.EqualTo(typeof(Entry<Score>)));
     }
@@ -287,12 +304,13 @@ public sealed class OpenClosingTests {
     }
 
     [Test]
-    public void An_open_auto_register_class_with_no_type_argument_stops_the_start() {
+    public void An_open_registered_class_with_no_type_argument_stops_the_start() {
         var start = () => new TestApp(new UnclosedModule()).Build();
 
         Assert.That(start, Throws.InvalidOperationException.With.Message.EqualTo(
             "Unclosed.Domain.Rack<T> has no type argument. "
-            + "Mark a type that meets the constraints of T with [AutoClose], or remove [AutoRegister]."));
+            + "Mark a type that meets the constraints of T with [AutoClose], "
+            + "or remove the AddTypesOf call of its base."));
     }
 
     [Test]
@@ -301,7 +319,7 @@ public sealed class OpenClosingTests {
         await using var scope = host.Services.CreateAsyncScope();
 
         var swap = await scope.ServiceProvider.GetRequiredService<IBus>()
-            .Publish(new SwapCommand<Coin, Gem>(), default);
+            .Publish(new SwapRequest<Coin, Gem>(), default);
 
         Assert.That(swap.Value, Is.EqualTo("Coin->Gem"));
     }
@@ -312,13 +330,13 @@ public sealed class OpenClosingTests {
         await using var scope = host.Services.CreateAsyncScope();
 
         var relay = await scope.ServiceProvider.GetRequiredService<IBus>()
-            .Publish(new RelayCommand<int>(4), default);
+            .Publish(new RelayRequest<int>(4), default);
 
         Assert.That(relay.Value, Is.EqualTo("Int32 4"));
     }
 
     [Test]
-    public async Task The_start_closes_an_open_handler_for_each_declared_message_of_its_shape() {
+    public async Task An_open_handler_resolves_as_its_closed_type_and_handles_a_message_of_its_shape() {
         using var host = new TestApp(new RelayModule()).Build();
         await using var scope = host.Services.CreateAsyncScope();
         var open = typeof(RelayModule).Assembly.GetTypes().Single(t => t.Name == "RelayHandler`1");
@@ -337,10 +355,10 @@ public sealed class OpenClosingTests {
         await using var scope = host.Services.CreateAsyncScope();
         var sender = scope.ServiceProvider.GetRequiredService<IBus>();
 
-        var result = await sender.Publish(new PickCommand<int>(), default);
+        var result = await sender.Publish(new PickRequest<int>(), default);
 
         Assert.That(result.Error?.Message, Does.Contain(
-            "Till.Slices.Pick.PickHandler<T> cannot close for PickCommand`1: "
+            "Till.Slices.Pick.PickHandler<T> cannot close for PickRequest`1: "
             + "Int32 does not meet the constraints of T: struct, IAmount."));
     }
 
@@ -350,12 +368,13 @@ public sealed class OpenClosingTests {
 
         Assert.That(start, Throws.InvalidOperationException.With.Message.EqualTo(
             "Unbound.Slices.Mark.MarkHandler<T, TLabel> has no type argument. "
-            + "Mark a type that meets the constraints of T, TLabel with [AutoClose], or remove [AutoRegister]."));
+            + "Mark a type that meets the constraints of T, TLabel with [AutoClose], "
+            + "or remove the AddTypesOf call of its base."));
     }
 
     [Test]
     public void Unify_solves_the_type_parameter_of_a_nested_service() {
-        var closed = OpenGenerics.Unify(typeof(Entry<>), typeof(IEntry<PutCommand<Coin>>));
+        var closed = OpenGenerics.Unify(typeof(Entry<>), typeof(IEntry<PutRequest<Coin>>));
 
         Assert.That(closed, Is.EqualTo(typeof(Entry<Coin>)));
     }
@@ -374,18 +393,51 @@ public sealed class OpenClosingTests {
         Assert.That(closed, Is.Null);
     }
 
-    static Type Registered(string name) =>
-        new AppTypes(new FixedModules(new MetersModule())).Registered()
-            .First(t => t.Name == name).GetGenericTypeDefinition();
+    [Test]
+    public async Task An_open_handler_in_an_app_with_no_registered_pipeline_closes_at_the_publish_and_runs_in_the_default_pipeline() {
+        using var provider = Composed(new RelayModule()).BuildServiceProvider();
+        using var scope = provider.CreateScope();
+
+        var relay = await scope.ServiceProvider.GetRequiredService<IBus>().Publish(new NameRelay("Ada"), default);
+
+        Assert.That(relay.Value, Is.EqualTo("String Ada"));
+    }
+
+    [Test]
+    public async Task An_open_handler_closes_for_the_default_pipeline_also_next_to_a_registered_pipeline_and_runs_there() {
+        var services = Composed(new RelayModule(), s => s.AddPipeline(new PipelineBuilder<IntegrationEvent>()));
+        Assert.That(services.Count(d => d.ServiceType.Name == "PipelineDefinition"), Is.EqualTo(1));
+        using var provider = services.BuildServiceProvider();
+        using var scope = provider.CreateScope();
+
+        var relay = await scope.ServiceProvider.GetRequiredService<IBus>().Publish(new NameRelay("Ada"), default);
+
+        Assert.That(relay.Value, Is.EqualTo("String Ada"));
+    }
+
+    static Type Registered(string name) => typeof(MetersModule).Assembly.GetTypes().Single(t => t.Name == name);
+
+    static IEnumerable<ServiceDescriptor> ServicesOf(IServiceCollection services, Type definition) =>
+        services.Where(d => d.ServiceType.IsConstructedGenericType && d.ServiceType.GetGenericTypeDefinition() == definition);
 
     static TestApp MetersApp() => new(new MetersModule());
 
     static TestApp TillApp() => new(new TillModule());
 
-    static ServiceCollection Composed(Module module) {
+    static ServiceCollection Composed(Module module) => Composed(module, _ => { });
+
+    static ServiceCollection Composed(Module module, Action<IServiceCollection> configure) {
         var services = new ServiceCollection();
-        new Composer(new Kernel(), new AppTypes(new FixedModules(module)), HostArguments.Empty, []).Compose(services);
+        new Composer(new HandlerKernel(configure), new AppTypes(new FixedModules(module)), HostArguments.Empty, [])
+            .Compose(services);
         return services;
+    }
+
+    sealed class HandlerKernel(Action<IServiceCollection> configure) : Kernel {
+        protected override void Configure(IServiceCollection services, AppTypes types) {
+            services.AddTypesOf(typeof(RequestHandler<,>));
+            configure(services);
+        }
     }
 
     [AutoClose]

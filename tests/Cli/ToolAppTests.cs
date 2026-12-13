@@ -63,7 +63,7 @@ public sealed class ToolAppTests {
     }
 
     [TestCase(new[] { "new", "app", "Hello", "--source", "a" }, new[] { "new", "app" })]
-    [TestCase(new[] { "add", "request", "X", "-m", "Billing" }, new[] { "add", "request" })]
+    [TestCase(new[] { "add", "command", "X", "-m", "Billing" }, new[] { "add", "command" })]
     [TestCase(new[] { "update", "--version", "1.0.0" }, new[] { "update" })]
     [TestCase(new[] { "check", "-c", "Release" }, new[] { "check" })]
     [TestCase(new[] { "--version" }, new[] { "version" })]

@@ -3,9 +3,7 @@ namespace Framework.Tests.Presenters;
 using Microsoft.Extensions.DependencyInjection;
 using Umpire.Kernels;
 using Umpire.Messages.Contracts;
-using Umpire.Messages.Handlers;
-using Umpire.Vsa.Contracts.Events;
-using Umpire.Vsa.Handlers.Events;
+using Umpire.Vsa.Events;
 using Umpire.Vsa.Presenters;
 
 public sealed class PresenterCallTests {
@@ -54,28 +52,34 @@ public sealed class PresenterCallTests {
 
     static ServiceProvider Services() {
         var services = new ServiceCollection();
-        services.AddSingleton(new AppTypes(new FixedModules()));
+        var types = new AppTypes(new FixedModules(new BeepModule()));
+        services.AddTypeScan(types.Scope);
         services.AddScoped<BeepPresenter>();
         services.AddEventHandlers();
-        services.AddPresenters(new AppTypes(new FixedModules()));
-        services.AddPipeline(new PipelineBuilder<Beeped>().Handlers(typeof(BeepPresenter)).CallsEventHandlers());
+        services.AddPresenters();
         return services.BuildServiceProvider();
     }
 
     public sealed record Beeped(int By) : IntegrationEvent;
 
+    public sealed class BeepModule : Module;
+
+    public sealed class BeepHandler : IntegrationEventHandler<Beeped> {
+        public override Task<Result> HandleAsync(IEnvelope<Beeped> envelope) => Done;
+    }
+
     public sealed class BeepPresenter() : Presenter(null!), IIntegrationEventHandler<Beeped> {
         public int Beeps { get; private set; }
 
-        public Task<Result<Unit>> HandleAsync(IEnvelope<Beeped> envelope) {
+        public Task<Result> HandleAsync(IEnvelope<Beeped> envelope) {
             if (envelope.Message.By == 0) {
                 throw new InvalidOperationException("broken");
             }
             if (envelope.Message.By < 0) {
-                return Task.FromResult<Result<Unit>>(new Error("beep.negative", "Negative."));
+                return Show(new Error("beep.negative", "Negative."));
             }
             Beeps += envelope.Message.By;
-            return Task.FromResult<Result<Unit>>(Unit.Value);
+            return Show();
         }
     }
 }

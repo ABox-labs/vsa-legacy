@@ -1,0 +1,73 @@
+{
+  "data": {
+    "version": 10,
+    "name": "BravoDefinition",
+    "tags": ["permission:deny"],
+    "types": [
+      "Spike.Bravo.Definition.BravoDefinition@Spike.Bravo",
+      "Spike.Bravo.Definition.BravoDefinition+B1@Spike.Bravo",
+      "Spike.Bravo.Definition.BravoDefinition+Plugin@Spike.Bravo",
+      "Spike.Bravo.Definition.Zulu@Spike.Bravo",
+      "Spike.Bravo.Definition.Zulu+Z1@Spike.Bravo",
+      "Spike.Bravo.Definition.Zulu+Z2@Spike.Bravo",
+      "Umpire.Architecture.Blocks.App@Umpire.Definition",
+      "Umpire.Architecture.Blocks.Definition@Umpire.Definition"
+    ],
+    "parts": [
+      {
+        "concept": "App",
+        "id": "App",
+        "tags": ["block"]
+      },
+      {
+        "concept": "B1",
+        "id": "App:BravoDefinition.B1",
+        "folder": "B1"
+      },
+      {
+        "concept": "Zulu",
+        "id": "App:Zulu",
+        "tags": ["block"],
+        "folder": "Zulu"
+      },
+      {
+        "concept": "Z1",
+        "id": "App:Zulu:Zulu.Z1",
+        "folder": "Z1"
+      },
+      {
+        "concept": "Z2",
+        "id": "App:Zulu:Zulu.Z2",
+        "folder": "Z2"
+      },
+      {
+        "concept": "Plugin",
+        "id": "App:{BravoDefinition.Plugin}",
+        "tags": ["group", "block"],
+        "folder": "Plugins"
+      },
+      {
+        "concept": "B1",
+        "id": "App:{BravoDefinition.Plugin}:BravoDefinition.B1",
+        "folder": "B1"
+      },
+      {
+        "concept": "Definition",
+        "id": "Definition",
+        "tags": ["block"],
+        "folder": "Definition"
+      }
+    ],
+    "rules": [
+      {
+        "selection": "Z2 under:Zulu",
+        "verb": "use Z1"
+      },
+      {
+        "selection": "Plugin",
+        "verb": "use Zulu"
+      }
+    ]
+  },
+  "id": "Spike.Bravo.Definition.BravoDefinition"
+}

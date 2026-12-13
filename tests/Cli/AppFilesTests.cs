@@ -1,6 +1,7 @@
 using Tests.Shared;
 using Umpire.Cli.Features.Checks.Slices.Test;
 using Umpire.Cli.Features.Scaffold.Domain;
+using Umpire.Cli.Features.Scaffold.Slices.NewApp;
 using Umpire.Cli.Features.Versions.Slices.Doctor;
 using Umpire.Cli.Features.Versions.Slices.Update;
 using Umpire.Cli.Plugins.Commands.Domain.Shared;
@@ -8,6 +9,7 @@ using Umpire.Engine.Versions;
 
 namespace Cli.Tests;
 
+[NonParallelizable]
 public sealed class AppFilesTests {
     static readonly string V = ToolVersion.Current;
     string root = "";
@@ -121,6 +123,23 @@ public sealed class AppFilesTests {
     }
 
     [Test]
+    public void DoctorFindsAVersionMismatchAndUpdateRepairsIt() {
+        foreach (var file in NewAppHandler.Files("Hello", [], V)) {
+            Write(file.Path, file.Content);
+        }
+        Assert.That(InFolder(() => Tool.Run(["doctor"])), Is.Zero);
+
+        var rootProject = Path.Combine(root, "Hello.csproj");
+        File.WriteAllText(rootProject, File.ReadAllText(rootProject).Replace($"Include=\"Umpire.Web\" Version=\"{V}\"", "Include=\"Umpire.Web\" Version=\"0.0.1\""));
+        Assert.That(() => InFolder(() => Tool.Run(["doctor"])),
+            Throws.TypeOf<UmpireException>().With.Message.Contain("The versions are not the same"));
+
+        Assert.That(InFolder(() => Tool.Run(["update", "--version", V])), Is.Zero);
+        Assert.That(File.ReadAllText(rootProject), Does.Contain($"Include=\"Umpire.Web\" Version=\"{V}\""));
+        Assert.That(InFolder(() => Tool.Run(["doctor"])), Is.Zero);
+    }
+
+    [Test]
     public void UpdateWithNoVersionWritesTheVersionOfTheTool() {
         Write("App.csproj", """<Project Sdk="Microsoft.NET.Sdk.Web"><ItemGroup><PackageReference Include="Umpire.Web" Version="0.0.1" /></ItemGroup></Project>""");
 
@@ -177,7 +196,7 @@ public sealed class AppFilesTests {
     }
 
     [Test]
-    public void AddRequestUsesTheModuleNameFromTheDisk() {
+    public void AddCommandUsesTheModuleNameFromTheDisk() {
         Write("App/Features/Billing/BillingModule.cs", "namespace Billing;");
 
         Assert.That(ModuleFolder.Find(root, "billing"), Is.EqualTo("Billing"));

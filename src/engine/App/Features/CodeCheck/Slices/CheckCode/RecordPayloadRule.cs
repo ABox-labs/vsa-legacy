@@ -9,17 +9,17 @@ sealed class RecordPayloadRule : VsaRule {
 
     public override IReadOnlyList<RuleOption> Options { get; } = [RuleOption.Bool(CheckResponsesKey, true)];
 
-    public override string Title => "Requests and responses are records";
+    public override string Title => "Commands and responses are records";
 
     public override string Message =>
         "{0} is {1}. Make it a record.";
 
     public override IEnumerable<CodeFinding> Check(CodeType type, RuleOptions options) {
-        if (type.IsAbstract || !type.IsClassOrStruct || type.Request is not { } request) {
+        if (type.IsAbstract || !type.IsClassOrStruct || type.Command is not { } request) {
             yield break;
         }
         if (!type.IsRecord) {
-            yield return Found(type.Name.Place, type.Name.Name, "a request");
+            yield return Found(type.Name.Place, type.Name.Name, "a command");
         }
         if (options.Bool(CheckResponsesKey) != true || request.HasConcreteBase) {
             yield break;

@@ -6,9 +6,9 @@ using MessagesParts = Umpire.Kernels.MessagesParts;
 
 public sealed class ToolDefinition : VsaDefinition {
     protected override void Rules(RuleBook rules) {
-        rules.For<Domain>().And<Handlers.Requests>()
+        rules.For<Domain>().And<Commands.Handlers>()
             .Uses<FilesLibraries>().And<VersionLibraries>().And<ConfigLibraries>();
-        rules.For<Host>().Uses<Contracts.Requests>().And<Domain.Shared>().Under<Plugin>();
+        rules.For<Host>().Uses<Commands.Contracts>().And<Domain.Shared>().Under<Plugin>();
         rules.For<Host>().Uses<MessagesParts.Contracts>();
     }
 }

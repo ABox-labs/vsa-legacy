@@ -1,18 +1,20 @@
-namespace Umpire.Vsa.Composition;
+namespace Umpire.Vsa;
 
 using Microsoft.Extensions.DependencyInjection;
 using Umpire.Kernels;
-using Umpire.Vsa.Handlers.Commands;
-using Umpire.Vsa.Handlers.Events;
-using Umpire.Vsa.Handlers.Requests;
+using Umpire.Vsa.Commands;
+using Umpire.Vsa.Events;
+using Umpire.Vsa.Infrastructure;
 using Umpire.Vsa.Presenters;
+using Umpire.Vsa.Requests;
 
 public class VsaKernel : Kernel {
     protected override void Configure(IServiceCollection services, AppTypes types) {
-        services.AddRequestHandlers();
-        services.AddEventHandlers(typeof(Presenter));
         services.AddCommandHandlers();
-        services.AddPresenters(types);
-        services.AddRequestConverter(types);
+        services.AddEventHandlers();
+        services.AddRequestHandlers();
+        services.AddPresenters();
+        services.AddSingleton(typeof(InMemoryStore<,>));
+        services.AddScoped(typeof(IRepository<,>), typeof(InMemoryRepository<,>));
     }
 }

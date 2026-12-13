@@ -1,6 +1,6 @@
 # Tags
 
-A tag is a record type. The type of the tag is its name. An abstract tag record is a key: its subtypes and its static values are the values of the key. The tag code is in `src/architecture/Tags/`, in the namespace `Umpire.Architecture`.
+A tag is a record type. The type of the tag is its name. An abstract tag record is a key: its subtypes and its static values are the values of the key. The tag code is the library `Umpire.Tags` in `src/libraries/Tags/`, in the namespace `Umpire.Architecture`.
 
 ## Types
 

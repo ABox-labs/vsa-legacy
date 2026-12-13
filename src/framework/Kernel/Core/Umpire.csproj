@@ -1,0 +1,65 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- The package Umpire: the runtime core with the kernel. It holds no pack and no definition code: the package Umpire.Vsa
+       holds the VSA kernel, and the packages Umpire.Kernels.Definition and Umpire.Vsa.Definition hold the definitions. -->
+  <PropertyGroup>
+    <TargetFramework>netstandard2.0</TargetFramework>
+    <Description>The Umpire runtime core: the kernel and the messages.</Description>
+    <!-- NU5129: build/ has .targets files and no Umpire.targets. NuGet imports only Umpire.props, and Umpire.props imports
+         the .targets files itself, so the package needs no empty Umpire.targets. -->
+    <NoWarn>$(NoWarn);NU5129</NoWarn>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Extensions.DependencyInjection" />
+    <PackageReference Include="Microsoft.Extensions.Logging.Abstractions" />
+    <PackageReference Include="System.Text.Json" />
+  </ItemGroup>
+  <ItemGroup Condition="'$(TargetFramework)' == 'netstandard2.0'">
+    <PackageReference Include="System.Reflection.Metadata" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../../libraries/Messages/Umpire.Messages.csproj" />
+    <ProjectReference Include="../../../libraries/Config/Umpire.Config.csproj" />
+    <ProjectReference Include="../../../libraries/Types/Umpire.Types.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="Umpire.Vsa" />
+    <InternalsVisibleTo Include="Umpire.Web" />
+    <InternalsVisibleTo Include="Umpire.Console" />
+    <InternalsVisibleTo Include="Umpire.Cli" />
+    <InternalsVisibleTo Include="Umpire.Engine" />
+    <InternalsVisibleTo Include="Framework.Tests" />
+    <InternalsVisibleTo Include="Composition.Tests" />
+    <InternalsVisibleTo Include="Bus.Tests" />
+    <InternalsVisibleTo Include="Engine.Tests" />
+    <InternalsVisibleTo Include="Cli.Tests" />
+    <InternalsVisibleTo Include="Tests.Apps" />
+  </ItemGroup>
+  <!-- The check entry of this block: the engine checks it with this definition when a checked block uses it.
+       Umpire.Root puts the block one folder up, at src/framework/Kernel, next to the Definition project. -->
+  <ItemGroup>
+    <AssemblyMetadata Include="Umpire.Architecture" Value="Umpire.Kernels.KernelDefinition, Umpire.Kernels.Definition" />
+    <AssemblyMetadata Include="Umpire.Root" Value=".." />
+  </ItemGroup>
+  <!-- The build files of each project that gets the package: Umpire.props, which NuGet imports, and the files that it
+       imports (Umpire.Shared.props, and Umpire.After.targets with the source folders, the definitions, the rule values, the
+       polyfills and the architecture check). They are also in buildTransitive/, so a project that gets Umpire through
+       another Umpire package gets them too. -->
+  <ItemGroup>
+    <None Include="../../../../packages/build/*" Pack="true" PackagePath="build;buildTransitive" Visible="false" />
+    <None Include="../../../../packages/build/Polyfills~/*" Pack="true" PackagePath="build/Polyfills~;buildTransitive/Polyfills~" Visible="false" />
+  </ItemGroup>
+  <!-- The package depends on the package Umpire.Engine, which holds the analyzer entry of the engine (all Umpire rules about
+       code, with their values from .umpireconfig), so each project that references the package Umpire gets the analyzer. The
+       reference is only for the pack: a build does not copy the engine files, and source mode adds the analyzer in
+       Umpire.SourceMode.targets. The analyzer build and the build of the engine entries in the package Umpire.Engine do not
+       pack, so they do not get the reference. -->
+  <ItemGroup Condition="'$(_IsPacking)' == 'true' and '$(UmpireAnalyzerBuild)' != 'true'">
+    <ProjectReference Include="../../../../packages/Engine/Umpire.Engine.csproj" Private="false" PrivateAssets="none" ExcludeAssets="compile" />
+  </ItemGroup>
+  <!-- NuGet takes the dependencies from the restore. A restore with no _IsPacking (dotnet pack with its no-restore switch)
+       has no engine reference, so the package would have no analyzer. -->
+  <Target Name="_UmpireCheckAnalyzerDependency" BeforeTargets="GenerateNuspec">
+    <Error Condition="!$([System.IO.File]::ReadAllText('$(ProjectAssetsFile)').Contains('Umpire.Engine'))"
+           Text="The restore of Umpire has no reference to Umpire.Engine, so the package would have no analyzer. Run dotnet pack with its own restore, or restore with -p:_IsPacking=true first." />
+  </Target>
+</Project>

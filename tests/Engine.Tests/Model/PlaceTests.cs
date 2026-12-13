@@ -5,15 +5,15 @@ using Umpire.CheckModel;
 public sealed class PlaceTests {
     const string UmpireAssembly = "Umpire.Sample";
 
-    static SampleDefinition WithUmpireLibraries => Samples.Layers with {
-        Parts = [.. Samples.Layers.Parts, Samples.Part(Samples.Concept("UmpireLibraries"), "UmpireLibraries") with { External = "Umpire" }],
+    static SampleDefinition WithUmpireDll => Samples.Layers with {
+        Parts = [.. Samples.Layers.Parts, Samples.Part(Samples.Concept("UmpireDll"), "UmpireDll") with { External = "Umpire" }],
     };
 
     [Test]
     public void An_in_block_type_of_an_Umpire_assembly_binds_to_its_folder_part() {
         using var temp = new TempState();
 
-        var app = temp.Load(WithUmpireLibraries, Samples.File("Ui/Screen.cs", Type("Screen")));
+        var app = temp.Load(WithUmpireDll, Samples.File("Ui/Screen.cs", Type("Screen")));
 
         Assert.That(app.InstanceOf(Name("Screen"))?.Part.Name, Is.EqualTo("Ui"));
     }
@@ -21,7 +21,7 @@ public sealed class PlaceTests {
     [Test]
     public void A_wrong_trait_of_an_in_block_type_of_an_Umpire_assembly_is_a_finding() {
         using var temp = new TempState();
-        var app = temp.Load(WithUmpireLibraries with { Traits = [Samples.Static(Samples.Ui)] },
+        var app = temp.Load(WithUmpireDll with { Traits = [Samples.Static(Samples.Ui)] },
             Samples.File("Ui/Screen.cs", Type("Screen")),
             Samples.File("Data/Store.cs", Type("Store")));
 
@@ -35,7 +35,7 @@ public sealed class PlaceTests {
     [Test]
     public void An_Umpire_type_in_the_block_and_in_no_folder_alias_has_no_instance() {
         using var temp = new TempState();
-        var aliased = WithUmpireLibraries with { FolderAliases = [new FolderAlias("Assets/Sample", "")] };
+        var aliased = WithUmpireDll with { FolderAliases = [new FolderAlias("Assets/Sample", "")] };
 
         var app = temp.Load(aliased,
             Samples.File("Assets/Sample/Ui/Screen.cs", Type("Screen")),
@@ -49,13 +49,13 @@ public sealed class PlaceTests {
     public void A_type_in_a_folder_with_a_tilde_has_no_part() {
         using var temp = new TempState();
 
-        var app = temp.Load(WithUmpireLibraries, Samples.File("Ui/Polyfills~/Text.cs", Type("Text")));
+        var app = temp.Load(WithUmpireDll, Samples.File("Ui/Polyfills~/Text.cs", Type("Text")));
 
         Assert.That(app.InstanceOf(Name("Text")), Is.Null);
     }
 
     static TypeName Name(string name) => new($"{UmpireAssembly}.{name}", UmpireAssembly);
 
-    static TypeFacts Type(string name, params ReferenceFact[] references) =>
-        Samples.Type(name, references) with { Name = Name(name) };
+    static SampleType Type(string name, params TypeName[] uses) =>
+        Samples.Type(name, uses) with { Name = Name(name) };
 }

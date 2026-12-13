@@ -30,9 +30,9 @@ To make a first app and fix a first rule error, see [getting-started.md](getting
 | Definition | The architecture of a block, in each form: C# class, definition data, record, folder and project | `Definition`, `DefinitionData`, the root record `Definition` |
 | Operation | An outside input in one shape: a name and a JSON object. It knows no host and no command type. The core converts each operation into a command | `Operation(string Name, JsonObject Values)` |
 | Command | A message from outside the app to its inside. A host sends it, typed or from an operation. It has one handler and one response | `ICommand<T>` |
-| Request | A VSA message from one module to another, with one handler and a response. No host sends it | `IRequest<T>` |
+| Request | A VSA message from one module to another, with one handler and a result of any type. No host sends it | `IRequest<T>` |
 | Message | The base of all bus messages: commands, requests and events | `IMessage<TResponse>` |
-| Response | The type that a command or a request returns. Architecture rules can limit which types implement it | `IResponse` |
+| Response | The type that a command returns. Architecture rules can limit which types implement it | `IResponse` |
 
 ### Rule kinds
 
@@ -58,7 +58,7 @@ Each UMP code has one descriptor: the SARIF `reportingDescriptor` and the Roslyn
 ```
 EvaluationJob (one block)
  ├─ Validator<EvaluationJobCommand>          job scope
- └─ job steps: find blocks, stamp, versions, load app, export, evaluate block
+ └─ job steps: find blocks, versions, load app, export, evaluate block
       ├─ Validator<StepCommand>                step scope: input notices
       ├─ the step; a failure gives a run notice
       └─ evaluate block: validators, then the block rules: findings
@@ -92,7 +92,7 @@ Each creator PR uses these names.
 | Typed config read | `CheckConfig`. The reader of the check mode merges into it | 3.x |
 | Finding record | `Finding`. `CodeFinding` merges into it | 4.x |
 | Findings file | `SarifLog`: our subset of SARIF 2.1.0, with the SARIF names. No Sarif.Sdk, because the analyzer loads the engine | 4.x |
-| Facts library | `FactsFile`, `TypeFacts`, `FactsWriter`. `IFactSource` stays | 6.3 |
+| Facts library | `FactsFile`, `FactsRows`, `FactsWriter`. `IFactSource` stays | 6.3 |
 | Facts reader | Open: PR 6.3 decides. Proposal: `DllReader`, because the reader reads only DLL metadata and the deps file | 6.3 |
 | Block steps | `BlockSteps`: the job steps that all evaluations of one block share | 6.1 |
 | Step order | A property `Order` on each job step | OP.2 |
@@ -152,16 +152,15 @@ Each block kind has a concept record on the base `Block`. The record and the run
 | Overlay | A part that a definition adds to each placed part of a concept | `For<T>().Add<TPart>()`, `For<T>().ExtendedBy<TBlock>()` |
 | Owner | The architecture that a concept belongs to. Only the owner or a derived architecture can place it | `OwnedBy`, `IOwnedBy<T>`, `Concept<TOwner>` |
 | Concept | A kind of part that a definition names. It has data only | `Concept`, `External`, `Block`, `Layer`, `OfTypes` |
-| Part | One place in the folder tree of a definition | `Part`, `PartGroup` |
-| Part group | A part with one instance for each child folder. "Group" has no other meaning here | `PartGroup`, `AddBlockGroup<T>()`, `NamedAfterGroup()` |
-| Part set | A named list of parts that a definition uses more than one time | The part set helpers of `VsaDefinition`: `ForContractParts`, `UsesContractParts`, `ForHandlerParts` |
-| Layer | A VSA concept for one kind of code, with its base in the kernel root of the pack | `Layer`: `Domain`, `Contracts`, `Handlers`, `Presenters`, `Views`, `Infrastructure`, `Composition`. The core concepts `Host` and `Hosts` |
-| Module | A module of the app: a feature module or a plugin module. The record `Module` is the concept. The module class is at the top of the module folder, and it binds to the module part | The record `Umpire.Kernels.Blocks.Module`, the classes `Umpire.Kernels.Module` and `Plugin` |
+| Part | One place in the folder tree of a definition | `Part`, `IPartChain` |
+| Part group | A part with one instance for each child folder. "Group" has no other meaning here | `AddGroup<T>()`, `AddBlockGroup<T>()`, `NamedAfterGroup()` |
+| Layer | A VSA concept for one kind of code, with its base in the kernel root of the pack | `Layer`: `Domain`, `Commands`, `Events`, `Requests`, `Presenters`, `Views`, `Infrastructure`. The core concepts `Host` and `Hosts` |
+| Module | A module of the app: a feature module or a plugin module. The record `Module` is the concept. The module class is at the top of the module folder, and it binds to the module part | The record `Umpire.Kernels.Blocks.Module`, the class `Umpire.Kernels.Module` |
 | Module kind | A group of modules with one shape. Each module kind record inherits `Module` | `Feature`, `Plugin`, the `EcsFeature` of a pack variant |
 | External | A part with no source: a DLL. Two origins: an Umpire DLL, with its facts and definition files, and a vendor DLL | `External`, `Part.IsExternal` |
 | Module class | The one class at the top of a module folder that inherits `Umpire.Kernels.Module`. It binds to the module part | `HasTypes<Umpire.Kernels.Module>().Exactly(1)` |
 | System assembly | A .NET assembly that the engine does not load from the app: `System.*`, `Microsoft.*`, `netstandard`, `mscorlib` | `BinDll.IsSystem` |
-| Queries | The answers of the rules on plain facts (`src/framework/Kernel/Definition/Queries/`) | `PartOf` (which part), `DecisionFor` (allow or deny), `ContentCheck` |
+| Queries | The answers of the rules on plain facts (`src/check/Queries/`) | `PartOf` (which part), `DecisionFor` (allow or deny), `ContentCheck` |
 | Count | A rule statement that counts the types of a concept in each instance of a group, the types that take each type of a part, or the types that inherit a runtime type | `Has<T>()`, `HasTypes<T>()` |
 | Match | A rule statement that a type takes a type argument of a concept, in the same instance of a group | `Takes<T>().InSame<G>()` |
 
@@ -171,17 +170,21 @@ Each block kind has a concept record on the base `Block`. The record and the run
 |---|---|---|
 | Kind | Always "kind of X": one of a fixed set of shapes of X. Write the noun: block kind, module kind, message kind, rule kind | `Add<Kind>Handlers`, the block kind records, `Feature`, `Plugin` |
 | Message kind | Command, request or event | `ICommand<T>`, `IRequest<T>`, `IntegrationEvent` |
-| Bus | The one way in for each message: publish and subscribe, one for each scope | `IBus` |
-| Publish | Give a message to the chain of pipelines of its type. A pipeline with one handler gives the value | `IBus.Publish` |
-| Pipeline step | A Before or After stage of one pipeline, for each message of that pipeline | `BeforeStep`, `AfterStep`, `BeforeStep<T>`, `AfterStep<T>` |
-| Hook | A Before or After hook of one message kind. It is in its own slice | `BeforeCommandHook<T>`, `AfterEventHook<T>`; the parts `Handlers.Commands.Hooks`, `Handlers.Events.Hooks` |
+| Message role | The place of a type in one message kind: contract, handler or hook. A role part binds by its base type | The abstract concepts `Contract`, `Handler`, `Hook`; the parts `Commands.Contracts`, `Requests.Handlers`, `Hooks` |
+| Bus | The router of each message: it owns the pipelines and the behaviours, one for each scope | `IBus` |
+| Publish | Give a message to the bus. The bus runs it in each pipeline of its handlers. The responder gives the value | `IBus.Publish` |
+| Behaviour | A class that the bus runs for a message: a handler, a validator or a hook | `IBehaviour` |
+| Responder | The one handler of a message that gives its response | `IHandler<TMessage, TResponse>` |
+| Reaction | A handler with no response. A message has any number of them | `IHandler<TMessage>` |
+| Trigger scope | When a validator or a hook runs: around each handler, one time in each pipeline, or one time for each publish | `TriggerScope` |
+| Hook | A Before or After hook of a message type, for each message kind. It is in its own slice | `BeforeHook<T>`, `AfterHook<T>`; the part `Hooks` |
 
 ## Engine terms
 
 | Term | Meaning | Code names |
 |---|---|---|
-| Job | One call of the engine: one command with its handler, one input and one report. The evaluation job evaluates one block. The compile job runs in the analyzer, in each compile | `EvaluationJob`, `CompileJobRequest`, `Report` |
-| Job step | One step of a job: one feature module of the engine with one command | `JobStep<TResult>` |
+| Job | One call of the engine: one command with its handler, one input and one report. The evaluation job evaluates one block. The compile job runs in the analyzer, in each compile | `EvaluationJob`, `CompileJobCommand`, `Report` |
+| Job step | One step of a job: one feature module of the engine with one request | `JobStep<TResult>` |
 | Rule ID | `UMP` and six digits: area (2), set (2), case (2). Area `01` analyzer, `02` architecture, `03` engine run | `UMP030401` |
 | Build properties | The MSBuild properties that the analyzer reads (`build_property.*`) | `BuildProperties` |
 
@@ -235,19 +238,14 @@ Step 8 renames each type in this section. Types that steps 1 to 7 make get their
 </details>
 
 <details>
-<summary>PR 8.2 · messages, jobs, stamps</summary>
+<summary>PR 8.2 · messages, jobs</summary>
 
 | Name today | Name after step 8 |
 |---|---|
-| Core `IRequest<T>` (host entry) | `ICommand<T>` |
-| VSA `ICommand<T>` (module to module) | `IRequest<T>` |
-| `CallsCommandHandlers`, `CallsRequestHandlers` | Swapped with the interfaces |
 | `JobOperation<T>` | `JobStep<T>` |
 | `IResponse` in the VSA pack | `IResponse` in the messages component, forced by `IMessage<TResponse>`. `Unit` implements it |
-| `BuildJobRequest`, `CheckJobRequest` | One `EvaluationJob` with a `Build` option |
-| `FindBlockStampCommand`, `SaveStampCommand` | `ReadBlockStampCommand`, `WriteStampCommand` |
-| `StampInput` | `StampHash` |
-| Job step names in the docs and the log | The command names |
+| `BuildJobCommand`, `CheckJobCommand` | One `EvaluationJob` with a `Build` option |
+| Job step names in the docs and the log | The request names |
 | Project `Engine`, namespace `UmpireEngine` | `Umpire.Engine` |
 
 </details>
@@ -261,7 +259,7 @@ Step 8 renames each type in this section. Types that steps 1 to 7 make get their
 | `NoSettings`, `UmpireConfigSettings` | `NoConfig`, `UmpireConfigProvider` |
 | Concept `Module.Settings` | `Module.Config` |
 | `ModelSettings` | `BuildProperties` |
-| `ExportModelCommand` | `ExportDefinitionCommand` |
+| `ExportModelRequest` | `ExportDefinitionRequest` |
 | `--model true` | `--no-build` |
 | Namespace `Umpire.CheckModel` | `Umpire.Rules` |
 
@@ -275,9 +273,8 @@ Step 8 renames each type in this section. Types that steps 1 to 7 make get their
 | Two `FolderAlias` records with the same fields | One `FolderAlias` |
 | `TypeTag`, `Trait` | Subtypes of one base `Tag`. Merge them if the values are the same |
 | Installer class `Core` | `CoreServices` |
-| Flag `UmpireEngineCore` | `UmpireNetStandard` |
 | `CheckModel.Binder` | `PartBinder` |
-| `UmpireLibraries`, `EngineLibraries`, `ConfigLibraries` | `UmpireDlls`, `EngineDlls`, `ConfigDlls` |
+| `EngineLibraries`, `ConfigLibraries` | `EngineDlls`, `ConfigDlls` |
 | `VersionLibraries`, `FilesLibraries` | `VersionDlls`, `FilesDlls` |
 | "Packs" for NuGet packages | "Packages" |
 | `SdkCodes`, `SdkCodeTests` | None: the build generates `Umpire.Codes.props` from the code |

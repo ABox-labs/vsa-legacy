@@ -7,7 +7,6 @@ using Answers.Slices.ListAll;
 using Echo;
 using Microsoft.Extensions.DependencyInjection;
 using Umpire.Messages.Contracts;
-using Umpire.Vsa.Contracts.Requests;
 using Umpire.Kernels;
 
 public sealed class HeadlessCompositionTests {
@@ -22,33 +21,33 @@ public sealed class HeadlessCompositionTests {
     }
 
     [Test]
-    public void A_command_with_two_handlers_stops_the_build() {
+    public void A_request_with_two_handlers_stops_the_build() {
         var app = App(new EchoModule());
 
         var error = Assert.Throws<InvalidOperationException>(() => app.Build());
 
-        Assert.That(error.Message, Does.StartWith("Echo.Slices.Echo.EchoCommand has two handlers:"));
+        Assert.That(error.Message, Does.StartWith("Echo.Slices.Echo.EchoRequest has two nearest responders:"));
     }
 
     [Test]
-    public async Task A_request_goes_to_its_handler_in_process_with_no_route() {
+    public async Task A_command_goes_to_its_handler_in_process_with_no_route() {
         using var host = App(new AnswersModule()).Build();
         await using var scope = host.Services.CreateAsyncScope();
         var id = Guid.NewGuid();
 
         var response = await scope.ServiceProvider.GetRequiredService<IBus>()
-            .Publish(new GetItemRequest(id, 2, false));
+            .Publish(new GetItemCommand(id, 2, false));
 
         Assert.That(response.Value, Is.EqualTo(new GetItemResponse(id, 2, false)));
     }
 
     [Test]
-    public async Task A_request_error_comes_back_in_the_result() {
+    public async Task A_command_error_comes_back_in_the_result() {
         using var host = App(new AnswersModule()).Build();
         await using var scope = host.Services.CreateAsyncScope();
         var requests = scope.ServiceProvider.GetRequiredService<IBus>();
 
-        var result = await requests.Publish(new AnswerRequest("answers.not_found"));
+        var result = await requests.Publish(new AnswerCommand("answers.not_found"));
 
         Assert.That(result.IsSuccess, Is.False);
         Assert.That(result.Error, Is.EqualTo(new Error("answers.not_found", "The test error.")));
@@ -56,15 +55,15 @@ public sealed class HeadlessCompositionTests {
     }
 
     [Test]
-    public async Task A_request_with_no_handler_is_an_error() {
+    public async Task A_command_with_no_handler_is_an_error() {
         using var host = App().Build();
         await using var scope = host.Services.CreateAsyncScope();
         var requests = scope.ServiceProvider.GetRequiredService<IBus>();
 
-        var result = await requests.Publish(new ListAllRequest());
+        var result = await requests.Publish(new ListAllCommand());
 
         Assert.That(result.Error?.Code, Is.EqualTo("message.no_handler"));
-        Assert.That(result.Error?.Message, Does.StartWith("Answers.Slices.ListAll.ListAllRequest has no handler"));
+        Assert.That(result.Error?.Message, Does.StartWith("Answers.Slices.ListAll.ListAllCommand has no handler"));
     }
 
     static TestApp App(params Module[] modules) => new(modules);

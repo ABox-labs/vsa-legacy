@@ -8,10 +8,10 @@ static class CodeTypeReader {
         var name = Symbols.NameOf(type);
         return new CodeType(
             name.FullName, name.Assembly, NameOf(type), type.IsAbstract, type.TypeKind is TypeKind.Class or TypeKind.Struct, type.IsRecord,
-            request is null ? null : RequestOf(type, request, compilation, isGenerated));
+            request is null ? null : CommandOf(type, request, compilation, isGenerated));
     }
 
-    static CodeRequest? RequestOf(INamedTypeSymbol type, INamedTypeSymbol request, Compilation compilation, Func<SyntaxTree, bool> isGenerated) {
+    static CodeCommand? CommandOf(INamedTypeSymbol type, INamedTypeSymbol request, Compilation compilation, Func<SyntaxTree, bool> isGenerated) {
         var implemented = type.AllInterfaces.FirstOrDefault(i => SymbolEqualityComparer.Default.Equals(i.OriginalDefinition, request));
         if (implemented is null) {
             return null;
@@ -23,7 +23,7 @@ static class CodeTypeReader {
             && !(given.Locations[0].SourceTree is { } tree && isGenerated(tree))
                 ? new CodeResponse(NameOf(given), given.IsRecord)
                 : null;
-        return new CodeRequest(hasConcreteBase, response);
+        return new CodeCommand(hasConcreteBase, response);
     }
 
     static CodeName NameOf(INamedTypeSymbol type) => new(type.Name, CodePlaces.Of(type.Locations[0]));

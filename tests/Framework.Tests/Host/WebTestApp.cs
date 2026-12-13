@@ -1,10 +1,11 @@
+using Tests.Apps;
+
 namespace Framework.Tests.Host;
 
 using Microsoft.Extensions.DependencyInjection;
-using Umpire.Config;
 using Umpire.Kernels;
 using Umpire.Messages.Handlers;
-using Umpire.Vsa.Composition;
+using Umpire.Vsa;
 
 sealed class WebTestApp : App {
     readonly List<Action<IServiceCollection>> configure = [];
@@ -24,7 +25,7 @@ sealed class WebTestApp : App {
         IServiceProvider services;
         try {
             services = Provider(host);
-            MessageStart.Check(services);
+            services.GetService<Pipelines>()?.CheckStart();
         } catch {
             host.Dispose();
             throw;
@@ -63,12 +64,6 @@ sealed class WebTestApp : App {
         return host;
     }
 
-    IServiceProvider Provider(WebTestHost host) {
-        var services = host.NewServices();
-        new Composer(Kernel, new AppTypes(new FixedModules(modules)), host.ReadArguments(),
-                [new UmpireConfigSettings(UmpireConfig.In(AppContext.BaseDirectory))])
-            .Then(new HostStep(host))
-            .Compose(services);
-        return host.NewProvider(services);
-    }
+    IServiceProvider Provider(WebTestHost host) =>
+        TestComposition.Provider(host, Kernel, new AppTypes(new FixedModules(modules)));
 }

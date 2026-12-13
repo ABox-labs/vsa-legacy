@@ -6,12 +6,14 @@ using Umpire.Cli.Plugins.Commands.Domain.Shared;
 
 namespace Cli.Tests;
 
+[NonParallelizable]
 public sealed class SetupTests {
     const string Project = "Shop.csproj";
     const string BuildProps = "Directory.Build.props";
     const string WebProject = "<Project Sdk=\"Microsoft.NET.Sdk.Web\">\n  <PropertyGroup>\n    <TargetFramework>net10.0</TargetFramework>\n  </PropertyGroup>\n</Project>\n";
     static readonly string V = ToolVersion.Current;
     static string WebReferences => $"  <ItemGroup>\n    <PackageReference Include=\"Umpire.Web\" Version=\"{V}\" />\n"
+        + $"    <PackageReference Include=\"Umpire.Vsa.Blazor\" Version=\"{V}\" />\n"
         + $"    <PackageReference Include=\"Umpire.Engine\" Version=\"{V}\" PrivateAssets=\"all\" />\n  </ItemGroup>\n";
     string parent = "";
     string block = "";
@@ -86,10 +88,9 @@ public sealed class SetupTests {
         var config = Written("nuget.config");
 
         Assert.That(config, Does.Contain("    <add key=\"company\" value=\"https://example.com/index.json\" />\n    <add key=\"umpire\" value=\"https://nuget.pkg.github.com/MgCohen/index.json\" />\n  </packageSources>"));
-        Assert.That(config, Does.Contain("<packageSourceCredentials>"));
-        Assert.That(config, Does.Contain("%GITHUB_TOKEN%"));
+        Assert.That(config, Does.Not.Contain("packageSourceCredentials"));
         Assert.That(config, Does.Not.Contain("<clear />"));
-        Assert.That(System.Xml.Linq.XDocument.Parse(config).Descendants("add").Count(), Is.EqualTo(4));
+        Assert.That(System.Xml.Linq.XDocument.Parse(config).Descendants("add").Count(), Is.EqualTo(2));
     }
 
     [Test]
@@ -184,17 +185,17 @@ public sealed class SetupTests {
     }
 
     [Test]
-    public void AProjectWithSingleQuotesKeepsItsSdk() {
+    public void AProjectWithSingleQuotesGetsTheNetSdk() {
         Write(Project, "<Project Sdk='Umpire.Sdk'>\n</Project>\n");
 
-        Assert.That(Written(Project), Does.StartWith("<Project Sdk='Microsoft.NET.Sdk'>\n"));
+        Assert.That(Written(Project), Does.StartWith("<Project Sdk=\"Microsoft.NET.Sdk\">\n"));
     }
 
     [Test]
     public void AProjectWithSpacesAroundTheSdkAttributeGetsTheNetSdk() {
         Write(Project, "<Project Sdk = \"Umpire.Sdk.Web\" />\n");
 
-        Assert.That(Written(Project), Does.StartWith("<Project Sdk = \"Microsoft.NET.Sdk.Web\">\n"));
+        Assert.That(Written(Project), Does.StartWith("<Project Sdk=\"Microsoft.NET.Sdk.Web\">\n"));
     }
 
     [Test]
@@ -272,7 +273,6 @@ public sealed class SetupTests {
         var config = Written("nuget.config");
 
         Assert.That(config, Does.Contain("\n        <add key=\"umpire\" value=\"https://nuget.pkg.github.com/MgCohen/index.json\" />\n    </packageSources>"));
-        Assert.That(config, Does.Contain("\n    <packageSourceCredentials>\n        <umpire>\n            <add key=\"Username\" value=\"umpire\" />"));
     }
 
     [Test]
@@ -298,9 +298,10 @@ public sealed class SetupTests {
     }
 
     [Test]
-    public void AnEditOfAMissingElementGivesNoText() {
-        Assert.That(XmlText.AddAtEnd("<Other />\n", "Project", "  <A />\n"), Is.Null);
-        Assert.That(XmlText.AddAtStart("<Other />\n", "Project", "  <A />\n"), Is.Null);
+    public void ANugetConfigWithAnotherRootIsByHand() {
+        Write("nuget.config", "<other />\n");
+
+        Assert.That(Result("nuget-config"), Is.TypeOf<SetupResult.ByHand>());
     }
 
     [Test]

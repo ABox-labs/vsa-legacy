@@ -1,10 +1,10 @@
 namespace Umpire.Cli.Features.Scaffold.Slices.AddCommand;
 
 using Umpire.Cli.Features.Scaffold.Domain;
-using Umpire.Cli.Plugins.Commands.Handlers.Requests;
+using Umpire.Cli.Plugins.Commands.Commands;
 
-sealed class AddCommandHandler : ToolHandler<AddCommandRequest, AddCommandResponse> {
-    protected override Task<AddCommandResponse> Run(AddCommandRequest request, CancellationToken ct) =>
+sealed class AddCommandHandler : ToolHandler<AddCommandCommand, AddCommandResponse> {
+    protected override Task<AddCommandResponse> Run(AddCommandCommand request, CancellationToken ct) =>
         Task.FromResult(new AddCommandResponse(AddFiles.Run(
-            AddKind.Command, request.Name, request.Module, AddCommandRequest.MissingModule)));
+            AddKind.Command, request.Name, request.Module, AddCommandCommand.MissingModule)));
 }

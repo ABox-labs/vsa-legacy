@@ -1,0 +1,43 @@
+{
+  "version": 11,
+  "id": {"project": "Blocks"},
+  "projectFile": "Blocks.csproj",
+  "references": ["Lib", "System.Runtime", "Umpire.Vsa"],
+  "types": [
+    {
+      "ref": "Blocks.Host.BlocksApp",
+      "paths": ["App/BlocksApp.cs"],
+      "tags": ["kind:class", "visibility:public"],
+      "relations": [
+        "base Umpire.Kernels.App`1@Umpire<Umpire.Vsa.VsaKernel@Umpire.Vsa>",
+        "implements Umpire.Kernels.IApp@Umpire",
+        "implements Umpire.Kernels.IAppEntry`1@Umpire<Umpire.Vsa.VsaKernel@Umpire.Vsa>",
+        "use Umpire.Vsa.VsaKernel@Umpire.Vsa"
+      ]
+    },
+    {
+      "ref": "Blocks.Tools.Host.ToolNote",
+      "paths": ["App/Tools/App/Host/ToolNote.cs"],
+      "tags": ["kind:class", "visibility:public", "sealed", "record"],
+      "relations": [
+        "base System.Object@System.Runtime",
+        "implements System.IEquatable`1@System.Runtime<Blocks.Tools.Host.ToolNote>",
+        "expose:public:'.ctor(LibNote)' Lib.Host.LibNote@Lib",
+        "expose:public:'Note' Lib.Host.LibNote@Lib",
+        "use Blocks.Tools.Host.ToolNote"
+      ]
+    },
+    {
+      "ref": "Umpire.Kernels.App@Umpire",
+      "relations": [
+        "base System.Object@System.Runtime"
+      ]
+    },
+    {
+      "ref": "Umpire.Kernels.App`1@Umpire",
+      "relations": [
+        "base Umpire.Kernels.App@Umpire"
+      ]
+    }
+  ]
+}

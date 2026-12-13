@@ -5,7 +5,7 @@ using Microsoft.Extensions.DependencyInjection;
 using Umpire.Architecture;
 using Umpire.Hosts.Web;
 using Umpire.Kernels;
-using Umpire.Vsa.Composition;
+using Umpire.Vsa;
 using Umpire.Vsa.Definition;
 
 public sealed class AppTests {
@@ -171,23 +171,20 @@ public sealed class AppTests {
         var references = RuntimeReferences(runtime.Assembly);
 
         Assert.That(references, Does.Not.Contain("Umpire.Kernels.Definition"));
-        Assert.That(references, Does.Not.Contain("Umpire.Vsa"));
-        Assert.That(references, Does.Not.Contain("Umpire.Architecture"));
+        Assert.That(references, Does.Not.Contain("Umpire.Vsa.Definition"));
+        Assert.That(references, Does.Not.Contain("Umpire.Definition"));
     }
 
     [Test]
     public void The_definition_api_does_not_reference_the_kernel() {
         var references = typeof(Definition).Assembly.GetReferencedAssemblies().Select(reference => reference.Name);
 
-        Assert.That(references, Does.Not.Contain("Umpire.Kernels"));
+        Assert.That(references, Does.Not.Contain("Umpire"));
     }
 
     static async Task<int> RunUntilStop(LifecycleApp app) {
         var run = Task.Run(() => app.RunToEnd());
-        var deadline = DateTime.UtcNow.AddSeconds(30);
-        while (app.State != AppState.Running && !run.IsCompleted && DateTime.UtcNow < deadline) {
-            await Task.Delay(10);
-        }
+        SpinWait.SpinUntil(() => app.State == AppState.Running || run.IsCompleted, TimeSpan.FromSeconds(30));
         app.Stop();
         Assert.That(await Task.WhenAny(run, Task.Delay(TimeSpan.FromSeconds(30))), Is.SameAs(run));
         Assert.That(app.State == AppState.Running, Is.False);

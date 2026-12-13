@@ -1,0 +1,58 @@
+namespace Rules.Tests;
+
+using Cards;
+using Cards.Domain.Shared;
+using Cards.Slices.PayCost;
+using Microsoft.Extensions.DependencyInjection;
+using NSubstitute;
+using Resources;
+using Resources.Domain.Shared;
+using Resources.Slices.ChangeResource;
+using Rules.Tests.Strike;
+using Umpire.Kernels;
+using Umpire.Messages.Contracts;
+using Umpire.Vsa.Testing.Unit;
+
+public sealed class UnitBaseRequestTests : VsaUnitTest {
+    IBus bus = null!;
+
+    protected override IModuleProvider Modules => new FixedModules(new CardsModule(), new ResourcesModule());
+
+    protected override void Configure(IServiceCollection services) {
+        bus = Mock<IBus>();
+        bus.Publish(Arg.Any<ChangeResourceRequest>(), Arg.Any<CancellationToken>()).Returns(new ChangeResourceResult(true, 7));
+    }
+
+    [Test]
+    public async Task Send_runs_the_handler_of_the_request() {
+        var cost = new Cost(ResourceKeys.Mana.Name, 3);
+
+        var result = await Send(new PayCostRequest(cost));
+
+        Assert.That(result.Value, Is.EqualTo(new PayCostResult(true, 7)));
+        await bus.Received(1).Publish(new ChangeResourceRequest(ResourceKeys.Mana, -3), Arg.Any<CancellationToken>());
+        await bus.Received(1).Publish(Arg.Is<CostPaid>(paid => paid.Cost == cost), Arg.Any<CancellationToken>());
+    }
+}
+
+public sealed class UnitBaseHookTests : VsaUnitTest {
+    protected override IModuleProvider Modules => new FixedModules(new StrikeModule());
+
+    [Test]
+    public async Task Send_runs_the_hooks_of_its_request_around_the_listed_handler() {
+        var result = await Send(new StrikeRequest(5));
+
+        Assert.That(result.Value, Is.EqualTo(4));
+    }
+}
+
+public sealed class UnitBaseValidatorTests : VsaUnitTest {
+    protected override IModuleProvider Modules => new FixedModules(new StrikeModule());
+
+    [Test]
+    public async Task Send_gives_the_reject_of_a_validator_of_its_request() {
+        var result = await Send(new StrikeRequest(-1));
+
+        Assert.That(result.Error?.Code, Is.EqualTo("strike.negative"));
+    }
+}

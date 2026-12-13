@@ -1,0 +1,123 @@
+{
+  "version": 11,
+  "id": {"project": "Ecs.Definition"},
+  "projectFile": "App/Packs/Ecs/Definition/Ecs.Definition.csproj",
+  "references": ["Ecs.Kernel", "System.Runtime"],
+  "types": [
+    {
+      "ref": "PackVariant.Packs.Ecs.Definition.Components",
+      "paths": ["App/Packs/Ecs/Definition/Components.cs"],
+      "tags": ["kind:class", "visibility:public", "record"],
+      "relations": [
+        "base Umpire.Vsa.Definition.Layer@Umpire.Vsa.Definition",
+        "implements System.IEquatable`1@System.Runtime<PackVariant.Packs.Ecs.Definition.Components>",
+        "implements System.IEquatable`1@System.Runtime<Umpire.Architecture.Concept@Umpire.Definition>",
+        "implements System.IEquatable`1@System.Runtime<Umpire.Vsa.Definition.Layer@Umpire.Vsa.Definition>",
+        "use PackVariant.Packs.Ecs.Definition.Components",
+        "use Umpire.Architecture.Concept@Umpire.Definition"
+      ]
+    },
+    {
+      "ref": "PackVariant.Packs.Ecs.Definition.EcsDefinition",
+      "paths": ["App/Packs/Ecs/Definition/EcsDefinition.cs"],
+      "tags": ["kind:class", "visibility:public", "sealed"],
+      "relations": [
+        "base Umpire.Vsa.Definition.VsaDefinition`1@Umpire.Vsa.Definition<PackVariant.Packs.Ecs.Kernel.EcsKernel@Ecs.Kernel>",
+        "expose:public:'Define(Part,Part)' System.Void@System.Runtime Umpire.Architecture.Part@Umpire.Definition",
+        "expose:public:'Rules(RuleBook)' System.Void@System.Runtime Umpire.Architecture.RuleBook@Umpire.Definition",
+        "use PackVariant.Packs.Ecs.Definition.Components",
+        "use PackVariant.Packs.Ecs.Definition.EcsFeature",
+        "use PackVariant.Packs.Ecs.Definition.Systems",
+        "use PackVariant.Packs.Ecs.Kernel.Domain.EcsSystem@Ecs.Kernel",
+        "use PackVariant.Packs.Ecs.Kernel.EcsKernel@Ecs.Kernel",
+        "use Umpire.Architecture.Access@Umpire.Definition",
+        "use Umpire.Architecture.Chain`1@Umpire.Definition",
+        "use Umpire.Architecture.Count@Umpire.Definition",
+        "use Umpire.Architecture.Depth@Umpire.Definition",
+        "use Umpire.Architecture.From@Umpire.Definition",
+        "use Umpire.Architecture.IPartChain@Umpire.Definition",
+        "use Umpire.Architecture.Rule@Umpire.Definition",
+        "use Umpire.Kernels.Blocks.Pack@Umpire.Kernels.Definition"
+      ]
+    },
+    {
+      "ref": "PackVariant.Packs.Ecs.Definition.EcsFeature",
+      "paths": ["App/Packs/Ecs/Definition/EcsFeature.cs"],
+      "tags": ["kind:class", "visibility:public", "record"],
+      "relations": [
+        "base Umpire.Kernels.Blocks.Module@Umpire.Kernels.Definition",
+        "implements System.IEquatable`1@System.Runtime<PackVariant.Packs.Ecs.Definition.EcsFeature>",
+        "implements System.IEquatable`1@System.Runtime<Umpire.Architecture.Blocks.Block@Umpire.Definition>",
+        "implements System.IEquatable`1@System.Runtime<Umpire.Architecture.Blocks.Component@Umpire.Definition>",
+        "implements System.IEquatable`1@System.Runtime<Umpire.Architecture.Concept@Umpire.Definition>",
+        "implements System.IEquatable`1@System.Runtime<Umpire.Kernels.Blocks.Module@Umpire.Kernels.Definition>",
+        "expose:public:'Folder' System.String@System.Runtime",
+        "use PackVariant.Packs.Ecs.Definition.EcsFeature",
+        "use Umpire.Architecture.Blocks.Block@Umpire.Definition",
+        "use Umpire.Architecture.Blocks.Component@Umpire.Definition",
+        "use Umpire.Architecture.Concept@Umpire.Definition"
+      ]
+    },
+    {
+      "ref": "PackVariant.Packs.Ecs.Definition.Systems",
+      "paths": ["App/Packs/Ecs/Definition/Systems.cs"],
+      "tags": ["kind:class", "visibility:public", "record"],
+      "relations": [
+        "base Umpire.Vsa.Definition.Layer@Umpire.Vsa.Definition",
+        "implements System.IEquatable`1@System.Runtime<PackVariant.Packs.Ecs.Definition.Systems>",
+        "implements System.IEquatable`1@System.Runtime<Umpire.Architecture.Concept@Umpire.Definition>",
+        "implements System.IEquatable`1@System.Runtime<Umpire.Vsa.Definition.Layer@Umpire.Vsa.Definition>",
+        "use PackVariant.Packs.Ecs.Definition.Systems",
+        "use Umpire.Architecture.Concept@Umpire.Definition"
+      ]
+    },
+    {
+      "ref": "Umpire.Architecture.Blocks.Block@Umpire.Definition",
+      "relations": [
+        "base Umpire.Architecture.Concept@Umpire.Definition"
+      ]
+    },
+    {
+      "ref": "Umpire.Architecture.Blocks.Component@Umpire.Definition",
+      "relations": [
+        "base Umpire.Architecture.Blocks.Block@Umpire.Definition"
+      ]
+    },
+    {
+      "ref": "Umpire.Architecture.Concept@Umpire.Definition",
+      "relations": [
+        "base System.Object@System.Runtime"
+      ]
+    },
+    {
+      "ref": "Umpire.Architecture.Definition@Umpire.Definition",
+      "relations": [
+        "base System.Object@System.Runtime"
+      ]
+    },
+    {
+      "ref": "Umpire.Kernels.Blocks.Module@Umpire.Kernels.Definition",
+      "relations": [
+        "base Umpire.Architecture.Blocks.Component@Umpire.Definition"
+      ]
+    },
+    {
+      "ref": "Umpire.Kernels.Definition`1@Umpire.Kernels.Definition",
+      "relations": [
+        "base Umpire.Architecture.Definition@Umpire.Definition"
+      ]
+    },
+    {
+      "ref": "Umpire.Vsa.Definition.Layer@Umpire.Vsa.Definition",
+      "relations": [
+        "base Umpire.Architecture.Concept@Umpire.Definition"
+      ]
+    },
+    {
+      "ref": "Umpire.Vsa.Definition.VsaDefinition`1@Umpire.Vsa.Definition",
+      "relations": [
+        "base Umpire.Kernels.Definition`1@Umpire.Kernels.Definition"
+      ]
+    }
+  ]
+}

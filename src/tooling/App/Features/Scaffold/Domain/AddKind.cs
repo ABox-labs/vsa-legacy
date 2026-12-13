@@ -1,6 +1,7 @@
 namespace Umpire.Cli.Features.Scaffold.Domain;
 
 using Umpire.Cli.Plugins.Commands.Domain.Shared;
+using Umpire.Utility;
 
 sealed record AddKind(
     string Noun,
@@ -22,7 +23,7 @@ sealed record AddKind(
         Templates.Module,
         Folder: "App/Features",
         IsModule: true,
-        NextStep: name => $"The page of the module is /{Names.Kebab(name)}.");
+        NextStep: name => $"The page of the module is /{KebabCase.Of(name)}.");
 
     public static readonly AddKind Plugin = new(
         "plugin",
@@ -31,7 +32,7 @@ sealed record AddKind(
         Templates.Plugin,
         Folder: "App/Plugins",
         IsModule: true,
-        NextStep: name => $"Derive a module command from {name}Step<TResult>.");
+        NextStep: name => $"Derive a module request from {name}Step<TResult>.");
 
     public static readonly AddKind Pack = new(
         "pack",
@@ -45,21 +46,21 @@ sealed record AddKind(
             + $"<ProjectReference Include=\"App/Packs/{name}/Kernel/{name}.Kernel.csproj\" /> to the root project. "
             + "See docs/pack-variants.md.");
 
-    public static readonly AddKind Request = new(
-        "request",
-        "request",
-        TemplateGroup.Request,
-        Templates.Request,
-        Suffixes: ["Request", "Response", "Handler"]);
-
     public static readonly AddKind Command = new(
         "command",
         "command",
         TemplateGroup.Command,
         Templates.Command,
-        Suffixes: ["Command", "Result", "Handler"]);
+        Suffixes: ["Command", "Response", "Handler"]);
 
-    public static IReadOnlyList<AddKind> All { get; } = [Module, Plugin, Pack, Request, Command];
+    public static readonly AddKind Request = new(
+        "request",
+        "request",
+        TemplateGroup.Request,
+        Templates.Request,
+        Suffixes: ["Request", "Result", "Handler"]);
+
+    public static IReadOnlyList<AddKind> All { get; } = [Module, Plugin, Pack, Command, Request];
 
     public bool InModule => Folder is null;
 

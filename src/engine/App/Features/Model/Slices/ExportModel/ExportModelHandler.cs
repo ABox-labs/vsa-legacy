@@ -8,25 +8,24 @@ using Umpire.CheckModel;
 using Umpire.CheckModel.Export;
 using Umpire.Config;
 using Umpire.Messages.Contracts;
-using Umpire.Vsa.Handlers.Commands;
-using Data = Umpire.CheckModel;
+using Umpire.Vsa.Requests;
 using Finding = Operations.Domain.Shared.Finding;
 
 sealed class ExportModelHandler(RunOptions options)
-    : CommandHandler<ExportModelCommand, ExportModelResult> {
+    : RequestHandler<ExportModelRequest, ExportModelResult> {
     // The keys of the fix data: the missing reference folder (UMP020205) and the bad alias key (UMP020206).
     public const string FolderKey = "folder";
     public const string KeyKey = "key";
 
-    public override Task<Result<ExportModelResult>> HandleAsync(IEnvelope<ExportModelCommand> envelope) =>
+    public override Task<Result<ExportModelResult>> HandleAsync(IEnvelope<ExportModelRequest> envelope) =>
         Task.FromResult<Result<ExportModelResult>>(Export(envelope.Message));
 
-    ExportModelResult Export(ExportModelCommand command) {
+    ExportModelResult Export(ExportModelRequest command) {
         var app = command.App;
         var block = app.Blocks.Current.Folder;
         var config = UmpireConfig.Find(block);
         var aliases = FolderAliasConfig.Of(config, block);
-        var checkConfig = CheckConfig.Of(command.Mode == ReportMode.Error ? Data.CheckMode.Error : Data.CheckMode.Warn) with {
+        var checkConfig = CheckConfig.Of(command.Mode) with {
             Severities = StateModel.Severities(config.Values()),
         };
         var state = StateFiles.Of(block, command.State);

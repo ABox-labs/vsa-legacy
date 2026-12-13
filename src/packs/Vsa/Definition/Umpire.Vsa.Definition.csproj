@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- The VSA architecture definition: the VSA layers and rules. VsaDefinition names its kernel, VsaKernel, and the kernel
+       project does not reference this project. It references the VSA kernel for its layer bases.
+       It has no test framework and no Mono.Cecil. -->
+  <PropertyGroup>
+    <TargetFramework>netstandard2.0</TargetFramework>
+    <Description>The Umpire VSA definition: the VSA layers and rules.</Description>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../../architecture/Umpire.Definition.csproj" />
+    <ProjectReference Include="../../../framework/Kernel/Definition/Umpire.Kernels.Definition.csproj" />
+    <ProjectReference Include="../Kernel/Umpire.Vsa.csproj" />
+  </ItemGroup>
+</Project>

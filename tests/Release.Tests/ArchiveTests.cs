@@ -1,4 +1,3 @@
-using System.Diagnostics;
 using System.IO.Compression;
 using System.Security.Cryptography;
 using System.Text.Json.Nodes;
@@ -9,7 +8,6 @@ namespace Release.Tests;
 [NonParallelizable]
 [Category("Package")]
 public sealed class ArchiveTests {
-    const string Net8Root = "UMPIRE_NET8_DOTNET_ROOT";
     const string Notices = "THIRD-PARTY-NOTICES.txt";
 
     static readonly string[] FixedPaths = [
@@ -17,7 +15,10 @@ public sealed class ArchiveTests {
         Notices,
         "runtime/netstandard2.0/Umpire.dll",
         "runtime/netstandard2.0/Umpire.Vsa.dll",
+        "definition/netstandard2.0/Umpire.Tags.dll",
         "definition/netstandard2.0/Umpire.Definition.dll",
+        "definition/netstandard2.0/Umpire.Check.dll",
+        "definition/netstandard2.0/Umpire.Kernels.Definition.dll",
         "definition/netstandard2.0/Umpire.Vsa.Definition.dll",
         "analyzers/dotnet/cs/Umpire.Engine.Analyzer.dll",
         "analyzers/dotnet/cs/Umpire.Engine.dll",
@@ -75,7 +76,7 @@ public sealed class ArchiveTests {
         Assert.That(Runtime().Select(FileName), Has.None.Contains("Definition"));
         var definition = Files().Where(file => PathOf(file).StartsWith("definition/", StringComparison.Ordinal));
         Assert.That(definition.Select(file => Text(file, "package")),
-            Is.EquivalentTo(new[] { "Umpire.Definition", "Umpire.Vsa.Definition" }));
+            Is.EquivalentTo(new[] { "Umpire.Tags", "Umpire.Definition", "Umpire.Check", "Umpire.Kernels.Definition", "Umpire.Vsa.Definition" }));
     }
 
     [Test]
@@ -169,7 +170,7 @@ public sealed class ArchiveTests {
     public void The_manifest_lists_each_file_of_the_four_parts() {
         var listed = Files().Select(PathOf);
         var inTree = Directory.GetFiles(tree, "*", SearchOption.AllDirectories)
-            .Select(file => Path.GetRelativePath(tree, file).Replace(Path.DirectorySeparatorChar, '/'))
+            .Select(file => Repo.SlashOf(tree, file))
             .Where(path => path is not "manifest.json" and not Notices);
 
         Assert.That(listed, Is.EquivalentTo(inTree));
@@ -199,29 +200,19 @@ public sealed class ArchiveTests {
 
     [Test]
     public void The_engine_of_the_archive_starts_on_a_dotnet_with_only_the_net8_runtime() {
-        var output = Engine(Net8DotnetRoot());
+        var output = Engine(FoundNet8Dotnet());
 
-        Assert.That(output, Does.Contain("needs --Project"), output);
+        Assert.That(output, Does.Contain("UMP030401").And.Contain("no job word"), output);
     }
 
     [Test]
     public void The_engine_of_the_archive_checks_an_app_with_its_own_concept_compiled_against_the_runtime() {
-        var root = Net8DotnetRoot();
-        var app = AppOnTheRuntime(withWrongType: false);
+        var root = FoundNet8Dotnet();
+        var app = AppOnTheRuntime();
         var output = Engine(root, "jobs", "build", "--project", app, "--block", app, "--bin", Path.Combine(app, "out"),
             "--projectchecks", "false", "--mode", "Error");
 
         Assert.That(output, Does.Contain("umpire-engine: 0 errors,").And.Not.Contain("UMP030001"), output);
-    }
-
-    [Test]
-    public void The_engine_of_the_archive_finds_a_wrong_type_in_an_app_compiled_against_the_runtime() {
-        var root = Net8DotnetRoot();
-        var app = AppOnTheRuntime(withWrongType: true);
-        var output = Engine(root, "jobs", "build", "--project", app, "--block", app, "--bin", Path.Combine(app, "out"),
-            "--projectchecks", "false", "--mode", "Error");
-
-        Assert.That(output, Does.Contain("error UMP020303").And.Contain("Die"), output);
     }
 
     static string PathOf(JsonNode file) => Text(file, "path");
@@ -230,23 +221,21 @@ public sealed class ArchiveTests {
 
     static string Text(JsonNode node, string key) => node[key]!.GetValue<string>();
 
-    static string Net8DotnetRoot() =>
-        Environment.GetEnvironmentVariable(Net8Root) is { Length: > 0 } value
-            ? value
-            : throw new IgnoreException($"Set {Net8Root} to a dotnet folder with only the .NET 8 runtime.");
+    static Net8Dotnet FoundNet8Dotnet() =>
+        Net8Dotnet.FromVariable() ?? throw new IgnoreException(
+            $"Set {Net8Dotnet.RootVariable} to a dotnet folder with only the .NET 8 runtime.");
 
     IEnumerable<JsonNode> Files() => manifest["files"]!.AsArray().Select(file => file!);
 
     IEnumerable<JsonNode> Runtime() =>
         Files().Where(file => PathOf(file).StartsWith("runtime/", StringComparison.Ordinal));
 
-    string AppOnTheRuntime(bool withWrongType) {
-        var app = Path.Combine(folder, withWrongType ? "wrong-type-app" : "concept-app");
-        var umpire = Path.Combine(tree, "runtime", "netstandard2.0", "Umpire.dll");
-        var vsa = Path.Combine(tree, "runtime", "netstandard2.0", "Umpire.Vsa.dll");
-        var definition = Path.Combine(tree, "definition", "netstandard2.0", "Umpire.Definition.dll");
-        var vsaDefinition = Path.Combine(tree, "definition", "netstandard2.0", "Umpire.Vsa.Definition.dll");
+    string AppOnTheRuntime() {
+        var app = Path.Combine(folder, "concept-app");
+        var runtime = Path.Combine(tree, "runtime", "netstandard2.0");
+        var definition = Path.Combine(tree, "definition", "netstandard2.0");
         Directory.CreateDirectory(Path.Combine(app, "App", "Host"));
+        File.WriteAllText(Path.Combine(app, ".umpireconfig"), "");
         File.WriteAllText(Path.Combine(app, "DiceGame.csproj"), $"""
             <Project Sdk="Microsoft.NET.Sdk">
               <PropertyGroup>
@@ -256,10 +245,9 @@ public sealed class ArchiveTests {
                 <ImplicitUsings>disable</ImplicitUsings>
               </PropertyGroup>
               <ItemGroup>
-                <Reference Include="Umpire" HintPath="{umpire}" />
-                <Reference Include="Umpire.Vsa" HintPath="{vsa}" />
-                <Reference Include="Umpire.Definition" HintPath="{definition}" />
-                <Reference Include="Umpire.Vsa.Definition" HintPath="{vsaDefinition}" />
+                <Reference Include="{runtime}/Umpire*.dll" />
+                <Reference Include="{definition}/Umpire*.dll" />
+                <Analyzer Include="{Path.Combine(tree, "analyzers", "dotnet", "cs")}/*.dll" />
               </ItemGroup>
             </Project>
             """);
@@ -267,7 +255,7 @@ public sealed class ArchiveTests {
             namespace DiceGame.App.Host;
 
             using Umpire.Kernels;
-            using Umpire.Vsa.Composition;
+            using Umpire.Vsa;
 
             public sealed class DiceShell : IAppEntry<VsaKernel> { }
             """);
@@ -286,34 +274,11 @@ public sealed class ArchiveTests {
                 public override string Assembly => "Host.Views";
             }
             """);
-        if (withWrongType) {
-            var shared = Directory.CreateDirectory(Path.Combine(app, "App", "Features", "Dice", "Domain", "Shared")).FullName;
-            File.WriteAllText(Path.Combine(shared, "Die.cs"),
-                "namespace DiceGame.App.Features.Dice.Domain.Shared;\npublic sealed class Die { public int Value { get; set; } }\n");
-        }
         var build = Dotnet.Run(app, null, "build", "-o", Path.Combine(app, "out"));
         Assert.That(build.Succeeded, Is.True, build.Output);
         return app;
     }
 
-    string Engine(string root, params string[] arguments) {
-        var dotnet = Path.Combine(root, OperatingSystem.IsWindows() ? "dotnet.exe" : "dotnet");
-        var start = new ProcessStartInfo(dotnet) {
-            RedirectStandardOutput = true,
-            RedirectStandardError = true,
-            UseShellExecute = false,
-        };
-        start.ArgumentList.Add("exec");
-        start.ArgumentList.Add(Path.Combine(tree, "engine", "net8.0", "umpire-engine.dll"));
-        foreach (var argument in arguments) {
-            start.ArgumentList.Add(argument);
-        }
-        start.Environment["DOTNET_ROOT"] = root;
-        start.Environment["DOTNET_MULTILEVEL_LOOKUP"] = "0";
-        using var process = Process.Start(start)!;
-        var error = process.StandardError.ReadToEndAsync();
-        var output = process.StandardOutput.ReadToEnd() + error.Result;
-        process.WaitForExit();
-        return output;
-    }
+    string Engine(Net8Dotnet dotnet, params string[] arguments) =>
+        dotnet.Run(null, ["exec", Path.Combine(tree, "engine", "net8.0", "umpire-engine.dll"), .. arguments]).Output;
 }

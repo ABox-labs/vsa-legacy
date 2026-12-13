@@ -14,13 +14,12 @@ using Umpire.Config;
 sealed class CompileRun {
     const string FolderProperty = "build_property.ProjectDir";
     const string ModeProperty = "build_property.UmpireCheckMode";
-    const string FrameworkProperty = "build_property.UmpireFrameworkCode";
     const string TargetProperty = "build_property.TargetFramework";
     const string TargetsProperty = "build_property.TargetFrameworks";
     const string ProjectFileProperty = "build_property.MSBuildProjectFullPath";
     const string LibraryProperty = "build_property.UmpireLibrary";
     const string LibraryRootProperty = "build_property.UmpireLibraryRoot";
-    const string RequestType = "Umpire.Vsa.Contracts.Requests.IRequest`1";
+    const string CommandType = "Umpire.Messages.Contracts.ICommand`1";
     const string LibrariesFolder = "libraries";
     const string CheckProperty = "build_property.UmpireCheck";
 
@@ -37,7 +36,7 @@ sealed class CompileRun {
     CompileRun(Compilation compilation, CompileProject project, AnalyzerOptions options, CancellationToken cancellation) {
         this.compilation = compilation;
         this.project = project;
-        request = compilation.GetTypeByMetadataName(RequestType);
+        request = compilation.GetTypeByMetadataName(CommandType);
         foreach (var tree in compilation.SyntaxTrees.Where(tree => !trees.ContainsKey(tree.FilePath))) {
             trees.Add(tree.FilePath, tree);
         }
@@ -48,12 +47,12 @@ sealed class CompileRun {
         var global = options.AnalyzerConfigOptionsProvider.GlobalOptions;
         _ = TreePaths.BaseOf(compilation, options);
         var config = ConfigFileOf(options);
-        var found = config is null ? RootConfig.NearestFile(SourceFolders(compilation).Where(IsOwnFolder)) : null;
+        var searched = ConfigSearchFolders(compilation, Value(global, FolderProperty));
+        var found = config is null ? RootConfig.NearestFile(searched) : null;
         var project = new CompileProject(
             compilation.AssemblyName ?? "",
             config?.Path ?? found ?? "",
             config?.GetText(cancellation)?.ToString() ?? (found is null ? "" : TextOf(found)),
-            string.Equals(Value(global, FrameworkProperty), "true", StringComparison.OrdinalIgnoreCase),
             [.. Descriptors.CodeRules.Where(id => RuleSuppression.IsOff(id, compilation, cancellation))],
             [.. compilation.ReferencedAssemblyNames.Select(assembly => assembly.Name)],
             new ModelSettings(
@@ -68,7 +67,7 @@ sealed class CompileRun {
             });
         CompileProjects.Add(project, compilation);
         var run = new CompileRun(compilation, project, options, cancellation);
-        var report = CompileApp.Send(new CompileJobRequest(project, CompileStage.Start), cancellation);
+        var report = CompileApp.Send(new CompileJobCommand(project, CompileStage.Start), cancellation);
         run.inModel = report.InModel;
         run.checksTypes = report.ChecksTypes;
         foreach (var diagnostic in run.Diagnostics(report)) {
@@ -82,7 +81,7 @@ sealed class CompileRun {
             return;
         }
         var file = CodeFileReader.Read(context.SemanticModel, context.CancellationToken);
-        Report(new CompileJobRequest(project, CompileStage.File, File: file), context.ReportDiagnostic, context.CancellationToken);
+        Report(new CompileJobCommand(project, CompileStage.File, File: file), context.ReportDiagnostic, context.CancellationToken);
     }
 
     public void Type(SymbolAnalysisContext context) {
@@ -91,17 +90,22 @@ sealed class CompileRun {
         }
         var type = CodeTypeReader.Read(
             (INamedTypeSymbol)context.Symbol, context.IsGeneratedCode ? null : request, compilation, generated.Contains);
-        Report(new CompileJobRequest(project, CompileStage.Type, Type: type), context.ReportDiagnostic, context.CancellationToken);
+        Report(new CompileJobCommand(project, CompileStage.Type, Type: type), context.ReportDiagnostic, context.CancellationToken);
     }
 
     public void End(CompilationAnalysisContext context) {
         var model = project.Model;
         var hasErrors = model.Saves && HasErrors(context.Compilation, inModel, project.ConfigPath.Length > 0 || model.Library is not null,
             context.CancellationToken);
-        Report(new CompileJobRequest(project, CompileStage.End, HasErrors: hasErrors), context.ReportDiagnostic, context.CancellationToken);
+        Report(new CompileJobCommand(project, CompileStage.End, HasErrors: hasErrors), context.ReportDiagnostic, context.CancellationToken);
         while (atEnd.TryDequeue(out var diagnostic)) {
             context.ReportDiagnostic(diagnostic);
         }
+    }
+
+    internal static List<string> ConfigSearchFolders(Compilation compilation, string? projectFolder) {
+        var own = SourceFolders(compilation).Where(IsOwnFolder).ToList();
+        return own.Count == 0 && projectFolder is not null && IsOwnFolder(projectFolder) ? [projectFolder] : own;
     }
 
     static bool HasErrors(Compilation compiled, bool inModel, bool savesOwn, CancellationToken cancellation) {
@@ -124,7 +128,7 @@ sealed class CompileRun {
 
     // A folder of the compilation that is not build output and not a shared build folder (a name that ends with ~).
     static bool IsOwnFolder(string folder) => !folder.Split('/', '\\').Any(part =>
-        part.EndsWith("~", StringComparison.Ordinal) || part is "obj" or "bin");
+        part.EndsWith("~", StringComparison.Ordinal) || Umpire.IO.IgnoredFolders.IsBuildOutput(part));
 
     static string TextOf(string file) {
         try {
@@ -142,7 +146,7 @@ sealed class CompileRun {
         .Select(Path.GetDirectoryName)
         .OfType<string>().Distinct(StringComparer.OrdinalIgnoreCase)];
 
-    void Report(CompileJobRequest job, Action<Diagnostic> report, CancellationToken cancellation) {
+    void Report(CompileJobCommand job, Action<Diagnostic> report, CancellationToken cancellation) {
         CompileJobReport result;
         try {
             result = CompileApp.Send(job, cancellation);

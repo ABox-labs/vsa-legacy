@@ -7,17 +7,16 @@ using NSubstitute;
 using Umpire.Kernels;
 using Umpire.Messages.Contracts;
 using Umpire.Messages.Handlers;
-using Umpire.Vsa.Contracts.Events;
-using Umpire.Vsa.Handlers.Events;
+using Umpire.Vsa.Events;
 using Umpire.Vsa.Testing.Unit;
 
 public sealed class UnitBaseTests : VsaUnitTest {
     protected override IModuleProvider Modules => new FixedModules(new GoodModule());
 
     [Test]
-    public async Task Handle_runs_the_handler_of_the_request() {
+    public async Task Handle_runs_the_handler_of_the_command() {
         var id = Guid.NewGuid();
-        var result = await Handle(new GetItemRequest(id));
+        var result = await Handle(new GetItemCommand(id));
         Assert.That(result.IsSuccess, Is.True);
         Assert.That(result.Value, Is.EqualTo(new GetItemResponse(id)));
     }
@@ -27,7 +26,7 @@ public sealed class UnitBaseTests : VsaUnitTest {
 
     [Test]
     public async Task A_service_added_after_Handle_fails() {
-        await Handle(new GetItemRequest(Guid.NewGuid()));
+        await Handle(new GetItemCommand(Guid.NewGuid()));
         Assert.Throws<InvalidOperationException>(() => Mock<IClock>());
     }
 }
@@ -63,22 +62,39 @@ public interface IClock {
 }
 
 public sealed class UnitBaseEventTests : VsaUnitTest {
-    protected override IModuleProvider Modules => new FixedModules(new GoodModule(), new PingModule());
+    protected override IModuleProvider Modules => new FixedModules(new Lamp.LampModule());
 
     [Test]
-    public async Task An_event_that_runs_in_two_pipelines_is_recorded_one_time() {
-        Events.RunHandlers = true;
+    public async Task An_event_with_a_handler_and_a_presenter_runs_in_two_pipelines_and_is_recorded_one_time() {
         using var scope = Provider.CreateScope();
 
-        await scope.ServiceProvider.GetRequiredService<IBus>().Publish(new Pinged());
+        await scope.ServiceProvider.GetRequiredService<IBus>().Publish(new Lamp.Dimmed("blue"));
 
+        Assert.That(Provider.GetRequiredService<Lamp.LampLog>().Lines,
+            Is.EqualTo(new[] { "handler:blue", "after:blue", "after:blue", "presenter:blue" }));
         Assert.That(Events.Published, Has.Count.EqualTo(1));
     }
 }
 
-public sealed record Pinged : IntegrationEvent;
+public sealed class UnitBasePresenterTests : VsaUnitTest {
+    protected override IModuleProvider Modules => new FixedModules(new Glow.GlowModule());
 
-public sealed class PingModule : Module {
-    protected override void Configure(IServiceCollection services) =>
-        services.AddPipeline(new PipelineBuilder<Pinged>().CallsEventHandlers());
+    [Test]
+    public async Task An_event_that_only_a_presenter_handles_runs_the_presenter_and_is_recorded() {
+        using var scope = Provider.CreateScope();
+
+        await scope.ServiceProvider.GetRequiredService<IBus>().Publish(new Glow.Glowed());
+
+        Assert.That(Provider.GetRequiredService<Glow.GlowLog>().Lines, Is.EqualTo(new[] { "presenter" }));
+        Assert.That(Events.Published, Has.Count.EqualTo(1));
+    }
+
+    [Test]
+    public async Task An_event_with_a_handler_and_a_presenter_runs_both_because_no_hold_stops_them() {
+        using var scope = Provider.CreateScope();
+
+        await scope.ServiceProvider.GetRequiredService<IBus>().Publish(new Glow.Flared());
+
+        Assert.That(Provider.GetRequiredService<Glow.GlowLog>().Lines, Is.EqualTo(new[] { "handler", "presenter" }));
+    }
 }
