@@ -1,12 +1,20 @@
 ---
 name: work-loop
-description: Start a role of the work loop of this repository (orchestrator, worker, merger) in the Claude desktop app. Use it when the user asks to start a run, to orchestrate a block of work with worker sessions, or gives a role of docs/workflow.md.
+description: Start a role of the work loop of this repository (orchestrator, worker, merger) in the Claude desktop app. Use it when the user asks to start a run, to orchestrate a block of work with worker sessions, or names one of these roles.
 argument-hint: orchestrator | worker | merger
 ---
 
 # Work loop
 
-This skill starts one role of the work loop. It holds no rule. The rules are in the repository, and they win over this file.
+This skill starts one role of the work loop. All files of the work loop are in this folder (`.claude/skills/work-loop/`), and they travel with the repository:
+
+| File | Content |
+|---|---|
+| `SKILL.md` | The start of a role, and the tool names of the Claude desktop app |
+| `workflow.md` | The flow, the terms, the general rules, the state line |
+| `roles/orchestrator.md`, `roles/worker.md`, `roles/reviewer.md`, `roles/merger.md` | The rules of each role |
+
+This file holds no rule. The rules are in `workflow.md` and `roles/`. The gates, the code guidelines and the build are documents of the repository: `docs/testing.md`, `docs/code.md`, `docs/build.md`.
 
 The role is the argument: `$ARGUMENTS`. If it is empty, the role is `orchestrator`.
 
@@ -14,7 +22,7 @@ The role is the argument: `$ARGUMENTS`. If it is empty, the role is `orchestrato
 
 | Role | Read, in this order |
 |---|---|
-| `orchestrator` | `AGENTS.md`, `docs/workflow.md`, `docs/roles/orchestrator.md`, `docs/testing.md`. Then `docs/roles/worker.md`, `reviewer.md` and `merger.md`, because you give work to those roles |
+| `orchestrator` | `AGENTS.md`, `workflow.md`, `roles/orchestrator.md`, `docs/testing.md`. Then `roles/worker.md`, `roles/reviewer.md` and `roles/merger.md`, because you give work to those roles |
 | `worker` | The `Rules:` line of the task text |
 | `merger` | The `Rules:` line of the lane message |
 
@@ -46,4 +54,4 @@ The role files do not name tools. These are the tools for this app. Load a tool 
 
 ## The run folder
 
-Make the run folder outside the repository, beside the clone: `<parent of the clone>/runs/<date>-<name>/`. Give its files the names of `docs/roles/orchestrator.md`.
+Make the run folder outside the repository, beside the clone: `<parent of the clone>/runs/<date>-<name>/`. Give its files the names of `roles/orchestrator.md`.

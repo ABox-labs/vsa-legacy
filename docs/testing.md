@@ -1,6 +1,6 @@
 # Testing
 
-This guide gives each gate of the repository and the inner loop: what it proves, what it cannot find, and what to do with its result. It also tells you how to choose the kind of a new test. The moment of each gate is in `docs/workflow.md`. The check groups are in `docs/checks.md`.
+This guide gives each gate of the repository and the inner loop: what it proves, what it cannot find, and what to do with its result. It also tells you how to choose the kind of a new test. The moment of each gate is in `.claude/skills/work-loop/workflow.md`. The check groups are in `docs/checks.md`.
 
 ## Gates
 
@@ -102,7 +102,7 @@ Read the output before you run again.
 - Do not run a full gate a second time before you read the output.
 - Do not correct a fault of the base commit in the same pull request.
 - Do not change a gate to make it pass.
-- For the limit of red full sets, see `docs/roles/merger.md`.
+- For the limit of red full sets, see `.claude/skills/work-loop/roles/merger.md`.
 - CI runs on the trunk after the merge. For a red run, run the failed job again one time with `gh run rerun <run> --failed`. If it stays red, the merger merges nothing more, and its correction is the next task.
 - Warnings and skipped tests do not stop a gate. No gate reads the warning count.
 

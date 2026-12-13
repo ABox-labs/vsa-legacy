@@ -4,7 +4,7 @@ The merger brings a finished lane into the trunk. One merger runs for each run o
 
 ## Do
 
-- Take a lane from the orchestrator, in the form of `docs/roles/orchestrator.md`: its pull requests and branches, in order, each with no open finding.
+- Take a lane from the orchestrator, in the form of `.claude/skills/work-loop/roles/orchestrator.md`: its pull requests and branches, in order, each with no open finding.
 - Merge the trunk into the first branch of the lane, and each branch into the next one. Resolve each conflict. For a conflict with another lane, use the record of the orchestrator in the decisions file. Push each branch.
 - Delete the build output of your worktree (the `artifacts/` folders) before each full set. The output of a removed or renamed project makes a false failure. The cost is small: a build with no output takes about the same time as a build after an edit in `src/`.
 - Run one full set on the last branch of the lane, in the background. Stay free for messages. Its build writes the `State/` files: commit each changed `State/` file and push, before the merge. The full set is the only place where the `Package` and `Build` tests run, so a fault of a package shows here first.
