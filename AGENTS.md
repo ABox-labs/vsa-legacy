@@ -1,6 +1,6 @@
 # AGENTS.md
 
-Instructions for AI coding agents (and humans) that work in this repository. This file is an index: each topic has one home document in `docs/`, and this file gives only the pointer. This file is model-agnostic: do not add tool-specific files such as `CLAUDE.md`.
+Instructions for AI coding agents (and humans) that work in this repository. This file is an index: each topic has one home document in `docs/`, and this file gives only the pointer. This file is model-agnostic: do not add tool-specific files such as `CLAUDE.md`. The only exception is `.claude/skills/work-loop/`: it starts a role of the work loop in the Claude desktop app, and it holds the tool names of that app, not rules.
 
 ## Project
 
