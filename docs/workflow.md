@@ -61,13 +61,15 @@ A conflict with another lane is not resolved during the work. The merger resolve
 - In a round, do all changes of the scope, then test one time. Do not run a test after each edit, each commit or each push. A commit and a push are free.
 - Commit each group of changes that have one purpose. Do not make one commit for each file.
 - A merge never uses a rebase.
+- Nobody merges into `main`. The user merges the trunk into `main`.
+- Do not change a workflow file of `.github/` unless the task text names it.
 - Never edit a `State/` file by hand. Each pull request holds the `State/` files of its own build. If a `State/` file has a merge conflict, take either side, then build again and commit the result. Run `git config merge.facts-either.driver true` one time in each clone.
 - A failure counts as passed only in the cases of "Cause of a failed run" in `docs/testing.md`.
 - No rule exists outside this repository.
 
 ## The state line
 
-The last line of each turn of a session is one state line. If two lines apply, use the first of: question, wait, done.
+The last line of each turn of a session is one state line. If two lines apply, use the first of: question, wait, done. A review agent is not a session: it returns its result, with no state line.
 
 ```text
 STATE: done
