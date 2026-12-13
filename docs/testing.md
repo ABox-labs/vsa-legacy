@@ -73,6 +73,20 @@ gh run view <run> --log-failed
 | Finds | A behavior change that the pull request text does not name, a false test (it passes when its rule is broken, or it expects the old behavior), a fault of design |
 | Cannot find | A fault that only a run shows |
 
+## Facts for the work loop
+
+The work loop (`.claude/skills/work-loop/`) names no command and no path of this repository. It takes them from this section.
+
+| Fact | Value |
+|---|---|
+| Inner loop for one test project | `dotnet test --project <project> --no-build --filter "TestCategory!=Package&TestCategory!=Build" --ignore-exit-code 8` |
+| Full set | The two commands of "Full set" |
+| Tests that only the full set runs | Each test of the category `Package` or `Build` |
+| Build output to delete before a full set | The `artifacts/` folders of the worktree. A build with no output takes about the same time as a build after an edit in `src/` |
+| Generated files to commit after the build of a full set | The `State/` files. Run `git config merge.facts-either.driver true` one time in each clone: a merge conflict of a `State/` file then takes either side |
+| More than one session on one machine | `docs/build.md` |
+| Code guidelines | `docs/code.md` |
+
 ## Results of a gate
 
 A gate that did not pass found a fault of the change. A gate that failed to run did not do its work, so it says nothing about the change.

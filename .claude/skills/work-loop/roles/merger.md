@@ -6,8 +6,8 @@ The merger brings a finished lane into the trunk. One merger runs for each run o
 
 - Take a lane from the orchestrator, in the form of `.claude/skills/work-loop/roles/orchestrator.md`: its pull requests and branches, in order, each with no open finding.
 - Merge the trunk into the first branch of the lane, and each branch into the next one. Resolve each conflict. For a conflict with another lane, use the record of the orchestrator in the decisions file. Push each branch.
-- Delete the build output of your worktree (the `artifacts/` folders) before each full set. The output of a removed or renamed project makes a false failure. The cost is small: a build with no output takes about the same time as a build after an edit in `src/`.
-- Run one full set on the last branch of the lane, in the background. Stay free for messages. Its build writes the `State/` files: commit each changed `State/` file and push, before the merge. The full set is the only place where the `Package` and `Build` tests run, so a fault of a package shows here first.
+- Delete the build output of your worktree before each full set. The gate document names the folders. The output of a removed or renamed project makes a false failure.
+- Run one full set on the last branch of the lane, in the background. Stay free for messages. If its build writes generated files that the repository tracks, commit them and push, before the merge. The gate document names them. Some tests run only in the full set, so their faults show here first.
 - If the full set is green and the last complete CI run of the trunk is not red, merge the pull requests of the lane in order (`gh pr merge <number> --merge`). Tell the orchestrator the commits and the counts.
 - If the full set is red, correct it yourself or give it to the orchestrator, as below. If 3 full sets of one lane in a row are red, stop and ask the orchestrator.
 - When no lane is open for you and you have no question, end the turn with `STATE: done`. Use `STATE: question for <orchestrator session>` only when you need an answer.

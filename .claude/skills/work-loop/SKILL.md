@@ -14,7 +14,7 @@ This skill starts one role of the work loop. All files of the work loop are in t
 | `workflow.md` | The flow, the terms, the general rules, the state line |
 | `roles/orchestrator.md`, `roles/worker.md`, `roles/reviewer.md`, `roles/merger.md` | The rules of each role |
 
-This file holds no rule. The rules are in `workflow.md` and `roles/`. The gates, the code guidelines and the build are documents of the repository: `docs/testing.md`, `docs/code.md`, `docs/build.md`.
+This file holds no rule. The rules are in `workflow.md` and `roles/`. No file of this folder names a branch, a path or a command of a project. The orchestrator fixes those values at the start of each run (`roles/orchestrator.md`, "The setup of a run"), and gives them in each task text and each lane message.
 
 The role is the argument: `$ARGUMENTS`. If it is empty, the role is `orchestrator`.
 
@@ -22,11 +22,11 @@ The role is the argument: `$ARGUMENTS`. If it is empty, the role is `orchestrato
 
 | Role | Read, in this order |
 |---|---|
-| `orchestrator` | `AGENTS.md`, `workflow.md`, `roles/orchestrator.md`, `docs/testing.md`. Then `roles/worker.md`, `roles/reviewer.md` and `roles/merger.md`, because you give work to those roles |
+| `orchestrator` | `workflow.md`, `roles/orchestrator.md`. Then `roles/worker.md`, `roles/reviewer.md` and `roles/merger.md`, because you give work to those roles. Then do "The setup of a run": it gives the trunk and the project documents |
 | `worker` | The `Rules:` line of the task text |
 | `merger` | The `Rules:` line of the lane message |
 
-Read them on the trunk branch, not on `main`. If the folder of the session is not on the trunk, use `git show origin/<trunk>:<path>`.
+A worker and the merger read the files on the branch of their worktree. The orchestrator reads the project documents on the trunk of the run: if its folder is on another branch, it uses `git show origin/<trunk>:<path>`.
 
 ## Step 2: do the role
 
