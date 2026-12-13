@@ -1,6 +1,6 @@
 # AGENTS.md
 
-Instructions for AI coding agents (and humans) that work in this repository. This file is an index: each topic has one home document in `docs/`, and this file gives only the pointer. This file is model-agnostic: do not add tool-specific files such as `CLAUDE.md`.
+Instructions for AI coding agents (and humans) that work in this repository. This file is an index: each topic has one home document in `docs/`, and this file gives only the pointer. This file is model-agnostic: do not add tool-specific files such as `CLAUDE.md`. The only exception is the skill folder `.claude/skills/work-loop/`: it holds the work loop (the flow, the rules of each role, and the tool names of the Claude desktop app). The files of that folder are not documents of `docs/`.
 
 ## Project
 
@@ -10,8 +10,8 @@ Umpire: a framework and a rule engine that check the architecture of an app. Its
 
 | Topic | Document |
 |---|---|
-| The flow of the work, the lanes, the general rules, the state line | `docs/workflow.md` |
-| The rules of each role: orchestrator, worker, review agent, merger | `docs/roles/orchestrator.md`, `docs/roles/worker.md`, `docs/roles/reviewer.md`, `docs/roles/merger.md` |
+| The flow of the work, the lanes, the general rules, the state line | `.claude/skills/work-loop/workflow.md` |
+| The rules of each role: orchestrator, worker, review agent, merger | `.claude/skills/work-loop/roles/orchestrator.md`, `.claude/skills/work-loop/roles/worker.md`, `.claude/skills/work-loop/roles/reviewer.md`, `.claude/skills/work-loop/roles/merger.md` |
 | The code guidelines for each change | `docs/code.md` |
 | The gates, their commands and results, the kind of a new test | `docs/testing.md` |
 | The check groups and what each trigger starts | `docs/checks.md` |

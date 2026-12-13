@@ -4,10 +4,10 @@ This document gives the flow of the work and the rules for each role. Each role 
 
 | Role | File |
 |---|---|
-| Orchestrator: makes the implementation plan, splits the work into lanes, gives tasks, decides | `docs/roles/orchestrator.md` |
-| Worker: does one task | `docs/roles/worker.md` |
-| Review agent: reviews one pull request | `docs/roles/reviewer.md` |
-| Merger: merges a finished lane into the trunk | `docs/roles/merger.md` |
+| Orchestrator: makes the implementation plan, splits the work into lanes, gives tasks, decides | `.claude/skills/work-loop/roles/orchestrator.md` |
+| Worker: does one task | `.claude/skills/work-loop/roles/worker.md` |
+| Review agent: reviews one pull request | `.claude/skills/work-loop/roles/reviewer.md` |
+| Merger: merges a finished lane into the trunk | `.claude/skills/work-loop/roles/merger.md` |
 
 The code guidelines are in `docs/code.md`. The gates are in `docs/testing.md`.
 
@@ -18,7 +18,7 @@ The code guidelines are in `docs/code.md`. The gates are in `docs/testing.md`.
 | Trunk | The branch `integration/stop-1`. It holds the work that is not in `main` |
 | Task | One change with one purpose. One task is one pull request into the trunk |
 | Lane | The tasks that change the same files, in order. Each task has its own worker. The merger takes a lane as one unit |
-| Implementation plan | The plan of a whole run, made before the split and the start. See `docs/roles/orchestrator.md` |
+| Implementation plan | The plan of a whole run, made before the split and the start. See `.claude/skills/work-loop/roles/orchestrator.md` |
 | Round | One piece of work with a scope that is agreed before it starts: a task, the findings of one review, or the failures of one full set |
 
 ## The flow of a lane

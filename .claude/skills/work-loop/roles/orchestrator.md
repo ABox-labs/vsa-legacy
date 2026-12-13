@@ -13,7 +13,7 @@ A run has one run folder outside the repository. Make it before the implementati
 | `docs-later.md` | Each "Documents for later" line of a pull request |
 | `trace/` | The output of the trace |
 
-The tools are facts of the app and the machine that you use, not rules: how to start a session or an agent, send it a message, wake yourself, archive a session, and run the trace. This repository does not name them. If you do not know one of them, ask the user one time, before the run.
+The tools are facts of the app and the machine that you use, not rules: how to start a session or an agent, send it a message, wake yourself, archive a session, and run the trace. `SKILL.md` of this skill names them for the Claude desktop app. If you do not know one of them, ask the user one time, before the run.
 
 ## Plan
 
@@ -59,7 +59,7 @@ Make one implementation plan for the whole run, on the code of the trunk of that
   Branch: <the trunk, or the branch of the task before it in the lane>
   Plan: <the path of plan.md, and the step of this task>
   Reply to: <the session id of the orchestrator>
-  Rules: AGENTS.md, docs/workflow.md, docs/roles/worker.md, docs/code.md, docs/testing.md, docs/build.md
+  Rules: AGENTS.md, .claude/skills/work-loop/workflow.md, .claude/skills/work-loop/roles/worker.md, docs/code.md, docs/testing.md, docs/build.md
   Done: the pull request into the trunk is open, and its text gives the touched test projects and their counts
   ```
 
@@ -98,7 +98,7 @@ The orchestrator watches all lanes during the whole run. Each lane can do unexpe
   ```
 
   Give no other detail of a task or a worker in the block. The state line comes after it.
-- Start one review agent for each pull request, when it opens. The review agent is an agent of your own session, not a session. Give it the pull request number, the task text and `docs/roles/reviewer.md`. Its result returns to you.
+- Start one review agent for each pull request, when it opens. The review agent is an agent of your own session, not a session. Give it the pull request number, the task text and `.claude/skills/work-loop/roles/reviewer.md`. Its result returns to you.
 - When the worker replies, give the round to the same review agent for the confirmation.
 - Read all findings of a review result together. Decide on each one: accept it, change it, or drop it with a reason. Then send the decided list to the worker in one message. Do not relay a finding one by one.
 - Write each behavior change that the review names into the pull request text yourself. It does not go to the worker.
@@ -109,7 +109,7 @@ The orchestrator watches all lanes during the whole run. Each lane can do unexpe
   Conflicts: <the conflict records of decisions.md that apply, or "none">
   Decisions: <the path of decisions.md>
   Reply to: <the session id of the orchestrator>
-  Rules: AGENTS.md, docs/workflow.md, docs/roles/merger.md, docs/testing.md, docs/build.md
+  Rules: AGENTS.md, .claude/skills/work-loop/workflow.md, .claude/skills/work-loop/roles/merger.md, docs/testing.md, docs/build.md
   ```
 
 - If a lane needs the work of another lane that is not done, decide: give the done part of the other lane to the merger now, move the task to the other lane, or change the order. Do not let a worker wait for another lane.
