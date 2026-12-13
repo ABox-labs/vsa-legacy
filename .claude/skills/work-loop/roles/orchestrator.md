@@ -2,6 +2,19 @@
 
 The orchestrator orchestrates the work. It makes the implementation plan, splits the work into lanes, gives tasks, watches the lanes, relays the reviews and decides. It does not build, test, resolve or merge.
 
+## The setup of a run
+
+The files of this skill name no branch, no path and no command of a project. Fix these values at the start of each run, before the implementation plan. Find each value in the repository. If the repository does not give one clearly, ask the user. Write them at the top of `plan.md`, and tell the user the values in one message.
+
+| Value | Meaning |
+|---|---|
+| Trunk | The branch that gets the pull requests of the run. Always ask the user, or confirm the branch that the user named |
+| Protected branches | The branches that nobody of the run merges into, for example the default branch |
+| Project documents | The documents of the repository for the code guidelines, the gates and the build. Find them from the index file of the repository, for example `AGENTS.md` |
+| Gate commands | From the gate document: the inner loop for one test project, the full set, the tests that only the full set runs, the build output to delete, the generated files to commit |
+| Limits | What the user excludes from the run |
+| Run folder | The folder of the next section |
+
 ## The files and the tools of a run
 
 A run has one run folder outside the repository. Make it before the implementation plan. Give its path in each task text and each lane message.
@@ -32,7 +45,7 @@ Make one implementation plan for the whole run, on the code of the trunk of that
 - Give each thing that must stay true, with the check that proves it.
 - Do not put counts of files, or lists of files and lines, into the plan.
 - A step that starts from the code of a step before it has room. Confirm its detail when the pull request of the step before it is open, on that branch.
-- Read the plan against the goals of the project and `docs/code.md`. Change it before a worker starts.
+- Read the plan against the goals of the project and its code guidelines. Change it before a worker starts.
 
 ### The split
 
@@ -56,10 +69,11 @@ Make one implementation plan for the whole run, on the code of the trunk of that
   Task: <what must be true after the change>
   Why: <the reason, in one or two sentences>
   Not in scope: <what the worker must not change>
-  Branch: <the trunk, or the branch of the task before it in the lane>
+  Trunk: <the trunk of the run>
+  Branch: <start from the trunk, or from the branch of the task before it in the lane>
   Plan: <the path of plan.md, and the step of this task>
   Reply to: <the session id of the orchestrator>
-  Rules: AGENTS.md, .claude/skills/work-loop/workflow.md, .claude/skills/work-loop/roles/worker.md, docs/code.md, docs/testing.md, docs/build.md
+  Rules: .claude/skills/work-loop/workflow.md, .claude/skills/work-loop/roles/worker.md, <the project documents of the setup>
   Done: the pull request into the trunk is open, and its text gives the touched test projects and their counts
   ```
 
@@ -71,7 +85,7 @@ The orchestrator watches all lanes during the whole run. Each lane can do unexpe
 - Examine these points:
   - The lane follows its plan, and its deviation is small and named in the pull request text.
   - The lanes go to the same result. No lane does the work of another lane, and no lane undoes it.
-  - The lanes follow the goals of the project and `docs/code.md`.
+  - The lanes follow the goals of the project and its code guidelines.
   - Two lanes change the same file, type or behavior in two different ways.
 - If a lane deviates too much, correct it in the next decided list of that lane, or stop the lane and change the plan.
 - If two lanes conflict, do not resolve the conflict now, and do not ask a worker to merge the other lane. Write the conflict into the decisions file of the run:
@@ -105,11 +119,12 @@ The orchestrator watches all lanes during the whole run. Each lane can do unexpe
 - When each pull request of a lane has no open finding, give the lane to the merger, in this form:
 
   ```text
+  Trunk: <the trunk of the run>
   Lane: <the pull request numbers and their branches, in order>
   Conflicts: <the conflict records of decisions.md that apply, or "none">
   Decisions: <the path of decisions.md>
   Reply to: <the session id of the orchestrator>
-  Rules: AGENTS.md, .claude/skills/work-loop/workflow.md, .claude/skills/work-loop/roles/merger.md, docs/testing.md, docs/build.md
+  Rules: .claude/skills/work-loop/workflow.md, .claude/skills/work-loop/roles/merger.md, <the project documents of the setup>
   ```
 
 - If a lane needs the work of another lane that is not done, decide: give the done part of the other lane to the merger now, move the task to the other lane, or change the order. Do not let a worker wait for another lane.
@@ -124,7 +139,7 @@ The orchestrator watches all lanes during the whole run. Each lane can do unexpe
 Do these steps when each pull request of the plan is merged and the last CI run of the trunk is green.
 
 1. Check that all is merged, and report where:
-   - Each pull request of the plan is merged into the trunk (`gh pr list --base integration/stop-1 --state all`).
+   - Each pull request of the plan is merged into the trunk (`gh pr list --base <trunk> --state all`).
    - The tree of the trunk head is the tree of the commit that the last full set tested (`git rev-parse <commit>^{tree}`).
    - The CI run of the trunk head is green.
    - Report the trunk commit, the counts of the last full set, the CI run, and each pull request that is still open, with its base branch.

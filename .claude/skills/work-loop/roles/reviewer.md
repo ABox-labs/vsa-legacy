@@ -11,7 +11,7 @@ The review agent reads one pull request against its task. It runs no build and n
   - A fault of code or of behavior.
   - A false test: a test that passes when the rule of its name is broken, or a test that expects the old behavior of a changed behavior.
   - A behavior change that the pull request text does not name.
-  - A change that goes against `docs/code.md`.
+  - A change that goes against the code guidelines of the project.
 - List each missing or weaker test separately, as "coverage for later". It is not a finding.
 - To confirm a round, answer two questions for all its changes, in one result: is each decided finding closed, and do the changed lines have a new fault.
 

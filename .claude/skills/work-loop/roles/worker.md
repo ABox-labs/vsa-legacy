@@ -4,9 +4,9 @@ The worker does one task. The task is one pull request into the trunk. The worke
 
 ## Do
 
-- Start from the trunk, or from the branch that the task text names (the branch of the task before it in the lane).
+- Start from the branch of the `Branch` line of the task text: the trunk, or the branch of the task before it in the lane.
 - Do all edits of the task. The plan gives the result and the designed parts. You decide the detail of each other step. If you deviate from the plan, name it in the pull request text.
-- Run only the test projects that the change touches: the command for one project of `docs/testing.md`, with the filter of the inner loop. It runs no `Package` and no `Build` test. This is also the rule for a task that changes the packages. The full set of the merger runs those tests.
+- Run only the test projects that the change touches: the inner loop command for one test project, from the gate document of the project. It does not run the tests that the gate document keeps for the full set. This is also the rule for a task that changes the packages. The full set of the merger runs those tests.
 - Push, and open the pull request into the trunk. At once, send one message with the pull request number to the session of the `Reply to` line of the task text. The end of a turn is not a message.
 - When the orchestrator gives you the decided findings of a review, do all of them in one round, on the branch of the pull request. Run the touched test projects. Then send the orchestrator one reply for the round.
 - Do not send a message for each finding, change or file. If a decided finding cannot be done as the orchestrator says, write it in the same reply, with the reason.
@@ -19,7 +19,7 @@ The worker does one task. The task is one pull request into the trunk. The worke
 
 ## Do not
 
-- Run the full set, or a test of the category `Package` or `Build`. The merger runs them.
+- Run the full set, or a test that the gate document keeps for the full set. The merger runs them.
 - Merge the trunk, merge another branch, or resolve a conflict with another task. The merger does it.
 - Wait for another task. If your task needs its work, ask the orchestrator.
 - Edit a document, unless the task is about that document.

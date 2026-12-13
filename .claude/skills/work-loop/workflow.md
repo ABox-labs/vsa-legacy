@@ -9,13 +9,14 @@ This document gives the flow of the work and the rules for each role. Each role 
 | Review agent: reviews one pull request | `.claude/skills/work-loop/roles/reviewer.md` |
 | Merger: merges a finished lane into the trunk | `.claude/skills/work-loop/roles/merger.md` |
 
-The code guidelines are in `docs/code.md`. The gates are in `docs/testing.md`.
+These files name no branch, no path and no command of a project. The orchestrator fixes them at the start of each run ("The setup of a run"). The code guidelines, the gates and the build are in the project documents of that setup.
 
 ## Terms
 
 | Term | Meaning |
 |---|---|
-| Trunk | The branch `integration/stop-1`. It holds the work that is not in `main` |
+| Trunk | The branch that gets the pull requests of the run. The orchestrator fixes it with the user at the start of the run |
+| Gate document | The project document that gives the gates and their commands |
 | Task | One change with one purpose. One task is one pull request into the trunk |
 | Lane | The tasks that change the same files, in order. Each task has its own worker. The merger takes a lane as one unit |
 | Implementation plan | The plan of a whole run, made before the split and the start. See `.claude/skills/work-loop/roles/orchestrator.md` |
@@ -61,10 +62,10 @@ A conflict with another lane is not resolved during the work. The merger resolve
 - In a round, do all changes of the scope, then test one time. Do not run a test after each edit, each commit or each push. A commit and a push are free.
 - Commit each group of changes that have one purpose. Do not make one commit for each file.
 - A merge never uses a rebase.
-- Nobody merges into `main`. The user merges the trunk into `main`.
-- Do not change a workflow file of `.github/` unless the task text names it.
-- Never edit a `State/` file by hand. Each pull request holds the `State/` files of its own build. If a `State/` file has a merge conflict, take either side, then build again and commit the result. Run `git config merge.facts-either.driver true` one time in each clone.
-- A failure counts as passed only in the cases of "Cause of a failed run" in `docs/testing.md`.
+- Nobody merges into a protected branch of the run. The user does it.
+- Do not change a CI file unless the task text names it.
+- Never edit a generated file by hand. If a generated file has a merge conflict, take either side, then build again and commit the result. The gate document names the generated files of the project.
+- A failure counts as passed only in the cases that the gate document gives.
 - No rule exists outside this repository.
 
 ## The state line
@@ -89,5 +90,5 @@ STATE: wait for <session>
 
 - No full set by a worker. Reason: 3 to 5 full sets at the same time on one machine make each one 2 to 3.5 times slower, and a full set after each round repeats the same tests.
 - No conflict resolution during the work. Reason: a later task of a lane often changes the same lines again, and each early merge starts a new test run.
-- No local gate script. Reason: a script that is not a gate of `docs/testing.md` adds its own faults, and they stop work.
+- No local gate script. Reason: a script that is not a gate of the gate document adds its own faults, and they stop work.
 - No list of files or lines in a task text. Reason: each error in the list becomes a question or a review finding.
