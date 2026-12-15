@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<title>Engine spikes: results and DLL scope</title>
+<meta name="claude:search" content="A report on six ways to read the code of a .NET app for architecture checks. It compares their test results and their time for many projects, and lists what a consumer app needs from the Umpire DLLs. Tabs hold the summary, the results, the scale test, the DLL cases, the approaches and a ledger of questions and decisions.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600&family=IBM+Plex+Mono:wght@400;500&family=Space+Grotesk:wght@500;600&display=swap">
+<style>
+/* House style starter. Copy this file, keep the CSS and the script, and replace the content.
+   Rules: artifacts.md. Decisions: house-style-decisions.md. */
+:root{
+  --bg:#e9ecf1;--surface:#ffffff;--fg:#1b2130;--muted:#5b6475;--line:#dde1e8;--code-in:#eef0f4;--code-bg:#11141b;
+  --accent:#2a5bd7;--accent-soft:#e6edfc;--ok:#1f7a4d;--ok-soft:#e3f3ea;--warn:#9a5b00;--warn-soft:#fbefd9;--bad:#b4232c;--bad-soft:#fbe5e6;
+  --body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --head:"Space Grotesk","IBM Plex Sans",system-ui,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Consolas,monospace;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#11141b;--surface:#1a1f29;--fg:#e4e8f0;--muted:#9aa3b5;--line:#2c3341;--code-in:#232a36;--code-bg:#06080b;--accent:#7fa2ff;--accent-soft:#1f2a48;--ok:#5fcf95;--ok-soft:#163326;--warn:#f0b257;--warn-soft:#3a2a12;--bad:#ff7b84;--bad-soft:#3d1a1e;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#11141b;--surface:#1a1f29;--fg:#e4e8f0;--muted:#9aa3b5;--line:#2c3341;--code-in:#232a36;--code-bg:#06080b;--accent:#7fa2ff;--accent-soft:#1f2a48;--ok:#5fcf95;--ok-soft:#163326;--warn:#f0b257;--warn-soft:#3a2a12;--bad:#ff7b84;--bad-soft:#3d1a1e;color-scheme:dark}
+
+/* base */
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{overflow-x:clip}
+body{background:var(--bg);color:var(--fg);font:15px/1.55 var(--body);margin:0}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+.wrap{max-width:980px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:24px 64px}
+h1,h2,h3{font-family:var(--head);font-weight:600;text-wrap:balance;margin:0}
+h1{font-size:26px;line-height:1.2}
+h2{font-size:19px;line-height:1.3}
+h3{font-size:16px;line-height:1.3}
+p{margin:0;max-width:72ch}
+a{color:var(--accent)}
+ul,ol{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:5px}
+code{font:13px var(--mono);background:var(--code-in);padding:1px 5px;border-radius:4px;overflow-wrap:anywhere}
+button:focus-visible,summary:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+section.tab{display:flex;flex-direction:column;gap:18px;padding-top:20px}
+@media (max-width:600px){h1{font-size:22px}}
+
+/* page header */
+header{display:flex;flex-direction:column;gap:6px}
+.eyebrow{font:500 11px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--accent)}
+.lead{color:var(--muted);font-size:16px;max-width:70ch}
+
+/* tabs: underline on the open tab */
+nav.tabs{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);display:flex;gap:4px;overflow-x:auto;border-bottom:1px solid var(--line);margin-top:16px}
+nav.tabs button{flex-shrink:0;font:500 14px var(--body);color:var(--muted);background:none;border:0;border-bottom:2px solid transparent;padding:10px 10px 8px;cursor:pointer;white-space:nowrap}
+nav.tabs button[aria-selected="true"]{color:var(--accent);border-bottom-color:var(--accent)}
+/* tab group: a row of sub-tabs at the top of a group tab */
+nav.subtabs{display:flex;flex-wrap:wrap;gap:6px}
+nav.subtabs button{font:500 13px var(--body);color:var(--muted);background:var(--surface);border:1px solid var(--line);border-radius:99px;padding:5px 12px;cursor:pointer;white-space:nowrap}
+nav.subtabs button[aria-selected="true"]{color:var(--accent);border-color:var(--accent);background:var(--accent-soft)}
+section.sub{display:flex;flex-direction:column;gap:18px}
+
+/* card, note banner, recommendation card */
+.card{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:16px;display:flex;flex-direction:column;gap:10px}
+.note{background:var(--surface);border-left:3px solid var(--accent);border-radius:0 8px 8px 0;padding:10px 14px}
+.note.ok{border-left-color:var(--ok)}.note.warn{border-left-color:var(--warn)}.note.bad{border-left-color:var(--bad)}
+.rec{border-left:3px solid var(--ok)}
+
+/* chips: filled tint */
+.chip{display:inline-block;font:500 11px var(--mono);padding:2px 8px;border-radius:99px;white-space:nowrap}
+.chip.ok{background:var(--ok-soft);color:var(--ok)}.chip.warn{background:var(--warn-soft);color:var(--warn)}.chip.bad{background:var(--bad-soft);color:var(--bad)}.chip.info{background:var(--accent-soft);color:var(--accent)}
+
+/* table: white box; cell text never wraps; the script shrinks it or stacks it */
+.tw{background:var(--surface);border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.tw>table{border-collapse:collapse;width:100%;font-size:14px}
+.tw th,.tw td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top;white-space:nowrap}
+.tw th{font:600 13px var(--body);color:var(--fg);background:var(--bg)}
+.tw tr:last-child td{border-bottom:0}
+.tw code{overflow-wrap:normal;white-space:nowrap}
+.num{font-family:var(--mono);font-variant-numeric:tabular-nums;white-space:nowrap}
+.tw.stacked{background:none;border:0;border-radius:0}
+.tw.stacked thead{display:none}
+.tw.stacked tr{display:block;background:var(--surface);border:1px solid var(--line);border-radius:8px;margin-bottom:8px;padding:4px 0}
+.tw.stacked td{display:block;text-align:right;border:0;padding:4px 12px;white-space:normal}
+.tw.stacked td::before{content:attr(data-l);float:left;margin-right:12px;font:600 14px var(--body);color:var(--muted);text-align:left}
+
+/* marks: color = health, symbol = stage (as in the stream tracker) */
+.mk{display:inline-flex;align-items:center;justify-content:center;width:16px;height:16px;border-radius:50%;color:#fff;font:700 9px/1 var(--mono);font-style:normal;flex:none;vertical-align:-3px}
+.mk.done{background:var(--ok)}.mk.prog{background:var(--accent)}.mk.you{background:var(--warn)}.mk.blocked{background:var(--bad)}.mk.plan{background:#6b4fbb}.mk.none{background:#8a93a3}
+.mk.big{width:20px;height:20px;font-size:11px}
+.marks{display:flex;flex-direction:column;gap:4px;font-size:12.5px;color:var(--muted)}
+.marks div{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center}
+.marks em{font:600 10px var(--mono);font-style:normal;text-transform:uppercase;letter-spacing:.05em;width:100%}
+.marks span{display:inline-flex;gap:5px;align-items:center}
+.strip{display:flex;gap:3px;align-items:center;margin-left:auto;flex:none}
+.strip em{font:600 11px var(--mono);font-style:normal;color:var(--muted)}
+
+/* plan: tiles and roadmap */
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(96px,1fr));gap:8px}
+.tile{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:8px 12px;display:flex;flex-direction:column;gap:2px}
+.tile.key{border-left:3px solid var(--warn)}
+.tile span{font:600 10.5px var(--mono);text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+.tile b{font-size:15px;display:flex;gap:6px;align-items:center}
+.rm{display:flex;flex-direction:column;gap:6px}
+.rm details{background:var(--surface);border:1px solid var(--line);border-radius:8px}
+.rm summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px;padding:9px 12px}
+.rm summary::-webkit-details-marker{display:none}
+.rm .rn{width:26px;height:26px;border-radius:6px;background:var(--accent-soft);color:var(--accent);font:600 13px var(--mono);display:flex;align-items:center;justify-content:center;flex:none}
+.rm .rt{display:flex;flex-direction:column;flex:1;min-width:0}
+.rm .rt b{font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rm .rt small{font-size:12px;color:var(--accent);font-weight:600}
+.rm details.cur{border-left:3px solid var(--accent)}
+.rm details.cur .rn{background:var(--accent);color:#fff}
+.rm .items{border-top:1px solid var(--line)}
+.rm .irow{display:flex;align-items:center;gap:10px;padding:7px 12px 7px 48px;border-bottom:1px solid var(--line);font-size:14px}
+.rm .irow:last-child{border-bottom:0}
+.rm .iid{font:500 12px var(--mono);min-width:40px}
+.rm .itt{flex:1;min-width:0}
+
+/* stat tiles */
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(96px,1fr));gap:10px}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:12px 14px}
+.stat b{display:block;font:600 24px/1.1 var(--head)}
+.stat span{color:var(--muted);font-size:13px}
+
+/* bar rows */
+.bars{display:flex;flex-direction:column;gap:8px}
+.bar{display:grid;grid-template-columns:minmax(0,140px) 1fr 64px;gap:10px;align-items:center;font-size:13px}
+.bar>i{display:block;height:14px;border-radius:3px;background:var(--accent)}
+.bar>i.bad{background:var(--bad)}
+.src{font-size:12.5px;color:var(--muted)}
+
+/* foldable list */
+.fl{display:flex;flex-direction:column;gap:8px}
+.fl details{background:var(--surface);border:1px solid var(--line);border-radius:8px}
+.fl summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px;padding:10px 12px}
+.fl summary::-webkit-details-marker{display:none}
+.fl summary::before{content:"\25B8";flex:none;width:12px;font-size:12px;color:var(--muted);text-align:center}
+.fl details[open]>summary::before{content:"\25BE"}
+.fl .id{flex:none;min-width:28px;font:500 12px var(--mono);color:var(--muted)}
+.fl .tt{flex:1;min-width:0}
+.fl .tt b{display:block;font:600 15px/1.35 var(--body);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fl .tt small{display:block;font:13px/1.4 var(--body);color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fl details[open] .tt b,.fl details[open] .tt small{white-space:normal}
+.fl .chip{flex:none}
+.fl .body{padding:12px;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:10px;font-size:14px}
+.fl .chips{flex:none;display:flex;gap:4px}
+.fl .body .fl{gap:6px}
+.fl .body .fl details{background:var(--bg)}
+.fl .body .fl .fl details{background:var(--surface)}
+.fl details:not([open])>summary::before{content:"\25B8"}
+.lbl{font:600 13px var(--body);color:var(--muted);margin-bottom:2px}
+
+/* code block: dark, top bar, syntax colors; the script shrinks it to 50%, then it scrolls */
+.cb{background:var(--code-bg);color:#e4e8f0;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.cb .bar-top{display:flex;justify-content:space-between;padding:5px 12px;font:500 11px var(--mono);background:#1a1f29;color:#9aa3b5}
+.cb .scroll{overflow-x:auto}
+.cb pre{margin:0;padding:10px 12px;font:12.5px/1.55 var(--mono);white-space:pre;width:max-content;min-width:100%}
+.cb .k{color:#7fa2ff}.cb .t{color:#5fcf95}.cb .s{color:#f0b257}.cb .n{color:#ff7b84}.cb .c{color:#9aa3b5;font-style:italic}
+
+/* inventory: filter bar, share bar, group rows, sort */
+.inv{display:flex;flex-direction:column;gap:8px}
+.fbar{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.fbar .srch{flex:1 1 180px;min-width:0;font:14px var(--body);padding:7px 10px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--fg)}
+.fbar.stack .srch{flex-basis:100%}
+.dd{position:relative}
+.dd>summary{list-style:none;cursor:pointer;font:500 13px var(--body);padding:6px 10px;border:1px solid var(--line);border-radius:8px;background:var(--surface);display:flex;gap:6px;align-items:center;white-space:nowrap}
+.dd>summary::-webkit-details-marker{display:none}
+.dd>summary::after{content:"\25BE";font-size:11px;color:var(--muted)}
+.dd.on>summary{border-color:var(--accent);color:var(--accent);background:var(--accent-soft)}
+.dd .menu{position:absolute;z-index:6;top:calc(100% + 4px);left:0;min-width:160px;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:6px;box-shadow:0 6px 18px rgba(0,0,0,.14);display:flex;flex-direction:column}
+.dd.right .menu{left:auto;right:0}
+.dd .menu label{display:flex;gap:8px;align-items:center;padding:5px 6px;font-size:13px;border-radius:6px;cursor:pointer}
+.dd .menu label:hover{background:var(--bg)}
+.fbar .cnt{margin-left:auto;font:500 12px var(--mono);color:var(--muted);white-space:nowrap}
+.fbar .clr{font:500 13px var(--body);background:none;border:0;color:var(--accent);cursor:pointer;padding:4px 6px}
+.sbar{display:flex;height:12px;border-radius:3px;overflow:hidden;gap:2px}
+.tally{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13px;color:var(--muted)}
+.tally i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px}
+.tw tr.band td{background:var(--bg);font:600 13px var(--body);color:var(--fg)}
+.tw th[data-sort]{cursor:pointer;color:var(--accent)}
+.tw th[data-sort]::after{content:" \2195";color:var(--muted)}
+.tw th[data-dir="a"]::after{content:" \25B2";color:var(--accent)}
+.tw th[data-dir="d"]::after{content:" \25BC";color:var(--accent)}
+
+/* tree: one line for each node, fold each branch, click a name for its note */
+.tree-box{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:10px 12px}
+.tree-box>.tscroll{overflow-x:auto}
+.tlines{font:13px/1.65 var(--mono);white-space:pre;width:max-content}
+.trow .g{color:var(--muted)}
+.trow .tg{display:inline-block;width:1.3em;background:none;border:0;padding:0;font:inherit;color:var(--muted);cursor:pointer}
+.trow .tg[aria-expanded="false"]::before{content:"\25B8"}
+.trow .tg[aria-expanded="true"]::before{content:"\25BE"}
+.trow .tg.none{cursor:default}
+.trow .nm{font:600 13px var(--mono);background:none;border:0;padding:0 3px;border-radius:3px;color:var(--fg);cursor:pointer}
+.trow .nm.sel{background:var(--accent-soft);box-shadow:inset 0 -2px 0 var(--accent)}
+.trow .sq{font-style:normal;margin-right:4px}
+.trow .sq.ok{color:var(--ok)}.trow .sq.warn{color:var(--warn)}.trow .sq.bad{color:var(--bad)}
+.tree-box .legend{margin-bottom:6px}
+.tree-box .legend i{background:var(--c);border-color:var(--c)}
+.tnote{margin-top:8px;padding-top:8px;border-top:1px solid var(--line);font-size:14px;min-height:1.6em}
+.tnote b{font-family:var(--mono)}
+.tnote .hint{color:var(--muted)}
+
+/* diagram box and legend (diagram rules are open) */
+.box{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:14px;overflow-x:auto}
+.cap{font:500 12px var(--mono);color:var(--muted);margin-bottom:6px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--muted)}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px;border:2px solid var(--c)}
+.legend b{display:inline-block;width:18px;border-top:2px solid var(--c);margin-right:6px;vertical-align:3px}
+</style>
+
+<div class="wrap">
+  <header data-g="header">
+    <span class="eyebrow">Umpire · Check engine</span>
+    <h1>Engine spikes: results and DLL scope</h1>
+    <p class="lead">Use the build-log approach with one MSBuild build for all projects: it passes 13 of 14 cases and reads 21 projects in 6 s, outside the build. A DLL type that a rule names by its part needs the folder of that type, which the Umpire build writes into its own DLLs.</p>
+  </header>
+
+  <nav class="tabs" id="tabs" role="tablist" data-g="tabs">
+    <button role="tab" data-t="summary">Summary</button>
+    <button role="tab" data-t="results">Results</button>
+    <button role="tab" data-t="scale">Scale</button>
+    <button role="tab" data-t="dll">DLL cases</button>
+    <button role="tab" data-t="approaches">Approaches</button>
+    <button role="tab" data-t="ledger">Ledger</button>
+  </nav>
+
+  <section class="tab" data-p="summary">
+    <div class="card" data-g="context">
+      <h2>Why this page</h2>
+      <div><div class="lbl">Problem</div><p>The current check engine sends facts and definitions as files between the analyzer and an after-build process. This has many parts and many files.</p></div>
+      <div><div class="lbl">Current situation</div><p>Six approaches read the same sample app with the same rules: 2 source projects, an owned DLL, a NuGet package and cases for the compile options. A script checks 14 expected cases for each approach.</p></div>
+      <div><div class="lbl">Purpose</div><p>This page compares the approaches and defines what a consumer app needs from the Umpire DLLs.</p></div>
+      <div><div class="lbl">Expected output</div>
+        <ul>
+          <li>The approach for the next engine, with its measured costs.</li>
+          <li>The data that each kind of DLL rule needs, and where it comes from.</li>
+          <li>Your answers to 2 open questions.</li>
+        </ul></div>
+    </div>
+    <div class="card" data-g="waits">
+      <h2>Waits for you</h2>
+      <ul>
+        <li><b>Q1, generated code:</b> default, keep it a non-goal.</li>
+        <li><b>Q2, the next step:</b> default, port the part tree and add the folder data to the Umpire build.</li>
+      </ul>
+    </div>
+    <div class="card rec" data-g="rec">
+      <h2>Recommendation</h2>
+      <ul>
+        <li><b>Fact source:</b> build-log with one build for all projects. Details: the decision "Fact source" in the ledger.</li>
+        <li><b>DLL parts:</b> each Umpire DLL stores the folder of each type, and its definition maps the folder to the part. Details: the decision "DLL parts" in the ledger.</li>
+        <li><b>Alternative:</b> msbuild-args, with no extra package.</li>
+        <li><b>Not recommended:</b> reflection and analyzer.</li>
+      </ul>
+    </div>
+    <div class="stats" data-g="stats">
+      <div class="stat"><b>6</b><span>approaches tested</span></div>
+      <div class="stat"><b>14</b><span>expected cases each</span></div>
+      <div class="stat"><b>6.0 s</b><span>build-log, 21 projects</span></div>
+      <div class="stat"><b>0</b><span>findings with no facts</span></div>
+    </div>
+    <div class="card" data-g="bars">
+      <h2>One build for all projects keeps 21 projects under 6 s</h2>
+      <div class="bars">
+        <div class="bar"><span>reflection</span><i class="ok" style="width:14%"></i><span class="num">3.74 s</span></div>
+        <div class="bar"><span>analyzer</span><i class="ok" style="width:15%"></i><span class="num">3.91 s</span></div>
+        <div class="bar"><span>build-log</span><i class="ok" style="width:23%"></i><span class="num">5.99 s</span></div>
+        <div class="bar"><span>msbuild-args</span><i style="width:45%"></i><span class="num">11.95 s</span></div>
+        <div class="bar"><span>buildalyzer</span><i class="bad" style="width:82%"></i><span class="num">21.53 s</span></div>
+        <div class="bar"><span>workspace</span><i class="bad" style="width:100%"></i><span class="num">26.39 s</span></div>
+      </div>
+      <p class="src">Source: <code>base/scale/run-all.sh</code>, case 20 projects × 1 type. The time is the fact time; for analyzer, the whole build.</p>
+    </div>
+  </section>
+
+  <section class="tab" data-p="results" hidden>
+    <p>All six approaches pass the cases for one project, other projects, the owned DLL and the external DLL. Only generated code separates them.</p>
+    <div class="marks" data-g="marks"><div><em>Color: health</em><span><i class="mk done"></i>Done</span><span><i class="mk prog"></i>In progress</span><span><i class="mk you"></i>Waits for you</span><span><i class="mk blocked"></i>Blocked</span><span><i class="mk plan"></i>Planning</span><span><i class="mk none"></i>Not started</span></div>
+      <div><em>Symbol: stage</em><span><i class="mk none">✓</i>Merged</span><span><i class="mk none">?</i>Waits for an answer</span><span><i class="mk none">▶</i>Running</span><span><i class="mk none">‖</i>Stopped</span><span><i class="mk none">×</i>Cancelled</span></div></div>
+    <div class="card">
+      <h2>Each approach passes at least 13 of 14 cases</h2>
+      <div class="tw"><table>
+        <thead><tr><th>Approach</th><th>Used by</th><th>Cases passed</th><th>Time (s)</th></tr></thead>
+        <tbody>
+          <tr><td>build-log</td><td>Basic.CompilerLog</td><td class="num">13 of 14</td><td class="num">3.21</td></tr>
+          <tr><td>msbuild-args</td><td>MSBuild and Roslyn only</td><td class="num">13 of 14</td><td class="num">1.99</td></tr>
+          <tr><td>workspace</td><td>dotnet format, Roslynator</td><td class="num">14 of 14</td><td class="num">4.63</td></tr>
+          <tr><td>buildalyzer</td><td>Stryker.NET</td><td class="num">13 of 14</td><td class="num">2.94</td></tr>
+          <tr><td>reflection</td><td>ArchUnitNET, NetArchTest</td><td class="num">14 of 14</td><td class="num">2.17</td></tr>
+          <tr><td>analyzer</td><td>NsDepCop</td><td class="num">14 of 14</td><td class="num">2.54</td></tr>
+          <tr><td>none (control)</td><td>No facts</td><td class="num">3 of 14</td><td class="num">0.01</td></tr>
+        </tbody>
+      </table></div>
+      <p class="src">Source: <code>base/expect/verify.sh</code> and <code>base/scale/</code>, case 1 project × 1 type.</p>
+    </div>
+    <div class="card">
+      <h2>Only generated code separates the approaches</h2>
+      <div class="tw"><table>
+        <thead><tr><th>Approach</th><th>Projects</th><th>DLLs</th><th>Compile options</th><th>Generated code</th></tr></thead>
+        <tbody>
+          <tr><td>build-log</td><td><i class="mk done">✓</i></td><td><i class="mk done">✓</i></td><td><i class="mk done">✓</i></td><td><i class="mk none">×</i></td></tr>
+          <tr><td>msbuild-args</td><td><i class="mk done">✓</i></td><td><i class="mk done">✓</i></td><td><i class="mk done">✓</i></td><td><i class="mk none">×</i></td></tr>
+          <tr><td>workspace</td><td><i class="mk done">✓</i></td><td><i class="mk done">✓</i></td><td><i class="mk done">✓</i></td><td><i class="mk done">✓</i></td></tr>
+          <tr><td>buildalyzer</td><td><i class="mk done">✓</i></td><td><i class="mk done">✓</i></td><td><i class="mk done">✓</i></td><td><i class="mk none">×</i></td></tr>
+          <tr><td>reflection</td><td><i class="mk done">✓</i></td><td><i class="mk done">✓</i></td><td><i class="mk done">✓</i></td><td><i class="mk done">✓</i></td></tr>
+          <tr><td>analyzer</td><td><i class="mk done">✓</i></td><td><i class="mk done">✓</i></td><td><i class="mk done">✓</i></td><td><i class="mk done">✓</i></td></tr>
+        </tbody>
+      </table></div>
+      <p>Projects: one project and other projects. DLLs: the owned DLL by type, folder and namespace, and the external DLL by type and assembly. Compile options: a defined and an undefined <code>#if</code> symbol, and a <code>using</code> alias of the project file. Three approaches do not run the generators; generated code is a non-goal now.</p>
+    </div>
+    <div class="note ok"><b>Audit.</b> An independent review found no hidden channel between the approaches, and each finding comes from the code that the approach reads.</div>
+    <p class="src">Sources: <code>SUMMARY.md</code>, <code>AUDIT.md</code>, <code>base/expect/expectations.txt</code>.</p>
+  </section>
+
+  <section class="tab" data-p="scale" hidden>
+    <p>The count of projects sets the time, not the count of types: 20 types in 1 project add less than 1 s. One MSBuild build for all projects cut build-log from 31.6 s to 6.0 s.</p>
+    <div class="card">
+      <h2>One build for all projects removes most of the cost</h2>
+      <div class="tw"><table>
+        <thead><tr><th>Approach</th><th>1 × 1 (s)</th><th>1 × 20 (s)</th><th>20 × 1 (s)</th><th>20 × 1 before (s)</th></tr></thead>
+        <tbody>
+          <tr><td>reflection</td><td class="num">2.17</td><td class="num">2.81</td><td class="num">3.74</td><td class="num">37.84</td></tr>
+          <tr><td>analyzer</td><td class="num">2.54</td><td class="num">3.57</td><td class="num">3.91</td><td class="num">4.02</td></tr>
+          <tr><td>build-log</td><td class="num">3.21</td><td class="num">3.03</td><td class="num">5.99</td><td class="num">31.59</td></tr>
+          <tr><td>msbuild-args</td><td class="num">1.99</td><td class="num">2.22</td><td class="num">11.95</td><td class="num">20.73</td></tr>
+          <tr><td>buildalyzer</td><td class="num">2.94</td><td class="num">3.10</td><td class="num">21.53</td><td class="num">20.88</td></tr>
+          <tr><td>workspace</td><td class="num">4.63</td><td class="num">5.03</td><td class="num">26.39</td><td class="num">27.08</td></tr>
+        </tbody>
+      </table></div>
+      <p>The cases are projects × types. "Before" is the time with one MSBuild build for each project. workspace and buildalyzer did not get the one-build change. msbuild-args stays at 12 s, because MSBuild gives the compile arguments of one project for each call.</p>
+      <p class="src">Source: <code>base/scale/README.md</code>; run again with <code>base/scale/run-all.sh</code>.</p>
+    </div>
+  </section>
+
+  <section class="tab" data-p="dll" hidden>
+    <p>The subject of a rule is always consumer source, so the target decides the data. A DLL type needs only its name; a DLL part needs the folder of each DLL type.</p>
+    <div class="card">
+      <h2>Only a DLL part needs extra data</h2>
+      <div class="tw"><table>
+        <thead><tr><th>Subject</th><th>Target: DLL type</th><th>Target: DLL part</th></tr></thead>
+        <tbody>
+          <tr><td>Consumer type</td><td>Case 1: works now</td><td>Case 2: folder data</td></tr>
+          <tr><td>Consumer part</td><td>Case 3: works now</td><td>Case 4: folder data</td></tr>
+        </tbody>
+      </table></div>
+    </div>
+    <div class="fl">
+      <details><summary><span class="id">C1</span><span class="tt"><b>Consumer type to DLL type</b><small>Works now in each approach</small></span><i class="mk done">✓</i></summary>
+        <div class="body">
+          <div class="cb"><div class="bar-top"><span>Rule</span><span>C#</span></div><div class="scroll"><pre data-lang="cs">rules.For&lt;CounterPresenter&gt;().Denies&lt;JsonFileRepository&lt;,&gt;&gt;();</pre></div></div>
+          <div><div class="lbl">Goal</div><p>A consumer type must not use one DLL type.</p></div>
+          <div><div class="lbl">Needs</div><p>The uses of the consumer type, and the key of the DLL type.</p></div>
+          <div><div class="lbl">Source</div><p>The consumer source, and the DLL metadata.</p></div>
+          <div><div class="lbl">Status</div><p>Works in all approaches: the cases "owned DLL, type" and "external DLL, type".</p></div>
+          <div><div class="lbl">To do</div><p>Nothing.</p></div></div></details>
+      <details><summary><span class="id">C2</span><span class="tt"><b>Consumer type to DLL part</b><small>Folder data in the Umpire DLLs</small></span><i class="mk prog">▶</i></summary>
+        <div class="body">
+          <div class="cb"><div class="bar-top"><span>Rule</span><span>C#</span></div><div class="scroll"><pre data-lang="cs">rules.For&lt;CounterPresenter&gt;().Denies&lt;Infrastructure&gt;().Under&lt;Kernel&gt;();</pre></div></div>
+          <div><div class="lbl">Goal</div><p>A consumer type must not use the types of one part of a DLL.</p></div>
+          <div><div class="lbl">Needs</div><p>The DLL types in the kernel part Infrastructure.</p></div>
+          <div><div class="lbl">Source</div><p>The folder of each DLL type. A built DLL has none.</p></div>
+          <div><div class="lbl">Status</div><p>Proven in the spike with attributes inside the DLL: the case "owned DLL, folder concept".</p></div>
+          <div><div class="lbl">To do</div><p>The Umpire build writes the folders into Umpire.Vsa.dll. Port the part tree and <code>Under</code> of the current API.</p></div></div></details>
+      <details><summary><span class="id">C3</span><span class="tt"><b>Consumer part to DLL type</b><small>Works now in each approach</small></span><i class="mk done">✓</i></summary>
+        <div class="body">
+          <div class="cb"><div class="bar-top"><span>Rule</span><span>C#</span></div><div class="scroll"><pre data-lang="cs">rules.For&lt;Presenters&gt;().Under&lt;Feature&gt;().Denies&lt;JsonFileRepository&lt;,&gt;&gt;();</pre></div></div>
+          <div><div class="lbl">Goal</div><p>The types of a consumer part must not use one DLL type.</p></div>
+          <div><div class="lbl">Needs</div><p>The consumer types of the part, by app folders, and the key of the DLL type.</p></div>
+          <div><div class="lbl">Source</div><p>The consumer source, and the DLL metadata.</p></div>
+          <div><div class="lbl">Status</div><p>Works in all approaches: Storage denies Clock and JsonConvert.</p></div>
+          <div><div class="lbl">To do</div><p>Port <code>Under</code> and the part tree of the current API.</p></div></div></details>
+      <details><summary><span class="id">C4</span><span class="tt"><b>Consumer part to DLL part</b><small>Folder data in the Umpire DLLs</small></span><i class="mk prog">▶</i></summary>
+        <div class="body">
+          <div class="cb"><div class="bar-top"><span>VSA rule · JournaledHandler : RequestHandler&lt;,&gt;</span><span>C#</span></div><div class="scroll"><pre data-lang="cs">rules.For&lt;Handler&gt;().Uses&lt;Requests&gt;().Under&lt;Kernel&gt;();</pre></div></div>
+          <div><div class="lbl">Goal</div><p>A consumer part may use one DLL part. The boundary is closed, so each other use is a finding.</p></div>
+          <div><div class="lbl">Needs</div><p>The consumer types of the part, and the DLL types in the kernel part Requests.</p></div>
+          <div><div class="lbl">Source</div><p>The app folders, and the folder of each DLL type.</p></div>
+          <div><div class="lbl">Status</div><p>The same as case 2.</p></div>
+          <div><div class="lbl">To do</div><p>The same as case 2.</p></div></div></details>
+      <details><summary><span class="id">A2</span><span class="tt"><b>One concept over app and DLL</b><small>Folder data, placed by the definition</small></span><i class="mk prog">▶</i></summary>
+        <div class="body">
+          <div class="cb"><div class="bar-top"><span>01-minimal · CounterPresenter.cs</span><span>C#</span></div><div class="scroll"><pre data-lang="cs">public sealed class CounterPresenter(IBus bus) : Presenter(bus);</pre></div></div>
+          <div><div class="lbl">Goal</div><p>The concept Presenters holds the app folder of each feature and the kernel folder Presenters, so the rule "same concept uses" permits the use.</p></div>
+          <div><div class="lbl">Needs</div><p>The folder of each DLL type, placed under Kernel.</p></div>
+          <div><div class="lbl">Source</div><p>The folder data in the DLL. The VSA definition places it with <code>kernel.Add&lt;Presenters&gt;()</code>.</p></div>
+          <div><div class="lbl">Status</div><p>The folder data is proven. The placement is a port of the current API.</p></div>
+          <div><div class="lbl">To do</div><p>The folder data in Umpire.Vsa.dll.</p></div></div></details>
+      <details><summary><span class="id">A3</span><span class="tt"><b>Bind by a DLL base type</b><small>Works now; no case tests it yet</small></span><i class="mk done">✓</i></summary>
+        <div class="body">
+          <div class="cb"><div class="bar-top"><span>01-minimal · IncrementRequest.cs</span><span>C#</span></div><div class="scroll"><pre data-lang="cs">public sealed record IncrementRequest : IRequest&lt;IncrementResponse&gt;;</pre></div></div>
+          <div><div class="lbl">Goal</div><p>A consumer type joins a part by its DLL base type, not by its folder.</p></div>
+          <div><div class="lbl">Needs</div><p>The base types of the consumer type.</p></div>
+          <div><div class="lbl">Source</div><p>The consumer source, and the DLL metadata.</p></div>
+          <div><div class="lbl">Status</div><p>Supported by the condition <code>OfTypes</code>.</p></div>
+          <div><div class="lbl">To do</div><p>Add a case to <code>base/expect/</code>.</p></div></div></details>
+      <details><summary><span class="id">B2</span><span class="tt"><b>Two DLLs with parts</b><small>Later: a pack as a DLL</small></span><i class="mk plan"></i></summary>
+        <div class="body">
+          <div class="cb"><div class="bar-top"><span>05-pack-variant · GameKernel.cs</span><span>C#</span></div><div class="scroll"><pre data-lang="cs">public class GameKernel : VsaKernel;
+game.Add&lt;Systems&gt;().OfType&lt;GameSystem&gt;();</pre></div></div>
+          <div><div class="lbl">Goal</div><p>The parts of two DLLs, for example VSA and a Game pack, sit next to each other.</p></div>
+          <div><div class="lbl">Needs</div><p>The folder data of both DLLs, each placed by its own definition.</p></div>
+          <div><div class="lbl">Source</div><p>The folder data inside each DLL.</p></div>
+          <div><div class="lbl">Status</div><p>A current rule: two matching blocks give an error. A pack as a DLL is not the focus now.</p></div>
+          <div><div class="lbl">To do</div><p>The generator in the build of the pack, and the collision check.</p></div></div></details>
+      <details><summary><span class="id">B3</span><span class="tt"><b>A second Umpire DLL</b><small>Folder data in the message DLL</small></span><i class="mk prog">▶</i></summary>
+        <div class="body">
+          <div class="cb"><div class="bar-top"><span>VSA rule · IBus in Umpire.Messages.Contracts</span><span>C#</span></div><div class="scroll"><pre data-lang="cs">rules.For&lt;Contract&gt;().Uses&lt;MessagesParts.Contracts&gt;();</pre></div></div>
+          <div><div class="lbl">Goal</div><p>Consumer contracts may use the contracts part of the message component.</p></div>
+          <div><div class="lbl">Needs</div><p>The DLL types in its part Contracts.</p></div>
+          <div><div class="lbl">Source</div><p>The folder data in the message DLL.</p></div>
+          <div><div class="lbl">Status</div><p>The same as case 2, for a second DLL.</p></div>
+          <div><div class="lbl">To do</div><p>The generator in the build of the message DLL.</p></div></div></details>
+      <details><summary><span class="id">V1</span><span class="tt"><b>Vendor DLL as one element</b><small>Works now in each approach</small></span><i class="mk done">✓</i></summary>
+        <div class="body">
+          <div class="cb"><div class="bar-top"><span>Rule · Json: Assembly =&gt; "Newtonsoft.Json"</span><span>C#</span></div><div class="scroll"><pre data-lang="cs">rules.For&lt;Infrastructure&gt;().Uses&lt;Json&gt;();</pre></div></div>
+          <div><div class="lbl">Goal</div><p>Treat a vendor DLL as one element.</p></div>
+          <div><div class="lbl">Needs</div><p>The assembly of each used type.</p></div>
+          <div><div class="lbl">Source</div><p>The DLL metadata.</p></div>
+          <div><div class="lbl">Status</div><p>Works in all approaches: the case "external DLL, assembly concept".</p></div>
+          <div><div class="lbl">To do</div><p>Nothing.</p></div></div></details>
+    </div>
+    <p class="src">Sources: <code>DLL-SCOPE.md</code>, the samples 01-minimal and 05-pack-variant of vsa-consumer-dotnet, and <code>src/packs/Vsa/Definition/VsaDefinition.cs</code>.</p>
+  </section>
+
+  <section class="tab" data-p="approaches" hidden>
+    <p>Each approach is one way to get the facts of the code. All use the same rules, runner and sample app.</p>
+    <div class="fl">
+      <details><summary><span class="tt"><b>build-log</b><small>Design-time binlog, Basic.CompilerLog</small></span><i class="mk done">✓</i></summary>
+        <div class="body">
+          <div><div class="lbl">How</div><p>One build of the rules project with no compile writes a binlog. Basic.CompilerLog gives the compile of each project.</p></div>
+          <div><div class="lbl">Good</div><p>The exact compile inputs. One build for all projects: 6.0 s for 21 projects.</p></div>
+          <div><div class="lbl">Bad</div><p>One extra package, and one Roslyn version for all packages; Roslyn 5.0.0 crashed on the code of this repository.</p></div></div></details>
+      <details><summary><span class="tt"><b>msbuild-args</b><small>Compile arguments from MSBuild, Roslyn parser</small></span><i class="mk done">✓</i></summary>
+        <div class="body">
+          <div><div class="lbl">How</div><p><code>dotnet msbuild -getItem:CscCommandLineArgs</code> gives the compile arguments; the Roslyn parser makes the compile.</p></div>
+          <div><div class="lbl">Good</div><p>Only native parts and no extra package. The fastest for one project: 1.99 s.</p></div>
+          <div><div class="lbl">Bad</div><p>One MSBuild process for each project, so 21 projects take 12 s, also in parallel.</p></div></div></details>
+      <details><summary><span class="tt"><b>workspace</b><small>MSBuildWorkspace, the official Roslyn API</small></span><i class="mk done">✓</i></summary>
+        <div class="body">
+          <div><div class="lbl">How</div><p><code>MSBuildWorkspace</code> opens the projects in a build host and gives each compile.</p></div>
+          <div><div class="lbl">Good</div><p>The least code, and the compile includes generated code.</p></div>
+          <div><div class="lbl">Bad</div><p>Slow start and no scale: 26 s for 21 projects. On the projects of this repository, the load does not stop without <code>UmpireNoAnalyzer=true</code>.</p></div></div></details>
+      <details><summary><span class="tt"><b>buildalyzer</b><small>Buildalyzer, the input of Stryker.NET</small></span><i class="mk done">✓</i></summary>
+        <div class="body">
+          <div><div class="lbl">How</div><p>Buildalyzer runs a design-time build of each project; the spike makes the compile as Stryker.NET does.</p></div>
+          <div><div class="lbl">Good</div><p>A known library of a large tool.</p></div>
+          <div><div class="lbl">Bad</div><p>Its default targets deleted the sample output. One build for each project: 21 s for 21 projects.</p></div></div></details>
+      <details><summary><span class="tt"><b>reflection</b><small>DLL with Mono.Cecil, paths from a generator</small></span><i class="mk blocked">×</i></summary>
+        <div class="body">
+          <div><div class="lbl">How</div><p>The sources build again with a path generator; Mono.Cecil reads the types and the IL of the DLLs.</p></div>
+          <div><div class="lbl">Good</div><p>The fastest read of the facts: 0.08 s.</p></div>
+          <div><div class="lbl">Bad</div><p>No lines and no <code>const</code> uses. Three times the code of the Roslyn approaches.</p></div></div></details>
+      <details><summary><span class="tt"><b>analyzer</b><small>A Roslyn analyzer inside the build</small></span><i class="mk blocked">×</i></summary>
+        <div class="body">
+          <div><div class="lbl">How</div><p>An MSBuild hook adds the analyzer to the build; the findings are build warnings.</p></div>
+          <div><div class="lbl">Good</div><p>Findings in the build output, and it scales best: 3.9 s for 21 projects.</p></div>
+          <div><div class="lbl">Bad</div><p>The rules come from an earlier build: two builds and a cached rules DLL. The Roslyn version must be the version of the SDK compiler.</p></div></div></details>
+    </div>
+    <p class="src">Source: the README of each folder in <code>approaches/</code>.</p>
+  </section>
+
+  <section class="tab" data-p="ledger" hidden>
+    <p>The lists for the full page. Each list is one item.</p>
+    <div class="fl" data-g="ledger">
+      <details open><summary><span class="tt"><b>Questions</b><small>2 open, 4 answered</small></span></summary>
+        <div class="body"><div class="fl" data-g="questions">
+          <details><summary><span class="id">Q1</span><span class="tt"><b>Is generated code necessary later?</b><small>Default: no, keep it a non-goal</small></span><i class="mk you">?</i></summary>
+            <div class="body"><p>workspace, reflection and analyzer see generated code. build-log can run the generators with <code>GetCompilationAfterGenerators</code>, at a cost of about 5 s for one project.</p></div></details>
+          <details><summary><span class="id">Q2</span><span class="tt"><b>What is the next step?</b><small>Default: port the tree, add folder data</small></span><i class="mk you">?</i></summary>
+            <div class="body"><p>Port the part tree, <code>Under</code> and the options of the current API to the base, and add the folder generator to the build of Umpire.Vsa.dll and the message DLL.</p></div></details>
+          <details><summary><span class="tt"><b>Answered questions</b><small>4 questions</small></span></summary>
+            <div class="body"><div class="fl">
+              <details><summary><span class="id">Q3</span><span class="tt"><b>Does a DLL need its parts?</b><small>Answer: yes, the VSA rules name kernel parts</small></span><i class="mk done">✓</i></summary>
+                <div class="body"><p>A vendor DLL stays one element by assembly. An Umpire DLL needs its parts.</p></div></details>
+              <details><summary><span class="id">Q4</span><span class="tt"><b>Store the folder or the part?</b><small>Answer: the folder; the definition maps it</small></span><i class="mk done">✓</i></summary>
+                <div class="body"><p>The definition DLL builds after the runtime DLL, so the runtime compile cannot know the parts.</p></div></details>
+              <details><summary><span class="id">Q5</span><span class="tt"><b>Must the check run in Unity?</b><small>Answer: later</small></span><i class="mk done">✓</i></summary>
+                <div class="body"><p>The folder data travels inside the DLL, so it does not block Unity.</p></div></details>
+              <details><summary><span class="id">Q6</span><span class="tt"><b>A pack variant as a DLL?</b><small>Answer: maybe, not the focus now</small></span><i class="mk done">✓</i></summary>
+                <div class="body"><p>It would need the same folder data as the Umpire DLLs.</p></div></details>
+            </div></div></details>
+        </div></div></details>
+      <details><summary><span class="tt"><b>Decisions</b><small>2 decisions</small></span></summary>
+        <div class="body"><div class="fl">
+          <details><summary><span class="id">D1</span><span class="tt"><b>Fact source</b><small>build-log with one build for all projects</small></span></summary>
+            <div class="body"><div><div class="lbl">Decision</div><p>The engine gets the compile of each source project from one design-time build of the rules project, read with Basic.CompilerLog.</p></div><div><div class="lbl">Reason</div><p>Exact compile inputs, 13 of 14 cases, and 6.0 s for 21 projects outside the build. It rejects workspace and buildalyzer (no scale), and reflection and analyzer (lost facts, two builds).</p></div></div></details>
+          <details><summary><span class="id">D2</span><span class="tt"><b>DLL parts</b><small>Folder data inside each Umpire DLL</small></span></summary>
+            <div class="body"><div><div class="lbl">Decision</div><p>A generator in the Umpire build writes the folder of each type into its DLL as an assembly attribute. The definition of the DLL maps each folder to its part.</p></div><div><div class="lbl">Reason</div><p>The data travels with the DLL and needs no file next to it. Razor uses the same pattern for its compiled views. It rejects a JSON file next to the DLL, and a generated class with paths, which adds a type to the DLL.</p></div></div></details>
+        </div></div></details>
+      <details><summary><span class="tt"><b>Vocabulary</b><small>5 terms</small></span></summary>
+        <div class="body"><div class="tw"><table>
+          <thead><tr><th>Term</th><th>Meaning</th></tr></thead>
+          <tbody>
+            <tr><td>Approach</td><td>One way to get the facts of code</td></tr>
+            <tr><td>Fact source</td><td>The interface that each approach implements</td></tr>
+            <tr><td>Concept</td><td>A named group of types, also "part"</td></tr>
+            <tr><td>Folder data</td><td>The folder of each type, inside a DLL</td></tr>
+            <tr><td>Control</td><td>An approach that gives no facts</td></tr>
+          </tbody>
+        </table></div></div></details>
+      <details><summary><span class="tt"><b>Sources</b><small>6 sources</small></span></summary>
+        <div class="body"><div class="tw"><table>
+          <thead><tr><th>Source</th><th>Used for</th></tr></thead>
+          <tbody>
+            <tr><td><a href="https://github.com/MgCohen/vsa-template/pull/817">PR 817</a></td><td>All spikes, results and scripts</td></tr>
+            <tr><td><code>spikes/engine-spikes/SUMMARY.md</code></td><td>The results and the scale</td></tr>
+            <tr><td><code>spikes/engine-spikes/DLL-SCOPE.md</code></td><td>The DLL cases and the decision</td></tr>
+            <tr><td><code>spikes/engine-spikes/AUDIT.md</code></td><td>The independent audit</td></tr>
+            <tr><td><a href="https://github.com/MgCohen/vsa-consumer-dotnet">vsa-consumer-dotnet</a></td><td>The consumer examples</td></tr>
+            <tr><td><a href="https://learn.microsoft.com/aspnet/core/razor-pages/ui-class">Razor class libraries</a></td><td>The precedent for folder data</td></tr>
+          </tbody>
+        </table></div></div></details>
+    </div>
+  </section>
+</div>
+
+<script>
+{
+/* tabs with #hash routing. A group tab has sub-tabs: the hash is "group/sub" */
+const tabs=document.getElementById("tabs");
+const mark=(n,v)=>n.querySelectorAll("button").forEach(b=>b.setAttribute("aria-selected",b.dataset.t===v?"true":"false"));
+const show=t=>{if(!tabs){fitAll();return;}const all=[...document.querySelectorAll("section.tab")];
+ const p=all.find(s=>s.dataset.p===t.split("/")[0])||all.find(s=>s.dataset.p===tabs.querySelector("button").dataset.t);
+ all.forEach(s=>s.hidden=s!==p);mark(tabs,p.dataset.p);
+ const subs=[...p.querySelectorAll("section.sub")];
+ if(subs.length){const c=subs.find(s=>s.dataset.p===t)||subs[0];subs.forEach(s=>s.hidden=s!==c);p.querySelectorAll("nav.subtabs").forEach(n=>mark(n,c.dataset.p));}
+ fitAll();};
+if(tabs)tabs.addEventListener("click",e=>{const b=e.target.closest("button");if(b)location.hash=b.dataset.t;});
+document.addEventListener("click",e=>{const b=e.target.closest("section.tab nav.subtabs button");if(b)location.hash=b.dataset.t;});
+window.addEventListener("hashchange",()=>show(location.hash.slice(1)));
+
+/* tables: label each cell for the stacked form; shrink to fit, or stack below 70% */
+document.querySelectorAll(".tw>table").forEach(t=>{const h=[...t.querySelectorAll("thead th")].map(th=>th.textContent);t.querySelectorAll("tbody tr").forEach(r=>[...r.children].forEach((td,i)=>td.dataset.l=h[i]||""));});
+const fitTable=w=>{const t=w.firstElementChild;w.classList.remove("stacked");t.style.zoom=1;if(!w.clientWidth)return;t.style.width="max-content";const need=t.offsetWidth;t.style.width="";const k=w.clientWidth/need;if(k>=1)return;if(k<0.7)w.classList.add("stacked");else t.style.zoom=k;};
+
+/* code: syntax colors, then shrink to fit down to 50%, then scroll */
+const KW=new Set("public private protected internal abstract virtual override sealed static readonly record class struct interface enum void string int bool var new return if else for foreach while in is as null true false async await using namespace function const let import export from def self None True False".split(" "));
+const esc=s=>s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+document.querySelectorAll(".cb pre[data-lang]").forEach(p=>{p.innerHTML=p.textContent.split("\n").map(line=>{const m=line.match(/(\/\/|#).*$/);const ci=m&&!/["']/.test(line.slice(m.index))?m.index:-1;const code=ci>=0?line.slice(0,ci):line;const cm=ci>=0?line.slice(ci):"";return code.replace(/("[^"]*"|'[^']*')|(\b\d+(?:\.\d+)?\b)|(\b[A-Za-z_]\w*\b)|([^"'\w]+)/g,(x,s,n,w,o)=>s?`<span class="s">${esc(s)}</span>`:n?`<span class="n">${n}</span>`:w?(KW.has(w)?`<span class="k">${w}</span>`:/^[A-Z]/.test(w)?`<span class="t">${w}</span>`:w):esc(o))+(cm?`<span class="c">${esc(cm)}</span>`:"");}).join("\n");});
+const fitCode=s=>{const p=s.firstElementChild;p.style.zoom=1;if(!s.clientWidth)return;const k=s.clientWidth/p.scrollWidth;if(k<1)p.style.zoom=Math.max(k,0.5);};
+
+/* tab bar: shrink to fit down to 75%, then scroll */
+const fitTabs=()=>{if(!tabs)return;tabs.style.zoom=1;const k=tabs.clientWidth/tabs.scrollWidth;if(k<1)tabs.style.zoom=Math.max(k,0.75);};
+/* inventory: search, one dropdown with check boxes for each category, count, Clear.
+   Items: [data-item] rows or foldables with data-<category>. Group rows (tr.band) and group
+   foldables hide when no item in them shows. */
+const invApply=v=>{const q=(v.querySelector(".srch")?.value||"").trim().toLowerCase();const f={};
+ v.querySelectorAll(".fbar .dd").forEach(d=>{const on=[...d.querySelectorAll("input:checked")].map(i=>i.value);if(on.length)f[d.dataset.col]=on;d.classList.toggle("on",on.length>0);d.querySelector("summary span").textContent=`${d.dataset.label}: ${on.length?on.join(", "):"all"}`;});
+ const items=[...v.querySelectorAll("[data-item]")];let n=0;
+ items.forEach(it=>{const ok=(!q||it.textContent.toLowerCase().includes(q))&&Object.entries(f).every(([c,vals])=>vals.includes(it.dataset[c]));it.hidden=!ok;if(ok)n++;});
+ v.querySelectorAll("tr.band").forEach(b=>{let x=b.nextElementSibling,any=false;while(x&&!x.classList.contains("band")){if(x.hasAttribute("data-item")&&!x.hidden)any=true;x=x.nextElementSibling;}b.hidden=!any;});
+ v.querySelectorAll(".fl details:not([data-item])").forEach(g=>{const k=g.querySelectorAll("[data-item]");if(k.length)g.hidden=![...k].some(x=>!x.hidden);});
+ const act=q||Object.keys(f).length;const c=v.querySelector(".cnt");if(c)c.textContent=act?`${n} of ${items.length}`:`${items.length} items`;const cl=v.querySelector(".clr");if(cl)cl.hidden=!act;};
+const invBar=b=>{b.classList.remove("stack");const k=[...b.children].filter(x=>!x.hidden);if(k.length>1&&k.some(x=>x.offsetTop>=k[0].offsetTop+k[0].offsetHeight-2))b.classList.add("stack");};
+document.addEventListener("input",e=>{const v=e.target.closest(".inv");if(v){invApply(v);fitAll();}});
+document.addEventListener("change",e=>{const v=e.target.closest(".inv");if(v){invApply(v);fitAll();}});
+document.addEventListener("click",e=>{document.querySelectorAll(".dd[open]").forEach(d=>{if(!d.contains(e.target))d.open=false;});
+ const cl=e.target.closest(".inv .clr");if(cl){const v=cl.closest(".inv");v.querySelectorAll(".srch").forEach(s=>s.value="");v.querySelectorAll(".dd input").forEach(i=>i.checked=false);invApply(v);fitAll();return;}
+ /* sort: click a header; rows sort inside their group */
+ const th=e.target.closest(".tw th[data-sort]");if(th){const i=th.cellIndex,dir=th.dataset.dir==="a"?"d":"a";th.parentElement.querySelectorAll("th").forEach(x=>delete x.dataset.dir);th.dataset.dir=dir;const tb=th.closest("table").tBodies[0];const segs=[[]];[...tb.rows].forEach(r=>{if(r.classList.contains("band"))segs.push([r]);else segs[segs.length-1].push(r);});
+  segs.forEach(sg=>{const head=sg[0]&&sg[0].classList.contains("band")?[sg.shift()]:[];sg.sort((a,b)=>a.cells[i].textContent.localeCompare(b.cells[i].textContent,undefined,{numeric:true})*(dir==="a"?1:-1));[...head,...sg].forEach(r=>tb.appendChild(r));});}});
+document.querySelectorAll(".inv").forEach(invApply);
+/* a dropdown menu opens to the left when it does not fit at the right */
+const ddSide=d=>{d.classList.remove("right");const m=d.querySelector(".menu").getBoundingClientRect();if(m.right>document.documentElement.clientWidth-8)d.classList.add("right");};
+document.addEventListener("toggle",e=>{const d=e.target;if(d.classList&&d.classList.contains("dd")&&d.open)ddSide(d);},true);
+
+/* tree: build lines from ul.tree; li holds <span>name</span>, an optional data-state (ok, warn, bad),
+   data-note and a child ul. Each branch folds. A click on a name shows its note under the tree. */
+document.querySelectorAll("ul.tree").forEach(ul=>{const box=ul.parentElement;const lines=document.createElement("div");lines.className="tlines";const rows=[];
+ const walk=(list,pre,top,parent)=>{const items=[...list.children];items.forEach((li,i)=>{const last=i===items.length-1;const kids=li.querySelector(":scope>ul");
+  const row=document.createElement("div");row.className="trow";row.parentRow=parent;
+  const g=document.createElement("span");g.className="g";g.textContent=top?"":pre+(last?"\u2514\u2500 ":"\u251C\u2500 ");
+  const tg=document.createElement("button");tg.type="button";tg.className="tg"+(kids?"":" none");if(kids){tg.setAttribute("aria-expanded","true");tg.setAttribute("aria-label","Fold or open");}else tg.tabIndex=-1;
+  const nm=document.createElement("button");nm.type="button";nm.className="nm";nm.textContent=li.querySelector(":scope>span").textContent;nm.dataset.note=li.dataset.note||"";
+  row.append(g,tg);const stt=li.dataset.state;if(stt){const q=document.createElement("i");q.className="sq "+stt;q.textContent="\u25A0";row.append(q);}row.append(nm);
+  lines.append(row);rows.push(row);if(kids)walk(kids,top?"":pre+(last?"   ":"\u2502  "),false,row);});};
+ walk(ul,"",true,null);
+ const sc=document.createElement("div");sc.className="tscroll";sc.append(lines);const note=document.createElement("div");note.className="tnote";note.innerHTML='<span class="hint">Select a name for its note.</span>';
+ ul.replaceWith(sc);box.append(note);
+ const vis=r=>{for(let p=r.parentRow;p;p=p.parentRow){if(p.querySelector(".tg").getAttribute("aria-expanded")==="false")return false;}return true;};
+ box.addEventListener("click",e=>{const t=e.target.closest(".tg");if(t&&!t.classList.contains("none")){t.setAttribute("aria-expanded",t.getAttribute("aria-expanded")==="true"?"false":"true");rows.forEach(r=>r.hidden=!vis(r));fitAll();return;}
+  const n=e.target.closest(".nm");if(n){box.querySelectorAll(".nm.sel").forEach(x=>x.classList.remove("sel"));n.classList.add("sel");note.textContent="";const b=document.createElement("b");b.textContent=n.textContent;note.append(b," ",n.dataset.note);}});});
+const fitTree=s=>{const t=s.firstElementChild;t.style.zoom=1;if(!s.clientWidth)return;const k=s.clientWidth/t.scrollWidth;if(k<1)t.style.zoom=Math.max(k,0.5);};
+
+const fitAll=()=>{fitTabs();document.querySelectorAll(".tree-box>.tscroll").forEach(fitTree);document.querySelectorAll(".fbar").forEach(invBar);document.querySelectorAll(".dd[open]").forEach(ddSide);document.querySelectorAll(".tw").forEach(fitTable);document.querySelectorAll(".cb .scroll").forEach(fitCode);};
+window.addEventListener("resize",fitAll);
+document.addEventListener("toggle",fitAll,true);
+show(location.hash.slice(1));
+}
+</script>
