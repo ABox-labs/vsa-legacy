@@ -1,51 +1,40 @@
-using System.Reflection;
-
 namespace Spike.Arch;
 
 // One instance of a group part, for example Feature "Notes".
 public sealed record Instance(Part Part, string Name);
 
 // A type of the app, bound to its part. Memory only.
-public sealed record BoundType(Type Type, string Path, Part Part, IReadOnlyList<Instance> Instances, IReadOnlySet<Type> Uses) {
+public sealed record BoundType(TypeFacts Facts, Part Part, IReadOnlyList<Instance> Instances) {
+    public string Name => Facts.Name;
+
     public bool Under(Type concept) => Part.Chain().Any(p => p.Concept is not null && concept.IsAssignableFrom(p.Concept));
 
     public Instance? InstanceOf(Type concept) =>
         Instances.LastOrDefault(i => concept.IsAssignableFrom(i.Part.Concept!));
 
-    public override string ToString() => $"{Type.Name} → {Part}";
+    public override string ToString() => $"{Name[(Name.LastIndexOf('.') + 1)..]} → {Part}";
 }
 
 public sealed class Architecture {
-    readonly Dictionary<Type, BoundType> byType;
+    readonly Dictionary<string, BoundType> byName;
 
     Architecture(IReadOnlyList<BoundType> types) {
         Types = types;
-        byType = types.ToDictionary(t => t.Type);
+        byName = types.ToDictionary(t => t.Name);
     }
 
     public IReadOnlyList<BoundType> Types { get; }
-    public BoundType? Find(Type type) => byType.GetValueOrDefault(type);
+    public BoundType? Find(string name) => byName.GetValueOrDefault(name);
 
-    // Bind: read the paths from the generator attributes, match them to the part tree.
-    public static Architecture Bind(Part root, IEnumerable<Assembly> assemblies) {
+    // Bind: match the path of each type to the part tree. A type in no part folder has no part.
+    public static Architecture Bind(Part root, IEnumerable<TypeFacts> types) {
         var bound = new List<BoundType>();
-        foreach (var assembly in assemblies) {
-            foreach (var (typeName, path) in TypeSources(assembly)) {
-                var type = assembly.GetType(typeName);
-                if (type is null) continue;
-                var (part, instances) = Match(root, path);
-                if (part == root) continue;   // in no part folder
-                bound.Add(new BoundType(type, path, part, instances, TypeReader.Uses(type)));
-            }
+        foreach (var type in types) {
+            var (part, instances) = Match(root, type.Path);
+            if (part != root) bound.Add(new BoundType(type, part, instances));
         }
-        // A partial type has one entry for each file. The spike keeps the first.
-        return new Architecture(bound.DistinctBy(b => b.Type).ToList());
+        return new Architecture(bound);
     }
-
-    static IEnumerable<(string Type, string Path)> TypeSources(Assembly assembly) =>
-        assembly.GetCustomAttributesData()
-            .Where(a => a.AttributeType.Name == "TypeSourceAttribute")
-            .Select(a => ((string)a.ConstructorArguments[0].Value!, (string)a.ConstructorArguments[1].Value!));
 
     // The deepest part that matches the folders of the path. A group takes one more folder: the instance name.
     static (Part, IReadOnlyList<Instance>) Match(Part root, string path) {

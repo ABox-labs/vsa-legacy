@@ -1,7 +1,8 @@
 namespace Spike.Arch;
 
-public sealed record Finding(string Type, string Path, string Message) {
-    public override string ToString() => $"{Path}: {Type}: {Message}";
+// Line 0: the fact source does not know the line.
+public sealed record Finding(string Type, string Path, int Line, string Message) {
+    public override string ToString() => $"{Path}{(Line > 0 ? $"({Line})" : "")}: {Type}: {Message}";
 }
 
 // A rule is a record: its parameters are data, and it owns its check.
@@ -42,12 +43,13 @@ public sealed record UsePolicy(IReadOnlyList<UseRule> Rules) : IRule {
     public string Description => string.Join("\n", Rules.Select(r => r.Description));
 
     public IEnumerable<Finding> Check(Architecture architecture) {
+        // One finding for each pair of types, at the first use.
         foreach (var from in architecture.Types)
-        foreach (var to in from.Uses.Select(architecture.Find).OfType<BoundType>().Distinct()) {
-            if (to == from) continue;
+        foreach (var use in from.Facts.Uses.DistinctBy(u => u.Target)) {
+            if (architecture.Find(use.Target) is not { } to || to == from) continue;
             var acting = Rules.LastOrDefault(rule => rule.Matches(from, to));
             if (acting is { Allow: false })
-                yield return new Finding(from.Type.FullName!, from.Path, $"uses {to.Type.FullName}: {acting.Description}");
+                yield return new Finding(from.Name, use.Path, use.Line, $"uses {to.Name}: {acting.Description}");
         }
     }
 }
@@ -60,7 +62,7 @@ public sealed record MustRule(Type Subject, Func<BoundType, bool> Test, string T
     public IEnumerable<Finding> Check(Architecture architecture) =>
         architecture.Types
             .Where(type => type.Under(Subject) && !Test(type))
-            .Select(type => new Finding(type.Type.FullName!, type.Path, Description));
+            .Select(type => new Finding(type.Name, type.Facts.Path, type.Facts.Line, Description));
 }
 
 // ---- The statements ----------------------------------------------------------

@@ -17,6 +17,6 @@ public sealed class SampleDefinition : Definition {
         rules.For<Feature>().Denies<Feature>().InOther<Feature>();
         rules.For<Feature>().Uses<Domain>().InOther<Feature>();   // the last match wins: this loosens the rule above
         rules.For<Slice>().Denies<Slice>().InOther<Slice>();
-        rules.For<Domain>().Must(t => t.Type.IsSealed, "be sealed");
+        rules.For<Domain>().Must(t => t.Facts.Traits.IsSealed, "be sealed");
     }
 }

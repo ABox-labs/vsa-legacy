@@ -1,6 +1,6 @@
 # Spike: the architecture check as a test
 
-The architecture check can run as one NUnit test, with no analyzer, no `State/` files, no JSON, no PDB and no binding by namespace. The spike binds types to parts by folder, finds uses in method bodies, and gives the expected findings for a small sample app. Rules that combine ("the last match wins") still need one shared evaluator.
+The architecture check can run as one NUnit test, with no analyzer, no `State/` files, no JSON, no PDB and no binding by namespace. Of the two fact sources, the source compile (Roslyn) is the simpler: one part, about half the code, and it also gives lines and `const` uses. Rules that combine ("the last match wins") still need one shared evaluator.
 
 ## Context
 
@@ -15,26 +15,41 @@ All steps run in the test process.
 
 ```mermaid
 flowchart LR
-    G["Generator (compile)"] -->|writes| A["TypeSource attributes"]
     D["Define"] --> B["Bind"]
-    A --> B
-    I["IL reader"] --> B
+    S["Fact source"] -->|TypeFacts| B
     B --> C["Check: rule records"]
     C --> F["Findings"]
 ```
 
-| Step | Time | Code |
-|---|---|---|
-| Define | Test start | `Definition` |
-| Generator | Each compile of the app | `TypeSourceGenerator` |
-| Bind | Test start, one time | `Architecture.Bind` |
-| IL reader | During the bind | `TypeReader` |
-| Check | After the bind | `IRule.Check` of each rule |
+| Step | Code |
+|---|---|
+| Define | `Definition`: `Define` builds the part tree, `Rules` builds the rule records |
+| Fact source | `IFactSource`: one `TypeFacts` for each type, with paths, traits and uses |
+| Bind | `Architecture.Bind`: matches each path to the part tree |
+| Check | `IRule.Check` of each rule record |
 
-- **Define:** `Define` builds the part tree, and `Rules` builds the rule records.
-- **Generator:** it writes `[assembly: TypeSource("Sample.Note", "Features/Notes/Domain/Note.cs")]` for each type declaration.
-- **Bind:** it matches each path to the part tree. Each group folder gives one `Instance`, for example `Feature` "Notes".
-- **IL reader:** it reads signatures, attributes and method bodies. The uses in lambdas, `async` methods and iterators go to their owner type.
+## Fact sources
+
+The rules and the bind read only `TypeFacts`, so the two sources are interchangeable.
+
+| Item | Reflection | Source |
+|---|---|---|
+| Parts | Generator, IL reader, reflection | `SourceFacts` |
+| Lines of code | 220 | 112 |
+| Change to the app build | Generator in each project | None |
+| Line of a finding | No | Yes |
+| `const` use | No: the IL has the value | Yes |
+| Sample time, warm | 1 ms | 130 ms |
+| Compile error | Not possible | The check stops |
+
+- **Reflection** (`ReflectionFacts`): the generator `TypeSourceGenerator` writes `[assembly: TypeSource("Sample.Note", "Features/Notes/Domain/Note.cs")]` for each type declaration. `TypeReader` reads signatures, attributes and the IL of method bodies.
+- **Source** (`SourceFacts`): one `CSharpCompilation` of the `.cs` files under a root folder, with no MSBuild. The references are the assemblies of the test process (`TRUSTED_PLATFORM_ASSEMBLIES`). Each name in a type declaration gives one use, with its line.
+- **Guard of the source:** if the compile has errors, for example `CS0246` (type not found), the check stops and lists them. Thus a difference from the real build is never silent.
+- **Global usings:** the caller gives them, for example the list of `ImplicitUsings`.
+
+### Source on this repository
+
+`SourceFacts` on `src/` of this repository: 780 files and 24,000 lines in 8.8 s, cold, with 956 types and 32,836 uses. The compile had 370 errors, because the probe had no package references, for example `Microsoft.Extensions`. In the test project of an app, these references are in the test process. Thus the main need of the source approach is the correct references.
 
 ## Rules
 
@@ -61,6 +76,7 @@ All files of `sample/App/` use the namespace `Sample`. Thus the binding can come
 | `ListNotesHandler` | `Features/{Feature}/Slices/{Slice}` | Uses another slice, in a method body |
 | `PayHandler` | `Features/{Feature}/Slices/{Slice}` | Uses another slice, in an `async` lambda |
 | `PayHandler` | `Features/{Feature}/Slices/{Slice}` | None for `Note`: the second rule permits it |
+| `PayLimits` | `Features/{Feature}/Slices/{Slice}` | Uses a `const` of another slice: source only |
 | `Invoice` | `Features/{Feature}/Domain` | Not sealed |
 
 `PayHandler` is a partial type in two files. The generator writes one attribute for each file.
@@ -75,6 +91,7 @@ The spike has its own `Directory.Build.props`, `Directory.Packages.props`, `glob
 ## Limits of the spike
 
 - `Arch` targets `net10.0`, not `netstandard2.0`. Unity is not tested.
-- The bind keeps the first file of a partial type.
+- The bind uses the first file of a partial type.
+- The source reads one root folder as one compile. A block with two projects that define the same type name does not compile.
 - The spike has no `External` parts, no helpers that follow their user and no folder aliases.
 - `FIT.md` lists the planned features that the spike does not cover.

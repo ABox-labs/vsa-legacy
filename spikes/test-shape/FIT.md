@@ -1,6 +1,6 @@
 # Fit of the planned features
 
-Almost all planned rules fit the test shape: reflection, the IL reader and the `TypeSource` paths give their data. Four facts need more from the generator, and ten items need a design decision. The tool scaffolding reads no definition data, so it keeps its function.
+Almost all planned rules fit the test shape. The classes below are for the reflection source. The source compile (`SourceFacts`) gives each "Generator" fact, and it closes open questions 1, 3, 4 and 5. Ten items need a design decision. The tool scaffolding reads no definition data, so it keeps its function.
 
 [Back to the README](README.md)
 
@@ -86,6 +86,8 @@ The `umpire` tool reads no definition data, no `State/` file and no part tree. `
 | Module kinds of a pack variant | Open: the tool must load the definition |
 
 ## Open questions
+
+With the source compile, questions 1, 3, 4 and 5 close: the compile gives the paths relative to its root folder, the `const` and `nameof` uses, the lines and the record structs. Question 2 then uses the reference assembly names, as today.
 
 1. **Path base.** Must `TypeSource` record a path relative to the block or to the repository? A bundle DLL merges projects, so a path relative to the project is not sufficient.
 2. **`External` by namespace.** Keep the namespace match for `External` parts, or remove it?
