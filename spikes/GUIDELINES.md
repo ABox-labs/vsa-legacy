@@ -70,10 +70,13 @@ A protected member does not expose.
 
 The engine must also give two maps:
 
-| Map | Direction |
-|---|---|
-| Bind | Type T → element E |
-| Expected place | Type T → expected path P |
+| Map | Direction | Use |
+|---|---|---|
+| Bind | Type → its concepts | Rules on concepts |
+| Expected place | Concept and instance → path | Place check, scaffolding |
+
+- **Bind:** a type can match more than one concept, for example a handler in the feature `Billing`. See "Binding".
+- **Expected place:** it starts from a concept, because scaffolding has no type yet. Example: a new handler of the feature `Notes` goes to the path of `Handlers` in `Notes`.
 
 ## Binding
 
