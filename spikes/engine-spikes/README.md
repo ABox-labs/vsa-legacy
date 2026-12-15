@@ -20,6 +20,7 @@ flowchart LR
 | `roslyn/` | The facts from a Roslyn `Compilation`, for the approaches that compile |
 | `build-log/` | Approach: design-time binlog, Basic.CompilerLog |
 | `msbuild-args/` | Approach: `csc` arguments from MSBuild, Roslyn parser |
+| `buildalyzer/` | Approach: Buildalyzer, the input of Stryker.NET |
 | `NONEXISTENTFILE.md` | Research: how the compile target is forced |
 
 An approach implements one interface, `IFactSource`. Its `Program.cs` gives its fact source to the runner.
