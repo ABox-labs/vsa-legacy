@@ -1,36 +1,46 @@
 # Summary of the engine spikes
 
-All six approaches check rules in one project, across projects, on an owned DLL and on an external DLL. A concept of an owned DLL that binds by folder works only in `analyzer`, but only because its hook also compiles the owned DLL from its source (`AUDIT.md`, issue B). The recommended approach is still `msbuild-args`: it uses only native MSBuild and Roslyn and it is the fastest.
+All six approaches pass the cases for one project, other projects, the types of an owned DLL and external DLLs, `#if` symbols and `using` aliases. No approach can bind a folder concept inside an owned DLL that is already built. Only `workspace`, `reflection` and `analyzer` see generated code. The recommended approach is `build-log` with one build for all projects (see "Recommendation").
 
 ## Context
 
 - **Problem:** the next check engine must read the code of an app. The guidelines (`GUIDELINES.md`) ask for native approaches, or the approaches of the big libraries.
-- **Method:** each approach is one fact source (`IFactSource`). The rules, the runner and the sample app are the same for each approach, so the results compare directly.
-- **Sample app:** 4 types in 3 projects and one NuGet package (`base/sample-app/`). `Notes` and `Storage` are the sources. `Shared` is an owned DLL: `Storage` references it, but the check does not read its source. Newtonsoft.Json is the external DLL.
-- **Expected result:** 10 rules and 19 findings with lines. A DLL with no PDB has no lines, so for `reflection` the expected result is 9 different findings.
+- **Method:** each approach is one fact source (`IFactSource`). The rules, the runner and the sample app are the same for each approach, so the results compare directly. `approaches/none/` is a control with no facts.
+- **Sample app** (`base/sample-app/`): 2 source projects, an owned DLL that is a built file (`lib/Shared.dll`), Newtonsoft.Json, and cases that depend on the compile options.
+- **Check:** `base/expect/verify.sh` runs each approach and checks 12 cases (`base/expect/expectations.txt`).
 
 ## Results
 
-| Spike | Findings | Time (s) | Same project | Other project | Owned DLL | External DLL |
+| Spike | Cases passed | Time (s) | Same project | Other project | Owned DLL | External DLL |
 |---|---|---|---|---|---|---|
-| `build-log` | 17 of 19 | 3.55 | ✓ | ✓ | Types only | ✓ |
-| `msbuild-args` | 17 of 19 | 2.48 | ✓ | ✓ | Types only | ✓ |
-| `workspace` | 17 of 19 | 4.52 | ✓ | ✓ | Types only | ✓ |
-| `buildalyzer` | 17 of 19 | 2.71 | ✓ | ✓ | Types only | ✓ |
-| `reflection` | 8 of 9, no lines | 3.39 | ✓ | ✓ | Types only | ✓ |
-| `analyzer` | 19 of 19 | 1.76 | ✓ | ✓ | From source | ✓ |
+| `build-log` | 10 of 12 | 3.21 | ✓ | ✓ | Types only | ✓ |
+| `msbuild-args` | 10 of 12 | 1.99 | ✓ | ✓ | Types only | ✓ |
+| `workspace` | 11 of 12 | 4.63 | ✓ | ✓ | Types only | ✓ |
+| `buildalyzer` | 10 of 12 | 2.94 | ✓ | ✓ | Types only | ✓ |
+| `reflection` | 11 of 12, no lines | 2.17 | ✓ | ✓ | Types only | ✓ |
+| `analyzer` | 11 of 12 | 2.54 | ✓ | ✓ | Types only | ✓ |
+| `none` (control) | 2 of 12 | 0.01 | ✗ | ✗ | ✗ | ✗ |
 
-- **Time:** the time of the fact source and the check. The build of the rules (1.5 to 2 s) and the load (2 s) are the same for each approach, so they are not in the table. For `analyzer`, it is the time of the whole sample build with the analyzer (1.46 s with no analyzer), and the analyzer also needs an earlier build of the rules. The runs shared one machine, so compare the times only roughly.
-- **Same project:** `NoteService` uses `Note`.
-- **Other project:** `NoteStore` in `Storage` uses `Note` of `Notes`, by type and by concept.
-- **Owned DLL:** `NoteStore` uses `Clock` of `Shared`. "Types only" means that the rule on the type `Clock` works, but the rule on the concept `SharedLibrary` (folder `Shared/`) does not: the DLL has no paths.
-- **External DLL:** `NoteStore` uses `JsonConvert` of Newtonsoft.Json. The rule on the type and the rule on the concept `Json`, which binds by assembly, both work.
+| Spike | `#if` symbols | `using` alias | Generated code |
+|---|---|---|---|
+| `build-log` | ✓ | ✓ | ✗ |
+| `msbuild-args` | ✓ | ✓ | ✗ |
+| `workspace` | ✓ | ✓ | ✓ |
+| `buildalyzer` | ✓ | ✓ | ✗ |
+| `reflection` | ✓ | ✓ | ✓ |
+| `analyzer` | ✓ | ✓ | ✓ |
+
+- **Cases passed:** of the 12 cases of `base/expect/`. The control passes only the 2 cases where no finding must appear.
+- **Time:** the fact time with 1 project of each kind (`base/scale/`, case 1 × 1). For `analyzer`, the time of the sample build with the analyzer.
+- **Types only:** the rule on a type of `Shared.dll` works. The folder concept `SharedLibrary` does not, because a built DLL has no paths.
+- **Generated code:** `build-log`, `msbuild-args` and `buildalyzer` do not run the generators. `build-log` can run them with `GetCompilationAfterGenerators`, and `msbuild-args` with a `CSharpGeneratorDriver` from the `/analyzer:` arguments. Generated code is a non-goal now, so the spikes do not do it.
+- **Same reader:** `build-log`, `msbuild-args`, `workspace` and `buildalyzer` use one reader, `base/roslyn/`, so they differ only in how they get the compile inputs (`AUDIT.md`, issue A). The cases of compile options now test those inputs.
 
 ## What the DLLs show
 
 - **The use of DLL types works everywhere.** A rule that names a DLL type matches by its full name. This needs no data from the DLL.
 - **A concept of a DLL works by assembly.** The condition `Assembly` binds all types of a DLL as one element. It works for an external DLL and for an owned DLL, in all six approaches.
-- **A concept that binds by folder needs the paths of the DLL.** No approach reads them from a DLL that is already built. `analyzer` passes only because its hook compiles `Shared` from its source again ("From source" in the table). The other approaches would need a sibling file or a generator in the owned DLL.
+- **A concept that binds by folder needs the paths of the DLL.** No approach reads them from a DLL that is already built. A sibling file, or a generator in the build of the owned DLL, would be necessary.
 - **Thus a sibling file is probably not necessary.** If an owned DLL is one element, by assembly, the rules see its types and its concept with no extra data. A folder concept inside an owned DLL is necessary only if a rule must see its internal parts.
 
 ## Limits that the DLL rules found
@@ -131,9 +141,10 @@ All six approaches check rules in one project, across projects, on an owned DLL 
 
 ## Recommendation
 
-1. **Use `msbuild-args`.** It meets each guideline with only native parts, and it is fast.
-2. **Keep `workspace` as the alternative.** Use it if the generated code becomes necessary, or if the parallel `dotnet msbuild` calls become a problem.
-3. **Do not use `reflection` or `analyzer`.** They lose facts or need two builds, and both need a generator that changes the DLLs of the app.
+1. **Use `build-log` with one build for all projects.** It reads 21 projects in 6 s, close to `analyzer`, and it runs outside the build. Its cost is one package, Basic.CompilerLog, and one Roslyn version for all packages.
+2. **Keep `msbuild-args` as the alternative with no extra package.** It is the fastest for one project (2 s), but `-getItem` gives the items of one project for each call, so 21 projects take 12 s.
+3. **Use `workspace` only if generated code becomes necessary.** It is the official API, but it does not scale (26 s for 21 projects).
+4. **Do not use `reflection` or `analyzer`.** `reflection` loses lines and `const` uses. `analyzer` needs two builds and a fixed Roslyn version.
 
 ## Open questions
 

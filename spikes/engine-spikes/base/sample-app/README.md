@@ -1,6 +1,6 @@
 # Sample app for the spikes
 
-Each spike runs against this app. It has 4 types in 3 projects and one NuGet package, with no framework and no Umpire code. Each spike thus shows how it reads one project, another project, an owned DLL and an external DLL.
+Each spike runs against this app. It has 2 source projects, an owned DLL and a NuGet package, with no framework and no Umpire code. `Storage` also has cases that depend on the compile options. `../expect/` lists the expected findings.
 
 ```mermaid
 flowchart LR
@@ -15,7 +15,7 @@ flowchart LR
     subgraph Storage ["Storage.csproj: source"]
         T
     end
-    subgraph Shared ["Shared.csproj: owned DLL"]
+    subgraph Shared ["lib/Shared.dll: owned DLL"]
         C
     end
     subgraph Json ["Newtonsoft.Json: external DLL"]
@@ -23,16 +23,25 @@ flowchart LR
     end
 ```
 
-| File | Type | Kind of code |
-|---|---|---|
-| `Notes/Note.cs` | `Note` | Source |
-| `Notes/NoteService.cs` | `NoteService` | Source |
-| `Storage/NoteStore.cs` | `NoteStore` | Source |
-| `Shared/Clock.cs` | `Clock` | Owned DLL |
+| File | Contains |
+|---|---|
+| `Notes/Note.cs`, `Notes/NoteService.cs` | `Note`, and `NoteService`, which uses `Note` |
+| `Storage/NoteStore.cs` | `NoteStore`, with the uses and the cases |
+| `Storage/NoteJson.cs` | A System.Text.Json context, filled by a generator |
+| `lib/Shared.dll` | The owned DLL with `Clock`, built from `../owned-lib/` |
 
-- `Storage.csproj` references `Notes.csproj`, `Shared.csproj` and Newtonsoft.Json.
-- The rules project references only `Notes` and `Storage`, so these two are the sources of the check. The check reads `Shared` only as a DLL.
-- Each path is relative to this folder, the common root of the projects.
+## Cases in `Storage`
+
+| Case | Code | Expected |
+|---|---|---|
+| `#if` defined | `STORAGE_AUDIT` uses `Path` | A finding |
+| `#if` not defined | `STORAGE_NEVER` uses `File` | No finding |
+| `using` alias | `Text` = `StringBuilder`, from the project file | A finding |
+| Generated code | The generated part of `NoteJson` uses `JsonTypeInfo<T>` | A finding |
+
+- `Storage.csproj` references `Notes.csproj`, the file `lib/Shared.dll` and Newtonsoft.Json.
+- The rules project references only `Notes` and `Storage`, so these two are the sources of the check.
+- The `Using` item is a global alias of the project file. It is a test case, so the guideline "no global references" does not apply to it.
 
 ## Build
 

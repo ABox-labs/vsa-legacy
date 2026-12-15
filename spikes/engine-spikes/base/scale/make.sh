@@ -7,7 +7,7 @@ base=$(cd "$here/.." && pwd)
 out="$base/../artifacts/scale/p$projects-t$types"
 rm -rf "$out"
 mkdir -p "$out/Rules" "$out/Storage"
-cp -r "$base/sample-app/Notes" "$base/sample-app/Shared" "$out/"
+cp -r "$base/sample-app/Notes" "$base/sample-app/lib" "$out/"
 find "$out" -type d -name artifacts -prune -exec rm -rf {} +
 
 cat > "$out/Directory.Build.props" <<XML
@@ -26,7 +26,7 @@ for i in $(seq -w 1 "$projects"); do
     sed "s/namespace SampleApp.Storage;/namespace SampleApp.Storage$i;/; s/public class NoteStore(/public class NoteStore$t(/" \
       "$base/sample-app/Storage/NoteStore.cs" > "$out/Storage/$i/NoteStore$t.cs"
   done
-  sed "s#../Notes/Notes.csproj#../../Notes/Notes.csproj#; s#../Shared/Shared.csproj#../../Shared/Shared.csproj#" "$base/sample-app/Storage/Storage.csproj" > "$out/Storage/$i/Storage$i.csproj"
+  sed "s#../Notes/Notes.csproj#../../Notes/Notes.csproj#; s#../lib/Shared.dll#../../lib/Shared.dll#" "$base/sample-app/Storage/Storage.csproj" > "$out/Storage/$i/Storage$i.csproj"
   references="$references    <ProjectReference Include=\"../Storage/$i/Storage$i.csproj\" />\n"
 done
 
@@ -41,6 +41,7 @@ cat > "$out/Rules/Rules.csproj" <<XML
     <ProjectReference Include="../Notes/Notes.csproj" />
 $(printf "$references")
     <ProjectReference Include="$base/definition/Definition.csproj" />
+    <Reference Include="Shared" HintPath="../lib/Shared.dll" />
   </ItemGroup>
 </Project>
 XML

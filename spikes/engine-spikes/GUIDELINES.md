@@ -43,6 +43,7 @@ These guidelines control the spikes of the next check engine. The engine reads t
 - **Minimal, with separation of concerns.** State which project, system or element does each job, and where each piece of logic lives.
 - **The sample app.** Run each spike against `spikes/engine-spikes/base/sample-app/`, and measure the time of each step. The sample app has 3 types in 2 projects and no framework code, so all spikes use the same small input.
 - **A report.** Report what works, what fails, and the size of the code.
+- **The expectation check.** Run `base/expect/verify.sh`. Each approach must give each expected finding, and no finding that must not appear.
 
 ## Checks
 

@@ -8,5 +8,6 @@
     <ProjectReference Include="../sample-app/Notes/Notes.csproj" />
     <ProjectReference Include="../sample-app/Storage/Storage.csproj" />
     <ProjectReference Include="../definition/Definition.csproj" />
+    <Reference Include="Shared" HintPath="../sample-app/lib/Shared.dll" />
   </ItemGroup>
 </Project>

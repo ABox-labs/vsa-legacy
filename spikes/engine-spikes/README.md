@@ -25,11 +25,13 @@ flowchart LR
 
 | Folder | Contains |
 |---|---|
-| `base/sample-app/` | The app that each spike checks: 4 types, 3 projects |
+| `base/sample-app/` | The app that each spike checks |
 | `base/definition/` | `Architecture`, `Concept`, the rules, the neutral facts and the binding |
 | `base/rules/` | The concepts and the rules of the sample app |
 | `base/runner/` | `umpire check <rules project>`: build, load, facts, bind, check, report |
 | `base/roslyn/` | The facts from a Roslyn `Compilation` |
+| `base/owned-lib/` | The source of the owned DLL `Shared` |
+| `base/expect/` | The expected findings, and the check of each approach |
 | `base/scale/` | The scale test: many projects or many types |
 
 ## Approaches

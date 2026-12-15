@@ -2,10 +2,14 @@
   <PropertyGroup>
     <TargetFramework>net10.0</TargetFramework>
     <Nullable>enable</Nullable>
+    <DefineConstants>$(DefineConstants);STORAGE_AUDIT</DefineConstants>
   </PropertyGroup>
+  <ItemGroup>
+    <Using Include="System.Text.StringBuilder" Alias="Text" />
+  </ItemGroup>
   <ItemGroup>
     <PackageReference Include="Newtonsoft.Json" Version="13.0.3" />
     <ProjectReference Include="../Notes/Notes.csproj" />
-    <ProjectReference Include="../Shared/Shared.csproj" />
+    <Reference Include="Shared" HintPath="../lib/Shared.dll" />
   </ItemGroup>
 </Project>

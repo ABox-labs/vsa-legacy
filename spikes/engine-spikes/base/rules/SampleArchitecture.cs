@@ -1,3 +1,6 @@
+using System.IO;
+using System.Text;
+using System.Text.Json.Serialization.Metadata;
 using Newtonsoft.Json;
 using SampleApp.Notes;
 using SampleApp.Shared;
@@ -18,5 +21,9 @@ public sealed class SampleArchitecture : Architecture {
         rules.For<Storage>().Denies<SharedLibrary>();
         rules.For<Storage>().Denies(typeof(JsonConvert));
         rules.For<Storage>().Denies<Json>();
+        rules.For<Storage>().Denies(typeof(Path));
+        rules.For<Storage>().Denies(typeof(File));
+        rules.For<Storage>().Denies(typeof(StringBuilder));
+        rules.For<Storage>().Denies(typeof(JsonTypeInfo<>));
     }
 }
