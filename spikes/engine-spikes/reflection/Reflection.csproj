@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <RootNamespace>Umpire.Spike.Reflection</RootNamespace>
+    <AssemblyName>umpire</AssemblyName>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Remove="Generator/**" />
+    <Content Include="TypeSource.targets" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="Mono.Cecil" Version="0.11.6" />
+    <ProjectReference Include="../runner/Runner.csproj" />
+    <ProjectReference Include="Generator/Generator.csproj" ReferenceOutputAssembly="false" OutputItemType="Content" Link="Generator.dll" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>
