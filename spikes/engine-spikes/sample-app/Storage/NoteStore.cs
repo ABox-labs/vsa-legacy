@@ -2,8 +2,8 @@ using SampleApp.Notes;
 
 namespace SampleApp.Storage;
 
-public class NoteStore : IStore<Note> {
+public class NoteStore {
     readonly List<Note> notes = [];
 
-    public void Save(Note item) => notes.Add(item);
+    public void Save(Note note) => notes.Add(note);
 }

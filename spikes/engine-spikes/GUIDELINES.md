@@ -37,7 +37,7 @@ These guidelines control the spikes of the next check engine. The engine reads t
 ## Rules for each spike
 
 - **Minimal, with separation of concerns.** State which project, system or element does each job, and where each piece of logic lives.
-- **The sample app.** Run each spike against `spikes/engine-spikes/sample-app/`, and measure the time of each step. The sample app has one function and no framework code, so all spikes use the same small input.
+- **The sample app.** Run each spike against `spikes/engine-spikes/sample-app/`, and measure the time of each step. The sample app has 3 types in 2 projects and no framework code, so all spikes use the same small input.
 - **A report.** Report what works, what fails, and the size of the code.
 
 ## Checks

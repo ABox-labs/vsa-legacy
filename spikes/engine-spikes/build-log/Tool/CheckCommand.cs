@@ -18,7 +18,7 @@ public static class CheckCommand {
         var assembly = RulesLoader.Load(rules.Assembly);
         Step("load");
 
-        var result = new CheckRun(RulesLoader.Architecture(assembly), sources.Single(), Step).Run();
+        var result = new CheckRun(RulesLoader.Architecture(assembly), sources, Step).Run();
         Report.Print(result, RulesLoader.Concepts(assembly));
         return result.Findings.Count == 0 ? 0 : 1;
     }

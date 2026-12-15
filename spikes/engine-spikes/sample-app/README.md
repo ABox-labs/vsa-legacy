@@ -1,27 +1,30 @@
 # Sample app for the spikes
 
-Each spike runs against this app. It has one function, "add a note", in 5 small files, with no framework and no Umpire code.
+Each spike runs against this app. It has 3 types in 2 projects, with no framework and no Umpire code. The use from `Storage` to `Notes` crosses a project boundary, so each spike also shows if it reads more than one project.
 
 ```mermaid
 flowchart LR
-    P["Program"] --> S["NoteService"]
-    S -->|uses| N["Note"]
-    S -->|uses| T["NoteStore"]
-    T -->|implements| I["IStore&lt;Note&gt;"]
-    T -->|uses| N
+    S["NoteService"] -->|uses| N["Note"]
+    T["NoteStore"] -->|uses| N
+    subgraph Notes ["Notes.csproj"]
+        S
+        N
+    end
+    subgraph Storage ["Storage.csproj"]
+        T
+    end
 ```
 
 | File | Type | Facts for the checks |
 |---|---|---|
 | `Notes/Note.cs` | `Note` | Record, sealed, public |
-| `Notes/NoteService.cs` | `NoteService` | Uses `NoteStore`; exposes `Note` |
-| `Storage/IStore.cs` | `IStore<T>` | Generic interface |
-| `Storage/NoteStore.cs` | `NoteStore` | Implements `IStore<Note>`; not sealed |
-| `Program.cs` | Top-level code | The entry point |
+| `Notes/NoteService.cs` | `NoteService` | Uses and exposes `Note` |
+| `Storage/NoteStore.cs` | `NoteStore` | Uses `Note` of another project; not sealed |
 
-The folders `Notes/` and `Storage/` are the places for the concept checks. For example, a rule "`Notes` must not use `Storage`" gives one finding: `NoteService` uses `NoteStore`.
+- `Storage.csproj` references `Notes.csproj`. `Notes` cannot use `Storage`.
+- The folders `Notes/` and `Storage/` are the places for the concept checks. Each path is relative to this folder, the common root of the two projects.
 
-## Run
+## Build
 
 1. Go to `spikes/engine-spikes/sample-app/`.
-2. Run `dotnet run`. The app writes `hello`.
+2. Run `dotnet build Storage/Storage.csproj`. It also builds `Notes`.
