@@ -230,10 +230,15 @@ rules.For<Infrastructure>().Uses<Json>();                // Json: Assembly => "N
 - `reflection` reads the same attributes with Cecil (`approaches/reflection/ReferencePaths.cs`).
 - A concept of a DLL part joins two conditions: `Assembly` selects the DLL, and `Folder` selects the folder inside it.
 
-## Recommendation
+## Decision
 
-1. **Use path attributes in the Umpire DLLs.** The data is inside the DLL, so there is no extra file, and folders stay the only binding method. Only the Umpire build runs the generator.
-2. **Keep the namespace as the fallback.** It needs no data at all, but it adds a second binding method and depends on a naming rule.
+**The DLL stores the folder of each type, and the definition of the DLL maps the folder to the part.**
+
+- The generator in the build of an Umpire DLL writes the folder of each type, relative to the root of the DLL, for example `RequestHandler<,>` → `Requests`. It writes no file name.
+- The consumer loads the definition of the DLL anyway, because it extends it (`VsaArchitecture`). That definition places the parts, for example `kernel.Add<Requests>()`, so it maps each folder to its part. No extra mount statement is necessary.
+- A file can move inside its folder with no effect on the consumer.
+- **Rejected: the real part in the DLL.** The definition DLL builds after the runtime DLL (it references the kernel types), so the compile of the runtime DLL cannot know the parts. A rewrite of the DLL after the build would be complex and fragile.
+- **Fallback: the namespace.** It needs no data, because the kernel namespaces match the folders.
 
 ## Non-goals
 
