@@ -1,0 +1,3 @@
+<Project>
+  <!-- The spike is cut off from the build settings of the repository: no Umpire analyzer, no check, no shared props. -->
+</Project>
