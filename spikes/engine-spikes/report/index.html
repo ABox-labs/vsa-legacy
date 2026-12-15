@@ -226,7 +226,7 @@ section.sub{display:flex;flex-direction:column;gap:18px}
       <div><div class="lbl">Expected output</div>
         <ul>
           <li>The approach for the next engine, with its measured costs.</li>
-          <li>The data that each kind of DLL use needs, and where it comes from.</li>
+          <li>The data that each kind of DLL use needs: in every DLL, or added by our build.</li>
           <li>Your answers to 2 open questions.</li>
         </ul></div>
     </div>
@@ -240,17 +240,17 @@ section.sub{display:flex;flex-direction:column;gap:18px}
     <div class="card rec" data-g="rec">
       <h2>Recommendation</h2>
       <ul>
-        <li><b>Fact source:</b> build-log with one build for all projects. Details: the decision "Fact source" in the ledger.</li>
+        <li><b>Approach:</b> build-log with one build for all projects. Details: the decision "Approach" in the ledger.</li>
         <li><b>DLL concepts:</b> each Umpire DLL stores the folder of each type, and its definition maps the folder to the concept. Details: the decision "DLL concepts" in the ledger.</li>
-        <li><b>Alternative:</b> msbuild-args. Details: the decision "Fact source" in the ledger.</li>
-        <li><b>Not recommended:</b> reflection and analyzer.</li>
+        <li><b>Alternative:</b> msbuild-args. Details: the decision "Approach" in the ledger.</li>
+        <li><b>Not recommended:</b> workspace, buildalyzer, reflection and analyzer. Details: the Approaches tab.</li>
       </ul>
     </div>
     <div class="stats" data-g="stats">
       <div class="stat"><b>6</b><span>approaches tested</span></div>
       <div class="stat"><b>14</b><span>expected cases each</span></div>
       <div class="stat"><b>5.3×</b><span>faster with one build, 21 projects</span></div>
-      <div class="stat"><b>0</b><span>findings with no facts</span></div>
+      <div class="stat"><b>9</b><span>DLL uses examined</span></div>
     </div>
     <div class="card" data-g="bars">
       <h2>Each approach passes at least 13 of 14 expected cases</h2>
@@ -269,22 +269,20 @@ section.sub{display:flex;flex-direction:column;gap:18px}
 
   <section class="tab" data-p="results" hidden>
     <p>All six approaches pass the cases for projects, DLLs and compile options. Only generated code separates them.</p>
-    <div class="marks" data-g="marks"><div><em>Color: health</em><span><i class="mk done"></i>Done</span><span><i class="mk prog"></i>In progress</span><span><i class="mk you"></i>Waits for you</span><span><i class="mk blocked"></i>Blocked</span><span><i class="mk plan"></i>Planning</span><span><i class="mk none"></i>Not started</span></div>
-      <div><em>Symbol: stage</em><span><i class="mk none">✓</i>Merged</span><span><i class="mk none">?</i>Waits for an answer</span><span><i class="mk none">▶</i>Running</span><span><i class="mk none">‖</i>Stopped</span><span><i class="mk none">×</i>Cancelled</span></div></div>
     <div class="card">
       <h2>Only three approaches read generated code</h2>
       <div class="tw"><table>
-        <thead><tr><th>Approach</th><th>Used by</th><th>Projects</th><th>DLLs</th><th>Compile options</th><th>Generated code</th></tr></thead>
+        <thead><tr><th>Approach</th><th>Projects</th><th>DLLs</th><th>Compile options</th><th>Generated code</th></tr></thead>
         <tbody>
-          <tr><td>build-log</td><td>Basic.CompilerLog</td><td><i class="mk done">✓</i></td><td><i class="mk done">✓</i></td><td><i class="mk done">✓</i></td><td>No</td></tr>
-          <tr><td>msbuild-args</td><td>MSBuild and Roslyn</td><td><i class="mk done">✓</i></td><td><i class="mk done">✓</i></td><td><i class="mk done">✓</i></td><td>No</td></tr>
-          <tr><td>workspace</td><td>dotnet format, Roslynator</td><td><i class="mk done">✓</i></td><td><i class="mk done">✓</i></td><td><i class="mk done">✓</i></td><td><i class="mk done">✓</i></td></tr>
-          <tr><td>buildalyzer</td><td>Stryker.NET</td><td><i class="mk done">✓</i></td><td><i class="mk done">✓</i></td><td><i class="mk done">✓</i></td><td>No</td></tr>
-          <tr><td>reflection</td><td>ArchUnitNET, NetArchTest</td><td><i class="mk done">✓</i></td><td><i class="mk done">✓</i></td><td><i class="mk done">✓</i></td><td><i class="mk done">✓</i></td></tr>
-          <tr><td>analyzer</td><td>NsDepCop</td><td><i class="mk done">✓</i></td><td><i class="mk done">✓</i></td><td><i class="mk done">✓</i></td><td><i class="mk done">✓</i></td></tr>
+          <tr><td>build-log</td><td>Yes</td><td>Yes</td><td>Yes</td><td>No</td></tr>
+          <tr><td>msbuild-args</td><td>Yes</td><td>Yes</td><td>Yes</td><td>No</td></tr>
+          <tr><td>workspace</td><td>Yes</td><td>Yes</td><td>Yes</td><td>Yes</td></tr>
+          <tr><td>buildalyzer</td><td>Yes</td><td>Yes</td><td>Yes</td><td>No</td></tr>
+          <tr><td>reflection</td><td>Yes</td><td>Yes</td><td>Yes</td><td>Yes</td></tr>
+          <tr><td>analyzer</td><td>Yes</td><td>Yes</td><td>Yes</td><td>Yes</td></tr>
         </tbody>
       </table></div>
-      <p>Projects: one project and other projects. DLLs: the owned DLL by type, folder and namespace, and the external DLL by type and assembly. Compile options: a defined and an undefined <code>#if</code> symbol, and a <code>using</code> alias of the project file. Generated code is out of scope.</p>
+      <p>Projects: one project and other projects. DLLs: the owned DLL by type, folder and namespace, and the external DLL by type and assembly. Compile options: a defined and an undefined <code>#if</code> symbol, and a <code>using</code> alias of the project file. For generated code, see the question "Is generated code in scope?" (Q1) in the ledger.</p>
     </div>
     <div class="note ok"><b>Audit.</b> An independent review found no hidden channel between the approaches, and each finding comes from the code that the approach reads.</div>
     <p class="src">Sources: <code>SUMMARY.md</code>, <code>AUDIT.md</code>, <code>base/expect/expectations.txt</code>.</p>
@@ -295,7 +293,7 @@ section.sub{display:flex;flex-direction:column;gap:18px}
     <div class="card">
       <h2>One build for all projects keeps 21 projects under 6 s</h2>
       <div class="tw"><table>
-        <thead><tr><th>Approach</th><th>1 × 1 (s)</th><th>1 × 20 (s)</th><th>20 × 1 (s)</th><th>One build each (s)</th></tr></thead>
+        <thead><tr><th>Approach</th><th>1 × 1 (s)</th><th>1 × 20 (s)</th><th>20 × 1 (s)</th><th>Separate builds (s)</th></tr></thead>
         <tbody>
           <tr><td>reflection</td><td class="num">2.17</td><td class="num">2.81</td><td class="num">3.74</td><td class="num">37.84</td></tr>
           <tr><td>analyzer</td><td class="num">2.54</td><td class="num">3.57</td><td class="num">3.91</td><td class="num">4.02</td></tr>
@@ -305,88 +303,93 @@ section.sub{display:flex;flex-direction:column;gap:18px}
           <tr><td>workspace</td><td class="num">4.63</td><td class="num">5.03</td><td class="num">26.39</td><td class="num">27.08</td></tr>
         </tbody>
       </table></div>
-      <p>The cases are projects × types. "One build each" is the time for 20 × 1 with one MSBuild build for each project. workspace and buildalyzer use one build for each project in both columns. msbuild-args stays at 12 s, because MSBuild gives the compile arguments of one project for each call.</p>
+      <p>The cases are copies of Storage × types. 20 × 1 has 20 copies of Storage plus Notes: 21 source projects. "Separate builds" is the time for 20 × 1 with one MSBuild build for each project. workspace and buildalyzer use one build for each project in both columns. msbuild-args stays at 12 s, because MSBuild gives the compile arguments of one project for each call.</p>
       <p class="src">Source: <code>base/scale/README.md</code>; run again with <code>base/scale/run-all.sh</code>.</p>
     </div>
   </section>
 
   <section class="tab" data-p="dll" hidden>
-    <p>The subject of a rule is always consumer source, so the target decides the data. A DLL type needs only its name; a DLL concept needs the folder of each DLL type.</p>
+    <p>Each DLL use needs some data from the DLL. Every DLL already holds all of it, except the folder of each type, which our build adds.</p>
+    <div class="marks" data-g="marks"><div><em>Color: health</em><span><i class="mk done"></i>Done</span><span><i class="mk prog"></i>In progress</span><span><i class="mk you"></i>Waits for you</span><span><i class="mk blocked"></i>Blocked</span><span><i class="mk plan"></i>Planning</span><span><i class="mk none"></i>Not started</span></div>
+      <div><em>Symbol: stage</em><span><i class="mk none">✓</i>Merged</span><span><i class="mk none">?</i>Waits for an answer</span><span><i class="mk none">▶</i>Running</span><span><i class="mk none">‖</i>Stopped</span><span><i class="mk none">×</i>Cancelled</span></div></div>
+    <div class="card">
+      <h2>Only the folder of a type is not in a DLL</h2>
+      <div class="tw"><table>
+        <thead><tr><th>Data from the DLL</th><th>In every DLL</th><th>Example</th></tr></thead>
+        <tbody>
+          <tr><td>Full name of a type</td><td><i class="mk done">✓</i></td><td><code>SampleApp.Shared.Time.Clock</code></td></tr>
+          <tr><td>Namespace of a type</td><td><i class="mk done">✓</i></td><td><code>SampleApp.Shared.Time</code></td></tr>
+          <tr><td>Base types and interfaces</td><td><i class="mk done">✓</i></td><td><code>RequestHandler&lt;,&gt;</code></td></tr>
+          <tr><td>Name of the DLL</td><td><i class="mk done">✓</i></td><td><code>Newtonsoft.Json</code></td></tr>
+          <tr><td>Folder of a type</td><td>No: we add it</td><td><code>Time</code></td></tr>
+        </tbody>
+      </table></div>
+      <p>The compiler writes the first four into every DLL by itself; this data is the "metadata" of the DLL. Roslyn and Mono.Cecil read it with no extra file and no code that runs. For the folder, a generator in the build of our own DLL adds one standard attribute for each type:</p>
+      <div class="cb"><div class="bar-top"><span>Added to Shared.dll by its build</span><span>C#</span></div><div class="scroll"><pre data-lang="cs">[assembly: AssemblyMetadata("Umpire.Path:SampleApp.Shared.Time.Clock", "Time/Clock.cs")]</pre></div></div>
+      <p>Only the Umpire build runs the generator. A consumer app adds nothing to its own DLLs, and a vendor DLL needs nothing.</p>
+    </div>
     <div class="fl">
-      <details><summary><span class="id">U1</span><span class="tt"><b>Consumer type uses DLL type</b><small>Works in each approach</small></span><i class="mk done">✓</i></summary>
+      <details><summary><span class="tt"><b>Consumer type uses DLL type</b><small>Needs the full name only</small></span><i class="mk done">✓</i></summary>
         <div class="body">
           <div class="cb"><div class="bar-top"><span>Rule</span><span>C#</span></div><div class="scroll"><pre data-lang="cs">rules.For&lt;CounterPresenter&gt;().Denies&lt;JsonFileRepository&lt;,&gt;&gt;();</pre></div></div>
           <div><div class="lbl">Goal</div><p>No use of one DLL type by one consumer type.</p></div>
-          <div><div class="lbl">Needs</div><p>Uses of the consumer type; key of the DLL type.</p></div>
-          <div><div class="lbl">Source</div><p>Consumer source; DLL metadata.</p></div>
-          <div><div class="lbl">Status</div><p>Expected cases "owned DLL, type" and "external DLL, type" pass.</p></div></div></details>
-      <details><summary><span class="id">U2</span><span class="tt"><b>Consumer type uses DLL concept</b><small>Folder data in the Umpire DLLs</small></span><i class="mk prog">▶</i></summary>
+          <div><div class="lbl">From the DLL</div><p>The full name of the type: in every DLL.</p></div>
+          <div><div class="lbl">Status</div><p>Works in each approach.</p></div></div></details>
+      <details><summary><span class="tt"><b>Consumer type uses DLL concept</b><small>Needs the folder of each type</small></span><i class="mk none"></i></summary>
         <div class="body">
           <div class="cb"><div class="bar-top"><span>Rule</span><span>C#</span></div><div class="scroll"><pre data-lang="cs">rules.For&lt;CounterPresenter&gt;().Denies&lt;Infrastructure&gt;().Under&lt;Kernel&gt;();</pre></div></div>
           <div><div class="lbl">Goal</div><p>No use of the types of one DLL concept by one consumer type.</p></div>
-          <div><div class="lbl">Needs</div><p>DLL types of the kernel concept Infrastructure.</p></div>
-          <div><div class="lbl">Source</div><p>Folder of each DLL type; a built DLL has none.</p></div>
-          <div><div class="lbl">Status</div><p>The spike proves attributes inside the DLL: expected case "owned DLL, folder concept".</p></div>
-          <div><div class="lbl">To do</div><p>Folder data in Umpire.Vsa.dll; port of the concept tree and <code>Under</code>.</p></div></div></details>
-      <details><summary><span class="id">U3</span><span class="tt"><b>Consumer concept uses DLL type</b><small>Works in each approach</small></span><i class="mk done">✓</i></summary>
+          <div><div class="lbl">From the DLL</div><p>The folder of each type, to find the types of the kernel concept Infrastructure: we add it.</p></div>
+          <div><div class="lbl">Status</div><p>The spike proves the added folder on the owned DLL, in each approach.</p></div>
+          <div><div class="lbl">To do</div><p>The generator in the build of Umpire.Vsa.dll.</p></div></div></details>
+      <details><summary><span class="tt"><b>Consumer concept uses DLL type</b><small>Needs the full name only</small></span><i class="mk done">✓</i></summary>
         <div class="body">
           <div class="cb"><div class="bar-top"><span>Rule</span><span>C#</span></div><div class="scroll"><pre data-lang="cs">rules.For&lt;Presenters&gt;().Under&lt;Feature&gt;().Denies&lt;JsonFileRepository&lt;,&gt;&gt;();</pre></div></div>
           <div><div class="lbl">Goal</div><p>No use of one DLL type by the types of a consumer concept.</p></div>
-          <div><div class="lbl">Needs</div><p>Consumer types of the concept, by app folders; key of the DLL type.</p></div>
-          <div><div class="lbl">Source</div><p>Consumer source; DLL metadata.</p></div>
-          <div><div class="lbl">Status</div><p>Storage denies Clock and JsonConvert: both expected cases pass.</p></div>
-          <div><div class="lbl">To do</div><p>Port of the concept tree and <code>Under</code>.</p></div></div></details>
-      <details><summary><span class="id">U4</span><span class="tt"><b>Consumer concept uses DLL concept</b><small>Folder data in the Umpire DLLs</small></span><i class="mk prog">▶</i></summary>
+          <div><div class="lbl">From the DLL</div><p>The full name of the type: in every DLL.</p></div>
+          <div><div class="lbl">Status</div><p>Works in each approach.</p></div></div></details>
+      <details><summary><span class="tt"><b>Consumer concept uses DLL concept</b><small>Needs the folder of each type</small></span><i class="mk none"></i></summary>
         <div class="body">
           <div class="cb"><div class="bar-top"><span>VSA rule · JournaledHandler : RequestHandler&lt;,&gt;</span><span>C#</span></div><div class="scroll"><pre data-lang="cs">rules.For&lt;Handler&gt;().Uses&lt;Requests&gt;().Under&lt;Kernel&gt;();</pre></div></div>
           <div><div class="lbl">Goal</div><p>Permitted use of one DLL concept by a consumer concept; with a closed boundary, each other use is a finding.</p></div>
-          <div><div class="lbl">Needs</div><p>Consumer types of the concept; DLL types of the kernel concept Requests.</p></div>
-          <div><div class="lbl">Source</div><p>App folders; folder of each DLL type.</p></div>
-          <div><div class="lbl">Status</div><p>The spike proves the folder data. The concept tree and <code>Under</code> are not in the spike.</p></div>
-          <div><div class="lbl">To do</div><p>Folder data in Umpire.Vsa.dll; port of the concept tree, <code>Under</code> and the boundary option.</p></div></div></details>
-      <details><summary><span class="id">U5</span><span class="tt"><b>One concept over app and DLL</b><small>Folder data, placed by the definition</small></span><i class="mk prog">▶</i></summary>
+          <div><div class="lbl">From the DLL</div><p>The folder of each type, to find the types of the kernel concept Requests: we add it.</p></div>
+          <div><div class="lbl">Status</div><p>The spike proves the added folder on the owned DLL, in each approach.</p></div>
+          <div><div class="lbl">To do</div><p>The generator in the build of Umpire.Vsa.dll.</p></div></div></details>
+      <details><summary><span class="tt"><b>One concept over app and DLL</b><small>Needs the folder of each type</small></span><i class="mk none"></i></summary>
         <div class="body">
           <div class="cb"><div class="bar-top"><span>01-minimal · CounterPresenter.cs</span><span>C#</span></div><div class="scroll"><pre data-lang="cs">public sealed class CounterPresenter(IBus bus) : Presenter(bus);</pre></div></div>
-          <div><div class="lbl">Goal</div><p>The concept Presenters holds the app folder of each feature and the kernel folder Presenters.</p></div>
-          <div><div class="lbl">Needs</div><p>Folder of each DLL type, under the concept Kernel.</p></div>
-          <div><div class="lbl">Source</div><p>Folder data in the DLL, placed by the VSA definition:</p>
-            <div class="cb"><div class="bar-top"><span>VsaDefinition.cs</span><span>C#</span></div><div class="scroll"><pre data-lang="cs">kernel.Add&lt;Presenters&gt;();</pre></div></div></div>
-          <div><div class="lbl">Status</div><p>The spike proves the folder data. The placement is a port of the current API.</p></div>
-          <div><div class="lbl">To do</div><p>Folder data in Umpire.Vsa.dll.</p></div></div></details>
-      <details><summary><span class="id">U6</span><span class="tt"><b>Binding by a DLL base type</b><small>Works; no expected case yet</small></span><i class="mk done">✓</i></summary>
+          <div><div class="lbl">Goal</div><p>The concept Presenters holds the app folder of each feature and the kernel folder Presenters of the DLL.</p></div>
+          <div><div class="lbl">From the DLL</div><p>The folder of each type: we add it. The VSA definition then places the folder <code>Presenters</code> under the concept Kernel.</p></div>
+          <div><div class="lbl">Status</div><p>The spike proves the added folder on the owned DLL, in each approach.</p></div>
+          <div><div class="lbl">To do</div><p>The generator in the build of Umpire.Vsa.dll.</p></div></div></details>
+      <details><summary><span class="tt"><b>Binding by a DLL base type</b><small>Needs the base types only</small></span><i class="mk done">✓</i></summary>
         <div class="body">
           <div class="cb"><div class="bar-top"><span>01-minimal · IncrementRequest.cs</span><span>C#</span></div><div class="scroll"><pre data-lang="cs">public sealed record IncrementRequest : IRequest&lt;IncrementResponse&gt;;</pre></div></div>
           <div><div class="lbl">Goal</div><p>A consumer type joins a concept by its DLL base type, not by its folder.</p></div>
-          <div><div class="lbl">Needs</div><p>Base types of the consumer type.</p></div>
-          <div><div class="lbl">Source</div><p>Consumer source; DLL metadata.</p></div>
-          <div><div class="lbl">Status</div><p>The condition <code>OfTypes</code> binds it.</p></div>
-          <div><div class="lbl">To do</div><p>One expected case in <code>base/expect/</code>.</p></div></div></details>
-      <details><summary><span class="id">U7</span><span class="tt"><b>Two DLLs with concepts</b><small>Out of scope: a pack as a DLL</small></span><i class="mk plan"></i></summary>
+          <div><div class="lbl">From the DLL</div><p>The base types and interfaces: in every DLL.</p></div>
+          <div><div class="lbl">Status</div><p>Works with the condition <code>OfTypes</code>; no expected case tests it.</p></div></div></details>
+      <details><summary><span class="tt"><b>Two DLLs with concepts</b><small>Out of scope: a pack as a DLL</small></span><i class="mk none">×</i></summary>
         <div class="body">
           <div class="cb"><div class="bar-top"><span>05-pack-variant · GameKernel.cs</span><span>C#</span></div><div class="scroll"><pre data-lang="cs">public class GameKernel : VsaKernel;
 game.Add&lt;Systems&gt;().OfType&lt;GameSystem&gt;();</pre></div></div>
           <div><div class="lbl">Goal</div><p>The concepts of two DLLs, for example VSA and a Game pack, side by side.</p></div>
-          <div><div class="lbl">Needs</div><p>Folder data of both DLLs, each placed by its own definition.</p></div>
-          <div><div class="lbl">Source</div><p>Folder data inside each DLL.</p></div>
-          <div><div class="lbl">Status</div><p>A current rule: two matching blocks give an error. A pack as a DLL is out of scope.</p></div>
-          <div><div class="lbl">To do</div><p>Generator in the build of the pack; collision check.</p></div></div></details>
-      <details><summary><span class="id">U8</span><span class="tt"><b>A second Umpire DLL</b><small>Folder data in the message DLL</small></span><i class="mk prog">▶</i></summary>
+          <div><div class="lbl">From the DLL</div><p>The folder of each type in both DLLs: the build of each DLL adds it.</p></div>
+          <div><div class="lbl">Status</div><p>Out of scope.</p></div></div></details>
+      <details><summary><span class="tt"><b>A second Umpire DLL</b><small>Needs the folder of each type</small></span><i class="mk none"></i></summary>
         <div class="body">
           <div class="cb"><div class="bar-top"><span>VSA rule · IBus in Umpire.Messages.Contracts</span><span>C#</span></div><div class="scroll"><pre data-lang="cs">rules.For&lt;Contract&gt;().Uses&lt;MessagesParts.Contracts&gt;();</pre></div></div>
           <div><div class="lbl">Goal</div><p>Permitted use of the contracts concept of the message component by consumer contracts.</p></div>
-          <div><div class="lbl">Needs</div><p>DLL types of its concept Contracts.</p></div>
-          <div><div class="lbl">Source</div><p>Folder data in the message DLL.</p></div>
-          <div><div class="lbl">Status</div><p>The message DLL has no folder data. The spike proves the method on the owned DLL.</p></div>
-          <div><div class="lbl">To do</div><p>Generator in the build of the message DLL.</p></div></div></details>
-      <details><summary><span class="id">U9</span><span class="tt"><b>Vendor DLL as one element</b><small>Works in each approach</small></span><i class="mk done">✓</i></summary>
+          <div><div class="lbl">From the DLL</div><p>The folder of each type of the message DLL: we add it.</p></div>
+          <div><div class="lbl">Status</div><p>The message DLL has no added folders yet.</p></div>
+          <div><div class="lbl">To do</div><p>The generator in the build of the message DLL.</p></div></div></details>
+      <details><summary><span class="tt"><b>Vendor DLL as one concept</b><small>Needs the DLL name only</small></span><i class="mk done">✓</i></summary>
         <div class="body">
           <div class="cb"><div class="bar-top"><span>Rule · Json: Assembly =&gt; "Newtonsoft.Json"</span><span>C#</span></div><div class="scroll"><pre data-lang="cs">rules.For&lt;Infrastructure&gt;().Uses&lt;Json&gt;();</pre></div></div>
-          <div><div class="lbl">Goal</div><p>A vendor DLL as one element.</p></div>
-          <div><div class="lbl">Needs</div><p>Assembly of each used type.</p></div>
-          <div><div class="lbl">Source</div><p>DLL metadata.</p></div>
-          <div><div class="lbl">Status</div><p>Expected case "external DLL, assembly concept" passes.</p></div></div></details>
+          <div><div class="lbl">Goal</div><p>A vendor DLL as one concept.</p></div>
+          <div><div class="lbl">From the DLL</div><p>The name of the DLL: in every DLL.</p></div>
+          <div><div class="lbl">Status</div><p>Works in each approach.</p></div></div></details>
     </div>
-    <p class="src">Sources: <code>DLL-SCOPE.md</code>, the samples 01-minimal and 05-pack-variant of vsa-consumer-dotnet, and <code>src/packs/Vsa/Definition/VsaDefinition.cs</code>.</p>
+    <p class="src">Sources: <code>DLL-SCOPE.md</code>, the samples 01-minimal and 05-pack-variant of vsa-consumer-dotnet, <code>src/packs/Vsa/Definition/VsaDefinition.cs</code> and <code>base/owned-lib/</code>.</p>
   </section>
 
   <section class="tab" data-p="approaches" hidden>
@@ -394,14 +397,14 @@ game.Add&lt;Systems&gt;().OfType&lt;GameSystem&gt;();</pre></div></div>
     <div class="card">
       <h2>build-log is the only approach with exact inputs and scale</h2>
       <div class="tw"><table>
-        <thead><tr><th>Approach</th><th>Input</th><th>Strength</th><th>Weakness</th><th>Verdict</th></tr></thead>
+        <thead><tr><th>Approach</th><th>Used by</th><th>Strength</th><th>Weakness</th><th>Verdict</th></tr></thead>
         <tbody>
-          <tr><td>build-log</td><td>Design-time binlog</td><td>Exact inputs, one build</td><td>One extra package</td><td><span class="chip ok">recommended</span></td></tr>
-          <tr><td>msbuild-args</td><td>MSBuild compile arguments</td><td>No extra package</td><td>One process each project</td><td><span class="chip info">alternative</span></td></tr>
-          <tr><td>workspace</td><td>MSBuildWorkspace</td><td>Least code, generated code</td><td>Slow start, no scale</td><td><span class="chip bad">rejected</span></td></tr>
-          <tr><td>buildalyzer</td><td>Buildalyzer design-time build</td><td>Library of Stryker.NET</td><td>Deleted output; no scale</td><td><span class="chip bad">rejected</span></td></tr>
-          <tr><td>reflection</td><td>DLL with Mono.Cecil</td><td>Fastest fact read</td><td>No lines, no const uses</td><td><span class="chip bad">rejected</span></td></tr>
-          <tr><td>analyzer</td><td>Analyzer in the build</td><td>Build warnings, best scale</td><td>Two builds, fixed Roslyn</td><td><span class="chip bad">rejected</span></td></tr>
+          <tr><td>build-log</td><td>Basic.CompilerLog</td><td>Exact inputs, one build</td><td>One extra package</td><td><span class="chip ok">recommended</span></td></tr>
+          <tr><td>msbuild-args</td><td>MSBuild and Roslyn</td><td>No extra package</td><td>One process each project</td><td><span class="chip info">alternative</span></td></tr>
+          <tr><td>workspace</td><td>dotnet format, Roslynator</td><td>Least code, generated code</td><td>Slow start, no scale</td><td><span class="chip bad">rejected</span></td></tr>
+          <tr><td>buildalyzer</td><td>Stryker.NET</td><td>Library of Stryker.NET</td><td>Deleted output; no scale</td><td><span class="chip bad">rejected</span></td></tr>
+          <tr><td>reflection</td><td>ArchUnitNET, NetArchTest</td><td>Fastest fact read</td><td>No lines, no const uses</td><td><span class="chip bad">rejected</span></td></tr>
+          <tr><td>analyzer</td><td>NsDepCop</td><td>Build warnings, best scale</td><td>Two builds, fixed Roslyn</td><td><span class="chip bad">rejected</span></td></tr>
         </tbody>
       </table></div>
       <p>The workspace load does not stop on the projects of this repository without <code>UmpireNoAnalyzer=true</code>. The buildalyzer default targets delete the build output of the sample, so the spike uses the target <code>Compile</code>.</p>
@@ -410,7 +413,7 @@ game.Add&lt;Systems&gt;().OfType&lt;GameSystem&gt;();</pre></div></div>
   </section>
 
   <section class="tab" data-p="ledger" hidden>
-    <p>The lists for the full page. Each list is one item.</p>
+    <p>Two questions wait for your answer; the decisions, terms and sources of the page follow them.</p>
     <div class="fl" data-g="ledger">
       <details open><summary><span class="tt"><b>Questions</b><small>2 open, 4 answered</small></span></summary>
         <div class="body"><div class="fl" data-g="questions">
@@ -421,7 +424,7 @@ game.Add&lt;Systems&gt;().OfType&lt;GameSystem&gt;();</pre></div></div>
           <details><summary><span class="tt"><b>Answered questions</b><small>4 questions</small></span></summary>
             <div class="body"><div class="fl">
               <details><summary><span class="id">Q3</span><span class="tt"><b>Does a DLL need its concepts?</b><small>Answer: yes, the VSA rules name kernel concepts</small></span><i class="mk done">✓</i></summary>
-                <div class="body"><p>A vendor DLL stays one element by assembly. An Umpire DLL needs its concepts.</p></div></details>
+                <div class="body"><p>A vendor DLL stays one concept by assembly. An Umpire DLL needs its concepts.</p></div></details>
               <details><summary><span class="id">Q4</span><span class="tt"><b>Store the folder or the concept?</b><small>Answer: the folder; the definition maps it</small></span><i class="mk done">✓</i></summary>
                 <div class="body"><p>The definition DLL builds after the runtime DLL, so the runtime compile cannot know the concepts.</p></div></details>
               <details><summary><span class="id">Q5</span><span class="tt"><b>Must the check run in Unity?</b><small>Answer: later</small></span><i class="mk done">✓</i></summary>
@@ -432,7 +435,7 @@ game.Add&lt;Systems&gt;().OfType&lt;GameSystem&gt;();</pre></div></div>
         </div></div></details>
       <details><summary><span class="tt"><b>Decisions</b><small>2 decisions</small></span></summary>
         <div class="body"><div class="fl">
-          <details><summary><span class="id">D1</span><span class="tt"><b>Fact source</b><small>build-log with one build for all projects</small></span></summary>
+          <details><summary><span class="id">D1</span><span class="tt"><b>Approach</b><small>build-log with one build for all projects</small></span></summary>
             <div class="body"><div><div class="lbl">Decision</div><p>The engine gets the compile of each source project from one design-time build of the rules project, read with Basic.CompilerLog. msbuild-args is the alternative with no extra package.</p></div><div><div class="lbl">Reason</div><p>It gives exact compile inputs and passes 13 of 14 expected cases. It reads 21 projects in 6.0 s, outside the build. workspace and buildalyzer do not scale. reflection loses facts, and analyzer needs two builds.</p></div></div></details>
           <details><summary><span class="id">D2</span><span class="tt"><b>DLL concepts</b><small>Folder data inside each Umpire DLL</small></span></summary>
             <div class="body"><div><div class="lbl">Decision</div><p>A generator in the Umpire build writes the folder of each type into its DLL as an assembly attribute. The definition of the DLL maps each folder to its concept.</p></div><div><div class="lbl">Reason</div><p>The data travels with the DLL and needs no file next to it. Razor uses the same pattern for its compiled views. A JSON file next to the DLL can get lost or out of date. A generated class adds a type to the DLL.</p></div></div></details>
