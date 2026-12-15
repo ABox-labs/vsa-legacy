@@ -8,7 +8,7 @@ namespace Umpire.Spike.Roslyn;
 
 public static class FactReader {
     public static IReadOnlyList<TypeFact> Read(IEnumerable<Compilation> compilations, string root) =>
-        [.. Parts(compilations, root).GroupBy(part => part.Key).Select(Merge)];
+        [.. Parts(compilations, root).Concat(compilations.SelectMany(ReferencePaths.Read)).GroupBy(part => part.Key).Select(Merge)];
 
     static TypeFact Merge(IGrouping<string, TypeFact> parts) =>
         parts.First() with { Uses = [.. parts.SelectMany(part => part.Uses)] };
@@ -23,7 +23,7 @@ public static class FactReader {
             where symbol is not null
             select new TypeFact(TypeKey.Of(symbol), symbol.Name, symbol.ContainingAssembly.Name, path, Bases(symbol), [.. UseReader.Read(declaration, model, symbol, path)]);
 
-    static IReadOnlyList<string> Bases(INamedTypeSymbol symbol) {
+    public static IReadOnlyList<string> Bases(INamedTypeSymbol symbol) {
         var bases = new List<string>();
         for (var type = symbol.BaseType; type is not null; type = type.BaseType) bases.Add(TypeKey.Of(type.OriginalDefinition));
         bases.AddRange(symbol.AllInterfaces.Select(i => TypeKey.Of(i.OriginalDefinition)));

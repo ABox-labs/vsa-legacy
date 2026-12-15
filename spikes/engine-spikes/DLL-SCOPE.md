@@ -68,13 +68,26 @@ rules.For<Views>().Uses<Hosts>().Under<Kernel>();
 - **Types in the definition:** each kernel concept lists its types, for example `OfTypes => [typeof(CommandHandler<,>)]`. This needs an `Assembly` condition too, so that app types that derive from `CommandHandler<,>` do not bind to the kernel part. Each new kernel type needs a change to the definition.
 - **Library facts file:** a file next to each DLL, the method that the guidelines want to remove.
 
+## Spike result
+
+`base/owned-lib/` builds `Shared.dll` with two folders, `Time/` and `Format/`, and the namespaces equal to the folders. A generator in that build writes the path of each type into the DLL. The sample references only the built file.
+
+| Option | Concept | Result |
+|---|---|---|
+| Path attributes | `SharedTime`: assembly `Shared`, folder `Time` | All approaches ✓ |
+| Namespace | `SharedTimeNamespace`: `SampleApp.Shared.Time` | All approaches ✓ |
+| Negative case | `SharedFormat`: folder `Format`, no use | No finding ✓ |
+
+- The shared Roslyn reader reads the attributes from the referenced DLLs (`base/roslyn/ReferencePaths.cs`). Thus `build-log`, `msbuild-args`, `workspace`, `buildalyzer` and `analyzer` get them with no change of their own.
+- `reflection` reads the same attributes with Cecil (`approaches/reflection/ReferencePaths.cs`).
+- A concept of a DLL part joins two conditions: `Assembly` selects the DLL, and `Folder` selects the folder inside it.
+
 ## Recommendation
 
 1. **Use path attributes in the Umpire DLLs.** The data is inside the DLL, so there is no extra file, and folders stay the only binding method. Only the Umpire build runs the generator.
 2. **Keep the namespace as the fallback.** It needs no data at all, but it adds a second binding method and depends on a naming rule.
-3. **Next spike:** make `base/owned-lib/` a DLL with structure (two folders, for example `Commands/` and `Domain/`), add both options, and add the case "owned DLL, folder concept" for each one to `base/expect/`.
 
-## Open questions
+## Non-goals
 
-1. **Unity:** the Unity consumer gets the DLLs as plain files in `Assets/Plugins/VSA`. Path attributes travel inside the DLL, so they work there too. Must the check also run in Unity?
-2. **Pack variants:** `05-pack-variant` has its own kernel in the app source (`App/Packs/Game/Kernel/`). If a pack variant ships as a DLL later, it needs the same path attributes. Is that a case to support?
+- **The check in Unity.** Reason: Unity comes later. Path attributes travel inside the DLL, so they do not block it.
+- **A pack variant that ships as a DLL.** Reason: not the focus now. It would need the same path attributes as the Umpire DLLs.

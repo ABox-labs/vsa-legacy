@@ -10,8 +10,18 @@ public sealed record Services : Concept {
     public override string NameEndsWith => "Service";
 }
 
-public sealed record SharedLibrary : Concept {
-    public override string? Folder => "Shared";
+public sealed record SharedTime : Concept {
+    public override string Assembly => "Shared";
+    public override string? Folder => "Time";
+}
+
+public sealed record SharedFormat : Concept {
+    public override string Assembly => "Shared";
+    public override string? Folder => "Format";
+}
+
+public sealed record SharedTimeNamespace : Concept {
+    public override string Namespace => "SampleApp.Shared.Time";
 }
 
 public sealed record Json : Concept {

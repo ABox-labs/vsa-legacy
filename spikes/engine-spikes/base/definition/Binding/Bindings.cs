@@ -27,7 +27,8 @@ public sealed class Bindings(IReadOnlyList<TypeFact> types) {
         && concept.OfTypes.All(type => IsOrDerivesFrom(key, TypeKeys.Of(type)))
         && TypeKeys.Short(key).StartsWith(concept.NameStartsWith)
         && TypeKeys.Short(key).EndsWith(concept.NameEndsWith)
-        && (concept.Assembly == "" || assemblies.GetValueOrDefault(key) == concept.Assembly);
+        && (concept.Assembly == "" || assemblies.GetValueOrDefault(key) == concept.Assembly)
+        && (concept.Namespace == "" || TypeKeys.Namespace(key) == concept.Namespace);
 
     bool IsOrDerivesFrom(string key, string root) => key == root || byKey.GetValueOrDefault(key)?.Bases.Contains(root) == true;
 }

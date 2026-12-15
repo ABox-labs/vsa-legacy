@@ -8,6 +8,6 @@
   <ItemGroup>
     <PackageReference Include="Microsoft.CodeAnalysis.CSharp" Version="5.0.0" PrivateAssets="all" />
     <ProjectReference Include="../../base/definition/Definition.csproj" />
-    <Compile Include="../../base/roslyn/FactReader.cs;../../base/roslyn/UseReader.cs;../../base/roslyn/TypeKey.cs" />
+    <Compile Include="../../base/roslyn/FactReader.cs;../../base/roslyn/UseReader.cs;../../base/roslyn/TypeKey.cs;../../base/roslyn/ReferencePaths.cs" />
   </ItemGroup>
 </Project>

@@ -2,7 +2,7 @@ using System.Collections.Generic;
 using System.IO;
 using Newtonsoft.Json;
 using SampleApp.Notes;
-using SampleApp.Shared;
+using SampleApp.Shared.Time;
 
 namespace SampleApp.Storage;
 

@@ -28,7 +28,7 @@ flowchart LR
 | `Notes/Note.cs`, `Notes/NoteService.cs` | `Note`, and `NoteService`, which uses `Note` |
 | `Storage/NoteStore.cs` | `NoteStore`, with the uses and the cases |
 | `Storage/NoteJson.cs` | A System.Text.Json context, filled by a generator |
-| `lib/Shared.dll` | The owned DLL with `Clock`, built from `../owned-lib/` |
+| `lib/Shared.dll` | The owned DLL with `Time/Clock` and `Format/Formatter`, built from `../owned-lib/` |
 
 ## Cases in `Storage`
 

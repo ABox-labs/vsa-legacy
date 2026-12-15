@@ -11,7 +11,8 @@ Each line of `expectations.txt` is `case|expected|text`. The check searches the 
 | Same project | A use inside one project |
 | Other project | A use across projects, by type and by concept |
 | Denied direction | No finding for a use that does not exist |
-| Owned DLL | A use of a type in `lib/Shared.dll` |
+| Owned DLL | A use of a type in `lib/Shared.dll`, by type, by folder and by namespace |
+| Owned DLL, other folder | No finding for a folder of the DLL with no use |
 | External DLL | A use of Newtonsoft.Json, by type and by assembly |
 | `#if` symbols | Code in a defined and an undefined symbol |
 | `using` alias | An alias from a `Using` item of the project file |

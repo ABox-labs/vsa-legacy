@@ -49,7 +49,7 @@ cp "$base/rules/Concepts.cs" "$out/Rules/"
 cat > "$out/Rules/ScaleArchitecture.cs" <<'CS'
 using Newtonsoft.Json;
 using SampleApp.Notes;
-using SampleApp.Shared;
+using SampleApp.Shared.Time;
 using Umpire.Spike.Definition;
 
 namespace SampleRules;
@@ -60,7 +60,7 @@ public sealed class ScaleArchitecture : Architecture {
         rules.For<Storage>().Denies<Note>();
         rules.For<Storage>().Denies<Notes>();
         rules.For<Storage>().Denies<Clock>();
-        rules.For<Storage>().Denies<SharedLibrary>();
+        rules.For<Storage>().Denies<SharedTime>();
         rules.For<Storage>().Denies(typeof(JsonConvert));
         rules.For<Storage>().Denies<Json>();
     }

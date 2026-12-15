@@ -11,7 +11,10 @@ public static class AssemblyReader {
         var resolver = new DefaultAssemblyResolver();
         foreach (var assembly in assemblies) resolver.AddSearchDirectory(Path.GetDirectoryName(assembly));
         var parameters = new ReaderParameters { AssemblyResolver = resolver };
-        return [.. assemblies.Select(assembly => AssemblyDefinition.ReadAssembly(assembly, parameters)).SelectMany(assembly => Read(assembly, root))];
+        var definitions = assemblies.Select(assembly => AssemblyDefinition.ReadAssembly(assembly, parameters)).ToList();
+        return [.. definitions.SelectMany(assembly => Read(assembly, root))
+            .Concat(definitions.SelectMany(ReferencePaths.Read))
+            .DistinctBy(fact => fact.Key)];
     }
 
     static IEnumerable<TypeFact> Read(AssemblyDefinition assembly, string root) {
