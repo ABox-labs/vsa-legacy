@@ -1,4 +1,4 @@
-# Early engine trials
+# Engine trials
 
 These trials come from before `spikes/engine-spikes/GUIDELINES.md`. They do not follow the guidelines.
 

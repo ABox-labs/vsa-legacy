@@ -1,6 +1,6 @@
 # Engine spikes
 
-Each folder is one approach to the next check engine, or a shared part of all approaches. `GUIDELINES.md` gives the rules that each spike follows. The trials from before the guidelines are in `spikes/early/`.
+Each folder is one approach to the next check engine, or a shared part of all approaches. `GUIDELINES.md` gives the rules that each spike follows. The trials from before the guidelines are in `spikes/engine-trials/`.
 
 | Folder | Contains |
 |---|---|
