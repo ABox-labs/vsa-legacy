@@ -55,7 +55,13 @@ The engine must make these checks possible. Each check applies to each kind of t
 | Inheritance | Does type T1 inherit type T2? |
 | Generic argument | Does type T have a generic argument T2? |
 
-**Exposes** means a reference in a public signature that code outside the assembly can use. A protected member does not expose.
+| Term | Meaning |
+|---|---|
+| Uses | Any reference in a signature or a body |
+| Exposes | A reference in a public signature, for outside code |
+| Depends on | Uses, directly or through other types |
+
+A protected member does not expose.
 
 The engine must also give two maps:
 
@@ -135,9 +141,6 @@ Only the first kind is in the spikes now. The design must not block the other th
 
 ## Open questions
 
-1. **Uses and depends on.** A proposal:
-   - **Uses:** any reference in a signature or a body.
-   - **Depends on:** uses, directly or through other types.
-2. **The unit of a check.** Which projects make one unit? Both forms are probably necessary, by configuration: all the projects of the source, or the projects under one part. Find the limits and the costs of each form.
-3. **A vendor DLL as one element.** How does a rule name it: by assembly name, by namespace, or both? More use cases are necessary.
-4. **A DLL that we build.** Which data does its sibling file hold? Find what the checks need first, and keep it as small as possible.
+1. **The unit of a check.** Which projects make one unit? Both forms are probably necessary, by configuration: all the projects of the source, or the projects under one part. Find the limits and the costs of each form.
+2. **A vendor DLL as one element.** How does a rule name it: by assembly name, by namespace, or both? More use cases are necessary.
+3. **A DLL that we build.** Is a sibling file necessary at all? The build of that DLL already checked its own rules, so the app may treat it as one element, as a vendor DLL. If an app rule needs its internals, find what the checks need, and keep the file as small as possible.
