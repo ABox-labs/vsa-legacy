@@ -211,7 +211,7 @@ rules.For<Infrastructure>().Uses<Json>();                // Json: Assembly => "N
 | Types listed in the definition | In the concept records | All approaches |
 | Library facts file | `<Assembly>.facts.json` | Current engine only |
 
-- **Namespace:** the kernel namespaces match the kernel folders one to one (`Umpire.Vsa.Commands` is `Kernel/Commands`). A concept condition `Namespace` would bind only the types of a DLL. The app types still bind by folder, so the guideline "no namespace binding for app types" holds. The Umpire build must keep the namespaces equal to the folders, for example with the rule `IDE0130` as an error.
+- **Namespace:** rejected. A namespace that follows the folder is a style of this code base, not a source of truth, and the check does not validate it. Thus a namespace cannot tell the folder of a type.
 - **Path attributes:** a generator in the Umpire build only writes `[assembly: AssemblyMetadata("Umpire.Path:<type>", "<path>")]` into each Umpire DLL. Consumers never run the generator. The `reflection` and `analyzer` spikes already read such attributes. This keeps one binding method, the folder, for all code.
 - **Types in the definition:** each kernel concept lists its types, for example `OfTypes => [typeof(CommandHandler<,>)]`. This needs an `Assembly` condition too, so that app types that derive from `CommandHandler<,>` do not bind to the kernel part. Each new kernel type needs a change to the definition.
 - **Library facts file:** a file next to each DLL, the method that the guidelines want to remove.
@@ -223,7 +223,7 @@ rules.For<Infrastructure>().Uses<Json>();                // Json: Assembly => "N
 | Option | Concept | Result |
 |---|---|---|
 | Path attributes | `SharedTime`: assembly `Shared`, folder `Time` | All approaches ✓ |
-| Namespace | `SharedTimeNamespace`: `SampleApp.Shared.Time` | All approaches ✓ |
+| Namespace | `SharedTimeNamespace`: `SampleApp.Shared.Time` | All approaches ✓; not a binding source |
 | Negative case | `SharedFormat`: folder `Format`, no use | No finding ✓ |
 
 - The shared Roslyn reader reads the attributes from the referenced DLLs (`base/roslyn/ReferencePaths.cs`). Thus `build-log`, `msbuild-args`, `workspace`, `buildalyzer` and `analyzer` get them with no change of their own.
@@ -238,9 +238,10 @@ rules.For<Infrastructure>().Uses<Json>();                // Json: Assembly => "N
 - The consumer loads the definition of the DLL anyway, because it extends it (`VsaArchitecture`). That definition places the parts, for example `kernel.Add<Requests>()`, so it maps each folder to its part. No extra mount statement is necessary.
 - A file can move inside its folder with no effect on the consumer.
 - **Rejected: the real part in the DLL.** The definition DLL builds after the runtime DLL (it references the kernel types), so the compile of the runtime DLL cannot know the parts. A rewrite of the DLL after the build would be complex and fragile.
-- **Fallback: the namespace.** It needs no data, because the kernel namespaces match the folders.
+- **Rejected: the namespace.** A namespace that follows the folder is a style, not a validated source, so it cannot give the folder of a type.
 
 ## Non-goals
 
+- **The namespace as the source of the folder.** Reason: namespaces follow the folders only by style, and nothing validates it.
 - **The check in Unity.** Reason: Unity comes later. Path attributes travel inside the DLL, so they do not block it.
 - **A pack variant that ships as a DLL.** Reason: not the focus now. It would need the same path attributes as the Umpire DLLs.

@@ -40,7 +40,7 @@ All six approaches pass the cases for one project, other projects, an owned DLL 
 
 - **The use of DLL types works everywhere.** A rule that names a DLL type matches by its full name. This needs no data from the DLL.
 - **A concept of a DLL works by assembly.** The condition `Assembly` binds all types of a DLL as one element. It works for an external DLL and for an owned DLL, in all six approaches.
-- **A concept that binds by folder needs the paths of the DLL.** A generator in the build of the owned DLL writes them into the DLL as attributes, and each approach reads them. A namespace concept also works, with no data.
+- **A concept that binds by folder needs the paths of the DLL.** A generator in the build of the owned DLL writes them into the DLL as attributes, and each approach reads them. A namespace concept also passes its case, but a namespace is not a binding source: it follows the folder only by style.
 - **Thus no sibling file is necessary.** An owned DLL is one element by assembly, or it has parts by the attributes inside it. The VSA kernel needs the parts, because the VSA rules name kernel parts (`DLL-SCOPE.md`).
 
 ## Limits that the DLL rules found
