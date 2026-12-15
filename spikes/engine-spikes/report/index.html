@@ -291,7 +291,7 @@ section.sub{display:flex;flex-direction:column;gap:18px}
   <section class="tab" data-p="scale" hidden>
     <p>The count of projects sets the time, not the count of types: 20 types in 1 project add less than 1 s.</p>
     <div class="card">
-      <h2>One build for all projects keeps 21 projects under 6 s</h2>
+      <h2>One build for all projects keeps build-log under 6 s</h2>
       <div class="tw"><table>
         <thead><tr><th>Approach</th><th>1 × 1 (s)</th><th>1 × 20 (s)</th><th>20 × 1 (s)</th><th>Separate builds (s)</th></tr></thead>
         <tbody>
@@ -304,13 +304,13 @@ section.sub{display:flex;flex-direction:column;gap:18px}
         </tbody>
       </table></div>
       <p>The cases are copies of Storage × types. 20 × 1 has 20 copies plus Notes: 21 source projects. "Separate builds" is 20 × 1 with one MSBuild build for each project.</p>
-      <p>msbuild-args takes 12 s at 20 × 1, because MSBuild gives the compile arguments of one project for each call.</p>
+      <p>workspace and buildalyzer use separate builds. msbuild-args takes 12 s at 20 × 1, because MSBuild gives the compile arguments of one project for each call.</p>
       <p class="src">Source: <code>base/scale/README.md</code>; run again with <code>base/scale/run-all.sh</code>.</p>
     </div>
   </section>
 
   <section class="tab" data-p="dll" hidden>
-    <p>Each DLL use needs some data from the DLL.</p>
+    <p>This tab shows the DLL data that each of the 9 DLL uses needs; only the folder of a type is not in a DLL.</p>
     <div class="marks" data-g="marks"><div><em>Color: health</em><span><i class="mk done"></i>Done</span><span><i class="mk prog"></i>In progress</span><span><i class="mk you"></i>Waits for you</span><span><i class="mk blocked"></i>Blocked</span><span><i class="mk plan"></i>Planning</span><span><i class="mk none"></i>Not started</span></div>
       <div><em>Symbol: stage</em><span><i class="mk none">✓</i>Merged</span><span><i class="mk none">?</i>Waits for an answer</span><span><i class="mk none">▶</i>Running</span><span><i class="mk none">‖</i>Stopped</span><span><i class="mk none">×</i>Cancelled</span></div></div>
     <div class="card">
@@ -329,7 +329,7 @@ section.sub{display:flex;flex-direction:column;gap:18px}
       <div class="cb"><div class="bar-top"><span>Added to Shared.dll by its build</span><span>C#</span></div><div class="scroll"><pre data-lang="cs">[assembly: AssemblyMetadata("Umpire.Path:SampleApp.Shared.Time.Clock", "Time/Clock.cs")]</pre></div></div>
       <p>Only the Umpire build runs the generator. A consumer app adds nothing to its own DLLs, and a vendor DLL needs nothing.</p>
     </div>
-    <p>The 9 DLL uses come from the consumer samples and the VSA rules. 4 use the data in every DLL, 4 need folder data, and 1 is out of scope.</p>
+    <p>The 9 DLL uses come from the consumer samples and the VSA rules. 4 need only the data in every DLL, 4 need folder data, and 1 is out of scope.</p>
     <div class="fl">
       <details><summary><span class="tt"><b>Consumer type uses DLL type</b><small>Needs the full name only</small></span><i class="mk done">✓</i></summary>
         <div class="body">
