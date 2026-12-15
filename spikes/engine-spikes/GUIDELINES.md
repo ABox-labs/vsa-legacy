@@ -24,7 +24,8 @@ These guidelines control the spikes of the next check engine. The engine reads t
 - **Clear structure.** Give each spike one clear entry point. Keep composition, execution and logic in separate small files, not in one large file. This adds some files and lines, but each part is smaller and easier to follow.
 - **No comments.** Use names and structure to make the code clear.
 - **No IDE dependency.** Use no property, target or file that belongs to one IDE, for example `BuildingInsideVisualStudio` of Visual Studio.
-- **Output in the spike.** Each spike writes its build output and its generated files, for example binlogs, to its own `artifacts/` folder. No `bin/` or `obj/` folder is next to the source. The build file of the group sets this with `UseArtifactsOutput` and `ArtifactsPath`.
+- **Output outside the source.** Each spike writes its build output and its generated files, for example binlogs, to its own folder under the `artifacts/` folder of the group. No `bin/`, `obj/` or `artifacts/` folder is inside a project folder. The build file of the group sets this with `UseArtifactsOutput` and `ArtifactsPath`.
+- **Base and approaches.** The shared parts of all spikes are in `base/`, and each approach is one folder in `approaches/`.
 - **No global references.** Turn off `ImplicitUsings`, and write no `global using`. Each file names its own `using` directives.
 
 ## Expectations
@@ -40,7 +41,7 @@ These guidelines control the spikes of the next check engine. The engine reads t
 ## Rules for each spike
 
 - **Minimal, with separation of concerns.** State which project, system or element does each job, and where each piece of logic lives.
-- **The sample app.** Run each spike against `spikes/engine-spikes/sample-app/`, and measure the time of each step. The sample app has 3 types in 2 projects and no framework code, so all spikes use the same small input.
+- **The sample app.** Run each spike against `spikes/engine-spikes/base/sample-app/`, and measure the time of each step. The sample app has 3 types in 2 projects and no framework code, so all spikes use the same small input.
 - **A report.** Report what works, what fails, and the size of the code.
 
 ## Checks
@@ -151,7 +152,7 @@ public sealed class SampleArchitecture : Architecture {
 
 ### Rules
 
-A rule names a type or a concept on each side. The examples use the types of `spikes/engine-spikes/sample-app/`, inside `Rules` of the definition class.
+A rule names a type or a concept on each side. The examples use the types of `spikes/engine-spikes/base/sample-app/`, inside `Rules` of the definition class.
 
 ```csharp
 rules.For<NoteService>().Denies<NoteStore>();          // type → type

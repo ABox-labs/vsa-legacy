@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <RootNamespace>Umpire.Spike.Analyzer</RootNamespace>
+    <AssemblyName>Umpire.Spike.Analyzer</AssemblyName>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.CodeAnalysis.CSharp" Version="5.0.0" PrivateAssets="all" />
+    <ProjectReference Include="../../base/definition/Definition.csproj" />
+    <Compile Include="../../base/roslyn/FactReader.cs;../../base/roslyn/UseReader.cs;../../base/roslyn/TypeKey.cs" />
+  </ItemGroup>
+</Project>

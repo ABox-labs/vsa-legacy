@@ -6,7 +6,7 @@ All six approaches check rules in one project, across projects, on an owned DLL 
 
 - **Problem:** the next check engine must read the code of an app. The guidelines (`GUIDELINES.md`) ask for native approaches, or the approaches of the big libraries.
 - **Method:** each approach is one fact source (`IFactSource`). The rules, the runner and the sample app are the same for each approach, so the results compare directly.
-- **Sample app:** 4 types in 3 projects and one NuGet package (`sample-app/`). `Notes` and `Storage` are the sources. `Shared` is an owned DLL: `Storage` references it, but the check does not read its source. Newtonsoft.Json is the external DLL.
+- **Sample app:** 4 types in 3 projects and one NuGet package (`base/sample-app/`). `Notes` and `Storage` are the sources. `Shared` is an owned DLL: `Storage` references it, but the check does not read its source. Newtonsoft.Json is the external DLL.
 - **Expected result:** 10 rules and 19 findings with lines. A DLL with no PDB has no lines, so for `reflection` the expected result is 9 different findings.
 
 ## Results
@@ -49,7 +49,7 @@ All six approaches check rules in one project, across projects, on an owned DLL 
 
 ## Scale
 
-`scale/` measures many projects and many types separately. The count of projects sets the time: 20 types in one project cost at most 0.5 s more, but 20 projects cost 18 to 35 s more in each approach outside the build. These approaches start one MSBuild build for each project. The full results are in `scale/README.md`.
+`base/scale/` measures many projects and many types separately. The count of projects sets the time: 20 types in one project cost at most 0.5 s more, but 20 projects cost 18 to 35 s more in each approach outside the build. These approaches start one MSBuild build for each project. The full results are in `base/scale/README.md`.
 
 | Spike | 1 × 1 (s) | 1 × 20 (s) | 20 × 1 (s) |
 |---|---|---|---|
@@ -70,7 +70,7 @@ The cases are "projects × types". The time is the fact time of each approach.
 - **How:** MSBuild runs the `Compile` target with no `csc` call and writes a binlog. Basic.CompilerLog reads the `csc` arguments from it and makes the compile.
 - **Good:** the exact compile, with all options. Basic.CompilerLog does the hard part.
 - **Bad:** one more package, and the Roslyn version of all packages must be the same. Roslyn 5.0.0 crashed on the code of this repository.
-- **Report:** `build-log/README.md`.
+- **Report:** `approaches/build-log/README.md`.
 
 </details>
 
@@ -80,7 +80,7 @@ The cases are "projects × types". The time is the fact time of each approach.
 - **How:** `dotnet msbuild -getItem:CscCommandLineArgs` gives the `csc` arguments as JSON. `CSharpCommandLineParser` of Roslyn makes the compile.
 - **Good:** only native parts, no binlog, no extra package. The fastest compile of the Roslyn approaches.
 - **Bad:** one `dotnet msbuild` process for each project, about 0.7 s each. Calls in parallel can cut this.
-- **Report:** `msbuild-args/README.md`.
+- **Report:** `approaches/msbuild-args/README.md`.
 
 </details>
 
@@ -90,7 +90,7 @@ The cases are "projects × types". The time is the fact time of each approach.
 - **How:** `MSBuildWorkspace` opens the projects in an out-of-process build host and gives each compile. `Microsoft.Build.Locator` is not necessary.
 - **Good:** the least code, and the API of `dotnet format`, Roslynator and DocFX. The compile includes the output of the generators.
 - **Bad:** the start of the build host is slow. On the projects of this repository, the load does not stop: the analyzer `ProjectReference` with `AdditionalProperties` repeats with no end. The global property `UmpireNoAnalyzer=true` fixes it.
-- **Report:** `workspace/README.md`.
+- **Report:** `approaches/workspace/README.md`.
 
 </details>
 
@@ -100,7 +100,7 @@ The cases are "projects × types". The time is the fact time of each approach.
 - **How:** Buildalyzer runs a design-time build and gives the sources, references and symbols. The spike makes the compile as Stryker.NET does.
 - **Good:** a known library, used by a large tool.
 - **Bad:** the default targets `Clean;Build` deleted the output of the sample app. The spike must use `Compile` and set `NonExistentFile` itself. `Microsoft.Build` brings package vulnerability warnings. The compile uses only part of the options.
-- **Report:** `buildalyzer/README.md`.
+- **Report:** `approaches/buildalyzer/README.md`.
 
 </details>
 
@@ -110,7 +110,7 @@ The cases are "projects × types". The time is the fact time of each approach.
 - **How:** the sources build again with a generator, added by `CustomAfterMicrosoftCommonTargets`. The generator writes the path of each type into an `AssemblyMetadata` attribute. Mono.Cecil reads the types and the IL of the DLLs.
 - **Good:** the fastest fact read (0.08 s), and no Roslyn at check time.
 - **Bad:** three times the code. No lines, no `const` uses, and the IL also shows uses in members that the compiler makes. A partial type gets only its first path.
-- **Report:** `reflection/README.md`.
+- **Report:** `approaches/reflection/README.md`.
 
 </details>
 
@@ -120,7 +120,7 @@ The cases are "projects × types". The time is the fact time of each approach.
 - **How:** `CustomAfterMicrosoftCommonTargets` adds the analyzer to the build. The findings are build warnings. A generator in the analyzer writes the paths into the DLLs, so another project can read them.
 - **Good:** findings in the normal build output, and in the IDE. The only approach where a folder concept of an owned DLL works.
 - **Bad:** the rules reference the app, so the analyzer loads the rules from an earlier build: two builds, `--no-incremental`, and the compiler server caches the rules. The Roslyn version must be the version of the SDK compiler; with a newer one the analyzer does not run, and no error shows. The analyzer targets `net10.0`, so .NET Framework hosts cannot load it.
-- **Report:** `analyzer/README.md`.
+- **Report:** `approaches/analyzer/README.md`.
 
 </details>
 

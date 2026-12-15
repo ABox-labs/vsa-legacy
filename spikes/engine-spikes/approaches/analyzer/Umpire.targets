@@ -1,0 +1,13 @@
+<Project>
+  <PropertyGroup>
+    <UmpireAnalyzer>$(MSBuildThisFileDirectory)../../artifacts/approaches/analyzer/bin/Analyzer/debug/Umpire.Spike.Analyzer.dll</UmpireAnalyzer>
+    <UmpireRulesFolder>$(MSBuildThisFileDirectory)../../artifacts/base/rules/bin/Rules/debug/</UmpireRulesFolder>
+    <UmpireRules>Rules</UmpireRules>
+    <UmpireRoot>$(MSBuildThisFileDirectory)../../base/sample-app/</UmpireRoot>
+  </PropertyGroup>
+  <ItemGroup>
+    <Analyzer Include="$(UmpireAnalyzer)" />
+    <Analyzer Include="$(UmpireRulesFolder)*.dll" />
+    <CompilerVisibleProperty Include="UmpireRules;UmpireRoot" />
+  </ItemGroup>
+</Project>

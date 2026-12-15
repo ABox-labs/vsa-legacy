@@ -1,8 +1,10 @@
 <Project>
   <PropertyGroup>
     <_SpikePath>$([MSBuild]::MakeRelative('$(MSBuildThisFileDirectory)', '$(MSBuildProjectDirectory)').Replace('\', '/'))/</_SpikePath>
-    <_SpikeFolder>$(_SpikePath.Substring(0, $(_SpikePath.IndexOf('/'))))</_SpikeFolder>
+    <_SpikeGroup>$(_SpikePath.Substring(0, $(_SpikePath.IndexOf('/'))))</_SpikeGroup>
+    <_SpikeRest>$(_SpikePath.Substring($([MSBuild]::Add($(_SpikeGroup.Length), 1))))</_SpikeRest>
+    <_SpikeName>$(_SpikeRest.Substring(0, $(_SpikeRest.IndexOf('/'))))</_SpikeName>
     <UseArtifactsOutput>true</UseArtifactsOutput>
-    <ArtifactsPath>$(MSBuildThisFileDirectory)$(_SpikeFolder)/artifacts</ArtifactsPath>
+    <ArtifactsPath>$(MSBuildThisFileDirectory)artifacts/$(_SpikeGroup)/$(_SpikeName)</ArtifactsPath>
   </PropertyGroup>
 </Project>
