@@ -411,7 +411,7 @@ game.Add&lt;Systems&gt;().OfType&lt;GameSystem&gt;();</pre></div></div>
       </table></div>
     </div>
     <div class="card">
-      <h2>Only reflection and analyzer add files to the build</h2>
+      <h2>Only reflection and analyzer add build files</h2>
       <p>Each approach needs the same shared parts: the rules project, which references the source projects, and <code>umpire check</code>. The table gives what each approach adds to that.</p>
       <div class="tw"><table>
         <thead><tr><th>Approach</th><th>Packages</th><th>Files</th><th>Steps</th></tr></thead>
@@ -434,9 +434,9 @@ game.Add&lt;Systems&gt;().OfType&lt;GameSystem&gt;();</pre></div></div>
           <div class="body"><ul><li>Built source projects, so that their reference DLLs exist.</li><li>All Roslyn packages at one version.</li><li>The property <code>NonExistentFile</code>.</li></ul></div></details>
         <details><summary><span class="tt"><b>msbuild-args conditions</b><small>MSBuild 17.8 or newer</small></span></summary>
           <div class="body"><ul><li>Built source projects.</li><li>The property <code>NonExistentFile</code>.</li></ul></div></details>
-        <details><summary><span class="tt"><b>workspace conditions</b><small>No project reference with AdditionalProperties</small></span></summary>
+        <details><summary><span class="tt"><b>workspace conditions</b><small>No project reference with <code>AdditionalProperties</code></small></span></summary>
           <div class="body"><ul><li>On this repository, the global property <code>UmpireNoAnalyzer=true</code>.</li></ul></div></details>
-        <details><summary><span class="tt"><b>buildalyzer conditions</b><small>The target Compile, not Clean;Build</small></span></summary>
+        <details><summary><span class="tt"><b>buildalyzer conditions</b><small>The target <code>Compile</code>, not <code>Clean;Build</code></small></span></summary>
           <div class="body"><ul><li>The property <code>NonExistentFile</code>.</li><li>Accepted vulnerability warnings of <code>Microsoft.Build</code>.</li></ul></div></details>
         <details><summary><span class="tt"><b>reflection conditions</b><small>A separate output folder for the second build</small></span></summary>
           <div class="body"><ul><li>The hook <code>CustomAfterMicrosoftCommonTargets</code>.</li></ul></div></details>
