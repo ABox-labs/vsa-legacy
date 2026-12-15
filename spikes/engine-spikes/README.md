@@ -22,6 +22,7 @@ flowchart LR
 | `msbuild-args/` | Approach: `csc` arguments from MSBuild, Roslyn parser |
 | `buildalyzer/` | Approach: Buildalyzer, the input of Stryker.NET |
 | `reflection/` | Approach: DLL with Mono.Cecil, paths from a generator |
+| `analyzer/` | Approach: a Roslyn analyzer inside the build |
 | `NONEXISTENTFILE.md` | Research: how the compile target is forced |
 
 An approach implements one interface, `IFactSource`. Its `Program.cs` gives its fact source to the runner.
