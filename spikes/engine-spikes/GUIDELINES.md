@@ -24,6 +24,7 @@ These guidelines control the spikes of the next check engine. The engine reads t
 - **Clear structure.** Give each spike one clear entry point. Keep composition, execution and logic in separate small files, not in one large file. This adds some files and lines, but each part is smaller and easier to follow.
 - **No comments.** Use names and structure to make the code clear.
 - **No IDE dependency.** Use no property, target or file that belongs to one IDE, for example `BuildingInsideVisualStudio` of Visual Studio.
+- **Output in the spike.** Each spike writes its build output and its generated files, for example binlogs, to its own `artifacts/` folder. No `bin/` or `obj/` folder is next to the source. The build file of the group sets this with `UseArtifactsOutput` and `ArtifactsPath`.
 - **No global references.** Turn off `ImplicitUsings`, and write no `global using`. Each file names its own `using` directives.
 
 ## Expectations

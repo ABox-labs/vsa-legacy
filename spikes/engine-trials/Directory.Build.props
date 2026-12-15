@@ -1,3 +1,8 @@
 <Project>
-  <!-- The spike is cut off from the build settings of the repository: no Umpire analyzer, no check, no shared props. -->
+  <PropertyGroup>
+    <_SpikePath>$([MSBuild]::MakeRelative('$(MSBuildThisFileDirectory)', '$(MSBuildProjectDirectory)').Replace('\', '/'))/</_SpikePath>
+    <_SpikeFolder>$(_SpikePath.Substring(0, $(_SpikePath.IndexOf('/'))))</_SpikeFolder>
+    <UseArtifactsOutput>true</UseArtifactsOutput>
+    <ArtifactsPath>$(MSBuildThisFileDirectory)$(_SpikeFolder)/artifacts</ArtifactsPath>
+  </PropertyGroup>
 </Project>

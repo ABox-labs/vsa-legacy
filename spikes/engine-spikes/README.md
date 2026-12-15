@@ -7,4 +7,4 @@ Each folder is one approach to the next check engine, or a shared part of all ap
 | `sample-app/` | The one small app that each spike checks |
 | `build-log/` | The engine from a design-time build log (Basic.CompilerLog) |
 
-The build files of this folder (`Directory.Build.props`, `Directory.Build.targets`, `Directory.Packages.props`, `global.json`, `.editorconfig`) cut each spike off from the build settings of the repository.
+The build files of this folder (`Directory.Build.props`, `Directory.Build.targets`, `Directory.Packages.props`, `global.json`, `.editorconfig`) cut each spike off from the build settings of the repository, and give each spike its own `artifacts/` folder for its output.
