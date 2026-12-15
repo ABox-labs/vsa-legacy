@@ -48,6 +48,154 @@ rules.For<Views>().Uses<Hosts>().Under<Kernel>();
 - `Kernel/Commands` is a folder, and a built DLL has no folders. This is the failed case "owned DLL, folder concept" of `base/expect/`.
 - The current engine solves it with library facts: a `<Assembly>.facts.json` file next to each Umpire DLL, with the source path of each type under `/_/`.
 
+## Cases
+
+The subject of a rule is always consumer source, so it binds by the app folders. The target decides the data that the check needs. The examples use the consumer samples of [vsa-consumer-dotnet](https://github.com/MgCohen/vsa-consumer-dotnet) and the VSA definition.
+
+| Subject → target | DLL type | DLL part |
+|---|---|---|
+| Consumer type | Case 1 | Case 2 |
+| Consumer part | Case 3 | Case 4 |
+
+<details>
+<summary><b>Case 1</b> · consumer type → DLL type · works now</summary>
+
+```csharp
+rules.For<CounterPresenter>().Denies<JsonFileRepository<,>>();
+```
+
+- **Goal:** a consumer type must not use one DLL type.
+- **Needs:** the uses of the consumer type, and the key of the DLL type.
+- **Source:** the uses come from the source of the consumer. The key comes from the DLL metadata.
+- **Status:** available. Tested: "owned DLL, type" and "external DLL, type".
+- **To do:** nothing.
+
+</details>
+
+<details>
+<summary><b>Case 2</b> · consumer type → DLL part · path attributes</summary>
+
+```csharp
+rules.For<CounterPresenter>().Denies<Infrastructure>().Under<Kernel>();
+```
+
+- **Goal:** a consumer type must not use the types of one part of a DLL.
+- **Needs:** the uses of the consumer type, and the DLL types in `Kernel/Infrastructure`.
+- **Source:** the path of each DLL type. A built DLL has no paths.
+- **Status:** proven in the spike with path attributes inside the DLL, for a part that names its DLL (`SharedTime`).
+- **To do:**
+  - The Umpire build writes path attributes into `Umpire.Vsa.dll`.
+  - The definition mounts the DLL root at `Kernel/`, as the current engine binds "the body of a placed block". A folder alias can map a DLL folder that has another name.
+  - Port `Under` and the part tree of the current API.
+
+</details>
+
+<details>
+<summary><b>Case 3</b> · consumer part → DLL type · works now</summary>
+
+```csharp
+rules.For<Presenters>().Under<Feature>().Denies<JsonFileRepository<,>>();
+```
+
+- **Goal:** the types of a consumer part must not use one DLL type.
+- **Needs:** the consumer types in the part, by the app folders, and the key of the DLL type.
+- **Source:** the paths of the consumer source, and the DLL metadata.
+- **Status:** available. Tested: `Storage` denies `Clock` and `JsonConvert`.
+- **To do:** port `Under` and the part tree of the current API.
+
+</details>
+
+<details>
+<summary><b>Case 4</b> · consumer part → DLL part · path attributes</summary>
+
+```csharp
+rules.For<Handler>().Uses<Requests>().Under<Kernel>();      // JournaledHandler : RequestHandler<,>
+```
+
+- **Goal:** the types of a consumer part may use the types of one DLL part. The boundary is closed, so any other use is a finding.
+- **Needs:** the consumer types in the part, and the DLL types in `Kernel/Requests`.
+- **Source:** the app folders, and the path of each DLL type.
+- **Status:** the same as case 2.
+- **To do:** the same as case 2.
+
+</details>
+
+<details>
+<summary><b>A2</b> · one concept over app paths and DLL paths · mount point</summary>
+
+```csharp
+public sealed class CounterPresenter(IBus bus) : Presenter(bus);   // app Presenters uses kernel Presenters
+```
+
+- **Goal:** the concept `Presenters` holds both `Features/Counter/Presenters/` of the app and `Kernel/Presenters/` of the DLL, so that `SameConcept = Uses` permits the use.
+- **Needs:** the DLL paths in the same path space as the app paths.
+- **Source:** the path attributes of the DLL, and a mount point that puts the DLL root at `Kernel/`.
+- **Status:** the path attributes are proven. The mount point is a port of the current "body of a placed block".
+- **To do:** the mount point in the definition, and the path attributes in `Umpire.Vsa.dll`.
+
+</details>
+
+<details>
+<summary><b>A3</b> · a consumer type binds by a DLL base type · works now</summary>
+
+```csharp
+public sealed record IncrementRequest : IRequest<IncrementResponse>;   // binds to Requests.Contracts
+```
+
+- **Goal:** a consumer type joins a part because of its DLL base type, not its folder.
+- **Needs:** the base types of the consumer type.
+- **Source:** the source of the consumer, and the DLL metadata for the base types.
+- **Status:** available (`OfTypes`). None of the 14 cases tests it now.
+- **To do:** add a case to `base/expect/`.
+
+</details>
+
+<details>
+<summary><b>B2</b> · two DLLs with parts · mount points</summary>
+
+```csharp
+public class GameKernel : VsaKernel;                    // a Game pack that ships as a DLL
+game.Add<Systems>().OfType<GameSystem>();
+```
+
+- **Goal:** the parts of two DLLs, for example VSA and a Game pack, sit next to each other.
+- **Needs:** the paths of both DLLs, and one mount point for each DLL.
+- **Source:** the path attributes of each DLL.
+- **Status:** a current rule (two matching blocks give an error). A pack as a DLL is not the focus now.
+- **To do:** one mount for each DLL, the collision check, and the generator in the build of the pack.
+
+</details>
+
+<details>
+<summary><b>B3</b> · a second Umpire DLL with parts · path attributes</summary>
+
+```csharp
+rules.For<Contract>().Uses<MessagesParts.Contracts>();   // IBus: Umpire.Messages.Contracts
+```
+
+- **Goal:** consumer contracts may use the contracts part of the message component.
+- **Needs:** the DLL types in the part `Contracts` of the message component.
+- **Source:** the path attributes of the message DLL, and its mount at its own part.
+- **Status:** the same as case 2, for a second DLL.
+- **To do:** the generator in the build of the message DLL, and its mount point.
+
+</details>
+
+<details>
+<summary><b>Vendor DLL</b> · one element by assembly · works now</summary>
+
+```csharp
+rules.For<Infrastructure>().Uses<Json>();                // Json: Assembly => "Newtonsoft.Json"
+```
+
+- **Goal:** treat a vendor DLL as one element.
+- **Needs:** the assembly of each used type.
+- **Source:** the DLL metadata.
+- **Status:** available. Tested: "external DLL, assembly concept".
+- **To do:** nothing.
+
+</details>
+
 ## Out of scope
 
 - **The internal uses of a DLL.** The build of the DLL already checked its own rules. The app check reads no use inside `Umpire.Vsa.dll`.
