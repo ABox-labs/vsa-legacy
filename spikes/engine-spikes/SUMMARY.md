@@ -49,18 +49,19 @@ All six approaches check rules in one project, across projects, on an owned DLL 
 
 ## Scale
 
-`base/scale/` measures many projects and many types separately. The count of projects sets the time: 20 types in one project cost at most 0.5 s more, but 20 projects cost 18 to 35 s more in each approach outside the build. These approaches start one MSBuild build for each project. The full results are in `base/scale/README.md`.
+`base/scale/` measures many projects and many types separately ("projects × types"). The count of projects sets the time, not the count of types. One MSBuild build for all projects removes most of that cost. The full results are in `base/scale/README.md`.
 
-| Spike | 1 × 1 (s) | 1 × 20 (s) | 20 × 1 (s) |
-|---|---|---|---|
-| `build-log` | 3.56 | 4.08 | 31.59 |
-| `msbuild-args` | 2.71 | 2.52 | 20.73 |
-| `workspace` | 4.98 | 4.72 | 27.08 |
-| `buildalyzer` | 2.93 | 3.10 | 20.88 |
-| `reflection` | 3.27 | 3.62 | 37.84 |
-| `analyzer` | 2.01 | 2.17 | 4.02 |
+| Spike | 1 × 1 (s) | 1 × 20 (s) | 20 × 1 (s) | 20 × 1 before (s) |
+|---|---|---|---|---|
+| `build-log` | 3.21 | 3.03 | 5.99 | 31.59 |
+| `msbuild-args` | 1.99 | 2.22 | 11.95 | 20.73 |
+| `workspace` | 4.63 | 5.03 | 26.39 | 27.08 |
+| `buildalyzer` | 2.94 | 3.10 | 21.53 | 20.88 |
+| `reflection` | 2.17 | 2.81 | 3.74 | 37.84 |
+| `analyzer` | 2.54 | 3.57 | 3.91 | 4.02 |
 
-The cases are "projects × types". The time is the fact time of each approach.
+- `build-log` and `reflection` now use one build for all projects. `msbuild-args` runs its calls in parallel. `workspace` and `buildalyzer` did not change.
+- The control `none` gives 0 findings, so the base finds nothing by itself.
 
 ## Approaches
 

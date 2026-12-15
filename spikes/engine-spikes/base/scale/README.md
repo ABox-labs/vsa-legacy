@@ -1,6 +1,6 @@
 # Scale test of the engine spikes
 
-The count of projects sets the time, not the count of types. 20 types in one project cost at most 0.5 s more than 1 type, but 20 projects cost 18 to 35 s more in each approach outside the build. `analyzer` grows by 2 s at most, because it runs inside one normal build that compiles the projects in parallel.
+The count of projects sets the time, not the count of types. With one MSBuild build for all projects, `build-log` reads 21 projects in 6.0 s and `reflection` in 3.7 s, close to `analyzer` (3.9 s). Before this change, each approach outside the build started one build for each project and took 20 to 38 s.
 
 ## Method
 
@@ -9,6 +9,33 @@ The count of projects sets the time, not the count of types. 20 types in one pro
 - `run.sh <projects> <types>` runs all six approaches and writes `artifacts/scale/results-p<P>-t<T>.txt`.
 - `run-all.sh` runs the three standard cases (1 × 1, 1 × 20, 20 × 1), then `report.sh`, which writes `artifacts/scale/report.md`.
 - The rules are the type and concept rules of `../rules/`. Each copy of `NoteStore` adds 10 findings (12 for `analyzer`, 5 for `reflection`).
+
+## After the speed changes
+
+Three approaches and the runner now use fewer MSBuild processes:
+
+- `build-log`: one design-time build of the entry project, so one binlog holds the compile of each project.
+- `reflection`: one build of all sources through the entry project.
+- `msbuild-args`: the `-getItem` calls run in parallel.
+- The runner: two MSBuild calls for all source projects, not one call for each project.
+
+`workspace` and `buildalyzer` did not change.
+
+| Spike | 1 × 1 (s) | 1 × 20 (s) | 20 × 1 (s) | 20 × 1 before (s) |
+|---|---|---|---|---|
+| `none` | 0.01 | 0.01 | 0.01 | Not measured |
+| `build-log` | 3.21 | 3.03 | 5.99 | 31.59 |
+| `msbuild-args` | 1.99 | 2.22 | 11.95 | 20.73 |
+| `workspace` | 4.63 | 5.03 | 26.39 | 27.08 |
+| `buildalyzer` | 2.94 | 3.10 | 21.53 | 20.88 |
+| `reflection` | 2.17 | 2.81 | 3.74 | 37.84 |
+| `analyzer` | 2.54 | 3.57 | 3.91 | 4.02 |
+
+- **Load of the runner with 21 projects:** 2.3 s, before 11 to 12 s.
+- **Findings:** the same expected counts as before. `none` is the control with no facts, and it gives 0 findings.
+- An audit agent ran builds on the same machine during this run, so the times can be a little high.
+
+The tables below are from before the speed changes.
 
 ## Projects or types
 
