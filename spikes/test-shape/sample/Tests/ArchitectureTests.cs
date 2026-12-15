@@ -10,10 +10,20 @@ public sealed class ArchitectureTests {
 
     static readonly IFactSource Reflection = new ReflectionFacts(typeof(Sample.Note).Assembly);
     static readonly IFactSource Source = new SourceFacts(AppFolder(), ImplicitUsings);
+    static readonly Lazy<IFactSource> BuildLog = new(() => new BuildLogFacts(
+        BuildLogFacts.Make(AppProject(), Path.Combine(Path.GetTempPath(), $"spike-{Guid.NewGuid():N}.binlog")), AppFolder()));
+    static readonly IFactSource Workspace = new WorkspaceFacts([AppProject()], AppFolder());
 
     public static IEnumerable<TestCaseData> Sources() {
         yield return new TestCaseData(Reflection).SetArgDisplayNames("reflection");
         yield return new TestCaseData(Source).SetArgDisplayNames("source");
+    }
+
+    // The three inputs of a compile: our folder scan, the build log of the real build, the MSBuild workspace.
+    public static IEnumerable<TestCaseData> Compiles() {
+        yield return new TestCaseData((Func<IFactSource>)(() => Source)).SetArgDisplayNames("folder");
+        yield return new TestCaseData((Func<IFactSource>)(() => BuildLog.Value)).SetArgDisplayNames("buildlog");
+        yield return new TestCaseData((Func<IFactSource>)(() => Workspace)).SetArgDisplayNames("workspace");
     }
 
     // The findings that both sources give. The source adds a line to each.
@@ -42,9 +52,9 @@ public sealed class ArchitectureTests {
         Assert.That(findings, Is.EquivalentTo(Shared));
     }
 
-    [Test]
-    public void Source_gives_the_const_use_and_the_lines() {
-        var findings = Run(Source).Findings;
+    [TestCaseSource(nameof(Compiles))]
+    public void Source_gives_the_const_use_and_the_lines(Func<IFactSource> source) {
+        var findings = Run(source()).Findings;
         Assert.That(findings.Select(f => f with { Line = 0 }).Select(f => f.ToString()), Is.EquivalentTo(Shared.Append(ConstUse)));
         Assert.That(findings.Select(f => f.ToString()), Is.SupersetOf(new[] {
             "Features/Notes/Slices/ListNotes/ListNotes.cs(6): Sample.ListNotesHandler: uses Sample.AddNoteCommand: Slice must not use Slice in another Slice",
@@ -79,6 +89,8 @@ public sealed class ArchitectureTests {
 
     static string Bound(CheckResult result, string name) =>
         result.Architecture.Find(name)!.Part.ToString();
+
+    static string AppProject() => Path.Combine(AppFolder(), "App.csproj");
 
     static string AppFolder([CallerFilePath] string here = "") =>
         Path.GetFullPath(Path.Combine(Path.GetDirectoryName(here)!, "..", "App"));
