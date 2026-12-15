@@ -2,7 +2,6 @@
   <PropertyGroup>
     <TargetFramework>net10.0</TargetFramework>
     <Nullable>enable</Nullable>
-    <ImplicitUsings>enable</ImplicitUsings>
     <RootNamespace>Umpire.Spike</RootNamespace>
     <AssemblyName>Umpire.Spike</AssemblyName>
   </PropertyGroup>

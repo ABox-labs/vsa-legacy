@@ -1,3 +1,5 @@
+using System.Collections.Generic;
+using System.Linq;
 using Umpire.Spike.Binding;
 using Umpire.Spike.Checking;
 

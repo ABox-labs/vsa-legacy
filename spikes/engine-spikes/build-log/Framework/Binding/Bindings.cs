@@ -1,3 +1,6 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
 using Microsoft.CodeAnalysis;
 using Umpire.Spike.Definition;
 using Umpire.Spike.Facts;

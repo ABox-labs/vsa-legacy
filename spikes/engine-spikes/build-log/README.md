@@ -34,7 +34,7 @@ The source projects of a check are the project references of the rules project, 
 | Bind and check | `Bindings`, `DeniesRule` | 0.01 s |
 
 - **Find the sources:** `dotnet msbuild -getItem:ProjectReference` and `-getProperty`, the native MSBuild queries. Each query is one process, so this step is slow.
-- **Compile:** the design-time build of Visual Studio for the `Compile` target, then Basic.CompilerLog. `BuildingInsideVisualStudio=true` with `BuildingProject=false` adds a file that does not exist to the inputs of the compile, so MSBuild runs the target also when the project is up to date. No generators run.
+- **Compile:** a build of the `Compile` target with no `csc` call (`SkipCompilerExecution`), then Basic.CompilerLog. `NonExistentFile` names a file that does not exist. The compile target reads this property as an input, so MSBuild runs the target also when the project is up to date. No generators run.
 - **Bind:** `Bindings` maps a type to its concepts (`ConceptsOf`) and a concept to its types (`TypesOf`). Each compile has its own symbols for a type, so the engine compares types by their full metadata name (`TypeKey`).
 
 ## Framework parts

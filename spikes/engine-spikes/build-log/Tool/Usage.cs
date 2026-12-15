@@ -1,3 +1,5 @@
+using System;
+
 namespace Umpire.Spike.Tool;
 
 public static class Usage {

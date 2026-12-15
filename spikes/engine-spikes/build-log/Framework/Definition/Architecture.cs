@@ -1,3 +1,5 @@
+using System.Collections.Generic;
+
 namespace Umpire.Spike.Definition;
 
 public abstract class Architecture {

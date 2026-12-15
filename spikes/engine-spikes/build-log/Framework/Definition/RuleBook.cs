@@ -1,3 +1,7 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+
 namespace Umpire.Spike.Definition;
 
 public sealed class RuleBook {

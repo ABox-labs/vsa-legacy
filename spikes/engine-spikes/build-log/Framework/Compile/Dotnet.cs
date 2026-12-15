@@ -1,3 +1,4 @@
+using System;
 using System.Diagnostics;
 
 namespace Umpire.Spike.Compile;

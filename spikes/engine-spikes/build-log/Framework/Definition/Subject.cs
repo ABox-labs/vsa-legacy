@@ -1,3 +1,5 @@
+using System;
+
 namespace Umpire.Spike.Definition;
 
 public sealed class Subject(RuleBook book, Element element) {

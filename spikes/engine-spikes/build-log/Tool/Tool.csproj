@@ -3,7 +3,6 @@
     <OutputType>Exe</OutputType>
     <TargetFramework>net10.0</TargetFramework>
     <Nullable>enable</Nullable>
-    <ImplicitUsings>enable</ImplicitUsings>
     <RootNamespace>Umpire.Spike.Tool</RootNamespace>
     <AssemblyName>umpire</AssemblyName>
   </PropertyGroup>

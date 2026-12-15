@@ -1,3 +1,6 @@
+using System;
+using System.Collections.Generic;
+
 namespace Umpire.Spike.Definition;
 
 public abstract record Concept {
