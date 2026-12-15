@@ -37,7 +37,7 @@ These guidelines control the spikes of the next check engine. The engine reads t
 ## Rules for each spike
 
 - **Minimal, with separation of concerns.** State which project, system or element does each job, and where each piece of logic lives.
-- **A real app.** Run it on a real app, for example `tests/Fixtures/Notes`, and measure the time of each step.
+- **The sample app.** Run each spike against `spikes/sample-app/`, and measure the time of each step. The sample app has one function and no framework code, so all spikes use the same small input.
 - **A report.** Report what works, what fails, and the size of the code.
 
 ## Checks
@@ -72,10 +72,10 @@ The engine must also give two maps:
 
 | Map | Direction | Use |
 |---|---|---|
-| Bind | Type → its concepts | Rules on concepts |
+| Bind | Type ↔ concepts | Rules on concepts |
 | Expected place | Concept and instance → path | Place check, scaffolding |
 
-- **Bind:** a type can match more than one concept, for example a handler in the feature `Billing`. See "Binding".
+- **Bind:** it works in both directions: the concepts of a type, and the types of a concept. A type can match more than one concept, for example a handler in the feature `Billing`. See "Binding".
 - **Expected place:** it starts from a concept, because scaffolding has no type yet. Example: a new handler of the feature `Notes` goes to the path of `Handlers` in `Notes`.
 
 ## Binding
