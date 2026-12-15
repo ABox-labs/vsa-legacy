@@ -1,12 +1,13 @@
 #!/usr/bin/env bash
 set -uo pipefail
-count=$1
+projects=$1
+types=$2
 here=$(cd "$(dirname "$0")" && pwd)
 spikes=$(cd "$here/.." && pwd)
-rules=$("$here/make.sh" "$count")
+rules=$("$here/make.sh" "$projects" "$types")
 root=$(dirname "$(dirname "$rules")")
 dotnet build "$rules" -v q -nologo > /dev/null
-results="$here/artifacts/results-$count.txt"
+results="$here/artifacts/results-p$projects-t$types.txt"
 : > "$results"
 
 for approach in build-log msbuild-args workspace buildalyzer reflection; do

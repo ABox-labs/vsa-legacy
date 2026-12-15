@@ -1,9 +1,10 @@
 #!/usr/bin/env bash
 set -euo pipefail
-count=$1
+projects=$1
+types=$2
 here=$(cd "$(dirname "$0")" && pwd)
 spikes=$(cd "$here/.." && pwd)
-out="$here/artifacts/$count"
+out="$here/artifacts/p$projects-t$types"
 rm -rf "$out"
 mkdir -p "$out/Rules" "$out/Storage"
 cp -r "$spikes/sample-app/Notes" "$spikes/sample-app/Shared" "$out/"
@@ -19,9 +20,12 @@ cat > "$out/Directory.Build.props" <<XML
 XML
 
 references=""
-for i in $(seq -w 1 "$count"); do
+for i in $(seq -w 1 "$projects"); do
   mkdir -p "$out/Storage/$i"
-  sed "s/namespace SampleApp.Storage;/namespace SampleApp.Storage$i;/" "$spikes/sample-app/Storage/NoteStore.cs" > "$out/Storage/$i/NoteStore.cs"
+  for t in $(seq -w 1 "$types"); do
+    sed "s/namespace SampleApp.Storage;/namespace SampleApp.Storage$i;/; s/public class NoteStore(/public class NoteStore$t(/" \
+      "$spikes/sample-app/Storage/NoteStore.cs" > "$out/Storage/$i/NoteStore$t.cs"
+  done
   sed "s#../Notes/Notes.csproj#../../Notes/Notes.csproj#; s#../Shared/Shared.csproj#../../Shared/Shared.csproj#" "$spikes/sample-app/Storage/Storage.csproj" > "$out/Storage/$i/Storage$i.csproj"
   references="$references    <ProjectReference Include=\"../Storage/$i/Storage$i.csproj\" />\n"
 done
