@@ -24,6 +24,7 @@ These guidelines control the spikes of the next check engine. The engine reads t
 | Item | Expectation |
 |---|---|
 | When it runs | On request, from a command or a tool |
+| Place of control | The `umpire` tool, a new design |
 | Unit tests | Optional host, not required |
 | Speed | Seconds are acceptable |
 | Current code | Not a constraint |
@@ -54,6 +55,8 @@ The engine must make these checks possible. Each check applies to each kind of t
 | Inheritance | Does type T1 inherit type T2? |
 | Generic argument | Does type T have a generic argument T2? |
 
+**Exposes** means a reference in a public signature that code outside the assembly can use. A protected member does not expose.
+
 The engine must also give two maps:
 
 | Map | Direction |
@@ -63,7 +66,7 @@ The engine must also give two maps:
 
 ## Binding
 
-A concept has one or more conditions. Each type that matches the conditions is a type of the concept. A rule on a concept thus always applies to types.
+A concept has one or more conditions. Each type that matches the conditions is a type of the concept. A rule on a concept thus always applies to types. "Place" and "path" are working definitions.
 
 | Condition | Example |
 |---|---|
@@ -95,6 +98,16 @@ flowchart LR
 3. The rule denies `X` the use of `Y`.
 4. Thus the engine reports a finding on `A`, in `Src/Things/A.cs`.
 
+## Project layout
+
+The rules can live in any project that works. For an app with more than one runtime project, the expected layout is N + 2 projects:
+
+| Project | Count | Contains |
+|---|---|---|
+| Source | N | The app code |
+| Rules | 1 | The definition and the rules |
+| Framework | 1 | The engine core |
+
 ## Kinds of code
 
 | Kind | Treatment |
@@ -118,11 +131,13 @@ Only the first kind is in the spikes now. The design must not block the other th
 
 - **Architecture errors in the editor.** Reason: the check runs on request.
 - **Unity.** Reason: it needs a separate input, later.
+- **Generated code in the compile.** Reason: it takes most of the read time, and no check needs it now.
 
 ## Open questions
 
-1. **Where the rules live.** In the app project, a separate rules project, or a package? The spikes must examine this.
-2. **Meaning of "uses", "exposes" and "depends on".** A proposal:
+1. **Uses and depends on.** A proposal:
    - **Uses:** any reference in a signature or a body.
-   - **Exposes:** a reference in a public or protected signature.
    - **Depends on:** uses, directly or through other types.
+2. **The unit of a check.** Which projects make one unit? Both forms are probably necessary, by configuration: all the projects of the source, or the projects under one part. Find the limits and the costs of each form.
+3. **A vendor DLL as one element.** How does a rule name it: by assembly name, by namespace, or both? More use cases are necessary.
+4. **A DLL that we build.** Which data does its sibling file hold? Find what the checks need first, and keep it as small as possible.
