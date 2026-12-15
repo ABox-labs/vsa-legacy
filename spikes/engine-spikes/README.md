@@ -1,6 +1,6 @@
 # Engine spikes
 
-Each approach folder is one way to get the facts of the code. All approaches use the same rules, the same runner and the same sample app, so their results compare directly. `GUIDELINES.md` gives the rules that each spike follows. The trials from before the guidelines are in `spikes/engine-trials/`.
+Each approach folder is one way to get the facts of the code. All approaches use the same rules, the same runner and the same sample app, so their results compare directly. `SUMMARY.md` compares them. `GUIDELINES.md` gives the rules that each spike follows. The trials from before the guidelines are in `spikes/engine-trials/`.
 
 ```mermaid
 flowchart LR
@@ -20,10 +20,12 @@ flowchart LR
 | `roslyn/` | The facts from a Roslyn `Compilation`, for the approaches that compile |
 | `build-log/` | Approach: design-time binlog, Basic.CompilerLog |
 | `msbuild-args/` | Approach: `csc` arguments from MSBuild, Roslyn parser |
+| `workspace/` | Approach: `MSBuildWorkspace`, the official Roslyn API |
 | `buildalyzer/` | Approach: Buildalyzer, the input of Stryker.NET |
 | `reflection/` | Approach: DLL with Mono.Cecil, paths from a generator |
 | `analyzer/` | Approach: a Roslyn analyzer inside the build |
 | `NONEXISTENTFILE.md` | Research: how the compile target is forced |
+| `SUMMARY.md` | The comparison of all approaches, and the recommendation |
 
 An approach implements one interface, `IFactSource`. Its `Program.cs` gives its fact source to the runner.
 
