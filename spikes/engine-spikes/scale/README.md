@@ -1,19 +1,37 @@
 # Scale test of the engine spikes
 
-Each approach except `analyzer` costs about 1 s more for each source project: with 20 copies of `Storage`, the fact time is 20 to 38 s. `analyzer` grows only 0.09 s for each project, because it runs inside one normal build that compiles the projects in parallel. The other approaches start one MSBuild build for each project, and this is the main cost.
+The count of projects sets the time, not the count of types. 20 types in one project cost at most 0.5 s more than 1 type, but 20 projects cost 18 to 35 s more in each approach outside the build. `analyzer` grows by 2 s at most, because it runs inside one normal build that compiles the projects in parallel.
 
 ## Method
 
-- `make.sh <N>` writes a sample with N copies of `Storage` into `artifacts/<N>/`. Each copy is its own project in `Storage/<NN>/`, with the same `NoteStore` in its own namespace. `Notes` and `Shared` are the same as in `../sample-app/`.
-- The rules project of the sample references `Notes` and the N copies, so a check reads N + 1 source projects.
-- `run.sh <N>` runs all six approaches and writes `artifacts/results-<N>.txt`.
-- The rules are the type and concept rules of `../rules/`, with no rule on one copy only. Each copy adds 10 findings (12 for `analyzer`, 5 for `reflection`).
+- `make.sh <projects> <types>` writes a sample into `artifacts/p<P>-t<T>/`. It has P copies of the `Storage` project in `Storage/<NN>/`, each with T copies of `NoteStore` (`NoteStore01` and more). `Notes` and `Shared` are the same as in `../sample-app/`.
+- The rules project of the sample references `Notes` and the P copies, so a check reads P + 1 source projects.
+- `run.sh <projects> <types>` runs all six approaches and writes `artifacts/results-p<P>-t<T>.txt`.
+- `run-all.sh` runs the three standard cases (1 × 1, 1 × 20, 20 × 1), then `report.sh`, which writes `artifacts/report.md`.
+- The rules are the type and concept rules of `../rules/`. Each copy of `NoteStore` adds 10 findings (12 for `analyzer`, 5 for `reflection`).
 
-## Fact time (s)
+## Projects or types
 
-The fact time is the time of the fact source and the check. For `analyzer`, it is the time of the whole build with the analyzer.
+The cases are "projects × types". All finding counts are the expected counts.
 
-| Spike | 1 copy | 5 copies | 10 copies | 20 copies | Per project |
+| Spike | 1 × 1 (s) | 1 × 20 (s) | 20 × 1 (s) |
+|---|---|---|---|
+| `build-log` | 3.56 | 4.08 | 31.59 |
+| `msbuild-args` | 2.71 | 2.52 | 20.73 |
+| `workspace` | 4.98 | 4.72 | 27.08 |
+| `buildalyzer` | 2.93 | 3.10 | 20.88 |
+| `reflection` | 3.27 | 3.62 | 37.84 |
+| `analyzer` | 2.01 | 2.17 | 4.02 |
+
+- **Fact time:** the time of the fact source and the check. For `analyzer`, it is the time of the whole build with the analyzer.
+- **Findings:** 11, 201 and 201 for the three cases (13, 241 and 241 for `analyzer`; 6, 101 and 101 for `reflection`).
+- **Load of the runner:** 2.2 s for one project, 11 to 12 s for 21 projects. It is the same for each approach, so it is not in the table.
+
+## Growth with more projects
+
+An earlier run measured 1, 5, 10 and 20 projects, with 1 type each.
+
+| Spike | 1 | 5 | 10 | 20 | Per project |
 |---|---|---|---|---|---|
 | `build-log` | 3.76 | 9.93 | 15.85 | 32.00 | 1.49 |
 | `msbuild-args` | 2.53 | 6.47 | 10.95 | 20.37 | 0.94 |
@@ -22,17 +40,7 @@ The fact time is the time of the fact source and the check. For `analyzer`, it i
 | `reflection` | 3.14 | 9.35 | 19.46 | 38.11 | 1.84 |
 | `analyzer` | 1.88 | 2.02 | 2.98 | 3.51 | 0.09 |
 
-"Per project" is the growth from 1 to 20 copies, divided by 19.
-
-## Findings
-
-| Spike | 1 copy | 5 copies | 10 copies | 20 copies |
-|---|---|---|---|---|
-| `build-log`, `msbuild-args`, `workspace`, `buildalyzer` | 11 | 51 | 101 | 201 |
-| `reflection` | 6 | 26 | 51 | 101 |
-| `analyzer` | 13 | 61 | 121 | 241 |
-
-Each count is the expected count.
+The times are in seconds. "Per project" is the growth from 1 to 20 projects, divided by 19.
 
 ## What grows, and why
 
@@ -48,4 +56,6 @@ Each count is the expected count.
 ## Run
 
 1. Go to `spikes/engine-spikes/scale/`.
-2. Run `./run.sh 20`. A run with 20 copies takes about 4 minutes.
+2. Run `./run-all.sh` for the three standard cases. It takes about 6 minutes.
+3. To test one case, run `./run.sh <projects> <types>`, for example `./run.sh 5 10`.
+4. Run `./report.sh` to see one table of all cases that ran.
