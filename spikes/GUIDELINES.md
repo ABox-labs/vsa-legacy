@@ -7,7 +7,7 @@ These guidelines control the spikes of the next check engine. The engine reads t
 - **Problem:** the current engine sends facts and definitions as files between the analyzer and an after-build process. This has many parts and many files.
 - **Purpose:** find the simplest engine that checks the architecture of an app, with the native approaches of Roslyn and MSBuild.
 - **Expected output:** spikes that each show one flow from end to end, and a decision for each open question.
-- **Term:** an **element** is a concept or a type. A **concept** is a named group of types, for example `Feature` or `Handlers`. The current project calls it a part.
+- **Terms:** a **concept** is a named group of types, for example `Feature` or `Handlers`. The current project calls it a part. An **element** is a concept or a type. "Element" is a temporary name.
 
 ## Guidelines
 
@@ -15,7 +15,7 @@ These guidelines control the spikes of the next check engine. The engine reads t
 2. **Minimal, but clear.** Write minimal code: no validation, no indirection, no extension points. Keep acceptable shapes: if a small object gives more clarity than a single line, use the object.
 3. **One process, the exact compile.** Keep all data in memory: no `State/` files, no JSON, no PDB. Take the inputs of the compile from the real build, and never guess them.
 4. **The framework walks, the rules decide.** The engine reads the code once. Each rule is a record with its data and its decision.
-5. **Rules name elements.** A rule names a concept or a type. The engine maps each concept to its types. The default map is by folder, and other maps can come later.
+5. **Rules name elements.** A rule names a concept or a type. The engine binds each concept to its types (see "Binding").
 6. **Rules are normal C# with real types.** A rename in the IDE also changes the rules.
 7. **Outgoing uses first.** A type knows what it uses. This is not a requirement, but it probably makes the engine simpler.
 
@@ -61,6 +61,40 @@ The engine must also give two maps:
 | Bind | Type T → element E |
 | Expected place | Type T → expected path P |
 
+## Binding
+
+A concept has one or more conditions. Each type that matches the conditions is a type of the concept. A rule on a concept thus always applies to types.
+
+| Condition | Example |
+|---|---|
+| Another type | Each child of `Handler` |
+| Place | Under the concept `Feature` |
+| Name | A name that ends with `Handler` |
+| Path | Under `Src/Things/` |
+
+Example: a rule on a concept gives a finding on a type.
+
+```csharp
+concept<X>().Under("Src/Things/");     // X: each type under Src/Things/
+rules.For<X>().Denies<Y>();            // X must not use the type Y
+
+// Src/Things/A.cs
+public class A { public Y y; }
+```
+
+```mermaid
+flowchart LR
+    A["A in Src/Things/A.cs"] -->|matches| X["Concept X"]
+    A -->|uses| Y["Type Y"]
+    X -->|denies| Y
+    A -.-> F["Finding on A"]
+```
+
+1. `A` is a type of `X`, because its path matches the condition of `X`.
+2. `A` uses `Y`, through the field `y`.
+3. The rule denies `X` the use of `Y`.
+4. Thus the engine reports a finding on `A`, in `Src/Things/A.cs`.
+
 ## Kinds of code
 
 | Kind | Treatment |
@@ -92,4 +126,3 @@ Only the first kind is in the spikes now. The design must not block the other th
    - **Uses:** any reference in a signature or a body.
    - **Exposes:** a reference in a public or protected signature.
    - **Depends on:** uses, directly or through other types.
-3. **Map of a concept to its types.** The default is by folder. Which other maps are necessary: base type, name or attribute?
