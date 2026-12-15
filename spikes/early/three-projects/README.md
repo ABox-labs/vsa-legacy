@@ -44,5 +44,5 @@ The test runs `dotnet build Source.csproj -t:Compile` with these properties:
 
 ## Run
 
-1. Go to `spikes/engine-spikes/early/three-projects/`.
+1. Go to `spikes/early/three-projects/`.
 2. Run `dotnet test Tests/Tests.csproj`.

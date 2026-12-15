@@ -106,7 +106,7 @@ All files of `sample/App/` use the namespace `Sample`. Thus the binding can come
 
 ## Run
 
-1. Go to `spikes/engine-spikes/early/test-shape/`.
+1. Go to `spikes/early/test-shape/`.
 2. Run `dotnet test sample/Tests/Tests.csproj`.
 
 The spike has its own `Directory.Build.props`, `Directory.Packages.props`, `global.json` and `.editorconfig`. Thus no build setting of the repository applies.
