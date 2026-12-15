@@ -1,6 +1,6 @@
 # Summary of the engine spikes
 
-All six approaches check rules in one project, across projects, on an owned DLL and on an external DLL. A concept of an owned DLL that binds by folder works only in `analyzer`, because only that approach writes paths into the DLL. The recommended approach is still `msbuild-args`: it uses only native MSBuild and Roslyn and it is the fastest.
+All six approaches check rules in one project, across projects, on an owned DLL and on an external DLL. A concept of an owned DLL that binds by folder works only in `analyzer`, but only because its hook also compiles the owned DLL from its source (`AUDIT.md`, issue B). The recommended approach is still `msbuild-args`: it uses only native MSBuild and Roslyn and it is the fastest.
 
 ## Context
 
@@ -18,7 +18,7 @@ All six approaches check rules in one project, across projects, on an owned DLL 
 | `workspace` | 17 of 19 | 4.52 | ✓ | ✓ | Types only | ✓ |
 | `buildalyzer` | 17 of 19 | 2.71 | ✓ | ✓ | Types only | ✓ |
 | `reflection` | 8 of 9, no lines | 3.39 | ✓ | ✓ | Types only | ✓ |
-| `analyzer` | 19 of 19 | 1.76 | ✓ | ✓ | ✓ | ✓ |
+| `analyzer` | 19 of 19 | 1.76 | ✓ | ✓ | From source | ✓ |
 
 - **Time:** the time of the fact source and the check. The build of the rules (1.5 to 2 s) and the load (2 s) are the same for each approach, so they are not in the table. For `analyzer`, it is the time of the whole sample build with the analyzer (1.46 s with no analyzer), and the analyzer also needs an earlier build of the rules. The runs shared one machine, so compare the times only roughly.
 - **Same project:** `NoteService` uses `Note`.
@@ -30,7 +30,7 @@ All six approaches check rules in one project, across projects, on an owned DLL 
 
 - **The use of DLL types works everywhere.** A rule that names a DLL type matches by its full name. This needs no data from the DLL.
 - **A concept of a DLL works by assembly.** The condition `Assembly` binds all types of a DLL as one element. It works for an external DLL and for an owned DLL, in all six approaches.
-- **A concept that binds by folder needs the paths of the DLL.** Only `analyzer` gives them, because its generator also runs in the build of `Shared`. The other approaches would need a sibling file or a generator in the owned DLL.
+- **A concept that binds by folder needs the paths of the DLL.** No approach reads them from a DLL that is already built. `analyzer` passes only because its hook compiles `Shared` from its source again ("From source" in the table). The other approaches would need a sibling file or a generator in the owned DLL.
 - **Thus a sibling file is probably not necessary.** If an owned DLL is one element, by assembly, the rules see its types and its concept with no extra data. A folder concept inside an owned DLL is necessary only if a rule must see its internal parts.
 
 ## Limits that the DLL rules found
@@ -119,7 +119,7 @@ All six approaches check rules in one project, across projects, on an owned DLL 
 <summary><b>analyzer</b> · a Roslyn analyzer inside the build, as NsDepCop</summary>
 
 - **How:** `CustomAfterMicrosoftCommonTargets` adds the analyzer to the build. The findings are build warnings. A generator in the analyzer writes the paths into the DLLs, so another project can read them.
-- **Good:** findings in the normal build output, and in the IDE. The only approach where a folder concept of an owned DLL works.
+- **Good:** findings in the normal build output, and in the IDE.
 - **Bad:** the rules reference the app, so the analyzer loads the rules from an earlier build: two builds, `--no-incremental`, and the compiler server caches the rules. The Roslyn version must be the version of the SDK compiler; with a newer one the analyzer does not run, and no error shows. The analyzer targets `net10.0`, so .NET Framework hosts cannot load it.
 - **Report:** `approaches/analyzer/README.md`.
 

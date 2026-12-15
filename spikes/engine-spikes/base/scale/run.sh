@@ -19,6 +19,7 @@ for approach in none build-log msbuild-args workspace buildalyzer reflection; do
 done
 
 dotnet build "$approaches/analyzer/Analyzer.csproj" -v q -nologo > /dev/null
+dotnet build-server shutdown > /dev/null 2>&1
 start=$(date +%s%N)
 warnings=$(dotnet build "$rules" --no-incremental -nologo \
   -p:CustomAfterMicrosoftCommonTargets="$approaches/analyzer/Umpire.targets" \

@@ -16,6 +16,7 @@ flowchart LR
 | `SUMMARY.md` | The comparison of all approaches, and the recommendation |
 | `GUIDELINES.md` | The rules for each spike |
 | `NONEXISTENTFILE.md` | Research: how the compile target is forced |
+| `AUDIT.md` | The independent audit of the shared base |
 | `base/` | The shared parts of all approaches |
 | `approaches/` | One folder for each approach |
 | `artifacts/` | The output of all builds and tests; not in git |
