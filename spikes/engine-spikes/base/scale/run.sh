@@ -11,7 +11,7 @@ dotnet build "$rules" -v q -nologo > /dev/null
 results="$artifacts/results-p$projects-t$types.txt"
 : > "$results"
 
-for approach in build-log msbuild-args workspace buildalyzer reflection; do
+for approach in none build-log msbuild-args workspace buildalyzer reflection; do
   output=$(cd "$approaches/$approach" && timeout 1800 dotnet run -- check "$rules" 2>&1)
   steps=$(echo "$output" | awk '/ ms$/ { printf "%s=%s ", $1, $2 }')
   findings=$(echo "$output" | awk '/findings:/ { print $3 }')

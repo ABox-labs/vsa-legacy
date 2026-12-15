@@ -41,6 +41,7 @@ flowchart LR
 | `approaches/buildalyzer/` | Buildalyzer, the input of Stryker.NET |
 | `approaches/reflection/` | DLL with Mono.Cecil, paths from a generator |
 | `approaches/analyzer/` | A Roslyn analyzer inside the build |
+| `approaches/none/` | Control: no facts, so 0 findings |
 
 An approach implements one interface, `IFactSource`. Its `Program.cs` gives its fact source to the runner. `approaches/analyzer/` is the exception: it runs inside the build.
 
