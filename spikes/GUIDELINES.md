@@ -19,6 +19,11 @@ These guidelines control the spikes of the next check engine. The engine reads t
 6. **Rules are normal C# with real types.** A rename in the IDE also changes the rules.
 7. **Outgoing uses first.** A type knows what it uses. This is not a requirement, but it probably makes the engine simpler.
 
+**Code of a spike**
+
+- **Clear structure.** Give each spike one clear entry point. Keep composition, execution and logic in separate small files, not in one large file. This adds some files and lines, but each part is smaller and easier to follow.
+- **No comments.** Use names and structure to make the code clear.
+
 ## Expectations
 
 | Item | Expectation |
