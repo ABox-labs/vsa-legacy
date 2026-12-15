@@ -1,6 +1,6 @@
 # Spike: the architecture check as a test
 
-The architecture check can run as one NUnit test, with no analyzer, no `State/` files, no JSON, no PDB and no binding by namespace. Of the two fact sources, the source compile (Roslyn) is the simpler: one part, about half the code, and it also gives lines and `const` uses. Rules that combine ("the last match wins") still need one shared evaluator.
+The architecture check can run as one NUnit test, with no analyzer, no `State/` files, no JSON, no PDB and no binding by namespace. The best fact source is the source compile, with its inputs from the build log of the real build: exact files, references and generators, and 0 errors on this repository. Rules that combine ("the last match wins") still need one shared evaluator.
 
 ## Context
 
@@ -47,9 +47,32 @@ The rules and the bind read only `TypeFacts`, so the two sources are interchange
 - **Guard of the source:** if the compile has errors, for example `CS0246` (type not found), the check stops and lists them. Thus a difference from the real build is never silent.
 - **Global usings:** the caller gives them, for example the list of `ImplicitUsings`.
 
-### Source on this repository
+### Inputs of the source compile
 
-`SourceFacts` on `src/` of this repository: 780 files and 24,000 lines in 8.8 s, cold, with 956 types and 32,836 uses. The compile had 370 errors, because the probe had no package references, for example `Microsoft.Extensions`. In the test project of an app, these references are in the test process. Thus the main need of the source approach is the correct references.
+One walker (`CompilationFacts`) reads any Roslyn `Compilation`. Three inputs give the compiles:
+
+| Input | Used by | Inputs come from |
+|---|---|---|
+| Folder scan (`SourceFacts`) | CodeQL `build-mode: none` | Our guess |
+| Build log (`BuildLogFacts`) | Basic.CompilerLog, Stryker.NET | The real `csc` calls |
+| Workspace (`WorkspaceFacts`) | `dotnet format`, Roslynator | MSBuild evaluation |
+
+All three give the same findings on the sample. The build log and the workspace need no list of global usings.
+
+### Inputs on this repository
+
+| Input | Project | Result |
+|---|---|---|
+| Folder scan | `src/` | 8.8 s; 370 errors: no package references |
+| Build log | `Umpire.Cli` and its 16 projects | 29 s; 0 errors; 1,095 types |
+| Workspace | `Umpire.Cli`, `Umpire.Tags` | Waits until the time limit |
+
+- **Build log, time:** 1.6 s to read the log, 10.6 s to run the generators again, 17.5 s for the walk and the error check. The build with `--no-incremental` adds 32 s.
+- **Build log, generators:** the types of `[GeneratedRegex]` are in the compile, with the path `System.Text.RegularExpressions.Generator/...`.
+- **Build log, source packages:** the files of the source-only package `Polyfill` are in the compile. Their paths are under `~/.nuget`, so they bind to no part.
+- **Build log, two compiles of a project:** the log has the normal build and the analyzer build of each project. The walker keeps the first compile of each assembly.
+- **Workspace:** it waits on each project of this repository, also `Umpire.Tags`, which has no project reference. A design-time build of the same project with `dotnet msbuild` takes 1.8 s. The likely cause is a customization in the build files of this repository. This is not proved.
+- **Roslyn version:** Roslyn 5.0.0 crashed on the code of this repository. The spike uses 5.13.0. The Roslyn package must be at least as new as the compiler of the SDK.
 
 ## Rules
 
