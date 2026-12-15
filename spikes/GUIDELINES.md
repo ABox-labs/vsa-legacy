@@ -112,6 +112,42 @@ flowchart LR
 3. The rule denies `X` the use of `Y`.
 4. Thus the engine reports a finding on `A`, in `Src/Things/A.cs`.
 
+## Rule shape
+
+### Concepts
+
+A concept is a record. Its properties are its binding conditions, as in the current Umpire (`src/architecture/Concepts/Concept.cs`).
+
+```csharp
+public sealed record Notes : Concept;                                        // path: the folder Notes/
+public sealed record Storage : Concept { public override string Folder => "Storage"; }
+public sealed record Stores : Concept { public override IReadOnlyList<Type> OfTypes => [typeof(IStore<>)]; }
+public sealed record Services : Concept { public override string NameEndsWith => "Service"; }
+```
+
+| Property | Condition | Default |
+|---|---|---|
+| `Folder` | Path | The record name |
+| `OfTypes` | Another type | None |
+| `NameStartsWith`, `NameEndsWith` | Name | None |
+
+### Rules
+
+A rule names a type or a concept on each side. The examples use the types of `spikes/sample-app/`.
+
+```csharp
+rules.For<NoteService>().Denies<NoteStore>();          // type → type
+rules.For<Notes>().Denies<NoteStore>();                // concept → type
+rules.For<NoteService>().Denies<Storage>();            // type → concept
+rules.For<Notes>().Denies<Storage>();                  // concept → concept
+rules.For<Notes>().Denies<Storage>().And<Note>();      // a chain: more targets
+rules.For(typeof(Notes)).Denies(typeof(IStore<>));     // Type parameters, also for open generics
+```
+
+- **Concept or type.** If the type argument derives from `Concept`, it is a concept. Each other type argument is a type of the app.
+- **Chain.** `And<T>()` adds one more target to the same rule.
+- **`Type` parameters.** Each generic method has a form with a `Type` parameter. An open generic type, for example `IStore<>`, has only this form.
+
 ## Project layout
 
 The rules can live in any project that works. For an app with more than one runtime project, the expected layout is N + 2 projects:
