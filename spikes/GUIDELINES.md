@@ -114,9 +114,11 @@ flowchart LR
 
 ## Rule shape
 
+The spikes use new, simple classes. They do not use the classes of the current Umpire, also if a name is the same, for example `Architecture` or `Concept`.
+
 ### Concepts
 
-A concept is a record. Its properties are its binding conditions, as in the current Umpire (`src/architecture/Concepts/Concept.cs`).
+A concept is a record. Its properties are its binding conditions. The idea comes from the current Umpire (`src/architecture/Concepts/Concept.cs`), but the record is new and simple.
 
 ```csharp
 public sealed record Notes : Concept;                                        // path: the folder Notes/
@@ -133,7 +135,7 @@ public sealed record Services : Concept { public override string NameEndsWith =>
 
 ### Definition
 
-The rules of an architecture live in one definition class, as the definition classes of the current Umpire. The class is the one place to read the architecture.
+The rules of an architecture live in one definition class. The class is the one place to read the architecture. It is a new, simple class: it only keeps the rules together.
 
 ```csharp
 public sealed class SampleArchitecture : Architecture {
