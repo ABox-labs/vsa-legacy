@@ -26,6 +26,7 @@ flowchart LR
 | `analyzer/` | Approach: a Roslyn analyzer inside the build |
 | `NONEXISTENTFILE.md` | Research: how the compile target is forced |
 | `SUMMARY.md` | The comparison of all approaches, and the recommendation |
+| `scale/` | The scale test: up to 21 source projects |
 
 An approach implements one interface, `IFactSource`. Its `Program.cs` gives its fact source to the runner.
 

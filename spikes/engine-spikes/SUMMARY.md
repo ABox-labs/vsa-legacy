@@ -47,6 +47,19 @@ All six approaches check rules in one project, across projects, on an owned DLL 
 | `reflection` | No | No | Yes | Builds again |
 | `analyzer` | Yes | Yes | Yes | Builds two times |
 
+## Scale
+
+`scale/` copies `Storage` up to 20 times, so a check reads up to 21 source projects. Each approach except `analyzer` grows by about 1 s for each project, because it starts one MSBuild build for each project. The full results are in `scale/README.md`.
+
+| Spike | Fact time, 1 copy (s) | Fact time, 20 copies (s) | Per project (s) |
+|---|---|---|---|
+| `build-log` | 3.76 | 32.00 | 1.49 |
+| `msbuild-args` | 2.53 | 20.37 | 0.94 |
+| `workspace` | 4.88 | 25.66 | 1.09 |
+| `buildalyzer` | 2.60 | 21.37 | 0.99 |
+| `reflection` | 3.14 | 38.11 | 1.84 |
+| `analyzer` | 1.88 | 3.51 | 0.09 |
+
 ## Approaches
 
 <details>
@@ -123,4 +136,4 @@ All six approaches check rules in one project, across projects, on an owned DLL 
 
 1. **Generated code.** Only `workspace` includes it. It is a non-goal now. Is it necessary later?
 3. **Folder concepts in an owned DLL.** Is a rule on the internal parts of an owned DLL necessary, or is one element by assembly enough?
-2. **Many projects.** `msbuild-args` starts one process for each project. Is a parallel run sufficient for an app with 20 projects, or is one MSBuild call for all projects necessary?
+2. **Many projects.** The scale test shows about 1 s for each project in each approach that runs outside the build. Can one MSBuild call for all projects remove most of this cost? A binlog of one build can hold the compile of each project.
