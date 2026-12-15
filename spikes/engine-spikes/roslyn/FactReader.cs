@@ -15,7 +15,7 @@ public static class FactReader {
             from declaration in tree.GetRoot().DescendantNodes().OfType<BaseTypeDeclarationSyntax>()
             let symbol = model.GetDeclaredSymbol(declaration) as INamedTypeSymbol
             where symbol is not null
-            select new TypeFact(TypeKey.Of(symbol), symbol.Name, path, Bases(symbol), [.. UseReader.Read(declaration, model, symbol, path)])];
+            select new TypeFact(TypeKey.Of(symbol), symbol.Name, symbol.ContainingAssembly.Name, path, Bases(symbol), [.. UseReader.Read(declaration, model, symbol, path)])];
 
     static IReadOnlyList<string> Bases(INamedTypeSymbol symbol) {
         var bases = new List<string>();

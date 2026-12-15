@@ -12,7 +12,7 @@ public static class UseReader {
         let symbol = Resolve(node, model)
         from type in TypesOf(symbol)
         where !SymbolEqualityComparer.Default.Equals(type, self)
-        select new Use(TypeKey.Of(type), path, node.GetLocation().GetLineSpan().StartLinePosition.Line + 1);
+        select new Use(TypeKey.Of(type), type.ContainingAssembly?.Name ?? "", path, node.GetLocation().GetLineSpan().StartLinePosition.Line + 1);
 
     static ISymbol? Resolve(SyntaxNode node, SemanticModel model) => node switch {
         SimpleNameSyntax name => model.GetSymbolInfo(name).Symbol,

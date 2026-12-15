@@ -6,8 +6,11 @@ using Mono.Cecil.Cil;
 namespace Umpire.Spike.Reflection;
 
 public static class UseReader {
-    public static IEnumerable<string> Read(TypeDefinition type) =>
-        WithGenerated(type).SelectMany(Signature).SelectMany(TypeKey.All).Where(key => !key.Contains('<')).Distinct();
+    public static IEnumerable<(string Key, string Assembly)> Read(TypeDefinition type) =>
+        WithGenerated(type).SelectMany(Signature).SelectMany(TypeKey.All)
+            .Select(used => (Key: TypeKey.Of(used), Assembly: TypeKey.AssemblyOf(used)))
+            .Where(used => !used.Key.Contains('<'))
+            .DistinctBy(used => used.Key);
 
     static IEnumerable<TypeDefinition> WithGenerated(TypeDefinition type) =>
         type.NestedTypes.Where(nested => nested.Name.StartsWith('<')).SelectMany(WithGenerated).Prepend(type);

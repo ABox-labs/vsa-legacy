@@ -135,6 +135,7 @@ public sealed record Services : Concept { public override string NameEndsWith =>
 | `Folder` | Path | The record name |
 | `OfTypes` | Another type | None |
 | `NameStartsWith`, `NameEndsWith` | Name | None |
+| `Assembly` | The assembly of a DLL | None |
 
 ### Definition
 
@@ -163,7 +164,7 @@ rules.For(typeof(Notes)).Denies(typeof(IStore<>));     // Type parameters, also 
 
 - **Concept or type.** If the type argument derives from `Concept`, it is a concept. Each other type argument is a type of the app.
 - **Chain.** `And<T>()` adds one more target to the same rule.
-- **`Type` parameters.** Each generic method has a form with a `Type` parameter. An open generic type, for example `IStore<>`, has only this form.
+- **`Type` parameters.** Each generic method has a form with a `Type` parameter. An open generic type, for example `IStore<>`, and a static class, for example `JsonConvert`, have only this form.
 
 ## Project layout
 

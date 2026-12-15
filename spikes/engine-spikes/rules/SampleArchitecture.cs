@@ -1,4 +1,6 @@
+using Newtonsoft.Json;
 using SampleApp.Notes;
+using SampleApp.Shared;
 using SampleApp.Storage;
 using Umpire.Spike.Definition;
 
@@ -12,5 +14,9 @@ public sealed class SampleArchitecture : Architecture {
         rules.For<Storage>().Denies<Notes>();
         rules.For<Storage>().Denies<Services>().And<Note>();
         rules.For(typeof(Notes)).Denies(typeof(NoteStore));
+        rules.For<Storage>().Denies<Clock>();
+        rules.For<Storage>().Denies<SharedLibrary>();
+        rules.For<Storage>().Denies(typeof(JsonConvert));
+        rules.For<Storage>().Denies<Json>();
     }
 }

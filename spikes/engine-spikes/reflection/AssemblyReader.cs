@@ -20,7 +20,7 @@ public static class AssemblyReader {
             let key = TypeKey.Of(type)
             where sources.ContainsKey(key)
             let path = Path.GetRelativePath(root, sources[key]).Replace('\\', '/')
-            select new TypeFact(key, type.Name.Split('`')[0], path, [.. BaseReader.Read(type)],
-                [.. UseReader.Read(type).Where(target => target != key).Select(target => new Use(target, path, 0))]);
+            select new TypeFact(key, type.Name.Split('`')[0], assembly.Name.Name, path, [.. BaseReader.Read(type)],
+                [.. UseReader.Read(type).Where(used => used.Key != key).Select(used => new Use(used.Key, used.Assembly, path, 0))]);
     }
 }

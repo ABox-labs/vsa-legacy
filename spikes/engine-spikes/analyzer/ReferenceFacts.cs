@@ -15,7 +15,7 @@ public static class ReferenceFacts {
         where key is not null && key.StartsWith(PathGenerator.Prefix)
         let symbol = assembly.GetTypeByMetadataName(key.Substring(PathGenerator.Prefix.Length))
         where symbol is not null
-        select new TypeFact(TypeKey.Of(symbol), symbol.Name, (string)attribute.ConstructorArguments[1].Value!, Bases(symbol), []);
+        select new TypeFact(TypeKey.Of(symbol), symbol.Name, symbol.ContainingAssembly.Name, (string)attribute.ConstructorArguments[1].Value!, Bases(symbol), []);
 
     static IReadOnlyList<string> Bases(INamedTypeSymbol symbol) {
         var bases = new List<string>();

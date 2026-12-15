@@ -1,27 +1,42 @@
 # Summary of the engine spikes
 
-All six approaches check the sample app with the same rules and give the expected findings. The recommended approach is `msbuild-args`: it uses only native MSBuild and Roslyn, it has the fewest dependencies, and it gets the compile fastest. `workspace` is the second choice: it is the official Roslyn API and has the least code, but it starts more slowly and it waits forever on the projects of this repository.
+All six approaches check rules in one project, across projects, on an owned DLL and on an external DLL. A concept of an owned DLL that binds by folder works only in `analyzer`, because only that approach writes paths into the DLL. The recommended approach is still `msbuild-args`: it uses only native MSBuild and Roslyn and it is the fastest.
 
 ## Context
 
 - **Problem:** the next check engine must read the code of an app. The guidelines (`GUIDELINES.md`) ask for native approaches, or the approaches of the big libraries.
 - **Method:** each approach is one fact source (`IFactSource`). The rules, the runner and the sample app are the same for each approach, so the results compare directly.
-- **Sample app:** 3 types in 2 projects (`sample-app/`). The expected result is 9 findings, also across the projects.
+- **Sample app:** 4 types in 3 projects and one NuGet package (`sample-app/`). `Notes` and `Storage` are the sources. `Shared` is an owned DLL: `Storage` references it, but the check does not read its source. Newtonsoft.Json is the external DLL.
+- **Expected result:** 10 rules and 19 findings with lines. A DLL with no PDB has no lines, so for `reflection` the expected result is 9 different findings.
 
-## Comparison
+## Results
 
-| Approach | Findings | Lines | Fact time (s) | Extra packages |
-|---|---|---|---|---|
-| `build-log` | 9 of 9 | 40 | 3.5 | Basic.CompilerLog |
-| `msbuild-args` | 9 of 9 | 61 | 2.3 | None |
-| `workspace` | 9 of 9 | 44 | 3.9 to 5.1 | Workspaces.MSBuild |
-| `buildalyzer` | 9 of 9 | 64 | 3.1 | Buildalyzer, MSBuild |
-| `reflection` | 5 of 5, no lines | 189 | 2.9 | Mono.Cecil, generator |
-| `analyzer` | 9 of 9, as warnings | 114 | In the build | Generator |
+| Spike | Findings | Time (s) | Same project | Other project | Owned DLL | External DLL |
+|---|---|---|---|---|---|---|
+| `build-log` | 17 of 19 | 3.55 | ✓ | ✓ | Types only | ✓ |
+| `msbuild-args` | 17 of 19 | 2.48 | ✓ | ✓ | Types only | ✓ |
+| `workspace` | 17 of 19 | 4.52 | ✓ | ✓ | Types only | ✓ |
+| `buildalyzer` | 17 of 19 | 2.71 | ✓ | ✓ | Types only | ✓ |
+| `reflection` | 8 of 9, no lines | 3.39 | ✓ | ✓ | Types only | ✓ |
+| `analyzer` | 19 of 19 | 1.76 | ✓ | ✓ | ✓ | ✓ |
 
-- **Lines:** the C# lines of the approach folder only. The shared parts add 436 lines: `definition/` 175, `runner/` 156, `roslyn/` 78 and `rules/` 27.
-- **Fact time:** the time from the start of the fact source to the facts. The build of the rules (2 to 3 s) and the load (2 to 4 s) are the same for each approach, so they are not in the table. Each time comes from a run while other spikes ran on the same machine, so compare them only roughly.
-- **Reflection:** a DLL with no PDB has no lines. Thus the findings on two lines of one type become one finding.
+- **Time:** the time of the fact source and the check. The build of the rules (1.5 to 2 s) and the load (2 s) are the same for each approach, so they are not in the table. For `analyzer`, it is the time of the whole sample build with the analyzer (1.46 s with no analyzer), and the analyzer also needs an earlier build of the rules. The runs shared one machine, so compare the times only roughly.
+- **Same project:** `NoteService` uses `Note`.
+- **Other project:** `NoteStore` in `Storage` uses `Note` of `Notes`, by type and by concept.
+- **Owned DLL:** `NoteStore` uses `Clock` of `Shared`. "Types only" means that the rule on the type `Clock` works, but the rule on the concept `SharedLibrary` (folder `Shared/`) does not: the DLL has no paths.
+- **External DLL:** `NoteStore` uses `JsonConvert` of Newtonsoft.Json. The rule on the type and the rule on the concept `Json`, which binds by assembly, both work.
+
+## What the DLLs show
+
+- **The use of DLL types works everywhere.** A rule that names a DLL type matches by its full name. This needs no data from the DLL.
+- **A concept of a DLL works by assembly.** The condition `Assembly` binds all types of a DLL as one element. It works for an external DLL and for an owned DLL, in all six approaches.
+- **A concept that binds by folder needs the paths of the DLL.** Only `analyzer` gives them, because its generator also runs in the build of `Shared`. The other approaches would need a sibling file or a generator in the owned DLL.
+- **Thus a sibling file is probably not necessary.** If an owned DLL is one element, by assembly, the rules see its types and its concept with no extra data. A folder concept inside an owned DLL is necessary only if a rule must see its internal parts.
+
+## Limits that the DLL rules found
+
+- **A static class cannot be a type argument in C#.** `Denies<JsonConvert>()` does not compile, so the rule uses `Denies(typeof(JsonConvert))`.
+- **The rules project must copy its package DLLs** (`CopyLocalLockFileAssemblies`). Without it, the runner cannot load `JsonConvert` for `typeof`.
 
 | Approach | Lines in findings | `const` uses | Generated code | Read-only |
 |---|---|---|---|---|
@@ -88,7 +103,7 @@ All six approaches check the sample app with the same rules and give the expecte
 <summary><b>analyzer</b> · a Roslyn analyzer inside the build, as NsDepCop</summary>
 
 - **How:** `CustomAfterMicrosoftCommonTargets` adds the analyzer to the build. The findings are build warnings. A generator in the analyzer writes the paths into the DLLs, so another project can read them.
-- **Good:** findings in the normal build output, and in the IDE.
+- **Good:** findings in the normal build output, and in the IDE. The only approach where a folder concept of an owned DLL works.
 - **Bad:** the rules reference the app, so the analyzer loads the rules from an earlier build: two builds, `--no-incremental`, and the compiler server caches the rules. The Roslyn version must be the version of the SDK compiler; with a newer one the analyzer does not run, and no error shows. The analyzer targets `net10.0`, so .NET Framework hosts cannot load it.
 - **Report:** `analyzer/README.md`.
 
@@ -107,4 +122,5 @@ All six approaches check the sample app with the same rules and give the expecte
 ## Open questions
 
 1. **Generated code.** Only `workspace` includes it. It is a non-goal now. Is it necessary later?
+3. **Folder concepts in an owned DLL.** Is a rule on the internal parts of an owned DLL necessary, or is one element by assembly enough?
 2. **Many projects.** `msbuild-args` starts one process for each project. Is a parallel run sufficient for an app with 20 projects, or is one MSBuild call for all projects necessary?
