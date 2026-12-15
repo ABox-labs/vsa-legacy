@@ -36,10 +36,12 @@ These guidelines control the spikes of the next check engine. The engine reads t
 
 ## Checks
 
-The engine must make these checks possible. The kind of a type (class, enum, record, struct, primitive) is not important for them.
+The engine must make these checks possible. Each check applies to each kind of type: class, record, struct, interface, enum and delegate. No check limits an element to one kind.
 
 | Check | Example question |
 |---|---|
+| Kind | Is element X a class, record or struct? |
+| Modifier | Is element X public, sealed or static? |
 | Uses | Does element X use Y? |
 | Exposes | Does element X expose Y? |
 | Depends on | Does element X depend on Y? |
