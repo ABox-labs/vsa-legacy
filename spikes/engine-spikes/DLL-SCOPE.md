@@ -235,6 +235,7 @@ rules.For<Infrastructure>().Uses<Json>();                // Json: Assembly => "N
 **The DLL stores the folder of each type, and the definition of the DLL maps the folder to the part.**
 
 - The generator in the build of an Umpire DLL writes the folder of each type, relative to the root of the DLL, for example `RequestHandler<,>` → `Requests`. It writes no file name.
+- The generator writes only the types that code outside the DLL can see: public types, and protected nested types of public types. Internal and private types are not visible to a consumer; `InternalsVisibleTo` gives access only to the assemblies that it names.
 - The consumer loads the definition of the DLL anyway, because it extends it (`VsaArchitecture`). That definition places the parts, for example `kernel.Add<Requests>()`, so it maps each folder to its part. No extra mount statement is necessary.
 - A file can move inside its folder with no effect on the consumer.
 - **Rejected: the real part in the DLL.** The definition DLL builds after the runtime DLL (it references the kernel types), so the compile of the runtime DLL cannot know the parts. A rewrite of the DLL after the build would be complex and fragile.
