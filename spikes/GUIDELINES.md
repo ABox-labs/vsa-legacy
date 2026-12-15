@@ -131,9 +131,21 @@ public sealed record Services : Concept { public override string NameEndsWith =>
 | `OfTypes` | Another type | None |
 | `NameStartsWith`, `NameEndsWith` | Name | None |
 
+### Definition
+
+The rules of an architecture live in one definition class, as the definition classes of the current Umpire. The class is the one place to read the architecture.
+
+```csharp
+public sealed class SampleArchitecture : Architecture {
+    protected override void Rules(RuleBook rules) {
+        rules.For<Notes>().Denies<Storage>();
+    }
+}
+```
+
 ### Rules
 
-A rule names a type or a concept on each side. The examples use the types of `spikes/sample-app/`.
+A rule names a type or a concept on each side. The examples use the types of `spikes/sample-app/`, inside `Rules` of the definition class.
 
 ```csharp
 rules.For<NoteService>().Denies<NoteStore>();          // type → type
