@@ -6,6 +6,7 @@ using Microsoft.CodeAnalysis.CSharp.Syntax;
 
 // Usage: dotnet run -- <project.csproj>            build with a binlog, read it, check
 //        dotnet run -- <project.csproj> --rsp      same, but read the compile from a response file (the Unity input)
+//        dotnet run -- <project.csproj> --nogen    the compile before the generators: faster, no generated types
 var project = Path.GetFullPath(args[0]);
 var root = Path.GetDirectoryName(project)!;
 var clock = Stopwatch.StartNew();
@@ -14,9 +15,11 @@ void Step(string name) { Console.WriteLine($"{name,-8} {clock.ElapsedMillisecond
 // 1. The statement: it makes a rule record. The record holds its data and its logic.
 var rule = Rule.For<Feature>().Denies<Feature>().InOther<Feature>();
 
-// 2. The real build, with a binlog.
+// 2. A build with no compile (as Buildalyzer): MSBuild gives the csc arguments, and csc does not run.
+//    The DLLs of the references must exist: build the project one time before.
 var binlog = Path.Combine(Path.GetTempPath(), $"check-{Guid.NewGuid():N}.binlog");
-Run("dotnet", "build", project, "--no-incremental", $"-bl:{binlog}", "-v:q", "-nologo");
+Run("dotnet", "build", project, "-p:SkipCompilerExecution=true", "-p:ProvideCommandLineArgs=true",
+    "-p:BuildProjectReferences=false", $"-bl:{binlog}", "-v:q", "-nologo");
 Step("build");
 
 // 3. The exact compile of the project: from the binlog, or from a response file.
@@ -28,7 +31,8 @@ using (var reader = CompilerCallReaderUtil.Create(binlog, null, null)) {
         File.WriteAllLines(rsp, reader.ReadArguments(call).Select(a => a.Contains(' ') && !a.Contains('"') ? $"\"{a}\"" : a));
         compilation = Rsp.Read(rsp, root);
     } else {
-        compilation = reader.ReadCompilationData(call).GetCompilationAfterGenerators();
+        var data = reader.ReadCompilationData(call);
+        compilation = args.Contains("--nogen") ? data.Compilation : data.GetCompilationAfterGenerators();
     }
 }
 Step("read");

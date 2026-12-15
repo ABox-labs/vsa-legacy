@@ -1,6 +1,6 @@
 # Spike: one rule end to end from the build log
 
-One rule works end to end in one file of 134 lines: statement, real build, exact compile, facts and check. On the `Notes` fixture of this repository, the read, the facts and the check take 1.7 s to 7.3 s after the build. A response file (`.rsp`), the input that Unity can give, gives the same findings with no MSBuild.
+One rule works end to end in one file of about 140 lines: statement, build log, exact compile, facts and check. On the `Notes` fixture of this repository, the full check takes 5 to 11 s. The build log comes from a build with no compile, so the check does not wait for `csc`.
 
 ## Flow
 
@@ -25,20 +25,22 @@ var rule = Rule.For<Feature>().Denies<Feature>().InOther<Feature>();
 // → DeniesInOther(Subject: Feature, Target: Feature, Group: Feature), with Check(types)
 ```
 
-## Results
+## Build log with no compile
 
-| Project | Input | Read and check |
-|---|---|---|
-| Sample (`../test-shape/sample/App`) | Binlog | 3.4 s |
-| Sample | Response file | 1.2 s |
-| `tests/Fixtures/Notes` | Binlog | 7.3 s |
-| `tests/Fixtures/Notes` | Response file | 1.7 s |
+The check builds with `-p:SkipCompilerExecution=true -p:ProvideCommandLineArgs=true -p:BuildProjectReferences=false`. MSBuild then gives the `csc` arguments, and `csc` does not run. Buildalyzer, the input of Stryker.NET, uses the same design-time build. The DLLs of the references must exist, so build the project one time before.
 
-- **Build time.** The build with `--no-incremental` takes 2 s for the sample and 18 s to 34 s for `Notes`, which also builds the framework projects of this repository.
-- **Read time of the binlog.** Most of it is the load of the analyzers and the second run of the generators.
-- **Findings, sample.** 3 findings with lines, also the use of a `const`.
-- **Findings, `Notes`.** 0 findings. With one file added in `Notebook` that uses `PingCommand`, 1 finding: `App/Features/Notebook/SpikeViolation.cs(4)`.
-- **Response file.** The same findings, but fewer types: it does not run the generators.
+## Results on `tests/Fixtures/Notes`
+
+| Read mode | Build | Read and check | Types |
+|---|---|---|---|
+| Binlog, with generators | 4.2 s | 6.8 s | 33 |
+| Binlog, `--nogen` | 4.4 s | 2.3 s | 26 |
+| Response file, `--rsp` | 3.1 s | 2.2 s | 26 |
+
+- **Findings.** 0 findings. With one file added in `Notebook` that uses `PingCommand`, 1 finding: `App/Features/Notebook/SpikeViolation.cs(4)`.
+- **Full build, for comparison.** A build with `--no-incremental` takes 18 to 34 s, because it also builds the framework projects of this repository. It also runs the current analyzer, which writes `State/` files. The build with no compile does not.
+- **Generators.** Most of the read time is the second run of the generators. The 7 generated types are not app types, so `--nogen` is sufficient for a folder rule.
+- **Sample** (`../test-shape/sample/App`): 3 findings with lines, also the use of a `const`.
 
 ## Unity
 
@@ -52,8 +54,9 @@ Unity is not installed in this container, so the spike does not run in Unity.
 ## Run
 
 1. Go to `spikes/buildlog-min/`.
-2. Run `dotnet run -- ../test-shape/sample/App/App.csproj`.
-3. To read the compile from a response file, add `--rsp`.
+2. Build the project one time: `dotnet build ../test-shape/sample/App/App.csproj`.
+3. Run `dotnet run -- ../test-shape/sample/App/App.csproj`.
+4. To read the compile before the generators, add `--nogen`. To read it from a response file, add `--rsp`.
 
 ## Limits of the spike
 
