@@ -22,7 +22,7 @@ dotnet build <project> -t:Compile -p:SkipCompilerExecution=true -p:ProvideComman
 | `SkipCompilerExecution` | MSBuild gives the `csc` arguments; `csc` does not run |
 | `ProvideCommandLineArgs` | The binlog keeps the `csc` arguments |
 | `BuildProjectReferences` | The build of the rules already built the references |
-| `NonExistentFile` | An input that does not exist, so the compile target always runs |
+| `NonExistentFile` | A missing output, so the compile target always runs |
 
 `-t:Compile` stops after the compile target, so no copy step runs. Basic.CompilerLog reads the binlog and gives the `Compilation`. No generators run.
 
