@@ -5,7 +5,7 @@
     <ImplicitUsings>enable</ImplicitUsings>
   </PropertyGroup>
   <ItemGroup>
-    <ProjectReference Include="../sample-app/SampleApp.csproj" />
-    <ProjectReference Include="../engine/Framework/Framework.csproj" />
+    <ProjectReference Include="../../sample-app/SampleApp.csproj" />
+    <ProjectReference Include="../Framework/Framework.csproj" />
   </ItemGroup>
 </Project>

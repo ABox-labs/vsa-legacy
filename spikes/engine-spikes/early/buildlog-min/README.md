@@ -53,7 +53,7 @@ Unity is not installed in this container, so the spike does not run in Unity.
 
 ## Run
 
-1. Go to `spikes/buildlog-min/`.
+1. Go to `spikes/engine-spikes/early/buildlog-min/`.
 2. Build the project one time: `dotnet build ../test-shape/sample/App/App.csproj`.
 3. Run `dotnet run -- ../test-shape/sample/App/App.csproj`.
 4. To read the compile before the generators, add `--nogen`. To read it from a response file, add `--rsp`.

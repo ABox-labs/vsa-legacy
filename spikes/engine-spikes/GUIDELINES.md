@@ -37,7 +37,7 @@ These guidelines control the spikes of the next check engine. The engine reads t
 ## Rules for each spike
 
 - **Minimal, with separation of concerns.** State which project, system or element does each job, and where each piece of logic lives.
-- **The sample app.** Run each spike against `spikes/sample-app/`, and measure the time of each step. The sample app has one function and no framework code, so all spikes use the same small input.
+- **The sample app.** Run each spike against `spikes/engine-spikes/sample-app/`, and measure the time of each step. The sample app has one function and no framework code, so all spikes use the same small input.
 - **A report.** Report what works, what fails, and the size of the code.
 
 ## Checks
@@ -147,7 +147,7 @@ public sealed class SampleArchitecture : Architecture {
 
 ### Rules
 
-A rule names a type or a concept on each side. The examples use the types of `spikes/sample-app/`, inside `Rules` of the definition class.
+A rule names a type or a concept on each side. The examples use the types of `spikes/engine-spikes/sample-app/`, inside `Rules` of the definition class.
 
 ```csharp
 rules.For<NoteService>().Denies<NoteStore>();          // type → type

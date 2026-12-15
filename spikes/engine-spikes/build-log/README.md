@@ -1,13 +1,13 @@
-# Spike: the check engine
+# Spike: the check engine from the build log
 
-The `umpire` tool checks `spikes/sample-app/` against the rules of `spikes/sample-rules/` in 7 s, and 1.7 s of this is the compile. All 6 rule shapes of `spikes/GUIDELINES.md` give findings, and the binding works in both directions. The engine has 249 lines in 19 files, and the tool has 96 lines in 6 files.
+The `umpire` tool checks `../sample-app/` against the rules of `Rules/` in 7 s, and 1.7 s of this is the compile. All 6 rule shapes of `spikes/GUIDELINES.md` give findings, and the binding works in both directions. The engine has 249 lines in 19 files, and the tool has 96 lines in 6 files.
 
 ## Projects
 
 ```mermaid
 flowchart LR
     T["Tool: umpire"] -->|references| F["Framework"]
-    R["sample-rules"] -->|references| F
+    R["Rules"] -->|references| F
     R -->|references| A["sample-app"]
     T -->|"builds, loads"| R
     T -->|"compiles"| A
@@ -15,10 +15,10 @@ flowchart LR
 
 | Project | Job |
 |---|---|
-| `engine/Framework` | The definition API and the engine core |
-| `engine/Tool` | The entry point: `umpire check <rules project>` |
-| `sample-rules` | The concepts and the rules of the sample app |
-| `sample-app` | The code that the check reads |
+| `Framework` | The definition API and the engine core |
+| `Tool` | The entry point: `umpire check <rules project>` |
+| `Rules` | The concepts and the rules of the sample app |
+| `../sample-app` | The code that the check reads |
 
 The source projects of a check are the project references of the rules project, except the framework.
 
@@ -71,5 +71,5 @@ Notes/NoteService.cs(5): NoteService uses NoteStore: Notes must not use Storage
 
 ## Run
 
-1. Go to `spikes/engine/`.
-2. Run `dotnet run --project Tool -- check ../sample-rules/SampleRules.csproj`.
+1. Go to `spikes/engine-spikes/build-log/`.
+2. Run `dotnet run --project Tool -- check Rules/Rules.csproj`.

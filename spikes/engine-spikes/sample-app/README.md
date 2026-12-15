@@ -23,5 +23,5 @@ The folders `Notes/` and `Storage/` are the places for the concept checks. For e
 
 ## Run
 
-1. Go to `spikes/sample-app/`.
+1. Go to `spikes/engine-spikes/sample-app/`.
 2. Run `dotnet run`. The app writes `hello`.
