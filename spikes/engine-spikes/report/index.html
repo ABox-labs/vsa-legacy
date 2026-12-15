@@ -325,7 +325,7 @@ section.sub{display:flex;flex-direction:column;gap:18px}
           <tr><td>Folder of a type</td><td>No</td><td><code>Time</code></td></tr>
         </tbody>
       </table></div>
-      <p>The compiler writes the first four into every DLL by itself; this data is the "metadata" of the DLL. Roslyn and Mono.Cecil read it with no extra file and no code that runs. For the folder, a generator in the Umpire build adds folder data. The folder data decision (D2) gives its form and its types.</p>
+      <p>The compiler writes the first four into every DLL by itself; this data is the "metadata" of the DLL. Roslyn and Mono.Cecil read it with no extra file and no code that runs. For the folder, a generator in the Umpire build adds folder data. The DLL concepts decision (D2) gives its form and its types.</p>
       <div class="cb"><div class="bar-top"><span>Added to Shared.dll by its build</span><span>C#</span></div><div class="scroll"><pre data-lang="cs">[assembly: AssemblyMetadata("Umpire.Path:SampleApp.Shared.Time.Clock", "Time/Clock.cs")]</pre></div></div>
       <p>Only the Umpire build runs the generator. A consumer app adds nothing to its own DLLs, and a vendor DLL needs nothing.</p>
     </div>
@@ -409,10 +409,9 @@ game.Add&lt;Systems&gt;().OfType&lt;GameSystem&gt;();</pre></div></div>
           <tr><td>analyzer</td><td>NsDepCop</td><td>Build warnings, best scale</td><td>Two builds, fixed Roslyn</td><td><span class="chip bad">rejected</span></td></tr>
         </tbody>
       </table></div>
-      <p>The workspace load does not stop on the projects of this repository without <code>UmpireNoAnalyzer=true</code>. The buildalyzer default targets delete the build output of the sample, so the spike uses the target <code>Compile</code>.</p>
     </div>
     <div class="card">
-      <h2>build-log and msbuild-args need no change to the app</h2>
+      <h2>Only reflection and analyzer add files to the build</h2>
       <p>Each approach needs the same shared parts: the rules project, which references the source projects, and <code>umpire check</code>. The table gives what each approach adds to that.</p>
       <div class="tw"><table>
         <thead><tr><th>Approach</th><th>Packages</th><th>Files</th><th>Steps</th></tr></thead>
@@ -429,20 +428,20 @@ game.Add&lt;Systems&gt;().OfType&lt;GameSystem&gt;();</pre></div></div>
     </div>
     <div class="card">
       <h2>Each approach needs the .NET SDK and restored projects</h2>
-      <p>The conditions below come in addition to the SDK and the restore.</p>
+      <p>The conditions below come in addition to the SDK and the restored projects.</p>
       <div class="fl">
         <details><summary><span class="tt"><b>build-log conditions</b><small>Roslyn at the SDK version or newer</small></span></summary>
           <div class="body"><ul><li>Built source projects, so that their reference DLLs exist.</li><li>All Roslyn packages at one version.</li><li>The property <code>NonExistentFile</code>.</li></ul></div></details>
         <details><summary><span class="tt"><b>msbuild-args conditions</b><small>MSBuild 17.8 or newer</small></span></summary>
           <div class="body"><ul><li>Built source projects.</li><li>The property <code>NonExistentFile</code>.</li></ul></div></details>
-        <details><summary><span class="tt"><b>workspace conditions</b><small>No custom project references</small></span></summary>
-          <div class="body"><ul><li>No project reference that sets <code>AdditionalProperties</code>.</li><li>On this repository, the global property <code>UmpireNoAnalyzer=true</code>.</li></ul></div></details>
+        <details><summary><span class="tt"><b>workspace conditions</b><small>No project reference with AdditionalProperties</small></span></summary>
+          <div class="body"><ul><li>On this repository, the global property <code>UmpireNoAnalyzer=true</code>.</li></ul></div></details>
         <details><summary><span class="tt"><b>buildalyzer conditions</b><small>The target Compile, not Clean;Build</small></span></summary>
-          <div class="body"><ul><li>The target <code>Compile</code>.</li><li>The property <code>NonExistentFile</code>.</li><li>Accepted vulnerability warnings of <code>Microsoft.Build</code>.</li></ul></div></details>
-        <details><summary><span class="tt"><b>reflection conditions</b><small>A separate output folder</small></span></summary>
-          <div class="body"><ul><li>The hook <code>CustomAfterMicrosoftCommonTargets</code>.</li><li>A separate output folder for the second build.</li></ul></div></details>
+          <div class="body"><ul><li>The property <code>NonExistentFile</code>.</li><li>Accepted vulnerability warnings of <code>Microsoft.Build</code>.</li></ul></div></details>
+        <details><summary><span class="tt"><b>reflection conditions</b><small>A separate output folder for the second build</small></span></summary>
+          <div class="body"><ul><li>The hook <code>CustomAfterMicrosoftCommonTargets</code>.</li></ul></div></details>
         <details><summary><span class="tt"><b>analyzer conditions</b><small>A rules DLL from an earlier build</small></span></summary>
-          <div class="body"><ul><li>The option <code>--no-incremental</code>.</li><li><code>dotnet build-server shutdown</code> after a change of the rules.</li><li>The Roslyn version of the SDK compiler.</li></ul></div></details>
+          <div class="body"><ul><li>The option <code>--no-incremental</code>.</li><li>The command <code>dotnet build-server shutdown</code> after a change of the rules.</li><li>The Roslyn version of the SDK compiler.</li></ul></div></details>
       </div>
     </div>
     <p class="src">Source: the README of each folder in <code>approaches/</code>.</p>
