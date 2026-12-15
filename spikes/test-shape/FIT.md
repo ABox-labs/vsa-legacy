@@ -6,8 +6,7 @@ Almost all planned rules fit the test shape. The classes below are for the refle
 
 ## Context
 
-- **Today, the engine runs one architecture rule:** the trait check `UMP020303` (`src/engine/App/Features/Model/Domain/Rules/RuleCodes.cs`). The use rules, counts, matches, name rules and type places are in the definition API, but `docs/architecture-rules.md` marks them "Not checked".
-- **Thus the test shape builds these checks for the first time.** It does not move working checks.
+- **The rules of the definition API are the scope:** use rules, counts, matches, name rules, traits and type places. The engine has most of them off during its refactor, so this document examines each rule by its design, not by its current state.
 - **Sources:** `docs/architecture-engine.md`, `docs/architecture-rules.md`, `docs/check-model.md`, `docs/blocks.md`, `docs/scaffolding.md`, `docs/t3-findings.md`, and `src/tooling/App/Features/Scaffold/`.
 
 ## Fit classes
