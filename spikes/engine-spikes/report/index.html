@@ -282,7 +282,7 @@ section.sub{display:flex;flex-direction:column;gap:18px}
           <tr><td>analyzer</td><td>Yes</td><td>Yes</td><td>Yes</td><td>Yes</td></tr>
         </tbody>
       </table></div>
-      <p>The cases are in <code>base/expect/expectations.txt</code>. For generated code, see the question "Is generated code in scope?" (Q1) in the ledger.</p>
+      <p>For generated code, see the question "Is generated code in scope?" (Q1) in the ledger.</p>
     </div>
     <div class="note ok"><b>Audit.</b> An independent review found no hidden channel between the approaches, and each finding comes from the code that the approach reads.</div>
     <p class="src">Sources: <code>SUMMARY.md</code>, <code>AUDIT.md</code>, <code>base/expect/expectations.txt</code>.</p>
@@ -304,13 +304,13 @@ section.sub{display:flex;flex-direction:column;gap:18px}
         </tbody>
       </table></div>
       <p>The cases are copies of Storage × types. 20 × 1 has 20 copies plus Notes: 21 source projects. "Separate builds" is 20 × 1 with one MSBuild build for each project.</p>
-      <p>workspace and buildalyzer always use separate builds. msbuild-args stays at 12 s, because MSBuild gives the compile arguments of one project for each call.</p>
+      <p>msbuild-args takes 12 s at 20 × 1, because MSBuild gives the compile arguments of one project for each call.</p>
       <p class="src">Source: <code>base/scale/README.md</code>; run again with <code>base/scale/run-all.sh</code>.</p>
     </div>
   </section>
 
   <section class="tab" data-p="dll" hidden>
-    <p>Each DLL use needs some data from the DLL. Every DLL already holds all of it, except the folder of each type, which the Umpire build adds as folder data.</p>
+    <p>Each DLL use needs some data from the DLL.</p>
     <div class="marks" data-g="marks"><div><em>Color: health</em><span><i class="mk done"></i>Done</span><span><i class="mk prog"></i>In progress</span><span><i class="mk you"></i>Waits for you</span><span><i class="mk blocked"></i>Blocked</span><span><i class="mk plan"></i>Planning</span><span><i class="mk none"></i>Not started</span></div>
       <div><em>Symbol: stage</em><span><i class="mk none">✓</i>Merged</span><span><i class="mk none">?</i>Waits for an answer</span><span><i class="mk none">▶</i>Running</span><span><i class="mk none">‖</i>Stopped</span><span><i class="mk none">×</i>Cancelled</span></div></div>
     <div class="card">
@@ -322,14 +322,14 @@ section.sub{display:flex;flex-direction:column;gap:18px}
           <tr><td>Namespace of a type</td><td>Yes</td><td><code>SampleApp.Shared.Time</code></td></tr>
           <tr><td>Base types and interfaces</td><td>Yes</td><td><code>RequestHandler&lt;,&gt;</code></td></tr>
           <tr><td>Name of the DLL</td><td>Yes</td><td><code>Newtonsoft.Json</code></td></tr>
-          <tr><td>Folder of a type</td><td>No: folder data</td><td><code>Time</code></td></tr>
+          <tr><td>Folder of a type</td><td>No</td><td><code>Time</code></td></tr>
         </tbody>
       </table></div>
       <p>The compiler writes the first four into every DLL by itself; this data is the "metadata" of the DLL. Roslyn and Mono.Cecil read it with no extra file and no code that runs. For the folder, a generator in the Umpire build adds folder data: one standard attribute for each type.</p>
       <div class="cb"><div class="bar-top"><span>Added to Shared.dll by its build</span><span>C#</span></div><div class="scroll"><pre data-lang="cs">[assembly: AssemblyMetadata("Umpire.Path:SampleApp.Shared.Time.Clock", "Time/Clock.cs")]</pre></div></div>
       <p>Only the Umpire build runs the generator. A consumer app adds nothing to its own DLLs, and a vendor DLL needs nothing.</p>
     </div>
-    <p>The 9 DLL uses below come from the consumer samples and the VSA rules: 4 work with the data in every DLL, 4 need folder data, and 1 is out of scope.</p>
+    <p>The 9 DLL uses come from the consumer samples and the VSA rules. 4 use the data in every DLL, 4 need folder data, and 1 is out of scope.</p>
     <div class="fl">
       <details><summary><span class="tt"><b>Consumer type uses DLL type</b><small>Needs the full name only</small></span><i class="mk done">✓</i></summary>
         <div class="body">
