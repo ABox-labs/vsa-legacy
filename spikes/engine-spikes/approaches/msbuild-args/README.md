@@ -44,6 +44,31 @@ Each item is one argument, so the tool does not split a command line. `CSharpCom
 
 No generators and no analyzers run. The spike uses only `Microsoft.CodeAnalysis.CSharp` 5.13.0, through `../../base/roslyn/`, and `System.Text.Json` of the runtime.
 
+## Config mode
+
+`check` with no rules project starts the config mode (`ConfigCheck.cs`). The sample is `../../base/config-app/`.
+
+1. The tool finds the nearest `.umpireconfig` at or above the current folder. Its folder is the root.
+2. It reads the key `umpire.architecture`, for example `"Sample.Pack.SamplePack, Sample.Pack"`.
+3. It finds each `*.csproj` below the root. It skips `bin/`, `obj/` and the folders whose names end with `~`.
+4. One MSBuild call restores and builds these projects, then returns their `csc` arguments and their `ReferencePath` items.
+5. The tool finds the pack assembly in the `ReferencePath` items of the app, loads it and makes the architecture.
+6. The facts and the check are the same as in the rules mode.
+
+| Case | Result |
+|---|---|
+| Run from the root or from `Storage/` | 5 findings, the expected result |
+| No `.umpireconfig` | `No .umpireconfig at or above <folder>` |
+| No project references the pack | `No project of the app references Sample.Pack` |
+| Time, warm | 4.3 s: 2.8 s for the build and the arguments, 1.5 s for the facts |
+
+Limits of the spike:
+
+- A regular expression reads the key. The real tool uses the TOML reader of `.umpireconfig`.
+- The tool does not skip test projects. `IsTestProject` from the same MSBuild call can do it.
+- `ReferencePath` gives the implementation DLL of a project reference. For a package, it gives the compile asset. This is the implementation only if the package has no `ref/` folder.
+- The tool loads the pack in its own load context, with its own copy of the definition API. A pack of another version of the API is not tested.
+
 ## Times with one MSBuild call
 
 The times are the mean of three runs, from the end of the load to the end of the check.

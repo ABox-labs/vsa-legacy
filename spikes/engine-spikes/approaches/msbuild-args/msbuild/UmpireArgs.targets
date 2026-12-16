@@ -1,7 +1,8 @@
 <Project>
   <Target Name="UmpireCscArgs" DependsOnTargets="Compile" Returns="@(UmpireCscArg)">
     <ItemGroup>
-      <UmpireCscArg Include="@(CscCommandLineArgs)" Project="$(MSBuildProjectFullPath)" />
+      <UmpireCscArg Include="@(CscCommandLineArgs)" Project="$(MSBuildProjectFullPath)" Kind="Argument" />
+      <UmpireCscArg Include="@(ReferencePath)" Project="$(MSBuildProjectFullPath)" Kind="Reference" />
     </ItemGroup>
   </Target>
 </Project>
