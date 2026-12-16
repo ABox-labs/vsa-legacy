@@ -1,0 +1,15 @@
+<Project>
+  <ItemGroup>
+    <UmpireProject Include="$(UmpireProjects.Split('|'))" />
+  </ItemGroup>
+  <Target Name="UmpireBuild">
+    <MSBuild Projects="@(UmpireProject)" Targets="Restore" Properties="MSBuildRestoreSessionId=$([System.Guid]::NewGuid())" />
+    <MSBuild Projects="@(UmpireProject)" Targets="Build" BuildInParallel="true" />
+  </Target>
+  <Target Name="UmpireArgs" DependsOnTargets="UmpireBuild">
+    <MSBuild Projects="@(UmpireProject)" Targets="UmpireCscArgs" BuildInParallel="true"
+             Properties="SkipCompilerExecution=true;ProvideCommandLineArgs=true;BuildProjectReferences=false;NonExistentFile=__umpire__/__always__;CustomAfterMicrosoftCommonTargets=$(MSBuildThisFileDirectory)UmpireArgs.targets">
+      <Output TaskParameter="TargetOutputs" ItemName="UmpireArg" />
+    </MSBuild>
+  </Target>
+</Project>

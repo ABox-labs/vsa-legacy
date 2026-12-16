@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Newtonsoft.Json" Version="13.0.3" />
+    <ProjectReference Include="../Notes/Notes.csproj" />
+    <ProjectReference Include="../Storage/Storage.csproj" />
+    <ProjectReference Include="../../engine/packs/sample-pack/Pack.csproj" />
+    <Reference Include="Shared" HintPath="../../externals/Shared.dll" />
+  </ItemGroup>
+</Project>
