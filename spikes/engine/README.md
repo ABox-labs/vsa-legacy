@@ -38,28 +38,34 @@ The flag `--architecture` replaces the key of `.umpireconfig` for one run.
 
 ## Rules
 
-Each fluent call adds a step to one object. Nothing runs until the check.
+An architecture fills a `RuleBook` in `DefineRules`. `For` starts a rule, and each later call adds to it.
 
 ```csharp
-rules.For<Services>().Under<Notes>().Denies<Note>();
-rules.For<Storage>().OfType<JsonSerializerContext>().Denies<Note>();
-rules.For<Storage>().Denies<Notes>().InOther<Modules>();
+protected override void DefineRules(RuleBook rules) {
+    rules.For<Services>().Under<Notes>().Denies<Note>();
+    rules.For<Storage>().Denies<Notes>().InOther<Modules>();
+}
 ```
 
-Each extension point is one base class:
+| Type | Job |
+|---|---|
+| `RuleBook` | Creates and stores the rules. `For<T>()` creates a rule with its first selector |
+| `Rule` | The statement: a subject `Scope` and one `Descriptor`. A step on a `Rule` changes the subject |
+| `Descriptor` | The check, with a target `Scope`. A step on a descriptor changes the target. `DenyDescriptor` and `UseDescriptor` are the first two |
+| `Scope` | One side: names (`For`, `Denies` and `And` add them; any one matches) and selectors (each one must match) |
+| `Selector` | A test on one type: `IsType`, `IsConcept`, `UnderSelector`, `OfTypeSelector`, `InGroupSelector` |
 
-| Base | A new class adds | Examples |
+To add a part, write one file with its class and its fluent steps:
+
+| Part | Class | Steps |
 |---|---|---|
-| `Selector` | A test on one type | `TypeSelector`, `ConceptSelector`, `Under`, `OfType`, `InGroup` (`InSame`, `InOther`) |
-| `Rule` | A rule: a descriptor with its own check | `Denies`, `Uses` |
+| A verb | A `Descriptor` with its `Check` | One extension on `Rule`, for example `Denies<T>(this Rule rule) => rule.Then(new DenyDescriptor(typeof(T)))` |
+| A selector | A `Selector` with its `Matches` | One extension for each side where it is allowed: on `Rule`, on `Descriptor`, or both |
 
-- Each feature is one file in `engine/definition/Features/`: the class and its fluent method, as an extension method of `RuleBuilder`.
-- A side of a rule is one selector. `And` widens it (`AnyOf`), and `Under` or `OfType` narrows it (`AllOf`). The step applies to the side that the chain names last: the subject after `For`, the target after `Denies` or `Uses`.
-- When a rule checks a target, the context holds the subject type (`CheckContext.Subject`). Thus a selector such as `InOther` compares the target with the subject.
-- `Rule.Check(context)` runs the rule alone.
-- A `Group` is a concept whose instances are its subfolders. `InSame` and `InOther` compare the instances of the subject and the target.
+- The type of the chain sets the side. `InSame` and `InOther` have steps only on `Descriptor`, so they do not compile on the subject.
+- A selector that is allowed on both sides has two one-line steps. A source generator can write them later.
 - The rules read Roslyn symbols (`INamedTypeSymbol`) and `typeof(T)`. Roslyn is in the root definition package. A pack only writes rule statements.
-- `Denies` gives findings. `Uses` gives no finding yet: the check of uses that no rule allows is not in the spike.
+- `DenyDescriptor` gives findings. `UseDescriptor` gives no finding yet: the check of uses that no rule allows is not in the spike.
 
 ## Results
 

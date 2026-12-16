@@ -4,10 +4,10 @@ namespace Umpire.Spike.Definition;
 
 public abstract class Architecture {
     public IReadOnlyList<Rule> Build() {
-        var book = new RuleBook();
-        Rules(book);
-        return book.Rules;
+        var rules = new RuleBook();
+        DefineRules(rules);
+        return rules.Rules;
     }
 
-    protected abstract void Rules(RuleBook rules);
+    protected abstract void DefineRules(RuleBook rules);
 }

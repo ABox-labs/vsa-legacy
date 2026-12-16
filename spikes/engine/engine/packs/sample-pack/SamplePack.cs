@@ -11,7 +11,7 @@ public sealed record Services : Concept {
 }
 
 public class SamplePack : Architecture {
-    protected override void Rules(RuleBook rules) {
+    protected override void DefineRules(RuleBook rules) {
         rules.For<Storage>().Denies<Notes>();
         rules.For<Notes>().Denies<Storage>();
         rules.For<Storage>().Denies<Services>();

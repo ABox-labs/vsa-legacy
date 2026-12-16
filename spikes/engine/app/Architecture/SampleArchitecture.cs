@@ -12,8 +12,8 @@ using Umpire.Spike.Definition;
 namespace SampleRules;
 
 public sealed class SampleArchitecture : SamplePack {
-    protected override void Rules(RuleBook rules) {
-        base.Rules(rules);
+    protected override void DefineRules(RuleBook rules) {
+        base.DefineRules(rules);
         rules.For<NoteService>().Denies<Note>();
         rules.For<Storage>().Denies<Note>();
         rules.For<NoteStore>().Denies<Notes>();
