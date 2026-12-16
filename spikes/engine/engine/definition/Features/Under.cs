@@ -3,7 +3,7 @@ using Microsoft.CodeAnalysis;
 
 namespace Umpire.Spike.Definition;
 
-public sealed record Under(Type Concept) : Filter {
+public sealed record Under(Type Concept) : Selector {
     readonly Selector scope = Selector.Of(Concept);
 
     public override bool Matches(INamedTypeSymbol type, CheckContext context) => scope.Matches(type, context);
@@ -12,5 +12,5 @@ public sealed record Under(Type Concept) : Filter {
 }
 
 public static class UnderRules {
-    public static RuleBuilder Under<T>(this RuleBuilder rule) where T : Concept => rule.With(new Under(typeof(T)));
+    public static RuleBuilder Under<T>(this RuleBuilder rule) where T : Concept => rule.Where(new Under(typeof(T)));
 }

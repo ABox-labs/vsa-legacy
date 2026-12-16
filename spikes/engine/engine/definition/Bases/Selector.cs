@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.Linq;
 using Microsoft.CodeAnalysis;
 
@@ -9,6 +10,22 @@ public abstract record Selector {
 
     public static Selector Of(Type typeOrConcept) =>
         typeof(Concept).IsAssignableFrom(typeOrConcept) ? new ConceptSelector((Concept)Activator.CreateInstance(typeOrConcept)!) : new TypeSelector(typeOrConcept);
+
+    public Selector Widen(Selector other) => new AnyOf([.. (this as AnyOf)?.Parts ?? [this], other]);
+
+    public Selector Narrow(Selector other) => new AllOf([.. (this as AllOf)?.Parts ?? [this], other]);
+}
+
+public sealed record AnyOf(IReadOnlyList<Selector> Parts) : Selector {
+    public override bool Matches(INamedTypeSymbol type, CheckContext context) => Parts.Any(part => part.Matches(type, context));
+
+    public override string ToString() => string.Join(", ", Parts);
+}
+
+public sealed record AllOf(IReadOnlyList<Selector> Parts) : Selector {
+    public override bool Matches(INamedTypeSymbol type, CheckContext context) => Parts.All(part => part.Matches(type, context));
+
+    public override string ToString() => string.Join(" ", Parts);
 }
 
 public sealed record TypeSelector(Type Type) : Selector {

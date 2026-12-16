@@ -46,18 +46,18 @@ rules.For<Storage>().OfType<JsonSerializerContext>().Denies<Note>();
 rules.For<Storage>().Denies<Notes>().InOther<Modules>();
 ```
 
-Each extension point is one base class in `engine/definition/Bases/`:
+Each extension point is one base class:
 
-| Base | A new one adds | Examples |
+| Base | A new class adds | Examples |
 |---|---|---|
-| `Selector` | A way to name a side | `TypeSelector`, `ConceptSelector` |
-| `Filter` | A condition on the types of one side | `Under`, `OfType` |
-| `Relation` | A condition between a subject type and a target type | `InGroup` (`InSame`, `InOther`) |
-| `RuleKind` | A check, with its findings | `Denies`, `Uses` |
+| `Selector` | A test on one type | `TypeSelector`, `ConceptSelector`, `Under`, `OfType` |
+| `Relation` | A test on a subject type and a target type | `InGroup` (`InSame`, `InOther`) |
+| `Rule` | A rule: a descriptor with its own check | `Denies`, `Uses` |
 
 - Each feature is one file in `engine/definition/Features/`: the class and its fluent method, as an extension method of `RuleBuilder`.
-- `And` adds a selector, and a filter applies to the side that the chain names last: the subject after `For`, the target after `Denies` or `Uses`. A relation applies to the rule.
-- `Selection` (one for each side) and `Relations` hold the steps. `Rule.Check(context)` runs the rule alone.
+- A side of a rule is one selector. `And` widens it (`AnyOf`), and `Under` or `OfType` narrows it (`AllOf`). The step applies to the side that the chain names last: the subject after `For`, the target after `Denies` or `Uses`.
+- A relation applies to the rule. More relations narrow it (`AllRelations`).
+- `Rule.Check(context)` runs the rule alone.
 - A `Group` is a concept whose instances are its subfolders. `InSame` and `InOther` compare the instances of the subject and the target.
 - The rules read Roslyn symbols (`INamedTypeSymbol`) and `typeof(T)`. Roslyn is in the root definition package. A pack only writes rule statements.
 - `Denies` gives findings. `Uses` gives no finding yet: the check of uses that no rule allows is not in the spike.

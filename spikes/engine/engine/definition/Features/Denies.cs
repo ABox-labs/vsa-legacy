@@ -4,19 +4,19 @@ using System.Linq;
 
 namespace Umpire.Spike.Definition;
 
-public sealed record Denies : RuleKind {
-    public override IEnumerable<Finding> Check(Rule rule, CheckContext context) =>
+public sealed class Denies : Rule {
+    public override IEnumerable<Finding> Check(CheckContext context) =>
         from type in context.Types
-        where rule.Subject.Matches(type, context)
+        where Subject.Matches(type, context)
         from use in context.UsesOf(type)
-        where rule.Target.Matches(use.Target, context) && rule.Relations.Hold(type, use.Target, context)
-        select new Finding(type.Name, use.Path, use.Line, $"uses {use.Target.Name}: {rule}");
+        where Target.Matches(use.Target, context) && Relation.Holds(type, use.Target, context)
+        select new Finding(type.Name, use.Path, use.Line, $"uses {use.Target.Name}: {this}");
 
-    public override string ToString() => "must not use";
+    protected override string Verb => "must not use";
 }
 
 public static class DeniesRules {
     public static RuleBuilder Denies<T>(this RuleBuilder rule) => rule.Denies(typeof(T));
 
-    public static RuleBuilder Denies(this RuleBuilder rule, Type typeOrConcept) => rule.With(new Denies(), typeOrConcept);
+    public static RuleBuilder Denies(this RuleBuilder rule, Type typeOrConcept) => rule.Is(new Denies(), typeOrConcept);
 }

@@ -2,8 +2,19 @@ using System.Collections.Generic;
 
 namespace Umpire.Spike.Definition;
 
-public sealed record Rule(Selection Subject, RuleKind Kind, Selection Target, Relations Relations) {
-    public IEnumerable<Finding> Check(CheckContext context) => Kind.Check(this, context);
+public abstract class Rule {
+    public Selector Subject { get; private set; } = null!;
+    public Selector Target { get; private set; } = null!;
+    public Relation Relation { get; private set; } = Relation.Always;
 
-    public override string ToString() => $"{Subject} {Kind} {Target}{Relations}";
+    public abstract IEnumerable<Finding> Check(CheckContext context);
+
+    internal Rule With(Selector subject, Selector target, Relation relation) {
+        (Subject, Target, Relation) = (subject, target, relation);
+        return this;
+    }
+
+    protected abstract string Verb { get; }
+
+    public override string ToString() => $"{Subject} {Verb} {Target}{Relation}";
 }

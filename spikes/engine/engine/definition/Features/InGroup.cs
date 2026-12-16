@@ -14,7 +14,7 @@ public sealed record InGroup(Group Group, bool Same) : Relation {
 }
 
 public static class InGroupRules {
-    public static RuleBuilder InSame<T>(this RuleBuilder rule) where T : Group, new() => rule.With(new InGroup(new T(), Same: true));
+    public static RuleBuilder InSame<T>(this RuleBuilder rule) where T : Group, new() => rule.Where(new InGroup(new T(), Same: true));
 
-    public static RuleBuilder InOther<T>(this RuleBuilder rule) where T : Group, new() => rule.With(new InGroup(new T(), Same: false));
+    public static RuleBuilder InOther<T>(this RuleBuilder rule) where T : Group, new() => rule.Where(new InGroup(new T(), Same: false));
 }
