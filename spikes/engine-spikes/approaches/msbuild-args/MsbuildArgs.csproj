@@ -7,6 +7,9 @@
     <AssemblyName>umpire</AssemblyName>
   </PropertyGroup>
   <ItemGroup>
+    <None Include="msbuild/*" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+  <ItemGroup>
     <ProjectReference Include="../../base/runner/Runner.csproj" />
     <ProjectReference Include="../../base/roslyn/Roslyn.csproj" />
   </ItemGroup>

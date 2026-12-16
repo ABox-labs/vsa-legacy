@@ -1,0 +1,11 @@
+<Project>
+  <ItemGroup>
+    <UmpireProject Include="$(UmpireProjects.Split('|'))" />
+  </ItemGroup>
+  <Target Name="UmpireArgs">
+    <MSBuild Projects="@(UmpireProject)" Targets="UmpireCscArgs" BuildInParallel="true"
+             Properties="SkipCompilerExecution=true;ProvideCommandLineArgs=true;BuildProjectReferences=false;NonExistentFile=__umpire__/__always__;CustomAfterMicrosoftCommonTargets=$(MSBuildThisFileDirectory)UmpireArgs.targets">
+      <Output TaskParameter="TargetOutputs" ItemName="UmpireArg" />
+    </MSBuild>
+  </Target>
+</Project>

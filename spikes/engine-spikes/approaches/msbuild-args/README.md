@@ -8,15 +8,20 @@ This approach gives the 9 expected findings on the sample app, with no binlog an
 |---|---|
 | `Program.cs` | The entry point: the shared runner with this fact source |
 | `MsbuildArgsFacts.cs` | Gets the arguments, compiles, then reads the facts |
-| `CscArguments.cs` | The design-time build and the read of the JSON |
+| `CscArguments.cs` | Starts the one MSBuild call and reads the JSON |
 | `ProjectCompiler.cs` | Parses the arguments and makes the `CSharpCompilation` |
+| `msbuild/UmpireArgs.proj` | The entry of the MSBuild call: calls each source project in parallel |
+| `msbuild/UmpireArgs.targets` | Added to each source project: returns its `csc` arguments |
 
 ## Compile
 
+One MSBuild process gives the `csc` arguments of all source projects:
+
 ```
-dotnet msbuild <project> -t:Compile -p:SkipCompilerExecution=true -p:ProvideCommandLineArgs=true
-    -p:BuildProjectReferences=false -p:NonExistentFile=__umpire__/__always__ -getItem:CscCommandLineArgs
+dotnet msbuild msbuild/UmpireArgs.proj -t:UmpireArgs -m -p:UmpireProjects=<project>|<project> -getItem:UmpireArg
 ```
+
+`UmpireArgs.proj` calls the target `UmpireCscArgs` of each project with the `MSBuild` task, with `BuildInParallel`. It gives these global properties to each project:
 
 | Property | Reason |
 |---|---|
@@ -24,7 +29,9 @@ dotnet msbuild <project> -t:Compile -p:SkipCompilerExecution=true -p:ProvideComm
 | `ProvideCommandLineArgs` | The `Csc` task writes the `CscCommandLineArgs` items |
 | `BuildProjectReferences` | The build of the rules already built the references |
 | `NonExistentFile` | An input that does not exist, so the compile target always runs |
-| `-getItem` | MSBuild 17.8+ writes the items as JSON to stdout |
+| `CustomAfterMicrosoftCommonTargets` | Adds `UmpireArgs.targets` to the project, with no change to the project |
+
+The target `UmpireCscArgs` runs `Compile`, then returns each argument with the metadata `Project`. The tool groups the arguments by `Project`. `-getItem` needs MSBuild 17.8 or newer, and it does not accept a solution file (`MSB1063`).
 
 Each item is one argument, so the tool does not split a command line. `CSharpCommandLineParser.Default.Parse(arguments, projectDir, null)` gives these parts:
 
@@ -37,7 +44,18 @@ Each item is one argument, so the tool does not split a command line. `CSharpCom
 
 No generators and no analyzers run. The spike uses only `Microsoft.CodeAnalysis.CSharp` 5.13.0, through `../../base/roslyn/`, and `System.Text.Json` of the runtime.
 
-## Times on the sample app
+## Times with one MSBuild call
+
+The times are the mean of three runs, from the end of the load to the end of the check.
+
+| Case | build-log | msbuild-args, one call for each project | msbuild-args, one call |
+|---|---|---|---|
+| 1 × 1 | 3.5 s | 2.0 s | 2.2 s |
+| 20 × 1 | 5.7 s | 12.0 s | 3.3 s |
+
+The expectation check (`../../base/expect/verify.sh`) gives 13 of 14 cases, the same as before. Generated code is the one miss.
+
+## Times on the sample app, one call for each project
 
 | Step | Run 1 | Run 2 |
 |---|---|---|
@@ -53,7 +71,9 @@ Run 1 had up-to-date projects from an earlier run. The first run of the spike to
 ## Problems and limits
 
 - `CSharpCompilation.Create` binds nothing. Thus the step "compile" is short, and the step "facts" has the bind time.
-- Each project starts one `dotnet msbuild` process of about 0.7 s. `-getItem` takes one project for each call.
+- The first version started one `dotnet msbuild` process for each project, because `-getItem` takes one project for each call. Each process took about 0.7 s, and 21 projects took 12.0 s. The one call removes this cost.
+- The compilations share one `MetadataReference` for each reference file, in one run. Without this, each project loads its own copy of each DLL, and the step "facts" takes 3.8 s for 21 projects, not 1.2 s.
+- If a source project sets `CustomAfterMicrosoftCommonTargets`, the global property of the tool replaces it.
 - If the restore did not run, MSBuild gives `NETSDK1004` and an empty item list. The runner builds the rules first, so the restore always ran.
 - The spike does not read `/analyzerconfig` files. The facts do not need them.
 - No workaround was necessary. The first attempt gave the 9 findings.
