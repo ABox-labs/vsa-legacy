@@ -10,6 +10,6 @@
   <ItemGroup>
     <PackageReference Include="Newtonsoft.Json" Version="13.0.3" />
     <ProjectReference Include="../Notes/Notes.csproj" />
-    <Reference Include="Shared" HintPath="../lib/Shared.dll" />
+    <Reference Include="Shared" HintPath="../../externals/Shared.dll" />
   </ItemGroup>
 </Project>

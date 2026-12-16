@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
 set -uo pipefail
 here=$(cd "$(dirname "$0")" && pwd)
-engine=$(cd "$here/.." && pwd)
-tool=${TOOL:-$engine/artifacts/bin/Tool/debug/umpire.dll}
-dotnet build "$engine/tool/Tool.csproj" -v q -nologo > /dev/null
+spike=$(cd "$here/../.." && pwd)
+tool=${TOOL:-$spike/artifacts/bin/Tool/debug/umpire.dll}
+dotnet build "$spike/engine/tool/Tool.csproj" -v q -nologo > /dev/null
 for projects in 1 20; do
   app=$("$here/make.sh" "$projects")
   for run in 1 2 3; do

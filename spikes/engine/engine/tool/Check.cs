@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Diagnostics;
 using System.IO;
 using System.Linq;
 using System.Runtime.Loader;
@@ -54,4 +55,17 @@ public static class Check {
             .SelectMany(assembly => assembly.GetTypes())
             .Where(type => type.IsSubclassOf(typeof(Concept)) && !type.IsAbstract)
             .Select(type => new Element(type))];
+}
+
+
+public sealed record CheckResult(Bindings Bindings, IReadOnlyList<IRule> Rules, IReadOnlyList<Finding> Findings);
+
+
+public sealed class StepClock {
+    readonly Stopwatch clock = Stopwatch.StartNew();
+
+    public void Mark(string step) {
+        Console.WriteLine($"  {step,-12} {clock.ElapsedMilliseconds,6} ms");
+        clock.Restart();
+    }
 }

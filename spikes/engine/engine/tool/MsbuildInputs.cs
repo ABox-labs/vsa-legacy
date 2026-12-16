@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Diagnostics;
 using System.IO;
 using System.Linq;
 using System.Text.Json;
@@ -21,4 +22,15 @@ public static class CscArguments {
 
     static IReadOnlyList<string> Of(IEnumerable<JsonElement> items, string kind) =>
         [.. items.Where(item => item.GetProperty("Kind").GetString() == kind).Select(item => item.GetProperty("Identity").GetString()!)];
+}
+
+
+public static class Dotnet {
+    public static string Run(params string[] arguments) {
+        using var process = Process.Start(new ProcessStartInfo("dotnet", arguments) { RedirectStandardOutput = true })!;
+        var output = process.StandardOutput.ReadToEnd();
+        process.WaitForExit();
+        if (process.ExitCode != 0) throw new InvalidOperationException($"dotnet {string.Join(' ', arguments)}\n{output}");
+        return output;
+    }
 }

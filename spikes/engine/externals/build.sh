@@ -2,5 +2,5 @@
 set -euo pipefail
 here=$(cd "$(dirname "$0")" && pwd)
 dotnet build "$here/Shared/Shared.csproj" -c Release -v q -nologo
-cp "$here/../artifacts/bin/Shared/release/Shared.dll" "$here/../sample-app/lib/Shared.dll"
-echo "$here/../sample-app/lib/Shared.dll"
+cp "$here/../artifacts/bin/Shared/release/Shared.dll" "$here/Shared.dll"
+echo "$here/Shared.dll"

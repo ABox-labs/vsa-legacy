@@ -5,6 +5,6 @@
   </PropertyGroup>
   <ItemGroup>
     <CompilerVisibleProperty Include="ProjectDir" />
-    <ProjectReference Include="../../path-generator/PathGenerator.csproj" OutputItemType="Analyzer" ReferenceOutputAssembly="false" />
+    <ProjectReference Include="../../engine/path-generator/PathGenerator.csproj" OutputItemType="Analyzer" ReferenceOutputAssembly="false" />
   </ItemGroup>
 </Project>

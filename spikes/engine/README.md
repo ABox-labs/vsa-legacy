@@ -10,17 +10,18 @@ This spike has only the parts that the engine spikes chose (PR #817):
 
 | Folder | Content |
 |---|---|
-| `definition/` | The definition API (`Architecture`, `Concept`, `RuleBook`), the binding and the checker |
-| `tool/` | The `umpire` tool: the config, the MSBuild call, the Roslyn facts and the report |
-| `tool/msbuild/` | `UmpireArgs.proj` and `UmpireArgs.targets`, the two MSBuild files of the tool |
-| `path-generator/` | The folder generator. It writes only public types, and the protected nested types of public types |
-| `owned-lib/` | The source of `Shared.dll`. `build.sh` builds it with the generator and copies it to `sample-app/lib/` |
-| `packs/sample-pack/` | A pack: three concepts and three rules, with no app types |
-| `sample-app/` | Notes and Storage, `lib/Shared.dll`, `Architecture/` (the rules of the app, on top of the pack) and `.umpireconfig` |
-| `expect/` | The 14 expected cases and `verify.sh` |
-| `scale/` | `make.sh` makes an app with N Storage projects, and `run.sh` times the tool on 1 and 20 projects |
+| `engine/` | The engine and the rules code |
+| `engine/definition/` | The definition API (`Architecture`, `Concept`, `RuleBook`), the binding and the checker |
+| `engine/tool/` | The `umpire` tool: the config, the MSBuild call, the Roslyn facts and the report |
+| `engine/tool/msbuild/` | `UmpireArgs.proj` and `UmpireArgs.targets`, the two MSBuild files of the tool |
+| `engine/path-generator/` | The folder generator. It writes only public types, and the protected nested types of public types |
+| `engine/packs/sample-pack/` | A pack: three concepts and three rules, with no app types |
+| `app/` | The app: Notes, Storage, `Architecture/` (the rules of the app, in addition to the rules of the pack) and `.umpireconfig` |
+| `externals/` | `Shared.dll`, a DLL with folder data, and its source. `build.sh` builds it with the generator |
+| `scripts/expect/` | The 14 expected cases and `verify.sh` |
+| `scripts/scale/` | `make.sh` makes an app with N Storage projects, and `run.sh` times the tool on 2 and 21 projects |
 
-All build output goes to `artifacts/`.
+The three build files at the root stop the build settings of the repository. All build output goes to `artifacts/`.
 
 ## How the check runs
 
@@ -37,7 +38,7 @@ The flag `--architecture` replaces the key of `.umpireconfig` for one run.
 
 ## Results
 
-`expect/verify.sh` runs the tool on `sample-app/` two times.
+`scripts/expect/verify.sh` runs the tool on `app/` two times.
 
 | Run | Result |
 |---|---|
@@ -46,14 +47,14 @@ The flag `--architecture` replaces the key of `.umpireconfig` for one run.
 
 The 30 findings are the same lines as the findings of `msbuild-args` in PR #817.
 
-`scale/run.sh` gives these times, from three warm runs. The app has the pack architecture.
+`scripts/scale/run.sh` gives these times, from three warm runs. The app has the pack architecture.
 
 | Projects | Build and arguments | Facts | Findings |
 |---|---|---|---|
-| 2 | 2.6 s | 1.3 s | 4 |
-| 21 | 7.7 s | 1.5 s | 80 |
+| 2 | 2.4 s | 1.2 s | 4 |
+| 21 | 6.9 s | 1.5 s | 80 |
 
-The tool of PR #817 gives the same findings and the same times (2.4 s and 7.3 s, 1.3 s and 1.5 s) on the same apps. "Build and arguments" includes the incremental build of each project.
+The tool of PR #817 gives the same findings and about the same times on the same apps: 2.4 s and 7.3 s for the build and the arguments. "Build and arguments" includes the incremental build of each project.
 
 ## Limits
 
@@ -64,6 +65,6 @@ The tool of PR #817 gives the same findings and the same times (2.4 s and 7.3 s,
 
 ## Run
 
-1. Run `expect/verify.sh`.
-2. Run `scale/run.sh`.
-3. To check the sample by hand, go to `sample-app/` and run `dotnet run --project ../tool -- check`.
+1. Run `scripts/expect/verify.sh`.
+2. Run `scripts/scale/run.sh`.
+3. To check the app by hand, go to `app/` and run `dotnet run --project ../engine/tool -- check`.

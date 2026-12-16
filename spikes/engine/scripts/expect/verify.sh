@@ -1,11 +1,11 @@
 #!/usr/bin/env bash
 set -uo pipefail
 here=$(cd "$(dirname "$0")" && pwd)
-engine=$(cd "$here/.." && pwd)
-out="$engine/artifacts/verify"
+spike=$(cd "$here/../.." && pwd)
+out="$spike/artifacts/verify"
 mkdir -p "$out"
-dotnet build "$engine/tool/Tool.csproj" -v q -nologo > /dev/null
-umpire() { (cd "$engine/sample-app" && dotnet "$engine/artifacts/bin/Tool/debug/umpire.dll" check "$@"); }
+dotnet build "$spike/engine/tool/Tool.csproj" -v q -nologo > /dev/null
+umpire() { (cd "$spike/app" && dotnet "$spike/artifacts/bin/Tool/debug/umpire.dll" check "$@"); }
 
 umpire > "$out/app.txt" 2>&1
 umpire --architecture "Sample.Pack.SamplePack, Sample.Pack" > "$out/pack.txt" 2>&1
