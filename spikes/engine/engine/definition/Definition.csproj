@@ -2,7 +2,10 @@
   <PropertyGroup>
     <TargetFramework>net10.0</TargetFramework>
     <Nullable>enable</Nullable>
-    <RootNamespace>Umpire.Spike</RootNamespace>
+    <RootNamespace>Umpire.Spike.Definition</RootNamespace>
     <AssemblyName>Umpire.Spike.Definition</AssemblyName>
   </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.CodeAnalysis.Common" Version="5.13.0" />
+  </ItemGroup>
 </Project>

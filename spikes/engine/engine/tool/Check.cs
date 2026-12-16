@@ -4,8 +4,6 @@ using System.Diagnostics;
 using System.IO;
 using System.Linq;
 using System.Runtime.Loader;
-using Umpire.Spike.Binding;
-using Umpire.Spike.Checking;
 using Umpire.Spike.Definition;
 
 namespace Umpire.Spike.Tool;
@@ -24,14 +22,13 @@ public static class Check {
         var definition = ((Architecture)Activator.CreateInstance(type)!).Build();
         step.Mark("load");
 
-        var facts = FactReader.Read([.. projects.Select(project => ProjectCompiler.Compile(project, inputs[project].Arguments))], config.Root);
+        var context = ContextReader.Read([.. projects.Select(project => ProjectCompiler.Compile(project, inputs[project].Arguments))], config.Root);
         step.Mark("facts");
-        var bindings = new Bindings(facts);
-        var result = new CheckResult(bindings, definition, Checker.Check(definition, bindings));
+        IReadOnlyList<Finding> findings = [.. definition.SelectMany(rule => rule.Check(context)).Distinct()];
         step.Mark("check");
 
-        Report.Print(result, Concepts(type));
-        return result.Findings.Count == 0 ? 0 : 1;
+        Report.Print(context, definition, findings, Concepts(type));
+        return findings.Count == 0 ? 0 : 1;
     }
 
     static IReadOnlyList<string> Projects(string root) =>
@@ -50,15 +47,13 @@ public static class Check {
         return Type.GetType(name, throwOnError: true)!;
     }
 
-    static IReadOnlyList<Element> Concepts(Type architecture) =>
+    static IReadOnlyList<Type> Concepts(Type architecture) =>
         [.. architecture.Assembly.GetReferencedAssemblies().Select(AssemblyLoadContext.Default.LoadFromAssemblyName).Append(architecture.Assembly)
             .SelectMany(assembly => assembly.GetTypes())
-            .Where(type => type.IsSubclassOf(typeof(Concept)) && !type.IsAbstract)
-            .Select(type => new Element(type))];
+            .Where(type => type.IsSubclassOf(typeof(Concept)) && !type.IsAbstract)];
 }
 
 
-public sealed record CheckResult(Bindings Bindings, IReadOnlyList<IRule> Rules, IReadOnlyList<Finding> Findings);
 
 
 public sealed class StepClock {

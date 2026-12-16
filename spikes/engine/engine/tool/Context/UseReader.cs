@@ -2,17 +2,17 @@ using System.Collections.Generic;
 using System.Linq;
 using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.CSharp.Syntax;
-using Umpire.Spike.Facts;
+using Umpire.Spike.Definition;
 
 namespace Umpire.Spike.Tool;
 
 public static class UseReader {
-    public static IEnumerable<Use> Read(BaseTypeDeclarationSyntax declaration, SemanticModel model, INamedTypeSymbol self, string path) =>
-        from node in declaration.DescendantNodes(n => n == declaration || n is not BaseTypeDeclarationSyntax)
-        let symbol = Resolve(node, model)
+    public static IEnumerable<Use> Read(Declaration declaration) =>
+        from node in declaration.Syntax.DescendantNodes(n => n == declaration.Syntax || n is not BaseTypeDeclarationSyntax)
+        let symbol = Resolve(node, declaration.Model)
         from type in TypesOf(symbol)
-        where !SymbolEqualityComparer.Default.Equals(type, self)
-        select new Use(TypeKey.Of(type), type.ContainingAssembly?.Name ?? "", path, node.GetLocation().GetLineSpan().StartLinePosition.Line + 1);
+        where !SymbolEqualityComparer.Default.Equals(type, declaration.Symbol)
+        select new Use(type, declaration.Path, node.GetLocation().GetLineSpan().StartLinePosition.Line + 1);
 
     static ISymbol? Resolve(SyntaxNode node, SemanticModel model) => node switch {
         SimpleNameSyntax name => model.GetSymbolInfo(name).Symbol,

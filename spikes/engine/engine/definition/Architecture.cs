@@ -3,7 +3,7 @@ using System.Collections.Generic;
 namespace Umpire.Spike.Definition;
 
 public abstract class Architecture {
-    public IReadOnlyList<IRule> Build() {
+    public IReadOnlyList<Rule> Build() {
         var book = new RuleBook();
         Rules(book);
         return book.Rules;

@@ -28,5 +28,9 @@ public sealed class SampleArchitecture : SamplePack {
         rules.For<Storage>().Denies(typeof(File));
         rules.For<Storage>().Denies(typeof(StringBuilder));
         rules.For<Storage>().Denies(typeof(JsonTypeInfo<>));
+        rules.For<Services>().Under<Notes>().Denies<Note>();
+        rules.For<Services>().Under<Storage>().Denies<Note>();
+        rules.For<Storage>().Denies<Note>().Under<Storage>();
+        rules.For<NoteStore>().And<NoteJson>().Denies<Note>();
     }
 }

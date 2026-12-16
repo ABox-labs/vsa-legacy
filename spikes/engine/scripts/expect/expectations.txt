@@ -12,3 +12,7 @@ external DLL, assembly concept|yes|NoteStore uses JsonConvert: Storage must not 
 #if symbol not defined|no|uses File:
 using alias in the project file|yes|NoteStore uses StringBuilder: Storage must not use StringBuilder
 generated code|yes|NoteJson uses JsonTypeInfo: Storage must not use JsonTypeInfo
+subject under a concept|yes|NoteService uses Note: Services under Notes must not use Note
+subject under another concept|no|Services under Storage must not use
+target under a concept|no|must not use Note under Storage
+subject with And|yes|NoteJson uses Note: NoteStore, NoteJson must not use Note
