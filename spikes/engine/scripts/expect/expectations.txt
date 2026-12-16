@@ -16,3 +16,7 @@ subject under a concept|yes|NoteService uses Note: Services under Notes must not
 subject under another concept|no|Services under Storage must not use
 target under a concept|no|must not use Note under Storage
 subject with And|yes|NoteJson uses Note: NoteStore, NoteJson must not use Note
+subject of a base type|yes|NoteJson uses Note: Storage of type JsonSerializerContext must not use Note
+subject not of the base type|no|NoteStore uses Note: Storage of type JsonSerializerContext
+target in another group instance|yes|NoteStore uses Note: Storage must not use Notes in another Modules
+target in the same group instance|no|must not use Notes in the same Modules

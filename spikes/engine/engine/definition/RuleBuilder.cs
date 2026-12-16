@@ -4,42 +4,42 @@ namespace Umpire.Spike.Definition;
 
 public sealed class RuleBuilder {
     readonly Selection subject;
-    readonly Selection target = new();
+    readonly Relations relations = new();
     Selection current;
-    Verdict? verdict;
+    Selection? target;
+    RuleKind? kind;
 
     internal RuleBuilder(Type typeOrConcept) {
-        subject = new Selection().Add(typeOrConcept);
+        subject = new Selection(Selector.Of(typeOrConcept));
         current = subject;
     }
 
     public RuleBuilder And<T>() => And(typeof(T));
 
     public RuleBuilder And(Type typeOrConcept) {
-        current.Add(typeOrConcept);
+        current.Add(Selector.Of(typeOrConcept));
         return this;
     }
 
-    public RuleBuilder Under<T>() => Under(typeof(T));
-
-    public RuleBuilder Under(Type concept) {
-        current.Under(concept);
+    public RuleBuilder With(Filter filter) {
+        current.Add(filter);
         return this;
     }
 
-    public RuleBuilder Uses<T>() => Target(Verdict.Uses, typeof(T));
-
-    public RuleBuilder Uses(Type typeOrConcept) => Target(Verdict.Uses, typeOrConcept);
-
-    public RuleBuilder Denies<T>() => Target(Verdict.Denies, typeof(T));
-
-    public RuleBuilder Denies(Type typeOrConcept) => Target(Verdict.Denies, typeOrConcept);
-
-    internal Rule Build() => new(subject, verdict ?? throw new InvalidOperationException($"The rule for {subject} has no Uses or Denies."), target);
-
-    RuleBuilder Target(Verdict value, Type typeOrConcept) {
-        verdict = value;
-        current = target.Add(typeOrConcept);
+    public RuleBuilder With(Relation relation) {
+        relations.Add(relation);
         return this;
     }
+
+    public RuleBuilder With(RuleKind value, Type targetTypeOrConcept) {
+        kind = value;
+        target = new Selection(Selector.Of(targetTypeOrConcept));
+        current = target;
+        return this;
+    }
+
+    internal Rule Build() =>
+        kind is not null && target is not null
+            ? new Rule(subject, kind, target, relations)
+            : throw new InvalidOperationException($"The rule for {subject} has no rule kind, for example Denies.");
 }

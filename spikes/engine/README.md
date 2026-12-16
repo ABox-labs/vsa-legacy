@@ -18,7 +18,7 @@ This spike has only the parts that the engine spikes chose (PR #817):
 | `engine/packs/sample-pack/` | A pack: three concepts and three rules, with no app types |
 | `app/` | The app: Notes, Storage, `Architecture/` (the rules of the app, in addition to the rules of the pack) and `.umpireconfig` |
 | `externals/` | `Shared.dll`, a DLL with folder data, and its source. `build.sh` builds it with the generator |
-| `scripts/expect/` | The 18 expected cases and `verify.sh` |
+| `scripts/expect/` | The 22 expected cases and `verify.sh` |
 | `scripts/scale/` | `make.sh` makes an app with N Storage projects, and `run.sh` times the tool on 2 and 21 projects |
 
 The three build files at the root stop the build settings of the repository. All build output goes to `artifacts/`.
@@ -42,19 +42,25 @@ Each fluent call adds a step to one object. Nothing runs until the check.
 
 ```csharp
 rules.For<Services>().Under<Notes>().Denies<Note>();
-rules.For<NoteStore>().And<NoteJson>().Denies<Note>().Under<Storage>();
+rules.For<Storage>().OfType<JsonSerializerContext>().Denies<Note>();
+rules.For<Storage>().Denies<Notes>().InOther<Modules>();
 ```
 
-| Type | Job |
-|---|---|
-| `RuleBuilder` | The fluent API. `And` and `Under` apply to the side that the chain names last: the subject after `For`, the target after `Uses` or `Denies` |
-| `Selection` | One object for each side. It holds its types and concepts (any one matches) and its `Under` scopes (all must match) |
-| `Rule` | A subject, a verdict and a target. `Check(context)` runs the rule alone and gives its findings |
-| `CheckContext` | The Roslyn symbols of the app types, the folder of each type, and the uses of each type |
+Each extension point is one base class in `engine/definition/Bases/`:
 
-- The rules read Roslyn symbols (`INamedTypeSymbol`) and `typeof(T)`. There is no fact model of our own.
+| Base | A new one adds | Examples |
+|---|---|---|
+| `Selector` | A way to name a side | `TypeSelector`, `ConceptSelector` |
+| `Filter` | A condition on the types of one side | `Under`, `OfType` |
+| `Relation` | A condition between a subject type and a target type | `InGroup` (`InSame`, `InOther`) |
+| `RuleKind` | A check, with its findings | `Denies`, `Uses` |
+
+- Each feature is one file in `engine/definition/Features/`: the class and its fluent method, as an extension method of `RuleBuilder`.
+- `And` adds a selector, and a filter applies to the side that the chain names last: the subject after `For`, the target after `Denies` or `Uses`. A relation applies to the rule.
+- `Selection` (one for each side) and `Relations` hold the steps. `Rule.Check(context)` runs the rule alone.
+- A `Group` is a concept whose instances are its subfolders. `InSame` and `InOther` compare the instances of the subject and the target.
+- The rules read Roslyn symbols (`INamedTypeSymbol`) and `typeof(T)`. Roslyn is in the root definition package. A pack only writes rule statements.
 - `Denies` gives findings. `Uses` gives no finding yet: the check of uses that no rule allows is not in the spike.
-- The definition references `Microsoft.CodeAnalysis.Common` for the symbol types.
 
 ## Results
 
@@ -62,7 +68,7 @@ rules.For<NoteStore>().And<NoteJson>().Denies<Note>().Under<Storage>();
 
 | Run | Result |
 |---|---|
-| The app architecture | 17 of 18 expected cases, 22 rules, 36 findings. Generated code is the one miss |
+| The app architecture | 21 of 22 expected cases, 25 rules, 42 findings. Generated code is the one miss |
 | The pack architecture (`--architecture`) | 3 rules, 5 findings |
 
 The findings of the first 18 rules are the same lines as the findings of `msbuild-args` in PR #817.

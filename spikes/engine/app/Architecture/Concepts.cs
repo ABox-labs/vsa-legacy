@@ -19,3 +19,5 @@ public sealed record SharedTimeNamespace : Concept {
 public sealed record Json : Concept {
     public override string Assembly => "Newtonsoft.Json";
 }
+
+public sealed record Modules : Group;

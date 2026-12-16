@@ -1,40 +1,19 @@
-using System;
 using System.Collections.Generic;
 using System.Linq;
 using Microsoft.CodeAnalysis;
 
 namespace Umpire.Spike.Definition;
 
-public sealed class Selection {
-    readonly List<Type> members = [];
-    readonly List<Type> scopes = [];
+public sealed class Selection(Selector first) {
+    readonly List<Selector> selectors = [first];
+    readonly List<Filter> filters = [];
 
-    public Selection Add(Type typeOrConcept) {
-        members.Add(typeOrConcept);
-        return this;
-    }
+    public void Add(Selector selector) => selectors.Add(selector);
 
-    public Selection Under(Type concept) {
-        scopes.Add(concept);
-        return this;
-    }
+    public void Add(Filter filter) => filters.Add(filter);
 
     public bool Matches(INamedTypeSymbol type, CheckContext context) =>
-        members.Any(member => Matches(type, member, context)) && scopes.All(scope => Matches(type, scope, context));
+        selectors.Any(selector => selector.Matches(type, context)) && filters.All(filter => filter.Matches(type, context));
 
-    public override string ToString() =>
-        string.Join(", ", members.Select(member => member.Name.Split('`')[0])) + (scopes.Count == 0 ? "" : " under " + string.Join(", ", scopes.Select(scope => scope.Name)));
-
-    static bool Matches(INamedTypeSymbol type, Type member, CheckContext context) =>
-        typeof(Concept).IsAssignableFrom(member)
-            ? Matches(type, (Concept)Activator.CreateInstance(member)!, context)
-            : Symbols.IsOrDerivesFrom(type, member);
-
-    static bool Matches(INamedTypeSymbol type, Concept concept, CheckContext context) =>
-        (concept.Folder is not { } folder || context.PathOf(type)?.StartsWith(folder + "/") == true)
-        && concept.OfTypes.All(baseType => Symbols.IsOrDerivesFrom(type, baseType))
-        && type.Name.StartsWith(concept.NameStartsWith)
-        && type.Name.EndsWith(concept.NameEndsWith)
-        && (concept.Assembly == "" || type.ContainingAssembly?.Name == concept.Assembly)
-        && (concept.Namespace == "" || type.ContainingNamespace.ToDisplayString() == concept.Namespace);
+    public override string ToString() => string.Join(", ", selectors) + string.Concat(filters.Select(filter => " " + filter));
 }

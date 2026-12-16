@@ -1,5 +1,6 @@
 using System.IO;
 using System.Text;
+using System.Text.Json.Serialization;
 using System.Text.Json.Serialization.Metadata;
 using Newtonsoft.Json;
 using Sample.Pack;
@@ -32,5 +33,8 @@ public sealed class SampleArchitecture : SamplePack {
         rules.For<Services>().Under<Storage>().Denies<Note>();
         rules.For<Storage>().Denies<Note>().Under<Storage>();
         rules.For<NoteStore>().And<NoteJson>().Denies<Note>();
+        rules.For<Storage>().OfType<JsonSerializerContext>().Denies<Note>();
+        rules.For<Storage>().Denies<Notes>().InOther<Modules>();
+        rules.For<Storage>().Denies<Notes>().InSame<Modules>();
     }
 }
