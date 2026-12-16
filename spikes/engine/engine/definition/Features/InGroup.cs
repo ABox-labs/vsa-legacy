@@ -1,13 +1,12 @@
-using System;
 using Microsoft.CodeAnalysis;
 
 namespace Umpire.Spike.Definition;
 
-public sealed record InGroup(Group Group, bool Same) : Relation {
-    public override bool Holds(INamedTypeSymbol subject, INamedTypeSymbol target, CheckContext context) {
-        var from = Group.InstanceOf(context.PathOf(subject));
-        var to = Group.InstanceOf(context.PathOf(target));
-        return from is not null && to is not null && (from == to) == Same;
+public sealed record InGroup(Group Group, bool Same) : Selector {
+    public override bool Matches(INamedTypeSymbol type, CheckContext context) {
+        var subject = context.Subject is { } about ? Group.InstanceOf(context.PathOf(about)) : null;
+        var target = Group.InstanceOf(context.PathOf(type));
+        return subject is not null && target is not null && (subject == target) == Same;
     }
 
     public override string ToString() => $"in {(Same ? "the same" : "another")} {Group.GetType().Name}";

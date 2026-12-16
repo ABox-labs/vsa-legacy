@@ -9,7 +9,7 @@ public sealed class Denies : Rule {
         from type in context.Types
         where Subject.Matches(type, context)
         from use in context.UsesOf(type)
-        where Target.Matches(use.Target, context) && Relation.Holds(type, use.Target, context)
+        where Target.Matches(use.Target, context.About(type))
         select new Finding(type.Name, use.Path, use.Line, $"uses {use.Target.Name}: {this}");
 
     protected override string Verb => "must not use";

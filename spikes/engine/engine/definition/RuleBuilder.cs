@@ -5,7 +5,6 @@ namespace Umpire.Spike.Definition;
 public sealed class RuleBuilder {
     Selector subject;
     Selector? target;
-    Relation relation = Relation.Always;
     Rule? rule;
 
     internal RuleBuilder(Type typeOrConcept) => subject = Selector.Of(typeOrConcept);
@@ -16,11 +15,6 @@ public sealed class RuleBuilder {
 
     public RuleBuilder Where(Selector selector) => Change(side => side.Narrow(selector));
 
-    public RuleBuilder Where(Relation value) {
-        relation = relation.Narrow(value);
-        return this;
-    }
-
     public RuleBuilder Is(Rule value, Type targetTypeOrConcept) {
         rule = value;
         target = Selector.Of(targetTypeOrConcept);
@@ -29,7 +23,7 @@ public sealed class RuleBuilder {
 
     internal Rule Build() =>
         rule is not null && target is not null
-            ? rule.With(subject, target, relation)
+            ? rule.With(subject, target)
             : throw new InvalidOperationException($"The rule for {subject} has no rule, for example Denies.");
 
     RuleBuilder Change(Func<Selector, Selector> change) {

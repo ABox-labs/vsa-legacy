@@ -50,13 +50,12 @@ Each extension point is one base class:
 
 | Base | A new class adds | Examples |
 |---|---|---|
-| `Selector` | A test on one type | `TypeSelector`, `ConceptSelector`, `Under`, `OfType` |
-| `Relation` | A test on a subject type and a target type | `InGroup` (`InSame`, `InOther`) |
+| `Selector` | A test on one type | `TypeSelector`, `ConceptSelector`, `Under`, `OfType`, `InGroup` (`InSame`, `InOther`) |
 | `Rule` | A rule: a descriptor with its own check | `Denies`, `Uses` |
 
 - Each feature is one file in `engine/definition/Features/`: the class and its fluent method, as an extension method of `RuleBuilder`.
 - A side of a rule is one selector. `And` widens it (`AnyOf`), and `Under` or `OfType` narrows it (`AllOf`). The step applies to the side that the chain names last: the subject after `For`, the target after `Denies` or `Uses`.
-- A relation applies to the rule. More relations narrow it (`AllRelations`).
+- When a rule checks a target, the context holds the subject type (`CheckContext.Subject`). Thus a selector such as `InOther` compares the target with the subject.
 - `Rule.Check(context)` runs the rule alone.
 - A `Group` is a concept whose instances are its subfolders. `InSame` and `InOther` compare the instances of the subject and the target.
 - The rules read Roslyn symbols (`INamedTypeSymbol`) and `typeof(T)`. Roslyn is in the root definition package. A pack only writes rule statements.
