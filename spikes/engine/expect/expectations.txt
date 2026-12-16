@@ -1,0 +1,14 @@
+same project|yes|NoteService uses Note: NoteService must not use Note
+other project, type|yes|NoteStore uses Note: Storage must not use Note
+other project, concept|yes|NoteStore uses Note: Storage must not use Notes
+other project, denied direction|no|must not use NoteStore
+owned DLL, type|yes|NoteStore uses Clock: Storage must not use Clock
+owned DLL, folder concept|yes|NoteStore uses Clock: Storage must not use SharedTime
+owned DLL, other folder|no|must not use SharedFormat
+owned DLL, namespace concept|yes|NoteStore uses Clock: Storage must not use SharedTimeNamespace
+external DLL, type|yes|NoteStore uses JsonConvert: Storage must not use JsonConvert
+external DLL, assembly concept|yes|NoteStore uses JsonConvert: Storage must not use Json
+#if symbol defined|yes|NoteStore uses Path: Storage must not use Path
+#if symbol not defined|no|uses File:
+using alias in the project file|yes|NoteStore uses StringBuilder: Storage must not use StringBuilder
+generated code|yes|NoteJson uses JsonTypeInfo: Storage must not use JsonTypeInfo

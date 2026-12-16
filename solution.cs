@@ -16,11 +16,14 @@ var outputFolder = Path.GetDirectoryName(output)!;
 
 string[] builtByTheirTests = ["tests/Fixtures/"];
 string[] fixturesWithOwnTests = ["tests/Fixtures/Notes/", "tests/Fixtures/PackVariant/App/Packs/Ecs/Tests/"];
+// A spike has its own build settings and its own test command, so no solution holds it.
+string[] spikes = ["spikes/"];
 
 var projects = searched
     .SelectMany(folder => Directory.EnumerateFiles(folder, "*.csproj", SearchOption.AllDirectories))
     .Select(path => Path.GetRelativePath(root, path).Replace('\\', '/'))
     .Where(path => !path.Split('/').Any(part => part.StartsWith('.') || part is "bin" or "obj"))
+    .Where(path => !spikes.Any(path.StartsWith))
     .Where(path => pack is not null
         || fixturesWithOwnTests.Any(path.StartsWith) || !builtByTheirTests.Any(path.StartsWith))
     .Order(StringComparer.Ordinal)
