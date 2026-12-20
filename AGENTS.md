@@ -13,6 +13,7 @@ Umpire: a framework and a rule engine that check the architecture of an app. Its
 | The flow of the work, the lanes, the general rules, the state line | `.claude/skills/work-loop/workflow.md` |
 | The rules of each role: orchestrator, worker, review agent, merger | `.claude/skills/work-loop/roles/orchestrator.md`, `.claude/skills/work-loop/roles/worker.md`, `.claude/skills/work-loop/roles/reviewer.md`, `.claude/skills/work-loop/roles/merger.md` |
 | The code guidelines for each change | `docs/code.md` |
+| The pseudocode notation for snippets of a concept | `docs/pseudocode.md` |
 | The gates, their commands and results, the kind of a new test | `docs/testing.md` |
 | The check groups and what each trigger starts | `docs/checks.md` |
 | Build output, `Umpire.slnx`, source mode, more than one session on one machine | `docs/build.md` |
