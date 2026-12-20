@@ -9,7 +9,7 @@ namespace Cli.Tests;
 
 public sealed class ScaffoldingTests {
     const string Version = "9.9.9";
-    const string GitHubFeed = "https://nuget.pkg.github.com/MgCohen/index.json";
+    const string GitHubFeed = "https://nuget.pkg.github.com/abox-labs/index.json";
 
     [TestCase("Billing")]
     [TestCase("OrderHistory2")]

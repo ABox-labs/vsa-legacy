@@ -23,7 +23,8 @@ flowchart LR
 | Version on `main` | `<base>-preview.<n>`: `<base>` is `<Version>` in `Directory.Build.props`, `<n>` is the highest preview tag plus one |
 | Version on a tag | The tag name without `v` |
 | Tag on `main` | The workflow pushes `v<base>-preview.<n>` before the packages. A rerun of the same commit uses that tag again |
-| Feed | `https://nuget.pkg.github.com/MgCohen/index.json` |
+| Feed | `https://nuget.pkg.github.com/abox-labs/index.json` |
+| Versions to `0.2.0-preview.42` | The feed `https://nuget.pkg.github.com/MgCohen/index.json`. Use it only for an app that stays on one of these versions |
 | Package visibility | Public, the same as this repository |
 
 A preview needs no manual step: merge the change to `main`.
@@ -202,8 +203,8 @@ The packages ship no native .NET style. The app sets its own style in its `.edit
 
 | Repo | Contains | Gets VSA | Check |
 |---|---|---|---|
-| [vsa-consumer-dotnet](https://github.com/MgCohen/vsa-consumer-dotnet) | `umpire new app`, one module | `PackageReference` items to `Umpire.Web` and `Umpire.Engine` | CI: build and test |
-| [vsa-consumer-unity](https://github.com/MgCohen/vsa-consumer-unity) | Unity 6 project, one module | DLLs in `Assets/Plugins/VSA` | Unity Test Framework, batch mode |
+| [vsa-consumer-dotnet](https://github.com/abox-labs/vsa-consumer-dotnet) | `umpire new app`, one module | `PackageReference` items to `Umpire.Web` and `Umpire.Engine` | CI: build and test |
+| [vsa-consumer-unity](https://github.com/abox-labs/vsa-consumer-unity) | Unity 6 project, one module | DLLs in `Assets/Plugins/VSA` | Unity Test Framework, batch mode |
 
 ## Unity
 

@@ -85,7 +85,7 @@ public sealed class SetupTests {
 
         var config = Written("nuget.config");
 
-        Assert.That(config, Does.Contain("    <add key=\"company\" value=\"https://example.com/index.json\" />\n    <add key=\"umpire\" value=\"https://nuget.pkg.github.com/MgCohen/index.json\" />\n  </packageSources>"));
+        Assert.That(config, Does.Contain("    <add key=\"company\" value=\"https://example.com/index.json\" />\n    <add key=\"umpire\" value=\"https://nuget.pkg.github.com/abox-labs/index.json\" />\n  </packageSources>"));
         Assert.That(config, Does.Contain("<packageSourceCredentials>"));
         Assert.That(config, Does.Contain("%GITHUB_TOKEN%"));
         Assert.That(config, Does.Not.Contain("<clear />"));
@@ -271,7 +271,7 @@ public sealed class SetupTests {
 
         var config = Written("nuget.config");
 
-        Assert.That(config, Does.Contain("\n        <add key=\"umpire\" value=\"https://nuget.pkg.github.com/MgCohen/index.json\" />\n    </packageSources>"));
+        Assert.That(config, Does.Contain("\n        <add key=\"umpire\" value=\"https://nuget.pkg.github.com/abox-labs/index.json\" />\n    </packageSources>"));
         Assert.That(config, Does.Contain("\n    <packageSourceCredentials>\n        <umpire>\n            <add key=\"Username\" value=\"umpire\" />"));
     }
 
@@ -287,7 +287,7 @@ public sealed class SetupTests {
 
     [Test]
     public void ASourceIsAddedToAConfigThatHasTheGitHubFeed() {
-        Write("nuget.config", "<configuration>\n  <packageSources>\n    <add key=\"umpire\" value=\"https://nuget.pkg.github.com/MgCohen/index.json\" />\n  </packageSources>\n</configuration>\n");
+        Write("nuget.config", "<configuration>\n  <packageSources>\n    <add key=\"umpire\" value=\"https://nuget.pkg.github.com/abox-labs/index.json\" />\n  </packageSources>\n</configuration>\n");
 
         Assert.That(Result("nuget-config"), Is.TypeOf<SetupResult.Done>());
         Plan(sources: "feed").Write();

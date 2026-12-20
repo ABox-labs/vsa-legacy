@@ -439,7 +439,7 @@ Each other open `[AutoRegister]` class with no closed type stops the start, for 
 Shop.Domain.Rack<T> has no type argument. Mark a type that meets the constraints of T with [AutoClose], or remove [AutoRegister].
 ```
 
-The check applies to each open `[AutoRegister]` class of the module assemblies. These are the only assemblies that the scan reads. A library type that an app may not use has no `[AutoRegister]`, or it is outside the module assemblies. Thus `[AutoRegister]` has no opt-out (MgCohen/vsa-template#214).
+The check applies to each open `[AutoRegister]` class of the module assemblies. These are the only assemblies that the scan reads. A library type that an app may not use has no `[AutoRegister]`, or it is outside the module assemblies. Thus `[AutoRegister]` has no opt-out (abox-labs/vsa#214).
 
 The guide with the use cases: https://claude.ai/artifact/5xxwYSBS2MNS3kupBP61rT (a private page). This file is the repository source.
 
