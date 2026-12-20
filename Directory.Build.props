@@ -94,7 +94,7 @@
     <Version>0.2.0</Version>
     <Authors>Umpire</Authors>
     <!-- GitHub Packages links each package to this repository. -->
-    <RepositoryUrl>https://github.com/MgCohen/vsa-template</RepositoryUrl>
+    <RepositoryUrl>https://github.com/abox-labs/vsa</RepositoryUrl>
   </PropertyGroup>
 
   <!-- The style switches of this repository. The rules are in the root .editorconfig. The Umpire packages ship no style, so a consumer

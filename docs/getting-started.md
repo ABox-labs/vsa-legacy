@@ -28,10 +28,10 @@ The Umpire packages are on GitHub Packages. GitHub Packages needs the token also
 1. Add the Umpire feed to your user NuGet config, so `dotnet` can get the tool:
 
    ```bash
-   dotnet nuget add source https://nuget.pkg.github.com/MgCohen/index.json -n umpire -u umpire -p "$GITHUB_TOKEN" --store-password-in-clear-text
+   dotnet nuget add source https://nuget.pkg.github.com/abox-labs/index.json -n umpire -u umpire -p "$GITHUB_TOKEN" --store-password-in-clear-text
    ```
 
-2. Make the app `Hello`. Replace `<version>` with the latest version of `Umpire.Cli` on the [feed page](https://github.com/MgCohen/vsa-template/pkgs/nuget/Umpire.Cli):
+2. Make the app `Hello`. Replace `<version>` with the latest version of `Umpire.Cli` on the [feed page](https://github.com/abox-labs/vsa/pkgs/nuget/Umpire.Cli):
 
    ```bash
    dotnet tool exec Umpire.Cli@<version> -y -- new app Hello
