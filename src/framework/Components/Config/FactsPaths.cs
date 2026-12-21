@@ -18,8 +18,12 @@ public static class FactsPaths {
         return string.Join("/", common);
     }
 
-    static bool IsOwn(string path) => !Path.IsPathRooted(path) && !path.StartsWith("../", StringComparison.Ordinal)
+    static bool IsOwn(string path) => !Path.IsPathRooted(path) && !HasDrive(path)
+        && !path.StartsWith("../", StringComparison.Ordinal)
         && !path.Split('/').Any(part => part.EndsWith("~", StringComparison.Ordinal));
+
+    // A facts file made on Windows can reach a Linux run, where Path.IsPathRooted is false for "C:/".
+    static bool HasDrive(string path) => path.Length >= 2 && path[1] == ':' && char.IsLetter(path[0]);
 
     static string[] FolderPartsOf(string path) {
         var parts = path.Split('/');
